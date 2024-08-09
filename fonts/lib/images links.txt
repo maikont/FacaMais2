@@ -1,0 +1,55 @@
+Faca Mais V2
+Icone do sistema: https://www.flaticon.com/free-icon/bar-chart_11052731?related_id=11052751&origin=search
+
+FORMULARIO PRINCIPAL:
+	Barra de título do sistema: 
+		Color: $00CC7001
+	Barra de abas:
+		Color: 			$008B4D00
+		Tabs:
+			Active:		$00ff9933
+			Base line:	$008B4D00
+			Hot:		$00CC6600
+			Not active:	$00C08000	
+
+FORMULARIO MENU:
+	Menu:
+		Color:					$008B4D00
+		HotButtonColor:			$00C08000
+		RegularButtonColor:		None
+		SelectedButtonColor: 	$00C08000
+	SubMenu:
+		Color:					$00FFFFFF (white)
+		HotButtonColor:			$00FFD0AA
+		RegularButtonColor:		$00FFFFFF (white)
+		SelectedButtonColor: 	$00FFD0AA
+	Itens do menu:
+		Color:					$00FFFFFF (white)
+		HotButtonColor:			$00FFD0AA
+		RegularButtonColor:		$00FFFFFF (white)
+		SelectedButtonColor: 	$00FFFFFF (white)		
+	Itens de relatório:
+		Color:					$00FFECDD
+		HotButtonColor:			$00FFD0AA
+		RegularButtonColor:		$00FFECDD
+		SelectedButtonColor: 	$00FFECDD		
+		
+TELA DE PESQUISA: 24px
+	Botão pesquisar	: https://www.flaticon.com/free-icon/search_3249897
+	Botão gerar id	: https://www.flaticon.com/free-icon/next_3018958
+	Botão minimizar	: https://www.flaticon.com/free-icon/minimize-sign_7312661
+	Botão expandir	: https://www.flaticon.com/free-icon/expand-arrows_7312658	
+TELA DE CADASTRO: 24px
+	Botão incluir 	: https://www.flaticon.com/free-icon/add-file_7753394
+	Botão alterar 	: https://www.flaticon.com/free-icon/edit_7753427
+	Botão copiar	: https://www.flaticon.com/free-icon/transfer_7753482
+	Botão auxilio	: https://www.flaticon.com/free-icon/setting_7753474?related_id=7753474&origin=pack
+	Botão consultar	: https://www.flaticon.com/free-icon/file_7753438
+	Botão cancelar	: https://www.flaticon.com/free-icon/delete_7753420
+	Botão excluir	: https://www.flaticon.com/free-icon/trash_7753483
+	Botão salvar	: https://www.flaticon.com/free-icon/save_7753471
+	Botão proximo  
+		  anterior	: https://www.flaticon.com/free-icon/right-arrow_724955
+	Botão ultimo  
+		  primeiro	: https://www.flaticon.com/free-icon/right-arrow_724955
+	Botão buscar	: https://www.flaticon.com/free-icon/binocular_4599331?term=binocular&page=1&position=48&origin=search&related_id=4599331
