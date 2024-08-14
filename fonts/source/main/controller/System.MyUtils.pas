@@ -12,7 +12,7 @@ uses
 const
   BtnIncluirVisible = [asCancel,asDelete];
   BtnAlterarVisible = [asCancel,asDelete];
-  BtnCopiarVisible = [asCancel,asDelete];
+  BtnRecursosVisible = [asCancel,asConsulting,asDelete];
   BtnExcluirVisible = [asCancel,asDelete];
   BtnBuscarVisible = [asCancel,asDelete];
   BtnProcurarVisible = [asCancel,asDelete];

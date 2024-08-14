@@ -18,6 +18,10 @@ unit View.Main;
 interface
 
 uses
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
   ChromeTabs,
   ChromeTabsClasses,
   System.Classes,
@@ -36,32 +40,34 @@ uses
   Vcl.Menus,
   Vcl.StdCtrls,
   Vcl.WinXPanels,
-  View.Base,
-  Winapi.Messages,
-  Winapi.Windows;
+  View.Base;
 
 type
   TViewMain = class(TViewBase)
     ApplicationEvents: TApplicationEvents;
     buttonSetting: TSpeedButton;
     cardpanelPrincipal: TCardPanel;
+    cardSistema: TCard;
     imageMenu: TImage;
     labelConexao: TLabel;
     labelTitle: TLabel;
     labelUsuario: TLabel;
     labelVersao: TLabel;
+    menuConfig: TPopupMenu;
+    mitemInspecionarSQL: TMenuItem;
     panelSistema: TPanel;
     panelToolbar: TPanel;
     panelToolBarTab: TPanel;
     tabPrincipal: TChromeTabs;
-    Card1: TCard;
     procedure ApplicationEventsModalBegin(Sender: TObject);
     procedure ApplicationEventsModalEnd(Sender: TObject);
+    procedure buttonSettingClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormShow(Sender: TObject);
     procedure tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
     procedure tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
+    procedure mitemInspecionarSQLClick(Sender: TObject);
   private
     { Private declarations }
     function ExitSistem: Boolean;
@@ -74,7 +80,6 @@ type
     procedure FundoHide;
   public
     { Public declarations }
-    FSQLInpect : Boolean;
   end;
 
 var
@@ -112,10 +117,14 @@ begin
   CreateViewMenu;
 end;
 
+procedure TViewMain.buttonSettingClick(Sender: TObject);
+begin
+  ToolComponent.PopupMenu(menuConfig).Open(buttonSetting,ppDownLeft);
+end;
+
 procedure TViewMain.ConfigViewMain;
 begin
   Screen.Cursor := crHourGlass;
-  FSQLInpect    := False;
   { configurar estado da janela do formulario principal }
   Self.WindowState := wsMaximized;
   { escreve as informacoes do sistema e de conexao ativa }
@@ -185,6 +194,13 @@ procedure TViewMain.FundoShow;
 begin
   if Assigned(ViewFundo) then
     ViewFundo.Show;
+end;
+
+procedure TViewMain.mitemInspecionarSQLClick(Sender: TObject);
+begin
+  inherited;
+  mitemInspecionarSQL.Checked := not mitemInspecionarSQL.Checked;
+  modelConnection.FSQLMonitor := mitemInspecionarSQL.Checked;
 end;
 
 procedure TViewMain.tabPrincipalActiveTabChanged(Sender: TObject;

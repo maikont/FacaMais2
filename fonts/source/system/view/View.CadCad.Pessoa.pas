@@ -153,6 +153,7 @@ type
   protected
     { Protected declarations }
     { inherited from <View.Base.DB> (override) }
+    procedure CloseTable; override;
     procedure ConfigEntidade; override;
 //    procedure ConfigEvents; override;
     procedure ConfigFields; override;
@@ -172,7 +173,6 @@ type
 //    procedure DoActProcurar; override;
 //    procedure DoActSalvar; override;
     procedure OpenTable(const AValue:string); override;
-    procedure TableClose; override;
   end;
 
 var
@@ -202,7 +202,7 @@ end;
 procedure TViewCadCadPessoa.ConfigEntidade;
 begin
   inherited;
-  FPESSOA := TContainerORMBr<TPESSOA>.Create(FOrmConnection,FOrmTable);
+  FPESSOA := TContainerORMBr<TPESSOA>.Create(FOrmConnection,FMainTable);
 end;
 
 procedure TViewCadCadPessoa.ConfigFields;
@@ -295,10 +295,10 @@ end;
 procedure TViewCadCadPessoa.DoActIncluir;
 begin
   inherited;
-  FOrmTable.DisableControls;
+  FMainTable.DisableControls;
   FPESSOA.Close;
   FPESSOA.Append;
-  FOrmTable.EnableControls;
+  FMainTable.EnableControls;
   dbcomboNATUREZA_RELACAO.SetFocus;
 end;
 
@@ -314,7 +314,7 @@ begin
   FPESSOA.Open(AValue);
 end;
 
-procedure TViewCadCadPessoa.TableClose;
+procedure TViewCadCadPessoa.CloseTable;
 begin
   inherited;
   FPESSOA.Close;

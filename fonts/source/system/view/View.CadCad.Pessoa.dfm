@@ -22,7 +22,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
     CustomHint = BalloonHint
     ActivePage = sheetCadastro
     Align = alClient
-    TabOrder = 2
+    TabOrder = 4
     object sheetCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '&1.Cadastro'
@@ -1261,29 +1261,23 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
       inherited panelTbHelp: TPanel
         Left = 1242
         ExplicitLeft = 1242
-        inherited labelAcao: TLabel
-          Left = 3
-          Width = 66
-          Height = 20
-        end
       end
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 526
+    Top = 533
     Width = 1344
-    ExplicitTop = 526
+    ExplicitTop = 533
     ExplicitWidth = 1344
     inherited panelCtrl: TPanel
       Width = 1342
       ExplicitWidth = 1342
     end
   end
-  inherited Panel1: TPanel
-    Top = 578
+  inherited panelLine02: TPanel
+    Top = 529
     Width = 1344
-    TabOrder = 4
-    ExplicitTop = 578
+    ExplicitTop = 529
     ExplicitWidth = 1344
   end
   inherited datasourceDB: TDataSource

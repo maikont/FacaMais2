@@ -17,16 +17,16 @@ inherited ViewMain: TViewMain
     Height = 391
     CustomHint = BalloonHint
     Align = alClient
-    ActiveCard = Card1
+    ActiveCard = cardSistema
     BevelOuter = bvNone
     TabOrder = 2
-    object Card1: TCard
+    object cardSistema: TCard
       Left = 0
       Top = 0
       Width = 734
       Height = 391
       CustomHint = BalloonHint
-      Caption = 'Card1'
+      Caption = 'Sistema'
       CardIndex = 0
       TabOrder = 0
     end
@@ -122,7 +122,7 @@ inherited ViewMain: TViewMain
       Layout = blGlyphRight
       ParentShowHint = False
       ShowHint = True
-      Visible = False
+      OnClick = buttonSettingClick
       ExplicitLeft = 894
     end
     object panelSistema: TPanel
@@ -576,12 +576,12 @@ inherited ViewMain: TViewMain
   object ApplicationEvents: TApplicationEvents [3]
     OnModalBegin = ApplicationEventsModalBegin
     OnModalEnd = ApplicationEventsModalEnd
-    Left = 264
-    Top = 134
+    Left = 48
+    Top = 86
   end
   inherited ImageHint: TImageList
-    Left = 370
-    Top = 132
+    Left = 144
+    Top = 86
     Bitmap = {
       494C010102000800040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
@@ -723,7 +723,15 @@ inherited ViewMain: TViewMain
       000000000000}
   end
   inherited BalloonHint: TBalloonHint
-    Left = 371
-    Top = 189
+    Left = 240
+    Top = 86
+  end
+  object menuConfig: TPopupMenu
+    Left = 336
+    Top = 86
+    object mitemInspecionarSQL: TMenuItem
+      Caption = 'Inspecionar SQL'
+      OnClick = mitemInspecionarSQLClick
+    end
   end
 end

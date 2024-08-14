@@ -39,7 +39,7 @@ type
     property NOME: Nullable<String> read FNOME write FNOME;
 
     [Column('INATIVO', ftString, 1)]
-    [Dictionary('INATIVO', 'Mensagem de validação', '', '', 'N', taLeftJustify)]
+    [Dictionary('INATIVO', 'Mensagem de validação', '', '', '', taLeftJustify)]
     property INATIVO: Nullable<String> read FINATIVO write FINATIVO;
   end;
 

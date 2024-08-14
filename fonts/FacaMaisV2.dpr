@@ -26,7 +26,9 @@ uses
   Controller.Tables in 'source\system\controller\Controller.Tables.pas',
   System.MyUtils in 'source\main\controller\System.MyUtils.pas',
   View.CadTab.EmpresaGrupo in 'source\system\view\View.CadTab.EmpresaGrupo.pas' {ViewCadTabEmpresaGrupo},
-  Entidade.EmpresaGrupo in 'source\system\entity\Entidade.EmpresaGrupo.pas';
+  Entidade.EmpresaGrupo in 'source\system\entity\Entidade.EmpresaGrupo.pas',
+  Controller.CadTab.EmpresaGrupo in 'source\system\controller\Controller.CadTab.EmpresaGrupo.pas',
+  Model.Entidade.EmpresaGrupo in 'source\system\model\Model.Entidade.EmpresaGrupo.pas';
 
 {$R *.res}
 

@@ -31,7 +31,6 @@ type
     buttonAlterar: TBitBtn;
     buttonAnterior: TBitBtn;
     buttonConsultar: TBitBtn;
-    buttonCopiar: TBitBtn;
     buttonDesfazer: TBitBtn;
     buttonExlcuir: TBitBtn;
     buttonGerarId: TBitBtn;
@@ -62,25 +61,24 @@ type
     panelToolBarFundo: TPanel;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonIncluirClick(Sender: TObject);
-    procedure FormShow(Sender: TObject);
     procedure buttonPesquisarClick(Sender: TObject);
-    procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure buttonRecursosClick(Sender: TObject);
+    procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
     function OnBeforeAction(AValue:string=''): Boolean;
     function OnBeforeActionAlterar(AValue:string=''): Boolean;
     function OnBeforeActionIncluir(AValue:string=''): Boolean;
+    procedure ConfigBtnVisible;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
-    procedure ConfigVisibleButtons;
     procedure DoAction;
     procedure DoTableCancel;
     procedure DoTableOpen(const AValue:string='');
     procedure OnButtonClick(ASender:TComponent);
     procedure OnButtonClickAlterar;
     procedure OnButtonClickBuscar;
-    procedure OnButtonClickCopiar;
     procedure OnButtonClickDesfazer;
     procedure OnButtonClickExcluir;
     procedure OnButtonClickIncluir;
@@ -107,6 +105,7 @@ type
     { inherited from <View.Base.DB.Cad> (override) }
     function ApplyUpdates: Boolean; virtual;
     function CanSave: Boolean; virtual;
+    procedure CloseTable; virtual;
     procedure DoActAlterar; virtual;
     procedure DoActBuscar; virtual;
     procedure DoActCopiar; virtual;
@@ -116,7 +115,6 @@ type
     procedure DoActProcurar; virtual;
     procedure DoActSalvar; virtual;
     procedure OpenTable(const AValue:string); virtual;
-    procedure TableClose; virtual;
     procedure ScrollTable(AActionScroll: string); virtual;
   end;
 
@@ -136,7 +134,7 @@ uses
 function TViewBaseDBCad.OnBeforeAction(AValue:string=''): Boolean;
 begin
   Result := False;
-  FOrmTable.DisableControls;
+  FMainTable.DisableControls;
   case FActionState of
     asBrowse: ;
     asConsulting: ;
@@ -148,17 +146,17 @@ begin
   else
     Result := True;
   end;
-  FOrmTable.EnableControls;
+  FMainTable.EnableControls;
 end;
 
 function TViewBaseDBCad.OnBeforeActionAlterar(AValue: string): Boolean;
 begin
   Result := False;
   OpenTable(AValue);
-  Result := FOrmTable.RecordCount > 0;
+  Result := FMainTable.RecordCount > 0;
   if not Result then
   begin
-    TableClose;
+    CloseTable;
     MyMessage.Show('Alterar',mtAtencao,
       Concat('Não existe nenhum registro com este código nesta tabela!',sLineBreak,
       'Defina outro código e tente novamenete.',sDblLineBreack,
@@ -171,10 +169,10 @@ function TViewBaseDBCad.OnBeforeActionIncluir(AValue:string=''): Boolean;
 begin
   Result := False;
   OpenTable(AValue);
-  Result := FOrmTable.RecordCount = 0;
+  Result := FMainTable.RecordCount = 0;
   if not Result then
   begin
-    TableClose;
+    CloseTable;
     MyMessage.Show('Incluir',mtAtencao,
       Concat('Já existe um cadastro com este código!',sLineBreak,
       'Defina outro código e tente novamenete.',sDblLineBreack,
@@ -192,12 +190,11 @@ begin
   ///  Captura o caption do botao que invocou o metodo, e prepara o formulario
   ///  para a acao especifica.
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
-  ConfigVisibleButtons;
+  ConfigBtnVisible;
   case FActionState of
     asBrowse:     OnButtonClickProcurar;
     asCancel:     OnButtonClickDesfazer;
     asConsulting: OnButtonClickBuscar;
-    asCopy:       OnButtonClickCopiar;
     asDelete:     OnButtonClickExcluir;
     asEdit:       OnButtonClickAlterar;
     asInsert:     OnButtonClickIncluir;
@@ -221,14 +218,8 @@ begin
   editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickCopiar;
-begin
-  //
-end;
-
 procedure TViewBaseDBCad.OnButtonClickDesfazer;
 begin
-
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
@@ -314,7 +305,7 @@ begin
   begin
     Exit;
     DoActDesfazer;
-    TableClose;
+    CloseTable;
   end
   else
   begin
@@ -350,10 +341,10 @@ begin
   try
     Screen.Cursor := crHourGlass;
     panelCtrl.SetFocus;
-    FOrmTable.DisableControls;
+    FMainTable.DisableControls;
     if CanSave then
     begin
-      ReplaceCharacters(FOrmTable);
+      ReplaceCharacters(FMainTable);
       ApplyUpdates;
       FOrmConnection.Commit;
       ToolDB.RefreshConnection(modelConnection.FConnMain);
@@ -363,7 +354,7 @@ begin
   finally
     if Assigned(LFocusedControl) then
       LFocusedControl.SetFocus;
-    FOrmTable.EnableControls;
+    FMainTable.EnableControls;
     Screen.Cursor := crDefault;
   end;
 end;
@@ -377,12 +368,12 @@ procedure TViewBaseDBCad.DoTableOpen(const AValue:string='');
 begin
   if AValue = '' then
     Exit;
-  FOrmTable.DisableControls;
+  FMainTable.DisableControls;
   if OnBeforeAction(AValue) then
     DoAction
   else
     DoActDesfazer;
-  FOrmTable.EnableControls;
+  FMainTable.EnableControls;
 end;
 
 function TViewBaseDBCad.ApplyUpdates: Boolean;
@@ -420,7 +411,6 @@ begin
     ToolComponent.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
     FPopupRecursoVisible := True;
   end;
-//    ToolComponent.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
 end;
 
 function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
@@ -447,13 +437,13 @@ begin
   end;
 end;
 
-procedure TViewBaseDBCad.ConfigVisibleButtons;
+procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
   buttonAlterar.Visible   := FActionState in BtnAlterarVisible;
-  buttonConsultar.Visible    := FActionState in BtnBuscarVisible;
-  buttonCopiar.Visible    := FActionState in BtnCopiarVisible;
+  buttonConsultar.Visible := FActionState in BtnBuscarVisible;
   buttonDesfazer.Visible  := FActionState in BtnDesfazerVisible;
   buttonExlcuir.Visible   := FActionState in BtnExcluirVisible;
+  buttonRecursos.Visible  := FActionState in BtnRecursosVisible;
   buttonIncluir.Visible   := FActionState in BtnIncluirVisible;
   buttonProcurar.Visible  := FActionState in BtnProcurarVisible;
   buttonSalvar.Visible    := FActionState in BtnSalvarVisible;
@@ -489,35 +479,35 @@ end;
 procedure TViewBaseDBCad.ScrollTable(AActionScroll: string);
 begin
   Screen.Cursor := crHourGlass;
-  FOrmTable.DisableControls;
+  FMainTable.DisableControls;
   try
     if FActionState = asNull      then
       DoTableOpen;
-    if FOrmTable.RecordCount = 0  then
+    if FMainTable.RecordCount = 0  then
       Exit;
     case IndexStr(AActionScroll.ToLower,['anterior','proximo','primeiro','ultimo']) of
       0: begin
-           if FOrmTable.RecNo = 1 then
-             FOrmTable.Last
+           if FMainTable.RecNo = 1 then
+             FMainTable.Last
            else
-             FOrmTable.Prior;
+             FMainTable.Prior;
          end;
       1: begin
-           if FOrmTable.RecNo = FOrmTable.RecordCount then
-             FOrmTable.First
+           if FMainTable.RecNo = FMainTable.RecordCount then
+             FMainTable.First
            else
-             FOrmTable.Next;
+             FMainTable.Next;
          end;
-      2: FOrmTable.First;
-      3: FOrmTable.Last;
+      2: FMainTable.First;
+      3: FMainTable.Last;
     end;
   finally
-    FOrmTable.EnableControls;
+    FMainTable.EnableControls;
     Screen.Cursor := crDefault;
   end;
 end;
 
-procedure TViewBaseDBCad.TableClose;
+procedure TViewBaseDBCad.CloseTable;
 begin
 
 end;

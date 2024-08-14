@@ -157,6 +157,8 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\system\entity\Entidade.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\system\controller\Controller.CadTab.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\system\model\Model.Entidade.EmpresaGrupo.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

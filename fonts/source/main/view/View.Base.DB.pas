@@ -3,8 +3,13 @@ unit View.Base.DB;
 interface
 
 uses
-  Data.DB,
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  // OrmBr
   dbebr.factory.interfaces,
+  //
+  Data.DB,
   DelphiTools.Types,
   System.Classes,
   System.ImageList,
@@ -15,9 +20,7 @@ uses
   Vcl.Forms,
   Vcl.Graphics,
   Vcl.ImgList,
-  View.Base,
-  Winapi.Messages,
-  Winapi.Windows;
+  View.Base;
 
 type
   TViewBaseDB = class(TViewBase)
@@ -28,6 +31,7 @@ type
     procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
+    procedure Connect;
     procedure CreateSQLMonitor;
     procedure ConfigFormPosition;
   public
@@ -35,7 +39,7 @@ type
     FActionState: TActionState;
     FConnMain: TComponent;
     FOrmConnection: IDBConnection;
-    FOrmTable: TDataSet;
+    FMainTable: TDataSet;
 //    FBtnFocused   : TComponent;
 //    FCmdWhere     : string;
 //    FDesc         : Boolean;
@@ -51,7 +55,7 @@ type
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
     procedure ConfigLoadData; virtual;
-    procedure Connect; virtual;
+    procedure CreateDataSet; virtual;
     procedure OnFormCreate; virtual;
     procedure OnFormShow; virtual;
   end;
@@ -62,11 +66,13 @@ var
 implementation
 
 uses
+  // OrmBr
+  ormbr.form.monitor,
+  //
   dbConexao.Connection.ORMBr,
   dbConexao.Factory.DataSet,
   DelphiTools,
   Model.Connection,
-  ormbr.form.monitor,
   System.MyUtils,
   System.StrUtils;
 
@@ -77,11 +83,9 @@ uses
 procedure TViewBaseDB.Connect;
 begin
   try
-    FOrmTable := TDataSet(TdbConexaoFactoryDataSet.New.DataSet.MemTable);
     FConnMain := modelConnection.FConnMain;
     FOrmConnection := TdbConexaoORMBrConnection.New(FConnMain).DBConnection;
-    datasourceDB.DataSet := FOrmTable;
-    FOrmTable.Active := False;
+    CreateSQLMonitor;
   except
     on e:Exception do
     begin
@@ -94,6 +98,7 @@ end;
 procedure TViewBaseDB.OnFormCreate;
 begin
   Connect;
+  CreateDataSet;
   ConfigFormPosition;
   ConfigEntidade;
   ConfigFields;
@@ -137,6 +142,21 @@ begin
   Self.Top := IIf(LTop < 40, 40, LTop);
 end;
 
+procedure TViewBaseDB.CreateDataSet;
+begin
+  try
+    FMainTable := TDataSet(TdbConexaoFactoryDataSet.New.DataSet.MemTable);
+    datasourceDB.DataSet := FMainTable;
+    FMainTable.Active := False;
+  except
+    on e:Exception do
+    begin
+      MyMessage.Exception(e,Self.Name,'CreateDataSet');
+      Self.Close;
+    end;
+  end;
+end;
+
 procedure TViewBaseDB.CreateSQLMonitor;
 begin
   if modelConnection.FSQLMonitor then
@@ -160,7 +180,7 @@ end;
 procedure TViewBaseDB.FormDestroy(Sender: TObject);
 begin
   inherited;
-  if Assigned(FOrmTable) then FOrmTable.Free;
+  if Assigned(FMainTable) then FMainTable.Free;
   Self.Close;
 end;
 
