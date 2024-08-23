@@ -9,7 +9,6 @@ uses
   CadastroCNPJ.Classes.Dados,
   Controller.CadTab.Functions,
   Data.DB,
-  DelphiTools.Types,
   Entidade.EmpresaGrupo;
 
 type
@@ -35,7 +34,7 @@ type
 implementation
 
 uses
-  DelphiTools;
+  Tools4D.Router;
 
 { TControllerEmpresaGrupo }
 
@@ -47,7 +46,7 @@ end;
 procedure TControllerEmpresaGrupo.DefaultValues(
   ATable: IContainerDataSet<TEMPRESA_GRUPO>);
 begin
-  if not ToolDB.InEditModes(ATable.DataSet) then
+  if not DataBase.InEditModes(ATable.DataSet) then
     Exit;
   ATable.DataSet.FieldByName('INATIVO').AsString := 'N';
 end;

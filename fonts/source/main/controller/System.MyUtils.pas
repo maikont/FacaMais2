@@ -3,10 +3,10 @@ unit System.MyUtils;
 interface
 
 uses
-  DelphiTools.Message,
-  DelphiTools.Types;
+  MessageBox,
+  Tools4D.Types;
 
-  function MyMessage:iDMessage;
+  function MyMessage:iMessageBox;
   function MappingName(ACaption:string): string;
 
 const
@@ -22,14 +22,15 @@ const
 implementation
 
 uses
-  DelphiTools,
+  Tools4D,
+  Tools4D.Router,
   System.SysUtils,
   View.Fundo,
   View.Main;
 
-function MyMessage:iDMessage;
+function MyMessage: iMessageBox;
 begin
-  Result := TDMessage.New(ViewFundo);
+  Result := TMessageBox.New(ViewFundo);
 end;
 
 function MappingName(ACaption:string): string;

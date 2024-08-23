@@ -18,13 +18,13 @@ type
 
   iSearchPessoa = interface
   ['{898BBB71-2CE8-4BD5-9FB2-AE52DD166285}']
-    function Table: TSrTable;
+    function Table: TSTable;
   end;
 
   TSearchPessoa = class(TInterfacedObject, iSearchPessoa)
   private
   { Private declarations }
-    FTable: TSrTable;
+    FTable: TSTable;
     FRelacionamento: TRelacionamento;
     function ColumnRelacionamento: string;
     procedure CreateTable;
@@ -34,7 +34,7 @@ type
     destructor Destroy; override;
     class function New(ARelacionamento:TRelacionamento): iSearchPessoa;
   { declarations of iSearchPessoa }
-    function Table: TSrTable;
+    function Table: TSTable;
   protected
   { Protected declarations }
   end;
@@ -57,7 +57,7 @@ var
   WhereColumn: string;
   WhereValue: string;
 begin
-  FTable := TSrTable.Create;
+  FTable := TSTable.Create;
   FTable.Name := 'PESSOA';
   FTable.KeyField := '';
   {Columns}
@@ -139,7 +139,7 @@ begin
   end;
 end;
 
-function TSearchPessoa.Table: TSrTable;
+function TSearchPessoa.Table: TSTable;
 begin
   Result := FTable;
 end;

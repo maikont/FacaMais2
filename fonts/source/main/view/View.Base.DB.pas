@@ -10,7 +10,8 @@ uses
   dbebr.factory.interfaces,
   //
   Data.DB,
-  DelphiTools.Types,
+  Tools4D.Types,
+  Tools4D.Router.Conexao,
   System.Classes,
   System.ImageList,
   System.SysUtils,
@@ -69,12 +70,12 @@ uses
   // OrmBr
   ormbr.form.monitor,
   //
-  dbConexao.Connection.ORMBr,
-  dbConexao.Factory.DataSet,
-  DelphiTools,
+  Conexao.ORMBr.Connection,
+  Conexao.ORMBr.Container,
   Model.Connection,
   System.MyUtils,
-  System.StrUtils;
+  System.StrUtils,
+  Tools4D;
 
 {$R *.dfm}
 
@@ -84,7 +85,7 @@ procedure TViewBaseDB.Connect;
 begin
   try
     FConnMain := modelConnection.FConnMain;
-    FOrmConnection := TdbConexaoORMBrConnection.New(FConnMain).DBConnection;
+    FOrmConnection := TConexaoORMBrConnection.New(FConnMain).DBConnection;
     CreateSQLMonitor;
   except
     on e:Exception do
@@ -145,7 +146,7 @@ end;
 procedure TViewBaseDB.CreateDataSet;
 begin
   try
-    FMainTable := TDataSet(TdbConexaoFactoryDataSet.New.DataSet.MemTable);
+    FMainTable := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
     datasourceDB.DataSet := FMainTable;
     FMainTable.Active := False;
   except

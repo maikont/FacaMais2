@@ -4,7 +4,7 @@ interface
 
 uses
   Data.DB,
-  DelphiTools.Types,
+  Tools4D.Types,
   ormbr.container.dataset.interfaces;
 
 type
@@ -43,8 +43,8 @@ type
 implementation
 
 uses
-  dbConexao.Factory.DataSet,
-  DelphiTools,
+  Tools4D,
+  Tools4D.Router,
   Model.Connection,
   System.MyUtils,
   System.SysUtils;
@@ -56,7 +56,7 @@ var
   LDataSet: TDataSet;
 begin
   Result := False;
-  LDataSet := TDataSet(TdbConexaoFactoryDataSet.New.DataSet.Query(modelConnection.FConnQuery));
+  LDataSet := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
   ADataSet.DisableControls;
   try
     Result := RequiredFields(ADataSet);
@@ -119,7 +119,7 @@ begin
   if (AActionState=asEdit) or (FFieldId='') then
     Exit;
   LCmdSQL := Concat('SELECT COUNT(',AFieldName,') FROM ',FTableName,' WHERE ',AFieldName,' = ',AValue.QuotedString);
-  Result := ToolDB.DataSet(ADataSet).Open(LCmdSQL,AFieldName,'0');
+  Result := DataBase.DataSet(ADataSet).Open(LCmdSQL,AFieldName,'0');
 end;
 
 class function TCadTabFunctions.New: iCadTabFunctions;

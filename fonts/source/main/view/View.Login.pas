@@ -83,11 +83,10 @@ var
 implementation
 
 uses
-  DelphiTools,
   System.IniFiles,
   System.MyUtils,
   System.StrUtils,
-  View.Fundo;
+  View.Fundo, Tools4D;
 
 {$R *.dfm}
 

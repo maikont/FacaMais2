@@ -3,9 +3,8 @@ unit Model.Connection;
 interface
 
 uses
-  dbConexao.Factory.Connection,
-  dbConexao.Param,
-  DelphiTools,
+  Tools4D,
+  Tools4D.Router,
   System.Classes,
   System.SysUtils;
 
@@ -63,7 +62,7 @@ end;
 
 function TmodelConnection.ConnectDataBase: Boolean;
 begin
-  Result := TdbConexaoParam.New.Connection(FConnMain,IniFilePath,FDataBaseName).SetParam;
+  Result := Conexao.Param.Connection(FConnMain,IniFilePath,FDataBaseName).SetParam;
   if not Result then
   begin
     MyMessage.Error('Conecatar com o banco de dados.',
@@ -71,7 +70,7 @@ begin
              'Verifique se os parâmetros de conexão estão corretos.'));
     Exit;
   end;
-  TdbConexaoParam.New.Connection(FConnQuery,IniFilePath,FDataBaseName).SetParam;
+  Conexao.Param.Connection(FConnQuery,IniFilePath,FDataBaseName).SetParam;
   FConnected := Result;
 end;
 
@@ -92,8 +91,8 @@ end;
 
 procedure TmodelConnection.CreateConnectionComponent;
 begin
-  FConnMain := TdbConexaoFactoryConnection.New.Connection.Component;
-  FConnQuery := TdbConexaoFactoryConnection.New.Connection.Component;
+  FConnMain   := Conexao.Factory.Connection.Component;
+  FConnQuery  := Conexao.Factory.Connection.Component;
 end;
 
 procedure TmodelConnection.CreateViewLogin;

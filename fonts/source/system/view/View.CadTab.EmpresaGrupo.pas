@@ -71,9 +71,10 @@ var
 implementation
 
 uses
-  dbConexao.Container.ORMBr,
-  DelphiTools,
-  DelphiTools.Types, Controller.CadTab.EmpresaGrupo;
+  Tools4D.Router,
+  Tools4D.Types,
+  Conexao.ORMBr.Container,
+  Controller.CadTab.EmpresaGrupo;
 
 {$R *.dfm}
 
@@ -88,13 +89,13 @@ end;
 procedure TViewCadTabEmpresaGrupo.ConfigEntidade;
 begin
   inherited;
-  FEMPRESA_GRUPO := TContainerORMBr<TEMPRESA_GRUPO>.Create(FOrmConnection,FMainTable);
+  FEMPRESA_GRUPO := TConexaoORMBrContainer<TEMPRESA_GRUPO>.Create(FOrmConnection,FMainTable);
 end;
 
 procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
   inherited;
-  ToolConfigField(datasourceDB)
+  DataBase.Config(datasourceDB)
     .Field(dbeditCadNome)
     .Field(dbeditNOME,[flRequired])
     .Field(dbcheckboxINATIVO,[flNull],'N');

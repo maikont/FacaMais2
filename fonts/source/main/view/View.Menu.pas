@@ -3,7 +3,6 @@ unit View.Menu;
 interface
 
 uses
-  DelphiTools,
   System.Actions,
   System.Classes,
   System.ImageList,
@@ -115,7 +114,7 @@ implementation
 
 uses
   View.Main,
-  System.MyUtils;
+  System.MyUtils,   Tools4D.Router;
 
 {$R *.dfm}
 
@@ -124,7 +123,7 @@ var
   LCaption: string;
 begin
   LCaption := MappingName(TAction(Sender).Name);
-  ToolComponent.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
+  Component.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
 end;
 
 procedure TViewMenu.actMappingFormExecute(Sender: TObject);
@@ -146,7 +145,7 @@ var
 begin
   LCardName := MappingName(TCategoryButtons(Sender).Name);
   LCardPanel := TCardPanel(FindComponent(Concat('cardpanel',LCardName)));
-  ToolComponent.CardPanel(LCardPanel).CardChange(Button.Index);
+  Component.CardPanel(LCardPanel).CardChange(Button.Index);
 end;
 
 procedure TViewMenu.ConfigMenu;
@@ -178,7 +177,7 @@ end;
 
 procedure TViewMenu.MappingForm(AFormName: string);
 begin
-  ToolForms.FormDock(AFormName,ViewMain.tabPrincipal,ViewMain.cardpanelPrincipal,Self);
+  Forms.FormDock(AFormName,ViewMain.tabPrincipal,ViewMain.cardpanelPrincipal,Self);
 end;
 
 procedure TViewMenu.OnChangeMenu(AMenu: string);

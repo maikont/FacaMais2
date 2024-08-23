@@ -124,8 +124,9 @@ var
 implementation
 
 uses
-  DelphiTools,
-  DelphiTools.Types,
+  Tools4D,
+  Tools4D.Router,
+  Tools4D.Types,
   Model.Connection,
   System.MyUtils;
 
@@ -347,7 +348,7 @@ begin
       ReplaceCharacters(FMainTable);
       ApplyUpdates;
       FOrmConnection.Commit;
-      ToolDB.RefreshConnection(modelConnection.FConnMain);
+      DataBase.RefreshConnection(modelConnection.FConnMain);
       //apos o salvamento do cadastro alterar o estado do formulario para consultando
       OnButtonClick(buttonConsultar);
     end;
@@ -403,12 +404,12 @@ begin
   inherited;
   if FPopupRecursoVisible then
   begin
-    ToolComponent.PopupMenu(menuRecursos).Close;
+    Component.PopupMenu(menuRecursos).Close;
     FPopupRecursoVisible := False;
   end
   else
   begin
-    ToolComponent.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
+    Component.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
     FPopupRecursoVisible := True;
   end;
 end;

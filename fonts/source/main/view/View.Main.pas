@@ -88,8 +88,9 @@ var
 implementation
 
 uses
-  DelphiTools,
-  DelphiTools.Types,
+  Tools4D,
+  Tools4D.Router,
+  Tools4D.Types,
   Model.Connection,
   System.MyUtils,
   View.Fundo,
@@ -119,7 +120,7 @@ end;
 
 procedure TViewMain.buttonSettingClick(Sender: TObject);
 begin
-  ToolComponent.PopupMenu(menuConfig).Open(buttonSetting,ppDownLeft);
+  Component.PopupMenu(menuConfig).Open(buttonSetting,ppDownLeft);
 end;
 
 procedure TViewMain.ConfigViewMain;
@@ -158,7 +159,7 @@ end;
 
 procedure TViewMain.CreateViewMenu;
 begin
-  ToolForms.FormDock(TViewMenu,tabPrincipal,cardpanelPrincipal,True);
+  Forms.FormDock(TViewMenu,tabPrincipal,cardpanelPrincipal,True);
 end;
 
 function TViewMain.ExitSistem: Boolean;
@@ -206,13 +207,13 @@ end;
 procedure TViewMain.tabPrincipalActiveTabChanged(Sender: TObject;
   ATab: TChromeTab);
 begin
-  ToolComponent.Event.OnActiveTabChanged(cardpanelPrincipal,ATab);
+  Component.Event.OnActiveTabChanged(cardpanelPrincipal,ATab);
 end;
 
 procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject;
   ATab: TChromeTab; var Close: Boolean);
 begin
-  ToolComponent.Event.OnButtonCloseTabClick(cardpanelPrincipal,ATab);
+  Component.Event.OnButtonCloseTabClick(cardpanelPrincipal,ATab);
 end;
 
 end.

@@ -3,7 +3,7 @@ unit Controller.Tables;
 interface
 
 uses
-  dbConexao.Generator;
+  Conexao.Generator;
 
 type
   iTableSequence = interface
@@ -19,7 +19,7 @@ type
   TTableSequence = class(TInterfacedObject, iTableSequence)
   private
   { Private declarations }
-    FdbGenerator: TdbConexaoGenerator;
+    FGenerator: TConexaoGenerator;
   public
   { Public declarations }
     FSequenceName: string;
@@ -46,30 +46,30 @@ uses
 
 procedure TTableSequence.AlterSequence(AValue: Integer);
 begin
-  FdbGenerator.AlterSequence(AValue);
+  FGenerator.AlterSequence(AValue);
 end;
 
 constructor TTableSequence.Create;
 begin
-  FdbGenerator := TdbConexaoGenerator.Create(modelConnection.FConnMain,FSequenceName);
+  FGenerator := TConexaoGenerator.Create(modelConnection.FConnMain,FSequenceName);
 end;
 
 destructor TTableSequence.Destroy;
 begin
-  if Assigned(FdbGenerator) then
-    FdbGenerator.Free;
+  if Assigned(FGenerator) then
+    FGenerator.Free;
   inherited;
 end;
 
 function TTableSequence.Increment(AValue: Integer): iTableSequence;
 begin
   Result := Self;
-  FdbGenerator.Increment(AValue);
+  FGenerator.Increment(AValue);
 end;
 
 function TTableSequence.Last: Integer;
 begin
-  Result := FdbGenerator.Last;
+  Result := FGenerator.Last;
 end;
 
 class function TTableSequence.New: iTableSequence;
@@ -79,7 +79,7 @@ end;
 
 function TTableSequence.Next: Integer;
 begin
-  Result := FdbGenerator.Next;
+  Result := FGenerator.Next;
 end;
 
 function TTableSequence.PessoaId: iTableSequence;

@@ -181,9 +181,9 @@ var
 implementation
 
 uses
-  dbConexao.Container.ORMBr,
-  DelphiTools,
-  DelphiTools.Types,
+  Conexao.ORMBr.Container,
+  Tools4D.Router,
+  Tools4D.Types,
   Search.Mapping,
   Search.Mapping.Dialog,
   Search.Mapping.GetValue,
@@ -202,13 +202,13 @@ end;
 procedure TViewCadCadPessoa.ConfigEntidade;
 begin
   inherited;
-  FPESSOA := TContainerORMBr<TPESSOA>.Create(FOrmConnection,FMainTable);
+  FPESSOA := TConexaoORMBrContainer<TPESSOA>.Create(FOrmConnection,FMainTable);
 end;
 
 procedure TViewCadCadPessoa.ConfigFields;
 begin
   inherited;
-  ToolConfigField(datasourceDB)
+  DataBase.Config(datasourceDB)
     .Field(dbcheckCLIENTE,[flNull],'N')
     .Field(dbcheckCOLABORADOR,[flNull],'N')
     .Field(dbcheckEMPRESA_GRUPO,[flNull],'N')

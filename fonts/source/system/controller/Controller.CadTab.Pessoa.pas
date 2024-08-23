@@ -9,7 +9,7 @@ uses
   CadastroCNPJ.Classes.Dados,
   Controller.CadTab.Functions,
   Data.DB,
-  DelphiTools.Types,
+  Tools4D.Types,
   Entidade.Pessoa;
 
 type
@@ -71,8 +71,8 @@ implementation
 uses
   CadastroCNPJ,
   Controller.Tables,
-  dbConexao.Factory.DataSet,
-  DelphiTools,
+  Tools4D.Router,
+//  DelphiTools,
   Model.Connection,
   System.MyUtils,
   System.StrUtils,
@@ -113,9 +113,9 @@ var
   LQuery  : TDataSet;
   LCmdSQL : string;
 begin
-  if (not ToolDB.InEditModes(ADataSet)) or (not ADataSet.FieldByName('ID_CIDADE').AsInteger > 1) then
+  if (not DataBase.InEditModes(ADataSet)) or (not ADataSet.FieldByName('ID_CIDADE').AsInteger > 1) then
     Exit;
-  LQuery    := TDataSet(TdbConexaoFactoryDataSet.New.DataSet.Query(modelConnection.FConnQuery));
+  LQuery := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
   try
     LCmdSQL   := Concat('   SELECT e.ID_ESTADO ESTADO_ID,',                sLineBreak,
                         '          e.SIGLA     ESTADO_SIGLA,',             sLineBreak,
@@ -127,7 +127,7 @@ begin
                         'LEFT JOIN ESTADO e ON e.ID_ESTADO = c.ID_ESTADO', sLineBreak,
                         'LEFT JOIN PAIS   p ON p.ID_PAIS   = c.ID_PAIS',   sLineBreak,
                         '    WHERE c.ID_CIDADE = ', ADataSet.FieldByName('ID_CIDADE').AsString);
-    if not ToolDB.DataSet(LQuery).Open(LCmdSQL) then
+    if not DataBase.DataSet(LQuery).Open(LCmdSQL) then
       Exit;
     ADataSet.FieldByName('ID_ESTADO').AsInteger   := LQuery.FieldByName('ESTADO_ID').AsInteger;
     ADataSet.FieldByName('ESTADO_SIGLA').AsString := LQuery.FieldByName('ESTADO_SIGLA').AsString;
@@ -147,7 +147,7 @@ var
 begin
   ADataSet.DisableControls;
   try
-    if ToolDB.InEditModes(ADataSet) then
+    if DataBase.InEditModes(ADataSet) then
     begin
       MyMessage.Error('Consultar CNPJ','O componente DataSet não está em modo de edição.');
       Exit;
@@ -175,12 +175,11 @@ end;
 
 procedure TCadTabPessoa.DadosCNPJPessoa(ADataSet:TDataSet; ADadosCNPJ:TCNPJDados);
 begin
-  if (not Assigned(ADataSet)) or (not ToolDB.InEditModes(ADataSet)) or (not Assigned(ADadosCNPJ)) then
+  if (not Assigned(ADataSet)) or (not DataBase.InEditModes(ADataSet)) or (not Assigned(ADadosCNPJ)) then
   begin
     MyMessage.Error('Dados CNPJ Pessoa','Os componentes não estão instanciados, ou não estão em mode de edição');
     Exit;
   end;
-
 end;
 
 procedure TCadTabPessoa.DefaultValue(ADataSet: TDataSet);
