@@ -159,6 +159,8 @@
         <DCCReference Include="source\system\entity\Entidade.EmpresaGrupo.pas"/>
         <DCCReference Include="source\system\controller\Controller.CadTab.EmpresaGrupo.pas"/>
         <DCCReference Include="source\system\model\Model.Entidade.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\controller\Controller.Entidade.Interfaces.pas"/>
+        <DCCReference Include="source\controller\Controller.Entidade.Pessoa.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

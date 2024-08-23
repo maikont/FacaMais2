@@ -28,7 +28,9 @@ uses
   View.CadTab.EmpresaGrupo in 'source\system\view\View.CadTab.EmpresaGrupo.pas' {ViewCadTabEmpresaGrupo},
   Entidade.EmpresaGrupo in 'source\system\entity\Entidade.EmpresaGrupo.pas',
   Controller.CadTab.EmpresaGrupo in 'source\system\controller\Controller.CadTab.EmpresaGrupo.pas',
-  Model.Entidade.EmpresaGrupo in 'source\system\model\Model.Entidade.EmpresaGrupo.pas';
+  Model.Entidade.EmpresaGrupo in 'source\system\model\Model.Entidade.EmpresaGrupo.pas',
+  Controller.Entidade.Interfaces in 'source\controller\Controller.Entidade.Interfaces.pas',
+  Controller.Entidade.Pessoa in 'source\controller\Controller.Entidade.Pessoa.pas';
 
 {$R *.res}
 
