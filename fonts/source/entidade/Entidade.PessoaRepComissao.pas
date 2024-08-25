@@ -1,4 +1,4 @@
-unit Entidade.PESSOA_REP_COMISSAO;
+unit Entidade.PessoaRepComissao;
 
 interface
 
@@ -7,8 +7,7 @@ uses
   Classes, 
   SysUtils, 
   Generics.Collections, 
-
-  /// orm 
+  /// orm
   ormbr.types.blob,
   ormbr.types.lazy,
   dbcbr.types.mapping,
@@ -22,7 +21,7 @@ type
   [Table('PESSOA_REP_COMISSAO', '')]
   [PrimaryKey('ID', NotInc, NoSort, False, 'Chave primária')]
   [PrimaryKey('ID_PESSOA', NotInc, NoSort, False, 'Chave primária')]
-  TGLink_PESSOA_REP_COMISSAO = class
+  TPESSOA_REP_COMISSAO = class
   private
     { Private declarations } 
     FID: Integer;
@@ -63,6 +62,6 @@ type
 implementation
 
 initialization
-  TRegisterClass.RegisterEntity(TGLink_PESSOA_REP_COMISSAO)
+  TRegisterClass.RegisterEntity(TPESSOA_REP_COMISSAO)
 
 end.

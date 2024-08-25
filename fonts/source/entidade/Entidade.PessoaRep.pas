@@ -1,4 +1,4 @@
-unit Entidade.PESSOA_REP;
+unit Entidade.PessoaRep;
 
 interface
 
@@ -7,7 +7,7 @@ uses
   Classes, 
   SysUtils, 
   Generics.Collections, 
-  Entidade.PESSOA_REP_COMISSAO,
+  Entidade.PessoaRepComissao,
   /// orm 
   ormbr.types.blob,
   ormbr.types.lazy,
@@ -21,7 +21,7 @@ type
   [Entity]
   [Table('PESSOA_REP', '')]
   [PrimaryKey('ID', NotInc, NoSort, False, 'Chave primária')]
-  TGLink_PESSOA_REP = class
+  TPESSOA_REP = class
   private
     { Private declarations }
     FID: Integer;
@@ -29,12 +29,13 @@ type
     FNOME: Nullable<String>;
     FUSA_NOME_CAD_PESSOA: Nullable<String>;
     FCOMISSAO: Nullable<Double>;
-    FPESSOA_REP_COM: TObjectList<TGLink_PESSOA_REP_COMISSAO>;
+    FPESSOA_REP_COMISSAO: TObjectList<TPESSOA_REP_COMISSAO>;
     FRECEBE_DANFE: Nullable<String>;
-    //Associations
-
   public
     { Public declarations }
+    constructor Create;
+    destructor Destroy; override;
+
     [Restrictions([NotNull])]
     [Column('ID', ftInteger)]
     [Dictionary('ID', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -63,12 +64,26 @@ type
 
     [Association(OneToMany, 'ID', 'PESSOA_REP_COM', 'ID_PESSOA')]
     [CascadeActions([CascadeAutoInc, CascadeInsert, CascadeUpdate, CascadeDelete])]
-    property PESSOA_REP_COM: TObjectList<TGLink_PESSOA_REP_COMISSAO> read FPESSOA_REP_COM write FPESSOA_REP_COM;
+    property PESSOA_REP_COM: TObjectList<TPESSOA_REP_COMISSAO> read FPESSOA_REP_COMISSAO write FPESSOA_REP_COMISSAO;
   end;
 
 implementation
 
+{ TPESSOA_REP }
+
+constructor TPESSOA_REP.Create;
+begin
+  FPESSOA_REP_COMISSAO := TObjectList<TPESSOA_REP_COMISSAO>.Create;
+end;
+
+destructor TPESSOA_REP.Destroy;
+begin
+  if Assigned(FPESSOA_REP_COMISSAO) then
+    FPESSOA_REP_COMISSAO.Free;
+  inherited;
+end;
+
 initialization
-  TRegisterClass.RegisterEntity(TGLink_PESSOA_REP)
+  TRegisterClass.RegisterEntity(TPESSOA_REP)
 
 end.

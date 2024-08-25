@@ -1,0 +1,51 @@
+unit Entidade.EmpresaGrupo;
+
+interface
+
+uses
+  // OrmBr
+  dbcbr.mapping.attributes,
+  dbcbr.mapping.classes,
+  dbcbr.mapping.register,
+  dbcbr.types.mapping,
+  ormbr.types.blob,
+  ormbr.types.lazy,
+  ormbr.types.nullable,
+  //
+  Classes,
+  DB,
+  Generics.Collections,
+  SysUtils;
+
+type
+  [Entity]
+  [Table('EMPRESA_GRUPO', '')]
+  [PrimaryKey('ID_GRUPO_EMPRESA', NotInc, NoSort, False, 'Chave primária')]
+  TEMPRESA_GRUPO = class
+  private
+    { Private declarations } 
+    FID_GRUPO_EMPRESA: Integer;
+    FNOME: Nullable<String>;
+    FINATIVO: Nullable<String>;
+  public 
+    { Public declarations } 
+    [Restrictions([NotNull])]
+    [Column('ID_GRUPO_EMPRESA', ftInteger)]
+    [Dictionary('ID_GRUPO_EMPRESA', 'Mensagem de validação', '', '', '', taCenter)]
+    property ID_GRUPO_EMPRESA: Integer read FID_GRUPO_EMPRESA write FID_GRUPO_EMPRESA;
+
+    [Column('NOME', ftString, 100)]
+    [Dictionary('NOME', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    property NOME: Nullable<String> read FNOME write FNOME;
+
+    [Column('INATIVO', ftString, 1)]
+    [Dictionary('INATIVO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    property INATIVO: Nullable<String> read FINATIVO write FINATIVO;
+  end;
+
+implementation
+
+initialization
+  TRegisterClass.RegisterEntity(TEMPRESA_GRUPO)
+
+end.

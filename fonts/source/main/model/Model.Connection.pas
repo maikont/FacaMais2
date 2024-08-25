@@ -3,8 +3,6 @@ unit Model.Connection;
 interface
 
 uses
-  Tools4D,
-  Tools4D.Router,
   System.Classes,
   System.SysUtils;
 
@@ -42,6 +40,8 @@ implementation
 
 uses
   System.MyUtils,
+  Tools4D,
+  Tools4D.Router,
   Vcl.Controls,
   Vcl.Forms,
   View.Login;

@@ -109,58 +109,59 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="source\main\controller\Controller.CadTab.Functions.pas"/>
-        <DCCReference Include="source\system\entity\Entidade.Pessoa.pas"/>
-        <DCCReference Include="source\system\entity\Entidade.PessoaContato.pas"/>
-        <DCCReference Include="source\system\entity\Entidade.PessoaRep.pas"/>
-        <DCCReference Include="source\system\entity\Entidade.PessoaRepComissao.pas"/>
-        <DCCReference Include="source\main\model\Model.Connection.pas">
+        <DCCReference Include="source\controller\Controller.CadTab.Functions.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Pessoa.pas"/>
+        <DCCReference Include="source\entidade\Entidade.PessoaContato.pas"/>
+        <DCCReference Include="source\entidade\Entidade.PessoaRep.pas"/>
+        <DCCReference Include="source\entidade\Entidade.PessoaRepComissao.pas"/>
+        <DCCReference Include="source\model\Model.Connection.pas">
             <Form>modelConnection</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Base.pas">
+        <DCCReference Include="source\view\base\View.Base.pas">
             <Form>ViewBase</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Base.DB.pas">
+        <DCCReference Include="source\view\base\View.Base.DB.pas">
             <Form>ViewBaseDB</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Base.DB.Cad.pas">
+        <DCCReference Include="source\view\base\View.Base.DB.Cad.pas">
             <Form>ViewBaseDBCad</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Base.DB.List.pas">
+        <DCCReference Include="source\view\base\View.Base.DB.List.pas">
             <Form>ViewBaseList</Form>
         </DCCReference>
-        <DCCReference Include="source\system\view\View.CadCad.Pessoa.pas">
+        <DCCReference Include="source\view\View.CadCad.Pessoa.pas">
             <Form>ViewCadCadPessoa</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Fundo.pas">
+        <DCCReference Include="source\view\system\View.Fundo.pas">
             <Form>ViewFundo</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Login.pas">
+        <DCCReference Include="source\view\system\View.Login.pas">
             <Form>ViewLogin</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Main.pas">
+        <DCCReference Include="source\view\system\View.Principal.pas">
             <Form>ViewMain</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Menu.pas">
+        <DCCReference Include="source\view\system\View.Menu.pas">
             <Form>ViewMenu</Form>
         </DCCReference>
-        <DCCReference Include="source\main\view\View.Settings.pas">
+        <DCCReference Include="source\view\system\View.Settings.pas">
             <Form>ViewSystemSettings</Form>
         </DCCReference>
-        <DCCReference Include="source\system\search\Search.Pessoa.pas"/>
-        <DCCReference Include="source\system\controller\Controller.CadTab.Pessoa.pas"/>
-        <DCCReference Include="source\system\controller\Controller.Tables.pas"/>
-        <DCCReference Include="source\main\controller\System.MyUtils.pas"/>
-        <DCCReference Include="source\system\view\View.CadTab.EmpresaGrupo.pas">
+        <DCCReference Include="source\controller\Controller.Search.Pessoa.pas"/>
+        <DCCReference Include="source\controller\Controller.CadTab.Pessoa.pas"/>
+        <DCCReference Include="source\controller\Controller.Tables.pas"/>
+        <DCCReference Include="source\controller\System.MyUtils.pas"/>
+        <DCCReference Include="source\view\View.CadTab.EmpresaGrupo.pas">
             <Form>ViewCadTabEmpresaGrupo</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\system\entity\Entidade.EmpresaGrupo.pas"/>
-        <DCCReference Include="source\system\controller\Controller.CadTab.EmpresaGrupo.pas"/>
-        <DCCReference Include="source\system\model\Model.Entidade.EmpresaGrupo.pas"/>
-        <DCCReference Include="source\controller\Controller.Entidade.Interfaces.pas"/>
-        <DCCReference Include="source\controller\Controller.Entidade.Pessoa.pas"/>
+        <DCCReference Include="source\entidade\Entidade.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\controller\Controller.CadTab.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Pessoa.pas"/>
+        <DCCReference Include="source\controller\Controller.Entidade.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

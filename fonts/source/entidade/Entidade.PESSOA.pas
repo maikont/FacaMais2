@@ -1,4 +1,4 @@
-unit Entidade.PESSOA;
+unit Entidade.Pessoa;
 
 interface
 
@@ -7,8 +7,9 @@ uses
   Classes,
   SysUtils,
   Generics.Collections,
-  Entidade.PESSOA_CONTATO,
-  Entidade.PESSOA_REP,
+  Entidade.PessoaContato,
+  Entidade.PessoaRep,
+  Entidade.PessoaRepComissao,
   /// orm
   ormbr.types.blob,
   ormbr.types.lazy,
@@ -100,13 +101,16 @@ type
     FID_CONTA_CPA: Nullable<String>;
     FPAIS_GRADE: Nullable<String>;
     FID_PAIS_GRADE: Nullable<String>;
-    //Associations
-    FPESSOA_CONTATO : TObjectList<TGLink_PESSOA_CONTATO>;
-    FPESSOA_REP: TObjectList<TGLink_PESSOA_REP>;
     FEND_COBRA_COD_PESSOA: Nullable<String>;
     FEND_ENTRE_COD_PESSOA: Nullable<String>;
+    //Associations
+    FPessoaContato : TObjectList<TPESSOA_CONTATO>;
+    FPessoaRep: TObjectList<TPESSOA_REP>;
   public
-    { Public declarations } 
+    { Public declarations }
+    constructor Create;
+    destructor Destroy; override;
+
     [Restrictions([NotNull])]
     [Column('ID', ftInteger)]
     [Dictionary('Id', 'Mensagem de validação', '', '000000', '', taLeftJustify)]
@@ -418,14 +422,31 @@ type
 
     [Association(OneToMany, 'ID', 'PESSOA_CONTATO', 'ID_PESSOA')]
     [CascadeActions([CascadeAutoInc, CascadeInsert, CascadeUpdate, CascadeDelete])]
-    property PESSOA_CONTATO: TObjectList<TGLink_PESSOA_CONTATO> read FPESSOA_CONTATO write FPESSOA_CONTATO;
+    property PESSOA_CONTATO: TObjectList<TPESSOA_CONTATO> read FPessoaContato write FPessoaContato;
 
     [Association(OneToMany, 'ID', 'PESSOA_REP', 'ID_PESSOA')]
     [CascadeActions([CascadeAutoInc, CascadeInsert, CascadeUpdate, CascadeDelete])]
-    property PESSOA_REP: TObjectList<TGLink_PESSOA_REP> read FPESSOA_REP write FPESSOA_REP;
+    property PESSOA_REP: TObjectList<TPESSOA_REP> read FPessoaRep write FPessoaRep;
 end;
 
 implementation
+
+{ TPESSOA }
+
+constructor TPESSOA.Create;
+begin
+  FPessoaContato := TObjectList<TPESSOA_CONTATO>.Create;
+  FPessoaRep := TObjectList<TPESSOA_REP>.Create;
+end;
+
+destructor TPESSOA.Destroy;
+begin
+  if Assigned(FPessoaContato) then
+    FPessoaContato.Free;
+  if Assigned(FPessoaRep) then
+    FPessoaRep.Free;
+  inherited;
+end;
 
 initialization
   TRegisterClass.RegisterEntity(TPESSOA)

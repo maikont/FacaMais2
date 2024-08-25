@@ -1,14 +1,13 @@
-unit Entidade.PESSOA_CONTATO;
+unit Entidade.PessoaContato;
 
 interface
 
 uses
-  DB, 
-  Classes, 
-  SysUtils, 
-  Generics.Collections, 
-
-  /// orm 
+  DB,
+  Classes,
+  SysUtils,
+  Generics.Collections,
+  /// orm
   ormbr.types.blob,
   ormbr.types.lazy,
   dbcbr.types.mapping,
@@ -21,7 +20,7 @@ type
   [Entity]
   [Table('PESSOA_CONTATO', '')]
   [PrimaryKey('ID', NotInc, NoSort, False, 'Chave primária')]
-  TGLink_PESSOA_CONTATO = class
+  TPESSOA_CONTATO = class
   private
     { Private declarations } 
     FID: Integer;
@@ -87,6 +86,6 @@ type
 implementation
 
 initialization
-  TRegisterClass.RegisterEntity(TGLink_PESSOA_CONTATO)
+  TRegisterClass.RegisterEntity(TPESSOA_CONTATO)
 
 end.
