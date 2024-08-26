@@ -155,9 +155,7 @@ begin
     LDadosCNPJ := TCadastroCNPJ.New(ADataSet.FieldByName('CNPJ_CPF').AsString).CNPJws.CNPJDados;
     if not Assigned(LDadosCNPJ) then
     begin
-      MyMessage.Show('Consultar CNPJ',mtAtencao,
-        Concat('A pesquisa não retornou nenhum dado.',sLineBreak,
-        'Verifique os dados informados e se o problema persistir, contate o responsável pelo sistema.'));
+      MyMessage.Error('Consultar CNPJ',Concat('A pesquisa não retornou nenhum dado.',sLineBreak,'Verifique os dados informados.'));
       Exit;
     end;
   finally

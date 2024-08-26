@@ -107,7 +107,7 @@ end;
 
 procedure TViewLogin.LoginCancel;
 begin
-  if MyMessage.WinDialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
+  if MyMessage.Dialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
     Self.ModalResult := mrAbort;
 end;
 

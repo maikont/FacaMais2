@@ -34,6 +34,7 @@ type
     dbeditNOME: TDBEdit;
     labelNOME: TLabel;
     panelGrupoEmpresa: TPanel;
+    procedure buttonPesquisarClick(Sender: TObject);
   private
     { Private declarations }
     FEMPRESA_GRUPO: IContainerDataSet<TEMPRESA_GRUPO>;
@@ -71,14 +72,68 @@ var
 implementation
 
 uses
+  Tools4D,
   Tools4D.Router,
   Tools4D.Types,
   Conexao.ORMBr.Container,
-  Controller.CadTab.EmpresaGrupo;
+  Controller.CadTab.EmpresaGrupo,
+  System.Rtti,
+  System.MyUtils,
+  dbcbr.mapping.explorer,
+  dbcbr.mapping.attributes,
+  dbcbr.mapping.classes;
 
 {$R *.dfm}
 
 { TViewCadTabEmpresaGrupo }
+
+procedure TViewCadTabEmpresaGrupo.buttonPesquisarClick(Sender: TObject);
+var
+  LColumnList: TColumnMappingList;
+  LPrimaryKey: TPrimaryKeyMapping;
+  LPK_Columns: TStringList;
+  i: Integer;
+
+  LPK_Column: string;
+  LColumnName: string;
+
+begin
+//  inherited;
+
+  LPK_Columns := TStringList.Create;
+  //-------------------------------------------------------------------
+  LPrimaryKey := TMappingExplorer.GetMappingPrimaryKey(TEMPRESA_GRUPO);
+  if LPrimaryKey <> nil then
+  begin
+    if LPrimaryKey.Columns.Count = 1 then
+      ExtractStr(LPrimaryKey.Columns[i],LPK_Columns)
+    else
+    begin
+      for i := 0 to Pred(LPrimaryKey.Columns.Count) do
+        LPK_Columns.Add(LPrimaryKey.Columns[i]);
+    end;
+  end;
+  for i := 0 to Pred(LPK_Columns.Count) do
+  begin
+    LPK_Column := LPK_Column+' '+LPK_Columns[i];
+  end;
+  //-------------------------------------------------------------------
+  LColumnList := TMappingExplorer.GetMappingColumn(TEMPRESA_GRUPO);
+  if LColumnList <> nil then
+  begin
+    for i := 0 to Pred(LColumnList.Count) do
+      if (LColumnList[i].ColumnName = 'NOME') or
+         (LColumnList[i].ColumnName = 'DESCRICAO')
+      then
+      begin
+        LColumnName := LColumnName+' '+LColumnList[i].ColumnName;
+      end;
+  end;
+  MyMessage.Show('Primary Keys:'+sLineBreak+LPK_Column+sDblLineBreak+
+                 'Campos Nomes:'+sLineBreak+LColumnName);
+  LPK_Columns.Free;
+
+end;
 
 procedure TViewCadTabEmpresaGrupo.CloseTable;
 begin

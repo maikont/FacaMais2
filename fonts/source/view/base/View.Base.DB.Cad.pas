@@ -158,10 +158,8 @@ begin
   if not Result then
   begin
     CloseTable;
-    MyMessage.Show('Alterar',mtAtencao,
-      Concat('Não existe nenhum registro com este código nesta tabela!',sLineBreak,
-      'Defina outro código e tente novamenete.',sDblLineBreack,
-      'Se o problema persistir, contate o responsável pelo sistema!'));
+    MyMessage.Error('Alterar',Concat('Não existe nenhum registro com este código nesta tabela!',sLineBreak,
+      'Defina outro código e tente novamenete.'));
     editCadCodigo.SetFocus;
   end;
 end;
@@ -174,10 +172,8 @@ begin
   if not Result then
   begin
     CloseTable;
-    MyMessage.Show('Incluir',mtAtencao,
-      Concat('Já existe um cadastro com este código!',sLineBreak,
-      'Defina outro código e tente novamenete.',sDblLineBreack,
-      'Se o problema persistir, contate o responsável pelo sistema!'));
+    MyMessage.Error('Incluir',Concat('Já existe um cadastro com este código!',sLineBreak,
+      'Defina outro código e tente novamenete.'));
     editCadCodigo.SetFocus;
   end;
 end;
@@ -285,7 +281,7 @@ end;
 
 procedure TViewBaseDBCad.DoActExcluir;
 begin
-  if not MyMessage.WinDialog('Excluir','Confirma exclusão do cadastro?') then
+  if not MyMessage.Dialog('Excluir','Confirma exclusão do cadastro?') then
     Exit;
   { Chamar o metodo que exclui o registro da tabela }
   { FTABLEA.Delete;                                 }
@@ -418,8 +414,8 @@ function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
 begin
   Result := not (FActionState in asEditModes);
   if not Result then
-    Result := MyMessage.WinDialog(AActName,dtYesNo,
-      Concat('As informações que não foram salvas serão perdidas.',sDblLineBreack,'Deseja continuar?'));
+    Result := MyMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
+      sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo);
 end;
 
 procedure TViewBaseDBCad.ConfigEditCad(const ASetFocusCodigo:Boolean=True);

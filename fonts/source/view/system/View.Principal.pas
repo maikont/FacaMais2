@@ -19,28 +19,12 @@ interface
 
 uses
   // Winapi
-  Winapi.Messages,
-  Winapi.Windows,
+  Winapi.Messages, Winapi.Windows,
   //
-  ChromeTabs,
-  ChromeTabsClasses,
-  System.Classes,
-  System.ImageList,
-  System.SysUtils,
-  System.Variants,
-  Vcl.AppEvnts,
-  Vcl.Buttons,
-  Vcl.Controls,
-  Vcl.Dialogs,
-  Vcl.ExtCtrls,
-  Vcl.Forms,
-  Vcl.Graphics,
-  Vcl.Imaging.pngimage,
-  Vcl.ImgList,
-  Vcl.Menus,
-  Vcl.StdCtrls,
-  Vcl.WinXPanels,
-  View.Base;
+  ChromeTabs, ChromeTabsClasses, System.Classes, System.ImageList,
+  System.SysUtils, System.Variants, Vcl.AppEvnts, Vcl.Buttons, Vcl.Controls,
+  Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Forms, Vcl.Graphics, Vcl.Imaging.pngimage,
+  Vcl.ImgList, Vcl.Menus, Vcl.StdCtrls, Vcl.WinXPanels, View.Base;
 
 type
   TViewMain = class(TViewBase)
@@ -88,13 +72,8 @@ var
 implementation
 
 uses
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Types,
-  Model.Connection,
-  System.MyUtils,
-  View.Fundo,
-  View.Menu;
+  Tools4D, Tools4D.Router, Tools4D.Types, Model.Connection, System.MyUtils,
+  View.Fundo, View.Menu;
 
 {$R *.dfm}
 
@@ -120,7 +99,7 @@ end;
 
 procedure TViewMain.buttonSettingClick(Sender: TObject);
 begin
-  Component.PopupMenu(menuConfig).Open(buttonSetting,ppDownLeft);
+  Component.PopupMenu(menuConfig).Open(buttonSetting, ppDownLeft);
 end;
 
 procedure TViewMain.ConfigViewMain;
@@ -129,9 +108,9 @@ begin
   { configurar estado da janela do formulario principal }
   Self.WindowState := wsMaximized;
   { escreve as informacoes do sistema e de conexao ativa }
-  labelVersao.Caption   := Concat('v.',SystemVersion);
-  labelConexao.Caption  := Concat('Conexão: ',modelConnection.FDataBaseName);
-  labelUsuario.Caption  := Concat('Usuário: ',modelConnection.FUserName);
+  labelVersao.Caption := Concat('v.', SystemVersion);
+  labelConexao.Caption := Concat('Conexão: ', modelConnection.FDataBaseName);
+  labelUsuario.Caption := Concat('Usuário: ', modelConnection.FUserName);
   { altera a cor das legendas ao depender do status da conexao }
   { define a cor para conexao inativa }
   labelConexao.Font.Color := $009797FF;
@@ -159,18 +138,20 @@ end;
 
 procedure TViewMain.CreateViewMenu;
 begin
-  Forms.FormDock(TViewMenu,tabPrincipal,cardpanelPrincipal,True);
+  Forms.FormDock(TViewMenu, tabPrincipal, cardpanelPrincipal, True);
 end;
 
 function TViewMain.ExitSistem: Boolean;
 begin
-  Result := MyMessage.WinDialog('Fechar sistema','Você deseja realmente fechar o sistema?');
+  Result := MyMessage.Dialog('Fechar sistema', 'Você deseja realmente fechar o sistema?');
 end;
 
 procedure TViewMain.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  if Assigned(ViewFundo) then FreeAndNil(ViewFundo);
-  if Assigned(modelConnection) then FreeAndNil(modelConnection);
+  if Assigned(ViewFundo) then
+    FreeAndNil(ViewFundo);
+  if Assigned(modelConnection) then
+    FreeAndNil(modelConnection);
   Application.Terminate;
 end;
 
@@ -204,16 +185,15 @@ begin
   modelConnection.FSQLMonitor := mitemInspecionarSQL.Checked;
 end;
 
-procedure TViewMain.tabPrincipalActiveTabChanged(Sender: TObject;
-  ATab: TChromeTab);
+procedure TViewMain.tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
 begin
-  Component.Event.OnActiveTabChanged(cardpanelPrincipal,ATab);
+  Component.Event.OnActiveTabChanged(cardpanelPrincipal, ATab);
 end;
 
-procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject;
-  ATab: TChromeTab; var Close: Boolean);
+procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
 begin
-  Component.Event.OnButtonCloseTabClick(cardpanelPrincipal,ATab);
+  Component.Event.OnButtonCloseTabClick(cardpanelPrincipal, ATab);
 end;
 
 end.
+

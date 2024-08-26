@@ -109,8 +109,8 @@ function TCadTabFunctions.ExistName(ADataSet: TDataSet; AValueName: string;
 begin
   Result := ExistValue(ADataSet,FFieldName,AValueName,AActionState);
   if Result then
-    Result := MyMessage.WinDialog('Salvar',dtYesNo,
-                Concat('Já existe um registro com o mesmo nome.',sLineBreak,sLineBreak,'Deseja continuar?'));
+    Result := MyMessage.Dialog('Salvar',Concat('Já existe um registro com o mesmo nome.',sDblLineBreak,
+      'Deseja continuar?'),mdYesNo);
 end;
 
 function TCadTabFunctions.ExistValue(ADataSet: TDataSet; AFieldName: string; AValue: string; AActionState: TActionState): Boolean;
@@ -150,10 +150,10 @@ begin
   end;
   Result := (LRequiredFields='');
   if not Result then
-    MyMessage.Show('Salvar',mtAtencao,
-      Concat('Campo obrigatórios devem ser preenchidos:',   sDblLineBreack,
-             'O(s) campo(s) ', sLineBreak, LRequiredFields, sLineBreak,
-             'deve(m) ser preenchido(s)'));
+  begin
+    MyMessage.Show('Salvar',Concat('Campo obrigatórios devem ser preenchidos:', sDblLineBreak,
+      'O(s) campo(s) ', sLineBreak, LRequiredFields, sLineBreak,'deve(m) ser preenchido(s)'),mtAtencao);
+  end;
 end;
 
 procedure TCadTabFunctions.SetFieldId(const Value: string);
