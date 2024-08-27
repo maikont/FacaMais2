@@ -27,17 +27,17 @@ type
     destructor Destroy; override;
     class function New : iModelEntidade;
   { declarations of iModelEntidade }
+    function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
     function Field_ID: string;
     function Field_Name: string;
     function TableName: string;
     procedure Append;
-    procedure ApplyUpdates(MaxErros: Integer = 0);
     procedure Cancel;
     procedure Close;
     procedure Delete;
-    procedure Open(AValue: string = '');
-    procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
+    procedure Open(AValue: string='');
+    procedure OpenWhere(const AWhere: string; const AOrderBy: string='');
   protected
   { Protected declarations }
   end;
@@ -45,15 +45,19 @@ type
 implementation
 
 uses
+  // OrmBr
+  dbcbr.mapping.attributes,
+  dbcbr.mapping.classes,
+  dbcbr.mapping.explorer,
+  //
   Conexao.ORMBr.Connection,
   Conexao.ORMBr.Container,
   Model.Connection,
+  System.MyUtils,
+  System.SysUtils,
   Tools4D,
   Tools4D.Router,
-  Tools4D.Router.Conexao,
-  dbcbr.mapping.explorer,
-  dbcbr.mapping.attributes,
-  dbcbr.mapping.classes;
+  Tools4D.Router.Conexao;
 
 { TModelEntidadePessoa }
 
@@ -62,9 +66,17 @@ begin
   FPESSOA.Append;
 end;
 
-procedure TModelEntidadePessoa.ApplyUpdates(MaxErros: Integer);
+function TModelEntidadePessoa.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
 begin
-  FPESSOA.ApplyUpdates(MaxErros);
+  Result := False;
+  try
+    FPESSOA.ApplyUpdates(MaxErros);
+    FConnection.Commit;
+    Result := True;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+  end;
 end;
 
 procedure TModelEntidadePessoa.Cancel;

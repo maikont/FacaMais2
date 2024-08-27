@@ -3,16 +3,20 @@ unit Controller.Entidade;
 interface
 
 uses
-  Model.Entidade.Interfaces, Data.DB, System.StrUtils;
+  Data.DB,
+  Model.Entidade.Interfaces,
+  System.StrUtils,
+  Tools4D.Types;
 
 type
   iControllerEntidade = interface
   ['{41D70D00-2806-4838-8C1F-787984E75735}']
+    function ApplyUpdates: Boolean;
     procedure Append;
-    procedure ApplyUpdates(MaxErros: Integer = 0);
-    procedure Cancel;
+    procedure Cancel(AActionState: TActionState);
     procedure Close;
     procedure Delete;
+    procedure Edit;
     procedure Open(AValue: string = '');
     procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
   end;
@@ -31,11 +35,12 @@ type
     destructor Destroy; override;
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
+    function ApplyUpdates: Boolean;
     procedure Append;
-    procedure ApplyUpdates(MaxErros: Integer = 0);
-    procedure Cancel;
+    procedure Cancel(AActionState: TActionState);
     procedure Close;
     procedure Delete;
+    procedure Edit;
     procedure Open(AValue: string = '');
     procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
   protected
@@ -45,8 +50,12 @@ type
 implementation
 
 uses
-  Tools4D, Tools4D.Router, View.Fundo, System.MyUtils, Tools4D.Types, Model.Connection,
-  System.SysUtils;
+  Model.Connection,
+  System.MyUtils,
+  System.SysUtils,
+  Tools4D,
+  Tools4D.Router,
+  View.Fundo;
 
 { TControllerEntidade }
 
@@ -62,9 +71,15 @@ begin
   FModelEntidade.Append;
 end;
 
-procedure TControllerEntidade.ApplyUpdates(MaxErros: Integer);
+function TControllerEntidade.ApplyUpdates: Boolean;
 begin
-  FModelEntidade.ApplyUpdates(MaxErros);
+  Result := False;
+  if CanApplyUpdates then
+  begin
+    ReplaceCharacters(FModelEntidade.DataSet);
+    Result := FModelEntidade.ApplyUpdates;
+    Database.RefreshConnection(modelConnection.FConnMain);
+  end;
 end;
 
 function TControllerEntidade.CanApplyUpdates: Boolean;
@@ -72,9 +87,12 @@ var
   LQuery: TDataSet;
 begin
   Result := False;
-  //
   LQuery := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
   try
+    //Verifica se os campos obrigatórios estão preenchidos.
+    //  se não estiverem sai do método;
+    if not Database.RequiredFields(FModelEntidade.DataSet) then
+      Exit;
     //verifica se já existe um registro com o mesmo ID na tabela;
     //  se existir, interrompe a operação.
     //  a função retorna false se existe e true se não existe;
@@ -83,8 +101,8 @@ begin
       Exit;
     //verifica se já existe um registro com o mesmo nome na tabala;
     //  se existir, questiona o usuário se deseja continuar com a inclusão.
-    //  a função retorna false se o usuário optar por não salvar o registro
-    //  com um nome que já existe na tabela e true se optar por salvar;
+    //  a função retorna false se o usuário optar por não ApplyUpdates o registro
+    //  com um nome que já existe na tabela e true se optar por ApplyUpdates;
     Result := ExistsName(LQuery);
     if not Result then
       Exit;
@@ -96,8 +114,16 @@ begin
   end;
 end;
 
-procedure TControllerEntidade.Cancel;
+procedure TControllerEntidade.Cancel(AActionState: TActionState);
 begin
+  if AActionState in asEditModes then
+  begin
+    if MyMessage.Dialog('Desfazer',Concat('As informações que não foram salvas serão perdidas.',
+      sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo)
+    then
+
+  end;
+
   FModelEntidade.Cancel;
 end;
 
@@ -113,13 +139,19 @@ end;
 
 procedure TControllerEntidade.Delete;
 begin
-  FModelEntidade.Delete;
+  if MyMessage.Delete then
+    FModelEntidade.Delete;
 end;
 
 destructor TControllerEntidade.Destroy;
 begin
 
   inherited;
+end;
+
+procedure TControllerEntidade.Edit;
+begin
+
 end;
 
 function TControllerEntidade.ExistsId(AQuery: TDataSet): Boolean;
@@ -132,32 +164,47 @@ begin
 
   if (LTableName = '') and (LFieldId = '') then
   begin
-    MyMessage.Error('Existe Código','Não foi possível objeter o nome da tabela e do campo.');
+    MyMessage.Error('[Salvar] Existe código','Não foi possível objeter o nome da tabela e do campo.');
     Exit;
   end;
 
   var LCmdSQL: string := Concat('SELECT COUNT(',LFieldId,') FROM ',LTableName,' WHERE ',LFieldId,' = ',
                                 IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
   Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldId,'0');
+
+  if Result then
+  begin
+    LTableName := TextoModoTitulo(LTableName, True);
+    MyMessage.Error('[Salvar] Existe código',Concat('O código ',LValueId,' já existe na tabela ',
+      LTableName,sLineBreak,'Defina outro código e tente novamente.'));
+  end;
 end;
 
 function TControllerEntidade.ExistsName(AQuery: TDataSet): Boolean;
 begin
   Result := True;
-  var LFieldName: string        := FModelEntidade.Field_Name;
+  var LFieldName: string      := FModelEntidade.Field_Name;
   var LTableName: string      := FModelEntidade.TableName;
-  var LValueId: string        := FModelEntidade.DataSet.FieldByName(LFieldName).AsString;
+  var LValueName: string      := FModelEntidade.DataSet.FieldByName(LFieldName).AsString;
   var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LFieldName).DataType;
 
   if (LTableName = '') and (LFieldName = '') then
   begin
-    MyMessage.Error('Existe Código','Não foi possível objeter o nome da tabela e do campo.');
+    MyMessage.Error('[Salvar] Existe nome','Não foi possível objeter o nome da tabela e do campo.');
     Exit;
   end;
 
   var LCmdSQL: string := Concat('SELECT COUNT(',LFieldName,') FROM ',LTableName,' WHERE ',LFieldName,' = ',
-                                IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
+                                IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
   Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldName,'0');
+
+  if Result then
+  begin
+    LTableName := TextoModoTitulo(LTableName,True);
+    Result := MyMessage.Dialog('[Salvar] Existe nome',Concat('O nome ',LValueName,' já existe na tabela ',
+                LTableName,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
+  end;
+
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;

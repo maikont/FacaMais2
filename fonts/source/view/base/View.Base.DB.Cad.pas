@@ -7,6 +7,7 @@ uses
   Winapi.Messages,
   Winapi.Windows,
   //
+  Controller.Entidade,
   Data.DB,
   System.Classes,
   System.ImageList,
@@ -24,7 +25,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB;
+  View.Base.DB, Model.Entidade.Interfaces;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -73,6 +74,7 @@ type
     function OnBeforeActionIncluir(AValue:string=''): Boolean;
     procedure ConfigBtnVisible;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
+
     procedure DoAction;
     procedure DoTableCancel;
     procedure DoTableOpen(const AValue:string='');
@@ -86,6 +88,8 @@ type
     procedure OnButtonClickSalvar;
   public
     { Public declarations }
+    FEntidade: iControllerEntidade;
+    FModelEntidade: iModelEntidade;
   protected
     { Protected declarations }
     FPopupRecursoVisible: Boolean;
@@ -103,8 +107,6 @@ type
   protected
     { Protected declarations }
     { inherited from <View.Base.DB.Cad> (override) }
-    function ApplyUpdates: Boolean; virtual;
-    function CanSave: Boolean; virtual;
     procedure CloseTable; virtual;
     procedure DoActAlterar; virtual;
     procedure DoActBuscar; virtual;
@@ -258,7 +260,7 @@ end;
 procedure TViewBaseDBCad.DoActBuscar;
 begin
   labelAcao.Caption := 'Buscar';
-//  DoTableOpen(editCadCodigo.Text);
+  DoTableOpen(editCadCodigo.Text);
 end;
 
 procedure TViewBaseDBCad.DoActCopiar;
@@ -273,27 +275,19 @@ end;
 procedure TViewBaseDBCad.DoActDesfazer;
 begin
   labelAcao.Caption := '';
-
-
-  { No formulario herdado:                                }
-  { Chamar o metodo cancelar na tabela                    }
+  FEntidade.Cancel(FActionState);
 end;
 
 procedure TViewBaseDBCad.DoActExcluir;
 begin
-  if not MyMessage.Dialog('Excluir','Confirma exclusão do cadastro?') then
-    Exit;
-  { Chamar o metodo que exclui o registro da tabela }
-  { FTABLEA.Delete;                                 }
+  FEntidade.Delete;
 end;
 
 procedure TViewBaseDBCad.DoActIncluir;
 begin
   labelAcao.Caption := 'Incluir';
   editCadCodigo.ReadOnly := True;
-  { No formulario herdado:                                }
-  { Preparar a formulario para inclusao de novo cadastro  }
-  { FTABLEA.Append;                                       }
+  FEntidade.Append;
 end;
 
 procedure TViewBaseDBCad.DoAction;
@@ -339,12 +333,8 @@ begin
     Screen.Cursor := crHourGlass;
     panelCtrl.SetFocus;
     FMainTable.DisableControls;
-    if CanSave then
+    if FEntidade.ApplyUpdates then
     begin
-      ReplaceCharacters(FMainTable);
-      ApplyUpdates;
-      FOrmConnection.Commit;
-      DataBase.RefreshConnection(modelConnection.FConnMain);
       //apos o salvamento do cadastro alterar o estado do formulario para consultando
       OnButtonClick(buttonConsultar);
     end;
@@ -371,11 +361,6 @@ begin
   else
     DoActDesfazer;
   FMainTable.EnableControls;
-end;
-
-function TViewBaseDBCad.ApplyUpdates: Boolean;
-begin
-  Result := False;
 end;
 
 procedure TViewBaseDBCad.buttonAnteriorClick(Sender: TObject);
@@ -465,12 +450,12 @@ procedure TViewBaseDBCad.OnFormCreate;
 begin
   inherited;
   FActionState := asNull;
+  FEntidade := TControllerEntidade.New(FModelEntidade);
 end;
 
 procedure TViewBaseDBCad.OpenTable(const AValue:string);
 begin
-  { Chamar o metodo que abre a tabela no formulario herdado }
-  { FTABLEA.Open(AValue);                                   }
+  FEntidade.Open(AValue);
 end;
 
 procedure TViewBaseDBCad.ScrollTable(AActionScroll: string);
@@ -506,14 +491,9 @@ end;
 
 procedure TViewBaseDBCad.CloseTable;
 begin
-
+  FEntidade.Close;
 end;
 
-function TViewBaseDBCad.CanSave: Boolean;
-begin
-  Result := False;
-  { Chamar o metodo que verifica possiveis erros de inclusao/salvamento }
-end;
 
 //initialization
 //  RegisterClass(TViewBaseDBCad);

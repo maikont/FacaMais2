@@ -52,7 +52,7 @@ type
   protected
     { Protected declarations }
     { <View.Base.DB> Metodos que devem ser implementados nos formulários herdados. (override) }
-    procedure ConfigEntidade; virtual;
+//    procedure ConfigEntidade; virtual;
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
     procedure ConfigLoadData; virtual;
@@ -101,7 +101,7 @@ begin
   Connect;
   CreateDataSet;
   ConfigFormPosition;
-  ConfigEntidade;
+//  ConfigEntidade;
   ConfigFields;
   ConfigEvents;
   ConfigLoadData;
@@ -114,10 +114,10 @@ begin
   //Implementar nos formularios filhos;
 end;
 
-procedure TViewBaseDB.ConfigEntidade;
-begin
-  //Implementar nos formularios filhos;
-end;
+//procedure TViewBaseDB.ConfigEntidade;
+//begin
+//  //Implementar nos formularios filhos;
+//end;
 
 procedure TViewBaseDB.ConfigEvents;
 begin
