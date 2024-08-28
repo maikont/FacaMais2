@@ -3,24 +3,13 @@ unit Controller.Entidade;
 interface
 
 uses
+  Controller.Interfaces,
   Data.DB,
   Model.Entidade.Interfaces,
   System.StrUtils,
   Tools4D.Types;
 
 type
-  iControllerEntidade = interface
-  ['{41D70D00-2806-4838-8C1F-787984E75735}']
-    function ApplyUpdates: Boolean;
-    procedure Append;
-    procedure Cancel(AActionState: TActionState);
-    procedure Close;
-    procedure Delete;
-    procedure Edit;
-    procedure Open(AValue: string = '');
-    procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
-  end;
-
   TControllerEntidade = class(TInterfacedObject, iControllerEntidade)
   private
   { Private declarations }
@@ -37,7 +26,7 @@ type
   { declarations of iControllerEntidade }
     function ApplyUpdates: Boolean;
     procedure Append;
-    procedure Cancel(AActionState: TActionState);
+    procedure Cancel;
     procedure Close;
     procedure Delete;
     procedure Edit;
@@ -114,16 +103,8 @@ begin
   end;
 end;
 
-procedure TControllerEntidade.Cancel(AActionState: TActionState);
+procedure TControllerEntidade.Cancel;
 begin
-  if AActionState in asEditModes then
-  begin
-    if MyMessage.Dialog('Desfazer',Concat('As informações que não foram salvas serão perdidas.',
-      sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo)
-    then
-
-  end;
-
   FModelEntidade.Cancel;
 end;
 
@@ -214,6 +195,12 @@ end;
 
 procedure TControllerEntidade.Open(AValue: string);
 begin
+  if AValue='' then
+  begin
+    MyMessage.Atencao('Pesquisar',Concat('Nenhum valor informado.',sLineBreak,
+      'Defina um valor e tente novamente.'));
+    Exit;
+  end;
   FModelEntidade.Open(AValue);
 end;
 

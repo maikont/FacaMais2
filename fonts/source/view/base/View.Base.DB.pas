@@ -38,25 +38,14 @@ type
   public
     { Public declarations }
     FActionState: TActionState;
-    FConnMain: TComponent;
-    FOrmConnection: IDBConnection;
-    FMainTable: TDataSet;
-//    FBtnFocused   : TComponent;
-//    FCmdWhere     : string;
-//    FDesc         : Boolean;
-//    FFieldOrder   : string;
-//    FGridColumns  : TObjectList<TAPPColumns>;
-//    FIdFieldName  : string;
-//    FCadID    : string;
-//    FCadNAME  : string;
+    FConnection: IDBConnection;
   protected
     { Protected declarations }
-    { <View.Base.DB> Metodos que devem ser implementados nos formulários herdados. (override) }
-//    procedure ConfigEntidade; virtual;
+    // <View.Base.DB> inheritance methods (usar override)
+    procedure AfterFormCreate; virtual;
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
-    procedure ConfigLoadData; virtual;
-    procedure CreateDataSet; virtual;
+    procedure ConfigLoadValues; virtual;
     procedure OnFormCreate; virtual;
     procedure OnFormShow; virtual;
   end;
@@ -84,8 +73,7 @@ uses
 procedure TViewBaseDB.Connect;
 begin
   try
-    FConnMain := modelConnection.FConnMain;
-    FOrmConnection := TConexaoORMBrConnection.New(FConnMain).DBConnection;
+    FConnection := TConexaoORMBrConnection.New(modelConnection.FConnMain).DBConnection;
     CreateSQLMonitor;
   except
     on e:Exception do
@@ -98,40 +86,10 @@ end;
 
 procedure TViewBaseDB.OnFormCreate;
 begin
-  Connect;
-  CreateDataSet;
   ConfigFormPosition;
-//  ConfigEntidade;
-  ConfigFields;
-  ConfigEvents;
-  ConfigLoadData;
   if Self.Owner.ClassName = 'TViewMenu' then
     Self.Constraints.MaxWidth := Self.Width;
-end;
-
-procedure TViewBaseDB.OnFormShow;
-begin
-  //Implementar nos formularios filhos;
-end;
-
-//procedure TViewBaseDB.ConfigEntidade;
-//begin
-//  //Implementar nos formularios filhos;
-//end;
-
-procedure TViewBaseDB.ConfigEvents;
-begin
-  //Implementar nos formularios filhos;
-end;
-
-procedure TViewBaseDB.ConfigFields;
-begin
-  //Implementar nos formularios filhos;
-end;
-
-procedure TViewBaseDB.ConfigLoadData;
-begin
-  //Implementar nos formularios filhos;
+  AfterFormCreate;
 end;
 
 procedure TViewBaseDB.ConfigFormPosition;
@@ -143,26 +101,11 @@ begin
   Self.Top := IIf(LTop < 40, 40, LTop);
 end;
 
-procedure TViewBaseDB.CreateDataSet;
-begin
-  try
-    FMainTable := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-    datasourceDB.DataSet := FMainTable;
-    FMainTable.Active := False;
-  except
-    on e:Exception do
-    begin
-      MyMessage.Exception(e,Self.Name,'CreateDataSet');
-      Self.Close;
-    end;
-  end;
-end;
-
 procedure TViewBaseDB.CreateSQLMonitor;
 begin
   if modelConnection.FSQLMonitor then
   begin
-    FOrmConnection.SetCommandMonitor(TCommandMonitor.GetInstance);
+    FConnection.SetCommandMonitor(TCommandMonitor.GetInstance);
     TCommandMonitor.GetInstance.Show;
   end;
 end;
@@ -181,7 +124,6 @@ end;
 procedure TViewBaseDB.FormDestroy(Sender: TObject);
 begin
   inherited;
-  if Assigned(FMainTable) then FMainTable.Free;
   Self.Close;
 end;
 
@@ -190,5 +132,32 @@ begin
   inherited;
   OnFormShow;
 end;
+
+{$REGION 'inheritance methods'}
+procedure TViewBaseDB.OnFormShow;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.AfterFormCreate;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.ConfigEvents;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.ConfigFields;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.ConfigLoadValues;
+begin
+  //Implementar nas classes herdadas;
+end;
+{$ENDREGION}
 
 end.

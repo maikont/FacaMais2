@@ -144,7 +144,6 @@ type
     sheetCadastro: TTabSheet;
     sheetContato: TTabSheet;
     procedure FormResize(Sender: TObject);
-    procedure buttoonConsultaCNPJClick(Sender: TObject);
   private
     { Private declarations }
     FPESSOA: IContainerDataSet<TPESSOA>;
@@ -152,27 +151,7 @@ type
     { Public declarations }
   protected
     { Protected declarations }
-    { inherited from <View.Base.DB> (override) }
-    procedure CloseTable; override;
-    procedure ConfigEntidade; override;
-//    procedure ConfigEvents; override;
     procedure ConfigFields; override;
-//    procedure ConfigLoadData; override;
-//    procedure Connect; override;
-//    procedure OnFormCreate; override;
-//    procedure OnFormShow; override;
-    { inherited from <View.Base.DB.Cad> (override) }
-//    function ApplyUpdates: Boolean; virtual;
-//    function CanSave: Boolean; override;
-    procedure DoActAlterar; override;
-//    procedure DoActBuscar; override;
-//    procedure DoActCopiar; override;
-    procedure DoActDesfazer; override;
-    procedure DoActExcluir; override;
-    procedure DoActIncluir; override;
-//    procedure DoActProcurar; override;
-//    procedure DoActSalvar; override;
-    procedure OpenTable(const AValue:string); override;
   end;
 
 var
@@ -193,18 +172,6 @@ uses
 {$R *.dfm}
 
 { TViewCadTabPessoa }
-
-procedure TViewCadCadPessoa.buttoonConsultaCNPJClick(Sender: TObject);
-begin
-  inherited;
-  OpenTable(editCadCodigo.Text);
-end;
-
-procedure TViewCadCadPessoa.ConfigEntidade;
-begin
-  inherited;
-  FPESSOA := TConexaoORMBrContainer<TPESSOA>.Create(FOrmConnection,FMainTable);
-end;
 
 procedure TViewCadCadPessoa.ConfigFields;
 begin
@@ -275,51 +242,15 @@ begin
 //    .Field(dbeditUSUARIO_CADASTRO,[flReadOnly]);
 end;
 
-procedure TViewCadCadPessoa.DoActAlterar;
-begin
-  inherited;
-  FPESSOA.Edit;
-end;
-
-procedure TViewCadCadPessoa.DoActDesfazer;
-begin
-  inherited;
-  FPESSOA.Cancel;
-end;
-
-procedure TViewCadCadPessoa.DoActExcluir;
-begin
-  inherited;
-  FPESSOA.Delete;
-end;
-
-procedure TViewCadCadPessoa.DoActIncluir;
-begin
-  inherited;
-  FMainTable.DisableControls;
-  FPESSOA.Close;
-  FPESSOA.Append;
-  FMainTable.EnableControls;
-  dbcomboNATUREZA_RELACAO.SetFocus;
-end;
-
 procedure TViewCadCadPessoa.FormResize(Sender: TObject);
 begin
   inherited;
   panelCadLine01.Height := groupCadastro.Height;
 end;
 
-procedure TViewCadCadPessoa.OpenTable(const AValue:string);
-begin
-  inherited;
-  FPESSOA.Open(AValue);
-end;
 
-procedure TViewCadCadPessoa.CloseTable;
-begin
-  inherited;
-  FPESSOA.Close;
-end;
+
+
 
 initialization
   RegisterClass(TViewCadCadPessoa);

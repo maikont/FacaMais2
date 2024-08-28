@@ -162,6 +162,9 @@
         <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
         <DCCReference Include="source\model\Model.Entidade.Pessoa.pas"/>
         <DCCReference Include="source\controller\Controller.Entidade.pas"/>
+        <DCCReference Include="source\controller\Controller.Interfaces.pas"/>
+        <DCCReference Include="source\controller\Controller.Form.EmpresaGrupo.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Mapping.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

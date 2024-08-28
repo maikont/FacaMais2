@@ -37,6 +37,7 @@ type
     procedure ConfigFields; override;
 //    procedure ConfigLoadData; override;
 //    procedure CreateDataSet; override;
+    procedure AfterFormCreate; override;
     procedure OnFormCreate; override;
 //    procedure OnFormShow; override;
     { inherited from <View.Base.DB.Cad> (override) }
@@ -50,17 +51,23 @@ implementation
 uses
   Model.Entidade.EmpresaGrupo,
   Tools4D.Router,
-  Tools4D.Types;
+  Tools4D.Types, Controller.Form.EmpresaGrupo;
 
 {$R *.dfm}
 
 { TViewCadTabEmpresaGrupo }
 
+procedure TViewCadTabEmpresaGrupo.AfterFormCreate;
+begin
+  inherited;
+  FControllerForm := TControllerFormEmpresaGrupo.New(FModelEntidade.DataSet);
+end;
+
 procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
   inherited;
   DataBase.Config(datasourceDB)
-    .Field(dbeditCadNome,'NOME')
+    .Field(dbeditCadNome,'NOME',[flReadOnly])
     .Field(dbeditNOME,[flRequired])
     .Field(dbcheckboxINATIVO,[flNull],'N');
 end;
@@ -68,7 +75,7 @@ end;
 
 procedure TViewCadTabEmpresaGrupo.OnFormCreate;
 begin
-  FModelEntidade := TModelEmpresaGrupo.New;
+  FModelEntidade := TModelEmpresaGrupo.New(FConnection);
   inherited;
 end;
 

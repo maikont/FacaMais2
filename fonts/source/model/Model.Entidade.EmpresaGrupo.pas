@@ -18,15 +18,14 @@ type
   { Private declarations }
     FConnection: IDBConnection;
     FTableEMPRESA_GRUPO: TDataSet;
-    procedure SetDefaultValues;
   public
   { Public declarations }
     // Entidades;
     FEMPRESA_GRUPO: IContainerDataSet<TEMPRESA_GRUPO>;
     //
-    constructor Create;
+    constructor Create(AConnection: IDBConnection);
     destructor Destroy; override;
-    class function New : iModelEntidade;
+    class function New(AConnection: IDBConnection) : iModelEntidade;
   { declarations of iModelEntidade }
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
@@ -46,14 +45,9 @@ type
 implementation
 
 uses
-  // OrmBr
-  dbcbr.mapping.attributes,
-  dbcbr.mapping.classes,
-  dbcbr.mapping.explorer,
-  //
   Conexao.ORMBr.Connection,
   Conexao.ORMBr.Container,
-  Model.Connection,
+  Model.Entidade.Mapping,
   System.MyUtils,
   System.SysUtils,
   Tools4D,
@@ -68,7 +62,6 @@ begin
   try
     FEMPRESA_GRUPO.Close;
     FEMPRESA_GRUPO.Append;
-    SetDefaultValues;
   finally
     FTableEMPRESA_GRUPO.EnableControls;
   end;
@@ -97,10 +90,9 @@ begin
   FEMPRESA_GRUPO.Close;
 end;
 
-constructor TModelEmpresaGrupo.Create;
+constructor TModelEmpresaGrupo.Create(AConnection: IDBConnection);
 begin
-  FConnection := TConexaoORMBrConnection.New(modelConnection.FConnMain).DBConnection;
-  //Entidade.Pessoa;
+  FConnection := AConnection;
   FTableEMPRESA_GRUPO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
   FEMPRESA_GRUPO := TConexaoORMBrContainer<TEMPRESA_GRUPO>.Create(FConnection,FTableEMPRESA_GRUPO);
 end;
@@ -124,37 +116,18 @@ begin
 end;
 
 function TModelEmpresaGrupo.Field_ID: string;
-var
-  LPK_Mapping: TPrimaryKeyMapping;
-  i: Integer;
 begin
-  Result := '';
-  LPK_Mapping := TMappingExplorer.GetMappingPrimaryKey(TEMPRESA_GRUPO);
-  if LPK_Mapping <> nil then
-  begin
-    for i := 0 to Pred(LPK_Mapping.Columns.Count) do
-      Result := IIf(i=0,LPK_Mapping.Columns[i],Concat(Result,',',LPK_Mapping.Columns[i]));
-  end;
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).PrimaryKey;
 end;
 
 function TModelEmpresaGrupo.Field_Name: string;
-var
-  LColumnList: TColumnMappingList;
-  i: Integer;
-begin
-  Result := '';
-  LColumnList := TMappingExplorer.GetMappingColumn(TEMPRESA_GRUPO);
-  if LColumnList <> nil then
-  begin
-    for i := 0 to Pred(LColumnList.Count) do
-      if FindStr(LColumnList[i].ColumnName,_ColumnsName) then
-        Result := IIf(i=0,LColumnList[i].ColumnName,Concat(Result,',',LColumnList[i].ColumnName));
-  end;
+ begin
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).NameColumn;
 end;
 
-class function TModelEmpresaGrupo.New: iModelEntidade;
+class function TModelEmpresaGrupo.New(AConnection: IDBConnection) : iModelEntidade;
 begin
-  Result := Self.Create;
+  Result := Self.Create(AConnection);
 end;
 
 procedure TModelEmpresaGrupo.Open(AValue: string);
@@ -167,24 +140,9 @@ begin
   FEMPRESA_GRUPO.OpenWhere(AWhere,AOrderBy);
 end;
 
-procedure TModelEmpresaGrupo.SetDefaultValues;
-begin
-  if not DataBase.InEditModes(FTableEMPRESA_GRUPO) then
-    Exit;
-  with FTableEMPRESA_GRUPO do
-  begin
-    FieldByName('INATIVO').AsString := 'N';
-  end;
-end;
-
 function TModelEmpresaGrupo.TableName: string;
-var
-  LTableMapping: TTableMapping;
 begin
-  Result := '';
-  LTableMapping := TMappingExplorer.GetMappingTable(TEMPRESA_GRUPO);
-  if LTableMapping <> nil then
-    Result := LTableMapping.Name;
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).TableName;
 end;
 
 end.

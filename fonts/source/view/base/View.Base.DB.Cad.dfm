@@ -138,7 +138,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           ExplicitHeight = 13
         end
       end
-      object buttonPesquisar: TBitBtn
+      object buttonOpen: TBitBtn
         Left = 155
         Top = 8
         Width = 25
@@ -173,7 +173,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFECDAB4D3A64DC58B16C18204C7
           8F1ED8B163F5EAD5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 1
-        OnClick = buttonPesquisarClick
+        OnClick = buttonOpenClick
       end
       object dbeditCadNome: TDBEdit
         Left = 55
@@ -229,7 +229,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           AEFCF9F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 2
-        OnClick = buttonPesquisarClick
+        OnClick = buttonOpenClick
       end
     end
   end
@@ -259,7 +259,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
-      object buttonAlterar: TBitBtn
+      object buttonEdit: TBitBtn
         Left = 66
         Top = 1
         Width = 65
@@ -330,9 +330,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 1
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonDesfazer: TBitBtn
+      object buttonCancel: TBitBtn
         Left = 586
         Top = 1
         Width = 130
@@ -403,9 +403,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 8
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonExlcuir: TBitBtn
+      object buttonDelete: TBitBtn
         Left = 196
         Top = 1
         Width = 65
@@ -476,9 +476,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 3
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonSalvar: TBitBtn
+      object buttonSave: TBitBtn
         Left = 456
         Top = 1
         Width = 130
@@ -549,9 +549,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 7
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonProcurar: TBitBtn
+      object buttonBrowse: TBitBtn
         Left = 326
         Top = 1
         Width = 65
@@ -622,9 +622,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 5
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonIncluir: TBitBtn
+      object buttonInsert: TBitBtn
         Left = 1
         Top = 1
         Width = 65
@@ -695,9 +695,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 0
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
-      object buttonConsultar: TBitBtn
+      object buttonConsult: TBitBtn
         Left = 131
         Top = 1
         Width = 65
@@ -768,7 +768,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 2
-        OnClick = buttonIncluirClick
+        OnClick = buttonInsertClick
       end
       object panelCtrlNavgator: TPanel
         Left = 391
@@ -1185,6 +1185,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Top = 80
     object menuRecCopiar: TMenuItem
       Caption = 'Copiar'
+      Visible = False
     end
   end
 end

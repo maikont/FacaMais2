@@ -12,12 +12,12 @@ uses
 const
   BtnIncluirVisible = [asCancel,asDelete];
   BtnAlterarVisible = [asCancel,asDelete];
-  BtnRecursosVisible = [asCancel,asConsulting,asDelete];
+  BtnRecursosVisible = [asCancel,asConsult,asDelete];
   BtnExcluirVisible = [asCancel,asDelete];
   BtnBuscarVisible = [asCancel,asDelete];
   BtnProcurarVisible = [asCancel,asDelete];
   BtnSalvarVisible = [asEdit,asInsert,asDelete];
-  BtnDesfazerVisible = [asEdit,asConsulting,asDelete,asInsert];
+  BtnDesfazerVisible = [asEdit,asConsult,asDelete,asInsert];
 
 implementation
 

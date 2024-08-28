@@ -7,7 +7,7 @@ uses
   Winapi.Messages,
   Winapi.Windows,
   //
-  Controller.Entidade,
+  Controller.Interfaces,
   Data.DB,
   System.Classes,
   System.ImageList,
@@ -25,24 +25,25 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB, Model.Entidade.Interfaces;
+  View.Base.DB,
+  Model.Entidade.Interfaces;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
-    buttonAlterar: TBitBtn;
+    buttonEdit: TBitBtn;
     buttonAnterior: TBitBtn;
-    buttonConsultar: TBitBtn;
-    buttonDesfazer: TBitBtn;
-    buttonExlcuir: TBitBtn;
+    buttonConsult: TBitBtn;
+    buttonCancel: TBitBtn;
+    buttonDelete: TBitBtn;
     buttonGerarId: TBitBtn;
     buttonHelp: TSpeedButton;
-    buttonIncluir: TBitBtn;
-    buttonPesquisar: TBitBtn;
+    buttonInsert: TBitBtn;
+    buttonOpen: TBitBtn;
     buttonPrimeiro: TBitBtn;
-    buttonProcurar: TBitBtn;
+    buttonBrowse: TBitBtn;
     buttonProximo: TBitBtn;
     buttonRecursos: TBitBtn;
-    buttonSalvar: TBitBtn;
+    buttonSave: TBitBtn;
     buttonUltimo: TBitBtn;
     dbeditCadNome: TDBEdit;
     editCadCodigo: TEdit;
@@ -61,63 +62,50 @@ type
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
     procedure buttonAnteriorClick(Sender: TObject);
-    procedure buttonIncluirClick(Sender: TObject);
-    procedure buttonPesquisarClick(Sender: TObject);
+    procedure buttonInsertClick(Sender: TObject);
+    procedure buttonOpenClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
-    function OnBeforeAction(AValue:string=''): Boolean;
-    function OnBeforeActionAlterar(AValue:string=''): Boolean;
-    function OnBeforeActionIncluir(AValue:string=''): Boolean;
     procedure ConfigBtnVisible;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
-
+    //DoActions
     procedure DoAction;
-    procedure DoTableCancel;
-    procedure DoTableOpen(const AValue:string='');
+    procedure DoActionBrowse;
+    procedure DoActionCancel;
+    procedure DoActionCopy;
+    procedure DoActionDelete;
+    procedure DoActionEdit;
+    procedure DoActionInsert;
+    procedure DoActionOpen;
+    procedure DoActionSave;
+    //OnButtonClick
     procedure OnButtonClick(ASender:TComponent);
-    procedure OnButtonClickAlterar;
-    procedure OnButtonClickBuscar;
-    procedure OnButtonClickDesfazer;
-    procedure OnButtonClickExcluir;
-    procedure OnButtonClickIncluir;
-    procedure OnButtonClickProcurar;
-    procedure OnButtonClickSalvar;
+    procedure OnButtonClickBrowse;
+    procedure OnButtonClickCancel;
+    procedure OnButtonClickConsult;
+    procedure OnButtonClickDelete;
+    procedure OnButtonClickEdit;
+    procedure OnButtonClickInsert;
+    procedure OnButtonClickSave;
+    //
+    procedure ScrollTable(AActionScroll: string); virtual;
   public
     { Public declarations }
-    FEntidade: iControllerEntidade;
+    FControllerEntidade: iControllerEntidade;
+    FControllerForm: iControllerForm;
     FModelEntidade: iModelEntidade;
   protected
     { Protected declarations }
     FPopupRecursoVisible: Boolean;
-    FTableOpened: Boolean;
-  protected
-    { Protected declarations }
-    { inherited from <View.Base.DB> (override) }
-//    procedure ConfigEntidade; override;
-//    procedure ConfigEvents; override;
-//    procedure ConfigFields; override;
-//    procedure ConfigLoadData; override;
-//    procedure Connect; override;
+    // <View.Base.DB.Cad> inheritance methods (usar override)
+    procedure OnButtonClickCopy; virtual;
+    // <View.Base.DB> inherited methods (usar override)
+    procedure ConfigEvents; override;
     procedure OnFormCreate; override;
-//    procedure OnFormShow; override;
-  protected
-    { Protected declarations }
-    { inherited from <View.Base.DB.Cad> (override) }
-    procedure CloseTable; virtual;
-    procedure DoActAlterar; virtual;
-    procedure DoActBuscar; virtual;
-    procedure DoActCopiar; virtual;
-    procedure DoActDesfazer; virtual;
-    procedure DoActExcluir; virtual;
-    procedure DoActIncluir; virtual;
-    procedure DoActProcurar; virtual;
-    procedure DoActSalvar; virtual;
-    procedure OpenTable(const AValue:string); virtual;
-    procedure ScrollTable(AActionScroll: string); virtual;
   end;
 
 var
@@ -126,256 +114,173 @@ var
 implementation
 
 uses
+  Controller.Entidade,
+  Model.Connection,
+  System.MyUtils,
   Tools4D,
   Tools4D.Router,
-  Tools4D.Types,
-  Model.Connection,
-  System.MyUtils;
+  Tools4D.Types;
 
 {$R *.dfm}
 
-function TViewBaseDBCad.OnBeforeAction(AValue:string=''): Boolean;
-begin
-  Result := False;
-  FMainTable.DisableControls;
-  case FActionState of
-    asBrowse: ;
-    asConsulting: ;
-    asCopy: ;
-    asDelete: ;
-    asEdit: Result := OnBeforeActionAlterar(AValue);
-    asInsert: Result := OnBeforeActionIncluir(AValue);
-    asSave: ;
-  else
-    Result := True;
-  end;
-  FMainTable.EnableControls;
-end;
-
-function TViewBaseDBCad.OnBeforeActionAlterar(AValue: string): Boolean;
-begin
-  Result := False;
-  OpenTable(AValue);
-  Result := FMainTable.RecordCount > 0;
-  if not Result then
-  begin
-    CloseTable;
-    MyMessage.Error('Alterar',Concat('Não existe nenhum registro com este código nesta tabela!',sLineBreak,
-      'Defina outro código e tente novamenete.'));
-    editCadCodigo.SetFocus;
-  end;
-end;
-
-function TViewBaseDBCad.OnBeforeActionIncluir(AValue:string=''): Boolean;
-begin
-  Result := False;
-  OpenTable(AValue);
-  Result := FMainTable.RecordCount = 0;
-  if not Result then
-  begin
-    CloseTable;
-    MyMessage.Error('Incluir',Concat('Já existe um cadastro com este código!',sLineBreak,
-      'Defina outro código e tente novamenete.'));
-    editCadCodigo.SetFocus;
-  end;
-end;
-
+{$REGION 'OnButtonClick'}
 procedure TViewBaseDBCad.OnButtonClick(ASender:TComponent);
 begin
-  ///  Se o formulario estiver em modo de edicao, questiona o usuario
-  ///  se ele realmente deseja alterar o estado do formulario.
   if not CanStateChange(Copy(ASender.Name,7,Length(ASender.Name))) then
     Exit;
-  ///  Captura o caption do botao que invocou o metodo, e prepara o formulario
-  ///  para a acao especifica.
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
   ConfigBtnVisible;
   case FActionState of
-    asBrowse:     OnButtonClickProcurar;
-    asCancel:     OnButtonClickDesfazer;
-    asConsulting: OnButtonClickBuscar;
-    asDelete:     OnButtonClickExcluir;
-    asEdit:       OnButtonClickAlterar;
-    asInsert:     OnButtonClickIncluir;
-    asNull:       OnButtonClickDesfazer;
-    asSave:       OnButtonClickSalvar;
+    asBrowse:   OnButtonClickBrowse;
+    asCancel:   OnButtonClickCancel;
+    asConsult:  OnButtonClickConsult;
+    asDelete:   OnButtonClickDelete;
+    asEdit:     OnButtonClickEdit;
+    asInsert:   OnButtonClickInsert;
+    asNull:     OnButtonClickCancel;
+    asSave:     OnButtonClickSave;
   end;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickAlterar;
+procedure TViewBaseDBCad.OnButtonClickBrowse;
 begin
-  buttonSalvar.Left := 141;
-  buttonDesfazer.Left := 271;
-  editCadCodigo.ReadOnly := False;
-  editCadCodigo.SetFocus;
+  //Implementar tela de consulta;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickBuscar;
-begin
-  buttonDesfazer.Left := 455;
-  editCadCodigo.ReadOnly := False;
-  editCadCodigo.SetFocus;
-end;
-
-procedure TViewBaseDBCad.OnButtonClickDesfazer;
+procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickExcluir;
+procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
-  buttonDesfazer.Left := 271;
+  buttonCancel.Left := 455;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickIncluir;
+procedure TViewBaseDBCad.OnButtonClickCopy;
 begin
-  buttonSalvar.Left := 141;
-  buttonDesfazer.Left := 271;
+  //implementar método de cópia de cadastro;
+end;
+
+procedure TViewBaseDBCad.OnButtonClickDelete;
+begin
+  buttonCancel.Left := 271;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickProcurar;
+procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
-  DoActProcurar;
+  buttonSave.Left := 141;
+  buttonCancel.Left := 271;
+  editCadCodigo.ReadOnly := False;
+  editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickSalvar;
+procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
-
+  buttonSave.Left := 141;
+  buttonCancel.Left := 271;
+  editCadCodigo.ReadOnly := False;
+  editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.DoActAlterar;
+procedure TViewBaseDBCad.OnButtonClickSave;
 begin
-  labelAcao.Caption := 'Alterar';
-  editCadCodigo.ReadOnly := True;
-  { No formulario herdado:                                }
-  { Preparar a formulario para inclusao de novo cadastro  }
-  { FTABLEA.Edit;                                         }
+  DoActionSave;
 end;
+{$ENDREGION}
 
-procedure TViewBaseDBCad.DoActBuscar;
-begin
-  labelAcao.Caption := 'Buscar';
-  DoTableOpen(editCadCodigo.Text);
-end;
-
-procedure TViewBaseDBCad.DoActCopiar;
-begin
-  { No formulario herdado:                                }
-  { Implementar o metodo de copia de cadastro             }
-
-  { Implementar formulario para copias multiplas em       }
-  { para situacoes especificas (ex: produtos              }
-end;
-
-procedure TViewBaseDBCad.DoActDesfazer;
-begin
-  labelAcao.Caption := '';
-  FEntidade.Cancel(FActionState);
-end;
-
-procedure TViewBaseDBCad.DoActExcluir;
-begin
-  FEntidade.Delete;
-end;
-
-procedure TViewBaseDBCad.DoActIncluir;
-begin
-  labelAcao.Caption := 'Incluir';
-  editCadCodigo.ReadOnly := True;
-  FEntidade.Append;
-end;
-
+{$REGION 'DoAction'}
 procedure TViewBaseDBCad.DoAction;
 begin
-  if not OnBeforeAction(editCadCodigo.Text) then
-  begin
-    Exit;
-    DoActDesfazer;
-    CloseTable;
-  end
-  else
-  begin
-    case FActionState of
-      asBrowse:     DoActProcurar;
-      asCancel:     DoActDesfazer;
-      asConsulting: DoActBuscar;
-      asCopy:       DoActCopiar;
-      asDelete:     DoActExcluir;
-      asEdit:       DoActAlterar;
-      asInsert:     DoActIncluir;
-      asNull:       DoActDesfazer;
-      asSave:       DoActSalvar;
-    end;
+  case FActionState of
+    asBrowse:   DoActionBrowse;
+    asCancel:   DoActionCancel;
+    asConsult:  DoActionOpen;
+    asCopy:     DoActionCopy;
+    asDelete:   DoActionDelete;
+    asEdit:     DoActionEdit;
+    asInsert:   DoActionInsert;
+    asNull:     DoActionCancel;
+    asSave:     DoActionSave;
   end;
 end;
 
-procedure TViewBaseDBCad.DoActProcurar;
+procedure TViewBaseDBCad.DoActionBrowse;
 begin
 //todo: Implementar tela de pesquisa de cadastro.
 end;
 
-procedure TViewBaseDBCad.DoActSalvar;
+procedure TViewBaseDBCad.DoActionCancel;
+begin
+  labelAcao.Caption := '';
+  FControllerEntidade.Cancel;
+end;
+
+procedure TViewBaseDBCad.DoActionOpen;
+begin
+  FControllerEntidade.Open(editCadCodigo.Text);
+end;
+
+procedure TViewBaseDBCad.DoActionCopy;
+begin
+  // Implementar no formulário herdado;
+end;
+
+procedure TViewBaseDBCad.DoActionDelete;
+begin
+  FControllerEntidade.Delete;
+end;
+
+procedure TViewBaseDBCad.DoActionEdit;
+begin
+  labelAcao.Caption := 'Alterar';
+  editCadCodigo.ReadOnly := True;
+  FControllerEntidade.Edit;
+end;
+
+procedure TViewBaseDBCad.DoActionInsert;
+begin
+  labelAcao.Caption := 'Incluir';
+  editCadCodigo.ReadOnly := True;
+  FControllerEntidade.Append;
+end;
+
+procedure TViewBaseDBCad.DoActionSave;
 var
   LFocusedControl: TWinControl;
 begin
-  { altera o cursor, captura o componente em foco e altera o componente em foco:        }
-  { Quando o usuario altera algum dado em um componente DB e o foco nao e alterado      }
-  { o componente dataset não altera os dados daquele campo.                             }
-  { Por isso foi implementada a linha para alterar o foco do cursor para outro          }
-  { componente padrao do formulario.                                                    }
   LFocusedControl := GetFocusedControl(Self);
   try
     Screen.Cursor := crHourGlass;
     panelCtrl.SetFocus;
-    FMainTable.DisableControls;
-    if FEntidade.ApplyUpdates then
-    begin
-      //apos o salvamento do cadastro alterar o estado do formulario para consultando
-      OnButtonClick(buttonConsultar);
-    end;
+    if FControllerEntidade.ApplyUpdates then
+      OnButtonClick(buttonConsult);
   finally
     if Assigned(LFocusedControl) then
       LFocusedControl.SetFocus;
-    FMainTable.EnableControls;
     Screen.Cursor := crDefault;
   end;
 end;
-
-procedure TViewBaseDBCad.DoTableCancel;
-begin
-  DoActDesfazer;
-end;
-
-procedure TViewBaseDBCad.DoTableOpen(const AValue:string='');
-begin
-  if AValue = '' then
-    Exit;
-  FMainTable.DisableControls;
-  if OnBeforeAction(AValue) then
-    DoAction
-  else
-    DoActDesfazer;
-  FMainTable.EnableControls;
-end;
+{$ENDREGION}
 
 procedure TViewBaseDBCad.buttonAnteriorClick(Sender: TObject);
 begin
   ScrollTable(StringReplace(TComponent(Sender).Name,'button','',[rfReplaceAll]));
 end;
 
-procedure TViewBaseDBCad.buttonIncluirClick(Sender: TObject);
+procedure TViewBaseDBCad.buttonInsertClick(Sender: TObject);
 begin
   Screen.Cursor := crHourGlass;
   OnButtonClick(TComponent(Sender));
   Screen.Cursor := crDefault;
 end;
 
-procedure TViewBaseDBCad.buttonPesquisarClick(Sender: TObject);
+procedure TViewBaseDBCad.buttonOpenClick(Sender: TObject);
 begin
   DoAction;
 end;
@@ -399,43 +304,50 @@ function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
 begin
   Result := not (FActionState in asEditModes);
   if not Result then
+  begin
     Result := MyMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
       sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo);
+  end;
 end;
 
 procedure TViewBaseDBCad.ConfigEditCad(const ASetFocusCodigo:Boolean=True);
 begin
-  if (FActionState = asConsulting) then
+  if (FActionState <> asConsult) then
+    editCadCodigo.ReadOnly := True
+  else
   begin
     editCadCodigo.ReadOnly := False;
     editCadCodigo.SetFocus;
-  end
-  else
-    editCadCodigo.ReadOnly := True;
-
+  end;
   if FActionState = asCancel then
   begin
     editCadCodigo.Clear;
   end;
 end;
 
+procedure TViewBaseDBCad.ConfigEvents;
+begin
+  inherited;
+  FControllerForm.SetFieldEvents;
+end;
+
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
-  buttonAlterar.Visible   := FActionState in BtnAlterarVisible;
-  buttonConsultar.Visible := FActionState in BtnBuscarVisible;
-  buttonDesfazer.Visible  := FActionState in BtnDesfazerVisible;
-  buttonExlcuir.Visible   := FActionState in BtnExcluirVisible;
+  buttonEdit.Visible      := FActionState in BtnAlterarVisible;
+  buttonConsult.Visible   := FActionState in BtnBuscarVisible;
+  buttonCancel.Visible    := FActionState in BtnDesfazerVisible;
+  buttonDelete.Visible    := FActionState in BtnExcluirVisible;
   buttonRecursos.Visible  := FActionState in BtnRecursosVisible;
-  buttonIncluir.Visible   := FActionState in BtnIncluirVisible;
-  buttonProcurar.Visible  := FActionState in BtnProcurarVisible;
-  buttonSalvar.Visible    := FActionState in BtnSalvarVisible;
+  buttonInsert.Visible    := FActionState in BtnIncluirVisible;
+  buttonBrowse.Visible    := FActionState in BtnProcurarVisible;
+  buttonSave.Visible      := FActionState in BtnSalvarVisible;
 end;
 
 procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   case Key of
-    VK_RETURN: buttonPesquisar.SetFocus;
+    VK_RETURN: buttonOpen.SetFocus;
   end;
 end;
 
@@ -443,55 +355,46 @@ procedure TViewBaseDBCad.FormShow(Sender: TObject);
 begin
   inherited;
   FPopupRecursoVisible := False;
-  OnButtonClick(buttonDesfazer);
+  OnButtonClick(buttonCancel);
 end;
 
 procedure TViewBaseDBCad.OnFormCreate;
 begin
-  inherited;
   FActionState := asNull;
-  FEntidade := TControllerEntidade.New(FModelEntidade);
-end;
+  FControllerEntidade := TControllerEntidade.New(FModelEntidade);
 
-procedure TViewBaseDBCad.OpenTable(const AValue:string);
-begin
-  FEntidade.Open(AValue);
+  inherited;
 end;
 
 procedure TViewBaseDBCad.ScrollTable(AActionScroll: string);
 begin
-  Screen.Cursor := crHourGlass;
-  FMainTable.DisableControls;
-  try
-    if FActionState = asNull      then
-      DoTableOpen;
-    if FMainTable.RecordCount = 0  then
-      Exit;
-    case IndexStr(AActionScroll.ToLower,['anterior','proximo','primeiro','ultimo']) of
-      0: begin
-           if FMainTable.RecNo = 1 then
-             FMainTable.Last
-           else
-             FMainTable.Prior;
-         end;
-      1: begin
-           if FMainTable.RecNo = FMainTable.RecordCount then
-             FMainTable.First
-           else
-             FMainTable.Next;
-         end;
-      2: FMainTable.First;
-      3: FMainTable.Last;
-    end;
-  finally
-    FMainTable.EnableControls;
-    Screen.Cursor := crDefault;
-  end;
-end;
-
-procedure TViewBaseDBCad.CloseTable;
-begin
-  FEntidade.Close;
+//  Screen.Cursor := crHourGlass;
+//  FMainTable.DisableControls;
+//  try
+//    if FActionState = asNull      then
+//      DoTableOpen;
+//    if FMainTable.RecordCount = 0  then
+//      Exit;
+//    case IndexStr(AActionScroll.ToLower,['anterior','proximo','primeiro','ultimo']) of
+//      0: begin
+//           if FMainTable.RecNo = 1 then
+//             FMainTable.Last
+//           else
+//             FMainTable.Prior;
+//         end;
+//      1: begin
+//           if FMainTable.RecNo = FMainTable.RecordCount then
+//             FMainTable.First
+//           else
+//             FMainTable.Next;
+//         end;
+//      2: FMainTable.First;
+//      3: FMainTable.Last;
+//    end;
+//  finally
+//    FMainTable.EnableControls;
+//    Screen.Cursor := crDefault;
+//  end;
 end;
 
 
