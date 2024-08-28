@@ -15,8 +15,8 @@ type
   { Private declarations }
     FModelEntidade: iModelEntidade;
 
-    function CanApplyUpdates: Boolean;
-    function ExistsId(AQuery: TDataSet): Boolean;
+    function CanApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+    function ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
     function ExistsName(AQuery: TDataSet): Boolean;
   public
   { Public declarations }
@@ -24,14 +24,14 @@ type
     destructor Destroy; override;
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
-    function ApplyUpdates: Boolean;
+    function ApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+    function Open(AValue: string = ''): Boolean;
+    function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     procedure Append;
     procedure Cancel;
     procedure Close;
     procedure Delete;
     procedure Edit;
-    procedure Open(AValue: string = '');
-    procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
   protected
   { Protected declarations }
   end;
@@ -60,7 +60,7 @@ begin
   FModelEntidade.Append;
 end;
 
-function TControllerEntidade.ApplyUpdates: Boolean;
+function TControllerEntidade.ApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := False;
   if CanApplyUpdates then
@@ -71,7 +71,7 @@ begin
   end;
 end;
 
-function TControllerEntidade.CanApplyUpdates: Boolean;
+function TControllerEntidade.CanApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
 var
   LQuery: TDataSet;
 begin
@@ -87,7 +87,17 @@ begin
     //  a função retorna false se existe e true se não existe;
     Result := ExistsId(LQuery);
     if not Result then
-      Exit;
+    begin
+      if not AAutoGenerateID then
+        Exit
+      else
+      begin
+        repeat
+          //testar codigos até que encontre um disponivel
+
+        until (not ExistsId(LQuery));
+      end;
+    end;
     //verifica se já existe um registro com o mesmo nome na tabala;
     //  se existir, questiona o usuário se deseja continuar com a inclusão.
     //  a função retorna false se o usuário optar por não ApplyUpdates o registro
@@ -135,7 +145,7 @@ begin
 
 end;
 
-function TControllerEntidade.ExistsId(AQuery: TDataSet): Boolean;
+function TControllerEntidade.ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := True;
   var LFieldId: string        := FModelEntidade.Field_ID;
@@ -145,7 +155,7 @@ begin
 
   if (LTableName = '') and (LFieldId = '') then
   begin
-    MyMessage.Error('[Salvar] Existe código','Não foi possível objeter o nome da tabela e do campo.');
+    MyMessage.Error('[Salvar] Existe código','Não foi possível obter o nome da tabela e do campo.');
     Exit;
   end;
 
@@ -153,7 +163,7 @@ begin
                                 IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
   Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldId,'0');
 
-  if Result then
+  if (Result) and (not AAutoGenerateID) then
   begin
     LTableName := TextoModoTitulo(LTableName, True);
     MyMessage.Error('[Salvar] Existe código',Concat('O código ',LValueId,' já existe na tabela ',
@@ -193,20 +203,30 @@ begin
   Result := Self.Create(AModelEntidade);
 end;
 
-procedure TControllerEntidade.Open(AValue: string);
+function TControllerEntidade.Open(AValue: string = ''): Boolean;
 begin
-  if AValue='' then
+  if AValue = '' then
   begin
+    Result := False;
     MyMessage.Atencao('Pesquisar',Concat('Nenhum valor informado.',sLineBreak,
       'Defina um valor e tente novamente.'));
     Exit;
   end;
   FModelEntidade.Open(AValue);
+  Result := (FModelEntidade.DataSet.RecordCount > 0);
 end;
 
-procedure TControllerEntidade.OpenWhere(const AWhere, AOrderBy: string);
+function TControllerEntidade.OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
 begin
+  if AWhere = '' then
+  begin
+    Result := False;
+    MyMessage.Error('Pesquisar',Concat('Os parâmetros de pesquisa não foram definidos.',sLineBreak,
+      'Verifique os parâmetros de filtros e tente novamente.'));
+    Exit;
+  end;
   FModelEntidade.OpenWhere(AWhere,AOrderBy);
+  Result := (FModelEntidade.DataSet.RecordCount > 0);
 end;
 
 end.

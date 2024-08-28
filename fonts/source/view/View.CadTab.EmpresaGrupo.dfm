@@ -18,11 +18,6 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
       inherited panelTbHelp: TPanel
         Left = 682
         ExplicitLeft = 682
-        inherited labelAcao: TLabel
-          Left = 3
-          Width = 66
-          Height = 20
-        end
       end
     end
   end

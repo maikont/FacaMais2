@@ -106,6 +106,9 @@ type
     // <View.Base.DB> inherited methods (usar override)
     procedure ConfigEvents; override;
     procedure OnFormCreate; override;
+//    procedure ConfigFields; override;
+//    procedure ConfigLoadValues; override;
+//    procedure OnFormShow; override;
   end;
 
 var
@@ -223,7 +226,12 @@ end;
 
 procedure TViewBaseDBCad.DoActionOpen;
 begin
-  FControllerEntidade.Open(editCadCodigo.Text);
+  if not FControllerEntidade.Open(editCadCodigo.Text) then
+  begin
+    MyMessage.Error('Pesquisar',Concat('A pesquisa não encontrou nenhum resultado.',sLineBreak,
+      'Altere as condições do filtro e tente novamente.'));
+    OnButtonClick(buttonCancel);
+  end;
 end;
 
 procedure TViewBaseDBCad.DoActionCopy;
@@ -247,7 +255,19 @@ procedure TViewBaseDBCad.DoActionInsert;
 begin
   labelAcao.Caption := 'Incluir';
   editCadCodigo.ReadOnly := True;
-  FControllerEntidade.Append;
+  if not FModelEntidade.Open(editCadCodigo.Text) then
+  begin
+    FControllerEntidade.Close;
+    FControllerEntidade.Append;
+  end
+  else
+  begin
+    MyMessage.Atencao('Incluir',Concat('O código informado já existe!',sLineBreak,
+      'Defina outro código e tente novamente.'));
+    editCadCodigo.Clear;
+    editCadCodigo.ReadOnly := False;
+    editCadCodigo.SetFocus;
+  end;
 end;
 
 procedure TViewBaseDBCad.DoActionSave;
@@ -360,9 +380,9 @@ end;
 
 procedure TViewBaseDBCad.OnFormCreate;
 begin
-  FActionState := asNull;
+  FActionState := asCancel;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-
+  datasourceDB.DataSet := FModelEntidade.DataSet;
   inherited;
 end;
 

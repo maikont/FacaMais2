@@ -3,19 +3,19 @@ unit Controller.Interfaces;
 interface
 
 uses
-  Tools4D.Types, Data.DB;
+  Data.DB;
 
 type
   iControllerEntidade = interface
   ['{41D70D00-2806-4838-8C1F-787984E75735}']
-    function ApplyUpdates: Boolean;
+    function ApplyUpdates(AutoGenerateID: Boolean=False): Boolean;
+    function Open(AValue: string = ''): Boolean;
+    function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     procedure Append;
     procedure Cancel;
     procedure Close;
     procedure Delete;
     procedure Edit;
-    procedure Open(AValue: string = '');
-    procedure OpenWhere(const AWhere: string; const AOrderBy: string = '');
   end;
 
   iControllerForm = interface

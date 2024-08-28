@@ -42,7 +42,6 @@ type
   protected
     { Protected declarations }
     // <View.Base.DB> inheritance methods (usar override)
-    procedure AfterFormCreate; virtual;
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
     procedure ConfigLoadValues; virtual;
@@ -89,7 +88,6 @@ begin
   ConfigFormPosition;
   if Self.Owner.ClassName = 'TViewMenu' then
     Self.Constraints.MaxWidth := Self.Width;
-  AfterFormCreate;
 end;
 
 procedure TViewBaseDB.ConfigFormPosition;
@@ -118,6 +116,7 @@ end;
 procedure TViewBaseDB.FormCreate(Sender: TObject);
 begin
   inherited;
+  Connect;
   OnFormCreate;
 end;
 
@@ -135,11 +134,6 @@ end;
 
 {$REGION 'inheritance methods'}
 procedure TViewBaseDB.OnFormShow;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.AfterFormCreate;
 begin
   //Implementar nas classes herdadas;
 end;

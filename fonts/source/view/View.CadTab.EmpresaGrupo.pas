@@ -32,15 +32,14 @@ type
     { Public declarations }
   protected
     { Protected declarations }
-    { inherited from <View.Base.DB> (override) }
+    // <View.Base.DB.Cad> inheritance methods (usar override)
+//    procedure OnButtonClickCopy; override;
+    // <View.Base.DB> inherited methods (usar override)
 //    procedure ConfigEvents; override;
-    procedure ConfigFields; override;
-//    procedure ConfigLoadData; override;
-//    procedure CreateDataSet; override;
-    procedure AfterFormCreate; override;
     procedure OnFormCreate; override;
+    procedure ConfigFields; override;
+//    procedure ConfigLoadValues; override;
 //    procedure OnFormShow; override;
-    { inherited from <View.Base.DB.Cad> (override) }
   end;
 
 var
@@ -49,19 +48,14 @@ var
 implementation
 
 uses
+  Controller.Form.EmpresaGrupo,
   Model.Entidade.EmpresaGrupo,
   Tools4D.Router,
-  Tools4D.Types, Controller.Form.EmpresaGrupo;
+  Tools4D.Types;
 
 {$R *.dfm}
 
 { TViewCadTabEmpresaGrupo }
-
-procedure TViewCadTabEmpresaGrupo.AfterFormCreate;
-begin
-  inherited;
-  FControllerForm := TControllerFormEmpresaGrupo.New(FModelEntidade.DataSet);
-end;
 
 procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
@@ -72,10 +66,11 @@ begin
     .Field(dbcheckboxINATIVO,[flNull],'N');
 end;
 
-
 procedure TViewCadTabEmpresaGrupo.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresaGrupo.New(FConnection);
+  FControllerForm := TControllerFormEmpresaGrupo.New(FModelEntidade.DataSet);
+
   inherited;
 end;
 
