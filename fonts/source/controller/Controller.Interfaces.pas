@@ -8,7 +8,7 @@ uses
 type
   iControllerEntidade = interface
   ['{41D70D00-2806-4838-8C1F-787984E75735}']
-    function ApplyUpdates(AutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     procedure Append;

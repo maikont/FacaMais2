@@ -31,7 +31,7 @@ type
     { Public declarations } 
     [Restrictions([NotNull])]
     [Column('ID_GRUPO_EMPRESA', ftInteger)]
-    [Dictionary('ID_GRUPO_EMPRESA', 'Mensagem de validação', '', '', '', taCenter)]
+    [Dictionary('ID_GRUPO_EMPRESA', 'Mensagem de validação', '', '0000', '', taCenter)]
     property ID_GRUPO_EMPRESA: Integer read FID_GRUPO_EMPRESA write FID_GRUPO_EMPRESA;
 
     [Column('NOME', ftString, 100)]

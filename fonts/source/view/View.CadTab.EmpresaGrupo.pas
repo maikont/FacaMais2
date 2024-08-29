@@ -22,10 +22,9 @@ uses
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
-    dbcheckboxINATIVO: TDBCheckBox;
-    dbeditNOME: TDBEdit;
     labelNOME: TLabel;
-    panelGrupoEmpresa: TPanel;
+    dbeditNOME: TDBEdit;
+    dbcheckboxINATIVO: TDBCheckBox;
   private
     { Private declarations }
   public
@@ -39,6 +38,7 @@ type
     procedure OnFormCreate; override;
     procedure ConfigFields; override;
 //    procedure ConfigLoadValues; override;
+    procedure DoSetFocus; override;
 //    procedure OnFormShow; override;
   end;
 
@@ -64,6 +64,12 @@ begin
     .Field(dbeditCadNome,'NOME',[flReadOnly])
     .Field(dbeditNOME,[flRequired])
     .Field(dbcheckboxINATIVO,[flNull],'N');
+end;
+
+procedure TViewCadTabEmpresaGrupo.DoSetFocus;
+begin
+  inherited;
+  dbeditNOME.SetFocus;
 end;
 
 procedure TViewCadTabEmpresaGrupo.OnFormCreate;

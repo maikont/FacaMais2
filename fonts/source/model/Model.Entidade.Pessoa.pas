@@ -32,6 +32,7 @@ type
     function Field_ID: string;
     function Field_Name: string;
     function TableName: string;
+    function SetValueId(AValueId: string): Boolean;
     procedure Append;
     procedure Cancel;
     procedure Close;
@@ -157,6 +158,11 @@ end;
 procedure TModelEntidadePessoa.OpenWhere(const AWhere, AOrderBy: string);
 begin
   FPESSOA.OpenWhere(AWhere,AOrderBy);
+end;
+
+function TModelEntidadePessoa.SetValueId(AValueId: string): Boolean;
+begin
+  Result := False;
 end;
 
 function TModelEntidadePessoa.TableName: string;

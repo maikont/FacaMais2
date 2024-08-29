@@ -61,6 +61,7 @@ type
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
+    panelCadastro: TPanel;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
@@ -70,6 +71,7 @@ type
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
+    procedure ConfigBtnLeft;
     procedure ConfigBtnVisible;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
     //DoActions
@@ -119,6 +121,7 @@ implementation
 uses
   Controller.Entidade,
   Model.Connection,
+  System.Math,
   System.MyUtils,
   Tools4D,
   Tools4D.Router,
@@ -132,10 +135,13 @@ begin
   if not CanStateChange(Copy(ASender.Name,7,Length(ASender.Name))) then
     Exit;
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
-  ConfigBtnVisible;
   case FActionState of
     asBrowse:   OnButtonClickBrowse;
-    asCancel:   OnButtonClickCancel;
+    asCancel:
+    begin
+      OnButtonClickCancel;
+      DoActionCancel;
+    end;
     asConsult:  OnButtonClickConsult;
     asDelete:   OnButtonClickDelete;
     asEdit:     OnButtonClickEdit;
@@ -143,6 +149,8 @@ begin
     asNull:     OnButtonClickCancel;
     asSave:     OnButtonClickSave;
   end;
+  if FActionState <> asSave then
+    ConfigBtnVisible;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickBrowse;
@@ -152,13 +160,14 @@ end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
+  labelAcao.Caption := '';
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
-  buttonCancel.Left := 455;
+  labelAcao.Caption := 'Consultar';
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -170,23 +179,21 @@ end;
 
 procedure TViewBaseDBCad.OnButtonClickDelete;
 begin
-  buttonCancel.Left := 271;
+  labelAcao.Caption := 'Excluir';
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
-  buttonSave.Left := 141;
-  buttonCancel.Left := 271;
+  labelAcao.Caption := 'Alterar';
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
-  buttonSave.Left := 141;
-  buttonCancel.Left := 271;
+  labelAcao.Caption := 'Incluir';
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -211,6 +218,8 @@ begin
     asNull:     DoActionCancel;
     asSave:     DoActionSave;
   end;
+  if FActionState in asEditModes then
+    DoSetFocus;
 end;
 
 procedure TViewBaseDBCad.DoActionBrowse;
@@ -220,7 +229,6 @@ end;
 
 procedure TViewBaseDBCad.DoActionCancel;
 begin
-  labelAcao.Caption := '';
   FControllerEntidade.Cancel;
 end;
 
@@ -246,16 +254,16 @@ end;
 
 procedure TViewBaseDBCad.DoActionEdit;
 begin
-  labelAcao.Caption := 'Alterar';
+  buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
   FControllerEntidade.Edit;
 end;
 
 procedure TViewBaseDBCad.DoActionInsert;
 begin
-  labelAcao.Caption := 'Incluir';
+  buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
-  if not FModelEntidade.Open(editCadCodigo.Text) then
+  if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
     FControllerEntidade.Close;
     FControllerEntidade.Append;
@@ -278,7 +286,7 @@ begin
   try
     Screen.Cursor := crHourGlass;
     panelCtrl.SetFocus;
-    if FControllerEntidade.ApplyUpdates then
+    if FControllerEntidade.ApplyUpdates(editCadCodigo.Text) then
       OnButtonClick(buttonConsult);
   finally
     if Assigned(LFocusedControl) then
@@ -322,8 +330,10 @@ end;
 
 function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
 begin
-  Result := not (FActionState in asEditModes);
-  if not Result then
+  Result := True;
+  if (AActName.ToLower = 'save') then
+    Exit;
+  if FActionState in asEditModes then
   begin
     Result := MyMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
       sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo);
@@ -351,16 +361,72 @@ begin
   FControllerForm.SetFieldEvents;
 end;
 
+procedure TViewBaseDBCad.ConfigBtnLeft;
+var
+  Left: Integer;
+begin
+  Left := 1;
+  if buttonInsert.Visible then
+  begin
+    buttonInsert.Left := Left;
+    Left := Left + buttonInsert.Width;
+  end;
+  if buttonEdit.Visible then
+  begin
+    buttonEdit.Left := Left;
+    Left := Left + buttonEdit.Width;
+  end;
+  if buttonConsult.Visible then
+  begin
+    buttonConsult.Left := Left;
+    Left := Left + buttonConsult.Width;
+  end;
+  if buttonDelete.Visible then
+  begin
+    buttonDelete.Left := Left;
+    Left := Left + buttonDelete.Width;
+  end;
+  if buttonRecursos.Visible then
+  begin
+    buttonRecursos.Left := Left;
+    Left := Left + buttonRecursos.Width;
+  end;
+  if buttonBrowse.Visible then
+  begin
+    buttonBrowse.Left := Left;
+    Left := Left + buttonBrowse.Width;
+  end;
+  if panelCtrlNavgator.Visible then
+  begin
+    panelCtrlNavgator.Left := Left;
+    Left := Left + panelCtrlNavgator.Width;
+  end;
+  if buttonSave.Visible then
+  begin
+    Left := IfThen(Left=1,_BtnSaveLeft,Left);
+    buttonSave.Left := Left;
+    Left := Left + buttonSave.Width;
+  end;
+  if buttonCancel.Visible then
+  begin
+    Left := IfThen(Left=1,_BtnCancelLeft,Left);
+    buttonCancel.Left := Left;
+    Left := Left + buttonCancel.Width;
+  end;
+end;
+
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
-  buttonEdit.Visible      := FActionState in BtnAlterarVisible;
-  buttonConsult.Visible   := FActionState in BtnBuscarVisible;
-  buttonCancel.Visible    := FActionState in BtnDesfazerVisible;
-  buttonDelete.Visible    := FActionState in BtnExcluirVisible;
-  buttonRecursos.Visible  := FActionState in BtnRecursosVisible;
-  buttonInsert.Visible    := FActionState in BtnIncluirVisible;
-  buttonBrowse.Visible    := FActionState in BtnProcurarVisible;
-  buttonSave.Visible      := FActionState in BtnSalvarVisible;
+  buttonInsert.Visible    := FActionState in _BtnActionsVisible;
+  buttonEdit.Visible      := FActionState in _BtnActionsVisible;
+  buttonConsult.Visible   := FActionState in _BtnActionsVisible;
+  buttonDelete.Visible    := FActionState in _BtnActionsVisible;
+  buttonRecursos.Visible  := FActionState in _BtnActionsVisible;
+  buttonBrowse.Visible    := FActionState in _BtnActionsVisible;
+  buttonSave.Visible      := FActionState in _BtnSaveVisible;
+  buttonCancel.Visible    := FActionState in _BtnCancelVisible;
+
+  ConfigBtnLeft;
 end;
 
 procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;

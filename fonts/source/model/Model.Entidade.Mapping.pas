@@ -36,7 +36,7 @@ uses
 
 constructor TModelEntidadeMapping.Create(AClass: TClass);
 begin
-
+  FClass := AClass;
 end;
 
 destructor TModelEntidadeMapping.Destroy;
@@ -51,12 +51,19 @@ var
   i: Integer;
 begin
   Result := '';
+  if not Assigned(FClass) then
+    Exit;
+
   LColumnList := TMappingExplorer.GetMappingColumn(FClass);
   if LColumnList <> nil then
   begin
     for i := 0 to Pred(LColumnList.Count) do
       if FindStr(LColumnList[i].ColumnName,_ColumnsName) then
-        Result := IfThen(i=0,LColumnList[i].ColumnName,Concat(Result,',',LColumnList[i].ColumnName));
+      begin
+        Result := LColumnList[i].ColumnName;
+        Break;
+//        Result := IfThen(Result='',LColumnList[i].ColumnName,Concat(Result,',',LColumnList[i].ColumnName));
+      end;
   end;
 end;
 
@@ -71,11 +78,19 @@ var
   i: Integer;
 begin
   Result := '';
+  if not Assigned(FClass) then
+    Exit;
+
   LPK_Mapping := TMappingExplorer.GetMappingPrimaryKey(FClass);
   if LPK_Mapping <> nil then
   begin
     for i := 0 to Pred(LPK_Mapping.Columns.Count) do
-      Result := IfThen(i=0,LPK_Mapping.Columns[i],Concat(Result,',',LPK_Mapping.Columns[i]));
+    begin
+      Result := LPK_Mapping.Columns[i];
+      Break;
+//      Result := IfThen(Result='',LPK_Mapping.Columns[i],Concat(Result,',',LPK_Mapping.Columns[i]));
+    end;
+
   end;
 end;
 
@@ -84,6 +99,9 @@ var
   LTableMapping: TTableMapping;
 begin
   Result := '';
+  if not Assigned(FClass) then
+    Exit;
+
   LTableMapping := TMappingExplorer.GetMappingTable(FClass);
   if LTableMapping <> nil then
     Result := LTableMapping.Name;

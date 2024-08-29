@@ -34,7 +34,8 @@ type
     { Private declarations }
     procedure Connect;
     procedure CreateSQLMonitor;
-    procedure ConfigFormPosition;
+    procedure ConfigForm;
+    procedure ConfigDBCtrls;
   public
     { Public declarations }
     FActionState: TActionState;
@@ -45,6 +46,7 @@ type
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
     procedure ConfigLoadValues; virtual;
+    procedure DoSetFocus; virtual;
     procedure OnFormCreate; virtual;
     procedure OnFormShow; virtual;
   end;
@@ -85,18 +87,28 @@ end;
 
 procedure TViewBaseDB.OnFormCreate;
 begin
-  ConfigFormPosition;
-  if Self.Owner.ClassName = 'TViewMenu' then
-    Self.Constraints.MaxWidth := Self.Width;
+  ConfigForm;
+  ConfigDBCtrls;
 end;
 
-procedure TViewBaseDB.ConfigFormPosition;
+procedure TViewBaseDB.ConfigDBCtrls;
 begin
+  ConfigFields;
+  ConfigEvents;
+  ConfigLoadValues;
+end;
+
+procedure TViewBaseDB.ConfigForm;
+begin
+  //Configuração da posição do formulário;
   if Self.Align <> alNone then
     Exit;
   Self.Left := Round((Screen.Width - Self.Width) / 2);
   var LTop: Integer := Round((Screen.Height - Self.Height) / 2);
   Self.Top := IIf(LTop < 40, 40, LTop);
+  //Configuração da largura do formuláiro;
+  if Self.Owner.ClassName = 'TViewMenu' then
+    Self.Constraints.MaxWidth := Self.Width;
 end;
 
 procedure TViewBaseDB.CreateSQLMonitor;
@@ -149,6 +161,11 @@ begin
 end;
 
 procedure TViewBaseDB.ConfigLoadValues;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.DoSetFocus;
 begin
   //Implementar nas classes herdadas;
 end;

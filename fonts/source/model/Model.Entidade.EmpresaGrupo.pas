@@ -32,6 +32,7 @@ type
     function Field_ID: string;
     function Field_Name: string;
     function TableName: string;
+    function SetValueId(AValueId: string): Boolean;
     procedure Append;
     procedure Cancel;
     procedure Close;
@@ -71,12 +72,17 @@ function TModelEmpresaGrupo.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate:
 begin
   Result := False;
   try
+    FEMPRESA_GRUPO.Post;
     FEMPRESA_GRUPO.ApplyUpdates(MaxErros);
-    FConnection.Commit;
+    if CommitAfterUpdate then
+      FConnection.Commit;
     Result := True;
   except
     on e:Exception do
+    begin
+      FConnection.Rollback;
       MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+    end;
   end;
 end;
 
@@ -138,6 +144,21 @@ end;
 procedure TModelEmpresaGrupo.OpenWhere(const AWhere, AOrderBy: string);
 begin
   FEMPRESA_GRUPO.OpenWhere(AWhere,AOrderBy);
+end;
+
+function TModelEmpresaGrupo.SetValueId(AValueId: string): Boolean;
+begin
+  Result := False;
+  try
+    if AValueId = '' then
+    begin
+      MyMessage.Atencao('Definir código','O código do cadastro não foi definido.');
+      Exit;
+    end;
+    FTableEMPRESA_GRUPO.FieldByName(Field_ID).AsString := AValueId;
+    Result := True;
+  except
+  end;
 end;
 
 function TModelEmpresaGrupo.TableName: string;

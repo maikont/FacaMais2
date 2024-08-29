@@ -1,9 +1,10 @@
 inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   Caption = '[1.2.1] Grupo Empresarial'
-  ClientHeight = 211
+  ClientHeight = 196
   ClientWidth = 784
+  Position = poDesigned
   ExplicitWidth = 800
-  ExplicitHeight = 250
+  ExplicitHeight = 235
   TextHeight = 15
   inherited panelLine01: TPanel
     Width = 784
@@ -22,7 +23,7 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 162
+    Top = 147
     Width = 784
     ExplicitTop = 162
     ExplicitWidth = 784
@@ -32,20 +33,18 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelLine02: TPanel
-    Top = 158
+    Top = 143
     Width = 784
     ExplicitTop = 158
     ExplicitWidth = 784
   end
-  object panelGrupoEmpresa: TPanel [4]
-    Left = 0
-    Top = 72
+  inherited panelCadastro: TPanel
     Width = 784
-    Height = 83
-    CustomHint = BalloonHint
-    Align = alClient
-    BevelOuter = bvNone
-    TabOrder = 4
+    Height = 68
+    ExplicitLeft = 0
+    ExplicitTop = 72
+    ExplicitWidth = 784
+    ExplicitHeight = 141
     object labelNOME: TLabel
       Left = 5
       Top = 0
@@ -71,6 +70,8 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
       CustomHint = BalloonHint
       Caption = 'Inativo'
       TabOrder = 1
+      ValueChecked = 'S'
+      ValueUnchecked = 'N'
     end
   end
 end

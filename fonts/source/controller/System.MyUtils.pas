@@ -6,18 +6,20 @@ uses
   MessageBox,
   Tools4D.Types;
 
+  function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
   function MyMessage:iMessageBox;
   function MappingName(ACaption:string): string;
 
 const
-  BtnIncluirVisible = [asCancel,asDelete];
-  BtnAlterarVisible = [asCancel,asDelete];
-  BtnRecursosVisible = [asCancel,asConsult,asDelete];
-  BtnExcluirVisible = [asCancel,asDelete];
-  BtnBuscarVisible = [asCancel,asDelete];
-  BtnProcurarVisible = [asCancel,asDelete];
-  BtnSalvarVisible = [asEdit,asInsert,asDelete];
-  BtnDesfazerVisible = [asEdit,asConsult,asDelete,asInsert];
+  //tratamento para todos os botões,
+  //  exceto salvar e cancelar;
+  _BtnActionsVisible  = [asBrowse,asCancel,asNull];
+  _BtnConsultVisible  = [asBrowse,asCancel,asNull];
+  //tratamento dos botões salvar e cancelar;
+  _BtnCancelVisible  = [asEdit,asDelete,asInsert,asConsult];
+  _BtnSaveVisible    = [asEdit,asDelete,asInsert];
+  _BtnSaveLeft = 141;
+  _BtnCancelLeft = 271;
 
 implementation
 
@@ -25,8 +27,31 @@ uses
   Tools4D,
   Tools4D.Router,
   System.SysUtils,
+  Vcl.Forms,
   View.Fundo,
-  View.Principal;
+  View.Principal,
+  View.Base.DB.Cad;
+
+{ MyUtils }
+
+function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
+var
+  LForm: TForm;
+begin
+  Result := True;
+  if ACaption = '' then
+    Exit;
+  LForm := Forms.GetForm(ACaption,ATag);
+  if LForm.InheritsFrom(TViewBaseDBCad) then
+  begin
+    if Database.InEditModes(TViewBaseDBCad(LForm).FModelEntidade.DataSet) then
+      Result := MyMessage.Dialog(ACaption,
+                  Concat('O formulário está em modo de edição.',sLineBreak,
+                  'Fechá-lo neste momento fará com que as informações que ',
+                  'não foram salvas sejam perdidas.',sDblLineBreak,
+                  'Deseja fechar o formulário mesmo assim?'),dfNo,mdYesNo);
+  end;
+end;
 
 function MyMessage: iMessageBox;
 begin

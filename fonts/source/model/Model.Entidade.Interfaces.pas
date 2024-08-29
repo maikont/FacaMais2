@@ -13,6 +13,7 @@ type
     function Field_ID: string;
     function Field_Name: string;
     function TableName: string;
+    function SetValueId(AValueId: string): Boolean;
     procedure Append;
     procedure Cancel;
     procedure Close;

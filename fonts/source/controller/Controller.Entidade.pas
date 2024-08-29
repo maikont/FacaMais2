@@ -24,7 +24,7 @@ type
     destructor Destroy; override;
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
-    function ApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     procedure Append;
@@ -49,6 +49,8 @@ uses
 { TControllerEntidade }
 
 procedure TControllerEntidade.Append;
+var
+  i: Integer;
 begin
   //verifica se existe uma transacao ativa com a tabela;
   if Database.InEditModes(FModelEntidade.DataSet) then
@@ -57,12 +59,22 @@ begin
       'Antes de prosseguir, cancele a operação atual.'),mtAtencao);
     Exit;
   end;
+  //prepara o dataset para inclusão de novo registro;
   FModelEntidade.Append;
+  //verifica se existe campos com valores padrão a serem preenchidos;
+  for i := 0 to Pred(FModelEntidade.DataSet.FieldList.Count) do
+  begin
+    if (FModelEntidade.DataSet.FieldList.Fields[i].FieldName <> 'InternalField') and
+       (FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression <> '')
+    then
+        FModelEntidade.DataSet.FieldList.Fields[i].AsString := FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression;
+  end;
 end;
 
-function TControllerEntidade.ApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+function TControllerEntidade.ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := False;
+  FModelEntidade.SetValueId(AValueId);
   if CanApplyUpdates then
   begin
     ReplaceCharacters(FModelEntidade.DataSet);
@@ -85,25 +97,21 @@ begin
     //verifica se já existe um registro com o mesmo ID na tabela;
     //  se existir, interrompe a operação.
     //  a função retorna false se existe e true se não existe;
-    Result := ExistsId(LQuery);
-    if not Result then
+    if ExistsId(LQuery) then
     begin
-      if not AAutoGenerateID then
-        Exit
-      else
-      begin
+      if AAutoGenerateID then
         repeat
           //testar codigos até que encontre um disponivel
 
-        until (not ExistsId(LQuery));
-      end;
+        until (not ExistsId(LQuery))
+      else
+        Exit;
     end;
     //verifica se já existe um registro com o mesmo nome na tabala;
     //  se existir, questiona o usuário se deseja continuar com a inclusão.
     //  a função retorna false se o usuário optar por não ApplyUpdates o registro
     //  com um nome que já existe na tabela e true se optar por ApplyUpdates;
-    Result := ExistsName(LQuery);
-    if not Result then
+    if ExistsName(LQuery) then
       Exit;
     //define o resultado da função como true e a inclusão será feita;
     Result := True;
@@ -159,8 +167,9 @@ begin
     Exit;
   end;
 
-  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldId,') FROM ',LTableName,' WHERE ',LFieldId,' = ',
-                                IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
+  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldId,') ',LFieldId,
+                                ' FROM ',LTableName,
+                                ' WHERE ',LFieldId,' = ',IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
   Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldId,'0');
 
   if (Result) and (not AAutoGenerateID) then
@@ -185,8 +194,9 @@ begin
     Exit;
   end;
 
-  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldName,') FROM ',LTableName,' WHERE ',LFieldName,' = ',
-                                IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
+  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldName,') ',LFieldName,
+                                ' FROM ',LTableName,
+                                ' WHERE ',LFieldName,' = ',IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
   Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldName,'0');
 
   if Result then
@@ -195,7 +205,6 @@ begin
     Result := MyMessage.Dialog('[Salvar] Existe nome',Concat('O nome ',LValueName,' já existe na tabela ',
                 LTableName,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
   end;
-
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;

@@ -75,7 +75,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Align = alRight
         BevelOuter = bvNone
         Padding.Bottom = 15
-        TabOrder = 0
+        TabOrder = 3
         object buttonHelp: TSpeedButton
           AlignWithMargins = True
           Left = 75
@@ -181,6 +181,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Width = 400
         Height = 23
         CustomHint = BalloonHint
+        TabStop = False
         Color = 16765098
         ReadOnly = True
         TabOrder = 4
@@ -191,7 +192,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Width = 100
         Height = 23
         CustomHint = BalloonHint
-        TabOrder = 3
+        TabOrder = 0
         OnKeyDown = editCadCodigoKeyDown
       end
       object buttonGerarId: TBitBtn
@@ -1028,6 +1029,16 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Color = 12616192
     ParentBackground = False
     TabOrder = 2
+  end
+  object panelCadastro: TPanel [4]
+    Left = 0
+    Top = 72
+    Width = 986
+    Height = 283
+    CustomHint = BalloonHint
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 4
   end
   inherited ImageHint: TImageList
     Left = 125
