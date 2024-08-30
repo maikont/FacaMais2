@@ -18,6 +18,7 @@ type
   { Private declarations }
     FConnection: IDBConnection;
     FTablePESSOA: TDataSet;
+    function TableName: string;
   public
   { Public declarations }
     // Entidades;
@@ -29,14 +30,17 @@ type
   { declarations of iModelEntidade }
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
+    function Field_DisplayFormat(AColumnName: string): string;
     function Field_ID: string;
+    function Field_MaskEdit(AColumnName: string): string;
     function Field_Name: string;
-    function TableName: string;
     function SetValueId(AValueId: string): Boolean;
+    function Table_Name: string;
     procedure Append;
     procedure Cancel;
     procedure Close;
     procedure Delete;
+    procedure Edit;
     procedure Open(AValue: string='');
     procedure OpenWhere(const AWhere: string; const AOrderBy: string='');
   protected
@@ -116,6 +120,16 @@ begin
   inherited;
 end;
 
+procedure TModelEntidadePessoa.Edit;
+begin
+
+end;
+
+function TModelEntidadePessoa.Field_DisplayFormat(AColumnName: string): string;
+begin
+
+end;
+
 function TModelEntidadePessoa.Field_ID: string;
 var
   LPK_Mapping: TPrimaryKeyMapping;
@@ -128,6 +142,11 @@ begin
     for i := 0 to Pred(LPK_Mapping.Columns.Count) do
       Result := IIf(i=0,LPK_Mapping.Columns[i],Concat(Result,',',LPK_Mapping.Columns[i]));
   end;
+end;
+
+function TModelEntidadePessoa.Field_MaskEdit(AColumnName: string): string;
+begin
+
 end;
 
 function TModelEntidadePessoa.Field_Name: string;
@@ -173,6 +192,11 @@ begin
   LTableMapping := TMappingExplorer.GetMappingTable(TPESSOA);
   if LTableMapping <> nil then
     Result := LTableMapping.Name;
+end;
+
+function TModelEntidadePessoa.Table_Name: string;
+begin
+
 end;
 
 end.

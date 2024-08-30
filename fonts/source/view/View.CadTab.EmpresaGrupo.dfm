@@ -25,7 +25,7 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   inherited panelControleFundo: TPanel
     Top = 147
     Width = 784
-    ExplicitTop = 162
+    ExplicitTop = 147
     ExplicitWidth = 784
     inherited panelCtrl: TPanel
       Width = 782
@@ -35,16 +35,14 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   inherited panelLine02: TPanel
     Top = 143
     Width = 784
-    ExplicitTop = 158
+    ExplicitTop = 143
     ExplicitWidth = 784
   end
   inherited panelCadastro: TPanel
     Width = 784
     Height = 68
-    ExplicitLeft = 0
-    ExplicitTop = 72
     ExplicitWidth = 784
-    ExplicitHeight = 141
+    ExplicitHeight = 68
     object labelNOME: TLabel
       Left = 5
       Top = 0

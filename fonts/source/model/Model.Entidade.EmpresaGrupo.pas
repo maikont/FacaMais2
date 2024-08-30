@@ -29,14 +29,17 @@ type
   { declarations of iModelEntidade }
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
+    function Field_DisplayFormat(AColumnName: string): string;
     function Field_ID: string;
+    function Field_MaskEdit(AColumnName: string): string;
     function Field_Name: string;
-    function TableName: string;
     function SetValueId(AValueId: string): Boolean;
+    function Table_Name: string;
     procedure Append;
     procedure Cancel;
     procedure Close;
     procedure Delete;
+    procedure Edit;
     procedure Open(AValue: string='');
     procedure OpenWhere(const AWhere: string; const AOrderBy: string='');
   protected
@@ -121,14 +124,29 @@ begin
   inherited;
 end;
 
+procedure TModelEmpresaGrupo.Edit;
+begin
+  FEMPRESA_GRUPO.Edit;
+end;
+
+function TModelEmpresaGrupo.Field_DisplayFormat(AColumnName: string): string;
+begin
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).DisplayFormat(AColumnName);
+end;
+
 function TModelEmpresaGrupo.Field_ID: string;
 begin
   Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).PrimaryKey;
 end;
 
+function TModelEmpresaGrupo.Field_MaskEdit(AColumnName: string): string;
+begin
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).MaskEdit(AColumnName);
+end;
+
 function TModelEmpresaGrupo.Field_Name: string;
- begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).NameColumn;
+begin
+  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).ColumnName;
 end;
 
 class function TModelEmpresaGrupo.New(AConnection: IDBConnection) : iModelEntidade;
@@ -161,7 +179,7 @@ begin
   end;
 end;
 
-function TModelEmpresaGrupo.TableName: string;
+function TModelEmpresaGrupo.Table_Name: string;
 begin
   Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).TableName;
 end;

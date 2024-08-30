@@ -5,7 +5,9 @@ interface
 type
   iModelEntidadeMapping = interface
   ['{0C1E36E3-632C-423A-A530-95D56F45CFAC}']
-    function NameColumn: string;
+    function ColumnName: string;
+    function DisplayFormat(AColumnName: string): string;
+    function MaskEdit(AColumnName: string): string;
     function PrimaryKey: string;
     function TableName: string;
   end;
@@ -20,7 +22,9 @@ type
     destructor Destroy; override;
     class function New(AClass: TClass) : iModelEntidadeMapping;
   { declarations of iModelEntidadeMapping }
-    function NameColumn: string;
+    function ColumnName: string;
+    function DisplayFormat(AColumnName: string): string;
+    function MaskEdit(AColumnName: string): string;
     function PrimaryKey: string;
     function TableName: string;
   protected
@@ -30,7 +34,12 @@ type
 implementation
 
 uses
-  dbcbr.mapping.classes, dbcbr.mapping.explorer, System.StrUtils, Tools4D;
+  // OrmBr
+  dbcbr.mapping.classes,
+  dbcbr.mapping.explorer,
+  //
+  System.StrUtils,
+  Tools4D;
 
 { TModelEntidadeMapping }
 
@@ -45,7 +54,49 @@ begin
   inherited;
 end;
 
-function TModelEntidadeMapping.NameColumn: string;
+function TModelEntidadeMapping.DisplayFormat(AColumnName: string): string;
+var
+  LColumnList: TColumnMappingList;
+  i: Integer;
+begin
+  Result := '';
+  if (not Assigned(FClass)) or (AColumnName = '') then
+    Exit;
+
+  LColumnList := TMappingExplorer.GetMappingColumn(FClass);
+  if LColumnList <> nil then
+  begin
+    for i := 0 to Pred(LColumnList.Count) do
+      if LColumnList[i].ColumnName = AColumnName then
+      begin
+        Result := LColumnList[i].ColumnDictionary.DisplayFormat;
+        Break;
+      end;
+  end;
+end;
+
+function TModelEntidadeMapping.MaskEdit(AColumnName: string): string;
+var
+  LColumnList: TColumnMappingList;
+  i: Integer;
+begin
+  Result := '';
+  if (not Assigned(FClass)) or (AColumnName = '') then
+    Exit;
+
+  LColumnList := TMappingExplorer.GetMappingColumn(FClass);
+  if LColumnList <> nil then
+  begin
+    for i := 0 to Pred(LColumnList.Count) do
+      if LColumnList[i].ColumnName = AColumnName then
+      begin
+        Result := LColumnList[i].ColumnDictionary.EditMask;
+        Break;
+      end;
+  end;
+end;
+
+function TModelEntidadeMapping.ColumnName: string;
 var
   LColumnList: TColumnMappingList;
   i: Integer;
@@ -62,7 +113,6 @@ begin
       begin
         Result := LColumnList[i].ColumnName;
         Break;
-//        Result := IfThen(Result='',LColumnList[i].ColumnName,Concat(Result,',',LColumnList[i].ColumnName));
       end;
   end;
 end;

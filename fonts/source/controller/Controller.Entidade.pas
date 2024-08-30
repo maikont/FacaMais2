@@ -14,7 +14,6 @@ type
   private
   { Private declarations }
     FModelEntidade: iModelEntidade;
-
     function CanApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
     function ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
     function ExistsName(AQuery: TDataSet): Boolean;
@@ -24,14 +23,14 @@ type
     destructor Destroy; override;
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
+    function Append: Boolean;
     function ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
+    function Cancel: Boolean;
+    function Close: Boolean;
+    function Delete: Boolean;
+    function Edit: Boolean;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
-    procedure Append;
-    procedure Cancel;
-    procedure Close;
-    procedure Delete;
-    procedure Edit;
   protected
   { Protected declarations }
   end;
@@ -43,31 +42,37 @@ uses
   System.MyUtils,
   System.SysUtils,
   Tools4D,
-  Tools4D.Router,
-  View.Fundo;
+  Tools4D.Router;
 
 { TControllerEntidade }
 
-procedure TControllerEntidade.Append;
+function TControllerEntidade.Append: Boolean;
 var
   i: Integer;
 begin
-  //verifica se existe uma transacao ativa com a tabela;
-  if Database.InEditModes(FModelEntidade.DataSet) then
-  begin
-    MyMessage.Show('Incluir',Concat('Já existe uma operação de inclusão ou edição em andamento.',sLineBreak,
-      'Antes de prosseguir, cancele a operação atual.'),mtAtencao);
-    Exit;
-  end;
-  //prepara o dataset para inclusão de novo registro;
-  FModelEntidade.Append;
-  //verifica se existe campos com valores padrão a serem preenchidos;
-  for i := 0 to Pred(FModelEntidade.DataSet.FieldList.Count) do
-  begin
-    if (FModelEntidade.DataSet.FieldList.Fields[i].FieldName <> 'InternalField') and
-       (FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression <> '')
-    then
-        FModelEntidade.DataSet.FieldList.Fields[i].AsString := FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression;
+  Result := False;
+  try
+    //verifica se existe uma transacao ativa com a tabela;
+    if Database.InEditModes(FModelEntidade.DataSet) then
+    begin
+      MyMessage.Show('Incluir',Concat('Já existe uma operação de inclusão ou edição em andamento.',sLineBreak,
+        'Antes de prosseguir, cancele a operação atual.'),mtAtencao);
+      Exit;
+    end;
+    //prepara o dataset para inclusão de novo registro;
+    FModelEntidade.Append;
+    //verifica se existe campos com valores padrão a serem preenchidos;
+    for i := 0 to Pred(FModelEntidade.DataSet.FieldList.Count) do
+    begin
+      if (FModelEntidade.DataSet.FieldList.Fields[i].FieldName <> 'InternalField') and
+         (FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression <> '')
+      then
+          FModelEntidade.DataSet.FieldList.Fields[i].AsString := FModelEntidade.DataSet.FieldList.Fields[i].DefaultExpression;
+    end;
+    Result := True;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'Append');
   end;
 end;
 
@@ -121,14 +126,28 @@ begin
   end;
 end;
 
-procedure TControllerEntidade.Cancel;
+function TControllerEntidade.Cancel: Boolean;
 begin
-  FModelEntidade.Cancel;
+  Result := False;
+  try
+    FModelEntidade.Cancel;
+    Result := True;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'Cancel');
+  end;
 end;
 
-procedure TControllerEntidade.Close;
+function TControllerEntidade.Close: Boolean;
 begin
-  FModelEntidade.Close;
+  Result := False;
+  try
+    FModelEntidade.Close;
+    Result := True;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'Close');
+  end;
 end;
 
 constructor TControllerEntidade.Create(AModelEntidade: iModelEntidade);
@@ -136,10 +155,16 @@ begin
   FModelEntidade := AModelEntidade;
 end;
 
-procedure TControllerEntidade.Delete;
+function TControllerEntidade.Delete: Boolean;
 begin
-  if MyMessage.Delete then
-    FModelEntidade.Delete;
+  Result := MyMessage.Delete;
+  try
+    if Result then
+      FModelEntidade.Delete;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'Delete');
+  end;
 end;
 
 destructor TControllerEntidade.Destroy;
@@ -148,16 +173,23 @@ begin
   inherited;
 end;
 
-procedure TControllerEntidade.Edit;
+function TControllerEntidade.Edit: Boolean;
 begin
-
+  Result := False;
+  try
+    FModelEntidade.Edit;
+    Result := True;
+  except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'Edit');
+  end;
 end;
 
 function TControllerEntidade.ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := True;
   var LFieldId: string        := FModelEntidade.Field_ID;
-  var LTableName: string      := FModelEntidade.TableName;
+  var LTableName: string      := FModelEntidade.Table_Name;
   var LValueId: string        := FModelEntidade.DataSet.FieldByName(LFieldId).AsString;
   var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LFieldId).DataType;
 
@@ -184,7 +216,7 @@ function TControllerEntidade.ExistsName(AQuery: TDataSet): Boolean;
 begin
   Result := True;
   var LFieldName: string      := FModelEntidade.Field_Name;
-  var LTableName: string      := FModelEntidade.TableName;
+  var LTableName: string      := FModelEntidade.Table_Name;
   var LValueName: string      := FModelEntidade.DataSet.FieldByName(LFieldName).AsString;
   var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LFieldName).DataType;
 
@@ -214,9 +246,9 @@ end;
 
 function TControllerEntidade.Open(AValue: string = ''): Boolean;
 begin
+  Result := False;
   if AValue = '' then
   begin
-    Result := False;
     MyMessage.Atencao('Pesquisar',Concat('Nenhum valor informado.',sLineBreak,
       'Defina um valor e tente novamente.'));
     Exit;
@@ -227,9 +259,9 @@ end;
 
 function TControllerEntidade.OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
 begin
+  Result := False;
   if AWhere = '' then
   begin
-    Result := False;
     MyMessage.Error('Pesquisar',Concat('Os parâmetros de pesquisa não foram definidos.',sLineBreak,
       'Verifique os parâmetros de filtros e tente novamente.'));
     Exit;

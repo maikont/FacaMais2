@@ -68,6 +68,7 @@ type
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
+    procedure editCadCodigoChange(Sender: TObject);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
@@ -75,15 +76,15 @@ type
     procedure ConfigBtnVisible;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
     //DoActions
-    procedure DoAction;
-    procedure DoActionBrowse;
-    procedure DoActionCancel;
-    procedure DoActionCopy;
-    procedure DoActionDelete;
-    procedure DoActionEdit;
-    procedure DoActionInsert;
-    procedure DoActionOpen;
-    procedure DoActionSave;
+    function DoAction: Boolean;
+    function DoActionBrowse: Boolean;
+    function DoActionCancel: Boolean;
+    function DoActionCopy: Boolean;
+    function DoActionDelete: Boolean;
+    function DoActionEdit: Boolean;
+    function DoActionInsert: Boolean;
+    function DoActionOpen: Boolean;
+    function DoActionSave: Boolean;
     //OnButtonClick
     procedure OnButtonClick(ASender:TComponent);
     procedure OnButtonClickBrowse;
@@ -205,34 +206,36 @@ end;
 {$ENDREGION}
 
 {$REGION 'DoAction'}
-procedure TViewBaseDBCad.DoAction;
+function TViewBaseDBCad.DoAction: Boolean;
 begin
+  Result := False;
   case FActionState of
-    asBrowse:   DoActionBrowse;
-    asCancel:   DoActionCancel;
-    asConsult:  DoActionOpen;
-    asCopy:     DoActionCopy;
-    asDelete:   DoActionDelete;
-    asEdit:     DoActionEdit;
-    asInsert:   DoActionInsert;
-    asNull:     DoActionCancel;
-    asSave:     DoActionSave;
+    asBrowse:   Result := DoActionBrowse;
+    asCancel:   Result := DoActionCancel;
+    asConsult:  Result := DoActionOpen;
+    asCopy:     Result := DoActionCopy;
+    asDelete:   Result := DoActionDelete;
+    asEdit:     Result := DoActionEdit;
+    asInsert:   Result := DoActionInsert;
+    asNull:     Result := DoActionCancel;
+    asSave:     Result := DoActionSave;
   end;
-  if FActionState in asEditModes then
+  if (Result) and (FActionState in asEditModes) then
     DoSetFocus;
 end;
 
-procedure TViewBaseDBCad.DoActionBrowse;
+function TViewBaseDBCad.DoActionBrowse: Boolean;
 begin
 //todo: Implementar tela de pesquisa de cadastro.
+  Result := False;
 end;
 
-procedure TViewBaseDBCad.DoActionCancel;
+function TViewBaseDBCad.DoActionCancel: Boolean;
 begin
   FControllerEntidade.Cancel;
 end;
 
-procedure TViewBaseDBCad.DoActionOpen;
+function TViewBaseDBCad.DoActionOpen: Boolean;
 begin
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
@@ -242,34 +245,41 @@ begin
   end;
 end;
 
-procedure TViewBaseDBCad.DoActionCopy;
+function TViewBaseDBCad.DoActionCopy: Boolean;
 begin
   // Implementar no formulário herdado;
 end;
 
-procedure TViewBaseDBCad.DoActionDelete;
+function TViewBaseDBCad.DoActionDelete: Boolean;
 begin
   FControllerEntidade.Delete;
 end;
 
-procedure TViewBaseDBCad.DoActionEdit;
+function TViewBaseDBCad.DoActionEdit: Boolean;
 begin
   buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
   FControllerEntidade.Edit;
 end;
 
-procedure TViewBaseDBCad.DoActionInsert;
+function TViewBaseDBCad.DoActionInsert: Boolean;
 begin
   buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
+    //o método open retorna true se já existe um registro com
+    //  o código passado por parâmetros;
+    //se retornou falso, entra neste bloco e prepara o dataset
+    //  para inserção de dados;
     FControllerEntidade.Close;
     FControllerEntidade.Append;
   end
   else
   begin
+    //se já existe um registro na tabela com o mesmo código
+    //  exibe a mensagem para o usuário, e prepara o formulário
+    //  para digitação do novo código e repetir a operação;
     MyMessage.Atencao('Incluir',Concat('O código informado já existe!',sLineBreak,
       'Defina outro código e tente novamente.'));
     editCadCodigo.Clear;
@@ -278,7 +288,7 @@ begin
   end;
 end;
 
-procedure TViewBaseDBCad.DoActionSave;
+function TViewBaseDBCad.DoActionSave: Boolean;
 var
   LFocusedControl: TWinControl;
 begin
@@ -427,6 +437,14 @@ begin
   buttonCancel.Visible    := FActionState in _BtnCancelVisible;
 
   ConfigBtnLeft;
+end;
+
+procedure TViewBaseDBCad.editCadCodigoChange(Sender: TObject);
+var
+  LFormat: string;
+begin
+  LFormat := Concat('%.',Length('0000').ToString,'d');
+  ShowMessage(Format(LFormat,[1]));
 end;
 
 procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;
