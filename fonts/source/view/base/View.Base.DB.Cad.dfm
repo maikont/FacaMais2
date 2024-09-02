@@ -193,7 +193,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Height = 23
         CustomHint = BalloonHint
         TabOrder = 0
-        OnChange = editCadCodigoChange
+        OnExit = editCadCodigoExit
         OnKeyDown = editCadCodigoKeyDown
       end
       object buttonGerarId: TBitBtn

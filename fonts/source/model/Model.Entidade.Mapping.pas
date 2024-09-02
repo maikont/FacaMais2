@@ -5,6 +5,8 @@ interface
 type
   iModelEntidadeMapping = interface
   ['{0C1E36E3-632C-423A-A530-95D56F45CFAC}']
+    function Column_ID: string;
+    function Column_NAME: string;
     function ColumnName: string;
     function DisplayFormat(AColumnName: string): string;
     function MaskEdit(AColumnName: string): string;

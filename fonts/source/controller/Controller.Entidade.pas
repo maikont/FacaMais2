@@ -24,13 +24,18 @@ type
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
     function Append: Boolean;
-    function ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
     function Cancel: Boolean;
     function Close: Boolean;
+    function Column_DisplayFormat(AColumnName: string): string;
+    function Column_ID: string;
+    function Column_MaskEdit(AColumnName: string): string;
+    function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
+    function Table_NAME: string;
   protected
   { Protected declarations }
   end;
@@ -42,7 +47,7 @@ uses
   System.MyUtils,
   System.SysUtils,
   Tools4D,
-  Tools4D.Router;
+  Tools4D.Router, Controller.Mapping.Entity;
 
 { TControllerEntidade }
 
@@ -76,10 +81,10 @@ begin
   end;
 end;
 
-function TControllerEntidade.ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
+function TControllerEntidade.ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := False;
-  FModelEntidade.SetValueId(AValueId);
+  FModelEntidade.SetValueId(Column_ID, AValue_ID);
   if CanApplyUpdates then
   begin
     ReplaceCharacters(FModelEntidade.DataSet);
@@ -150,6 +155,26 @@ begin
   end;
 end;
 
+function TControllerEntidade.Column_DisplayFormat(AColumnName: string): string;
+begin
+  Result := TMappingEntity.New(FModelEntidade.EntityClass).DisplayFormat(AColumnName);
+end;
+
+function TControllerEntidade.Column_ID: string;
+begin
+  Result := TMappingEntity.New(FModelEntidade.EntityClass).Column_ID;
+end;
+
+function TControllerEntidade.Column_MaskEdit(AColumnName: string): string;
+begin
+  Result := TMappingEntity.New(FModelEntidade.EntityClass).MaskEdit(AColumnName);
+end;
+
+function TControllerEntidade.Column_NAME: string;
+begin
+  Result := TMappingEntity.New(FModelEntidade.EntityClass).Column_NAME;
+end;
+
 constructor TControllerEntidade.Create(AModelEntidade: iModelEntidade);
 begin
   FModelEntidade := AModelEntidade;
@@ -157,10 +182,15 @@ end;
 
 function TControllerEntidade.Delete: Boolean;
 begin
-  Result := MyMessage.Delete;
+  Result := False;
   try
-    if Result then
+    if MyMessage.Delete then
+    begin
       FModelEntidade.Delete;
+      FModelEntidade.ApplyUpdates;
+      Database.RefreshConnection(modelConnection.FConnMain);
+      Result := True;
+    end;
   except
     on e:Exception do
       MyMessage.Exception(e,Self.UnitName,'Delete');
@@ -188,54 +218,59 @@ end;
 function TControllerEntidade.ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := True;
-  var LFieldId: string        := FModelEntidade.Field_ID;
-  var LTableName: string      := FModelEntidade.Table_Name;
-  var LValueId: string        := FModelEntidade.DataSet.FieldByName(LFieldId).AsString;
-  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LFieldId).DataType;
+  var LColumn_ID: string      := Column_ID;
+  var LTable_NAME: string     := Table_Name;
+  var LValueId: string        := FModelEntidade.DataSet.FieldByName(LColumn_ID).AsString;
+  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LColumn_ID).DataType;
 
-  if (LTableName = '') and (LFieldId = '') then
+  if FModelEntidade.DataSet.State in [dsEdit] then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  if (LTable_NAME = '') and (LColumn_ID = '') then
   begin
     MyMessage.Error('[Salvar] Existe código','Não foi possível obter o nome da tabela e do campo.');
     Exit;
   end;
-
-  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldId,') ',LFieldId,
-                                ' FROM ',LTableName,
-                                ' WHERE ',LFieldId,' = ',IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
-  Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldId,'0');
+  var LCmdSQL: string := Concat('SELECT COUNT(',LColumn_ID,') ',LColumn_ID,
+                                ' FROM ',LTable_NAME,
+                                ' WHERE ',LColumn_ID,' = ',IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
+  Result := Database.DataSet(AQuery).Open(LCmdSQL,LColumn_ID,'0');
 
   if (Result) and (not AAutoGenerateID) then
   begin
-    LTableName := TextoModoTitulo(LTableName, True);
+    LTable_NAME := TextoModoTitulo(LTable_NAME, True);
     MyMessage.Error('[Salvar] Existe código',Concat('O código ',LValueId,' já existe na tabela ',
-      LTableName,sLineBreak,'Defina outro código e tente novamente.'));
+      LTable_NAME,sLineBreak,'Defina outro código e tente novamente.'));
   end;
 end;
 
 function TControllerEntidade.ExistsName(AQuery: TDataSet): Boolean;
 begin
   Result := True;
-  var LFieldName: string      := FModelEntidade.Field_Name;
-  var LTableName: string      := FModelEntidade.Table_Name;
-  var LValueName: string      := FModelEntidade.DataSet.FieldByName(LFieldName).AsString;
-  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LFieldName).DataType;
+  var LColumn_NAME: string    := Column_NAME;
+  var LTable_NAME: string     := Table_Name;
+  var LValueName: string      := FModelEntidade.DataSet.FieldByName(LColumn_NAME).AsString;
+  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LColumn_NAME).DataType;
 
-  if (LTableName = '') and (LFieldName = '') then
+  if (LTable_NAME = '') and (LColumn_NAME = '') then
   begin
     MyMessage.Error('[Salvar] Existe nome','Não foi possível objeter o nome da tabela e do campo.');
     Exit;
   end;
 
-  var LCmdSQL: string := Concat('SELECT COUNT(',LFieldName,') ',LFieldName,
-                                ' FROM ',LTableName,
-                                ' WHERE ',LFieldName,' = ',IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
-  Result := Database.DataSet(AQuery).Open(LCmdSQL,LFieldName,'0');
+  var LCmdSQL: string := Concat('SELECT COUNT(',LColumn_NAME,') ',LColumn_NAME,
+                                ' FROM ',LTable_NAME,
+                                ' WHERE ',LColumn_NAME,' = ',IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
+  Result := Database.DataSet(AQuery).Open(LCmdSQL,LColumn_NAME,'0');
 
   if Result then
   begin
-    LTableName := TextoModoTitulo(LTableName,True);
+    LTable_NAME := TextoModoTitulo(LTable_NAME,True);
     Result := MyMessage.Dialog('[Salvar] Existe nome',Concat('O nome ',LValueName,' já existe na tabela ',
-                LTableName,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
+                LTable_NAME,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
   end;
 end;
 
@@ -268,6 +303,11 @@ begin
   end;
   FModelEntidade.OpenWhere(AWhere,AOrderBy);
   Result := (FModelEntidade.DataSet.RecordCount > 0);
+end;
+
+function TControllerEntidade.Table_NAME: string;
+begin
+  Result := TMappingEntity.New(FModelEntidade.EntityClass).Table_NAME;
 end;
 
 end.

@@ -8,16 +8,19 @@ uses
 type
   iControllerEntidade = interface
   ['{41D70D00-2806-4838-8C1F-787984E75735}']
-    function Field_DisplayFormat: string;
-    function Field_Name: string;
     function Append: Boolean;
-    function ApplyUpdates(AValueID: string; AAutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
     function Cancel: Boolean;
     function Close: Boolean;
+    function Column_DisplayFormat(AColumnName: string): string;
+    function Column_ID: string;
+    function Column_MaskEdit(AColumnName: string): string;
+    function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
+    function Table_NAME: string;
   end;
 
   iControllerForm = interface

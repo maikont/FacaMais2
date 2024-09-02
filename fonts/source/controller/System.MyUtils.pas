@@ -17,7 +17,7 @@ const
   _BtnConsultVisible  = [asBrowse,asCancel,asNull];
   //tratamento dos botões salvar e cancelar;
   _BtnCancelVisible  = [asEdit,asDelete,asInsert,asConsult];
-  _BtnSaveVisible    = [asEdit,asDelete,asInsert];
+  _BtnSaveVisible    = [asEdit,asInsert];
   _BtnSaveLeft = 141;
   _BtnCancelLeft = 271;
 

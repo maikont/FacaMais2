@@ -29,12 +29,8 @@ type
   { declarations of iModelEntidade }
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
-    function Field_DisplayFormat(AColumnName: string): string;
-    function Field_ID: string;
-    function Field_MaskEdit(AColumnName: string): string;
-    function Field_Name: string;
-    function SetValueId(AValueId: string): Boolean;
-    function Table_Name: string;
+    function SetValueId(AColumnName, AValue: string): Boolean;
+    function EntityClass: TClass;
     procedure Append;
     procedure Cancel;
     procedure Close;
@@ -51,7 +47,6 @@ implementation
 uses
   Conexao.ORMBr.Connection,
   Conexao.ORMBr.Container,
-  Model.Entidade.Mapping,
   System.MyUtils,
   System.SysUtils,
   Tools4D,
@@ -75,7 +70,8 @@ function TModelEmpresaGrupo.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate:
 begin
   Result := False;
   try
-    FEMPRESA_GRUPO.Post;
+    if Database.DataSet(DataSet).InEditModes then
+      FEMPRESA_GRUPO.Post;
     FEMPRESA_GRUPO.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
       FConnection.Commit;
@@ -129,24 +125,9 @@ begin
   FEMPRESA_GRUPO.Edit;
 end;
 
-function TModelEmpresaGrupo.Field_DisplayFormat(AColumnName: string): string;
+function TModelEmpresaGrupo.EntityClass: TClass;
 begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).DisplayFormat(AColumnName);
-end;
-
-function TModelEmpresaGrupo.Field_ID: string;
-begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).PrimaryKey;
-end;
-
-function TModelEmpresaGrupo.Field_MaskEdit(AColumnName: string): string;
-begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).MaskEdit(AColumnName);
-end;
-
-function TModelEmpresaGrupo.Field_Name: string;
-begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).ColumnName;
+  Result := TEMPRESA_GRUPO;
 end;
 
 class function TModelEmpresaGrupo.New(AConnection: IDBConnection) : iModelEntidade;
@@ -164,24 +145,19 @@ begin
   FEMPRESA_GRUPO.OpenWhere(AWhere,AOrderBy);
 end;
 
-function TModelEmpresaGrupo.SetValueId(AValueId: string): Boolean;
+function TModelEmpresaGrupo.SetValueId(AColumnName, AValue: string): Boolean;
 begin
   Result := False;
   try
-    if AValueId = '' then
+    if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Definir código','O código do cadastro não foi definido.');
+      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
-    FTableEMPRESA_GRUPO.FieldByName(Field_ID).AsString := AValueId;
+    FTableEMPRESA_GRUPO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
   end;
-end;
-
-function TModelEmpresaGrupo.Table_Name: string;
-begin
-  Result := TModelEntidadeMapping.New(TEMPRESA_GRUPO).TableName;
 end;
 
 end.

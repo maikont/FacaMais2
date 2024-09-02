@@ -30,11 +30,10 @@ uses
   Controller.CadTab.EmpresaGrupo in 'source\controller\Controller.CadTab.EmpresaGrupo.pas',
   Model.Entidade.EmpresaGrupo in 'source\model\Model.Entidade.EmpresaGrupo.pas',
   Model.Entidade.Interfaces in 'source\model\Model.Entidade.Interfaces.pas',
-  Model.Entidade.Pessoa in 'source\model\Model.Entidade.Pessoa.pas',
   Controller.Entidade in 'source\controller\Controller.Entidade.pas',
   Controller.Interfaces in 'source\controller\Controller.Interfaces.pas',
   Controller.Form.EmpresaGrupo in 'source\controller\Controller.Form.EmpresaGrupo.pas',
-  Model.Entidade.Mapping in 'source\model\Model.Entidade.Mapping.pas';
+  Controller.Mapping.Entity in 'source\controller\Controller.Mapping.Entity.pas';
 
 {$R *.res}
 

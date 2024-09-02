@@ -3667,3 +3667,48 @@ Essa aplicaÁ„o teve vazamentos de memÛria. Os vazamentos dos blocos pequenos s„o
 21 - 36 bytes: UnicodeString x 1
 
 Nota: O detalhe do vazamento de memÛria est· logado em um arquivo texto na mesma pasta que essa aplicaÁ„o. Para desabilitar essa checagem de vazamento de memÛria, desabilite o DEFINE "EnableMemoryLeakReporting".
+
+--------------------------------2024/9/2 16:56:17--------------------------------
+Um bloco de memÛria vazou. O tamanho È: 36
+
+Este bloco foi alocado pela thread 0xEBC, e a an·lise da pilha interna (endereÁos de retorno) no momento era:
+0071AE37 [System.pas][System][NewUnicodeString][26005]
+0071B078 [System.pas][System][UStrFromPWCharLen][26617]
+0087AF53 [Vcl.Controls.pas][Vcl.Controls][Controls.TControl.GetText][6479]
+03F60036 
+0109C3EF [View.Base.DB.Cad.pas][View.Base.DB.Cad][Base.Db.Cad.TViewBaseDBCad.OnButtonClickSave][210]
+0109C178 [View.Base.DB.Cad.pas][View.Base.DB.Cad][Base.Db.Cad.TViewBaseDBCad.OnButtonClick][152]
+0109CE67 [View.Base.DB.Cad.pas][View.Base.DB.Cad][Base.Db.Cad.TViewBaseDBCad.buttonInsertClick][357]
+0087CD5D [Vcl.Controls.pas][Vcl.Controls][Controls.TControl.Click][7707]
+008A3EB3 [Vcl.StdCtrls.pas][Vcl.StdCtrls][Stdctrls.TCustomButton.Click][5953]
+00AE75C2 [Vcl.Buttons.pas][Vcl.Buttons][Buttons.TBitBtn.Click][2426]
+008A5116 [Vcl.StdCtrls.pas][Vcl.StdCtrls][Stdctrls.TCustomButton.CMDialogChar][6607]
+
+O bloco est· sendo usado por um objeto da classe: UnicodeString
+
+O n˙mero da alocaÁ„o È: 55629
+
+Dump de memÛria atual de 256 bytes iniciando no endereÁo 7E703C20:
+B0 04 02 00 01 00 00 00 04 00 00 00 30 00 30 00 30 00 31 00 00 00 97 74 71 6B 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 00 00 21 36 70 7E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+E1 8E 00 00 FD 77 71 00 33 E8 71 00 56 68 80 00 01 31 80 00 5B 48 80 00 A0 D5 7C 00 C1 CF 7C 00
+2F CE 7C 00 7D A7 9F 00 0E D1 7C 00 65 52 09 01 BC 0E 00 00 BC 0E 00 00 AA 77 71 00 F4 EA 71 00
+01 E7 71 00 DF 92 71 00 07 CD 7C 00 56 68 80 00 49 D1 7E 00 F3 8F 71 00 E6 D0 7C 00 F3 8F 71 00
+A4 40 09 01 18 00 00 00 00 00 00 00 B7 7D 1D 8A 94 DC 2D 01 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 48 82 E2 75 80 80 80 80 80 80 80 80 80 80 80 80 00 00 00 00 C1 34 70 7E
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 8D DD 00 00 FD 77 71 00 33 E8 71 00 9A E9 71 00
+∞  .  .  .  .  .  .  .  .  .  .  .  0  .  0  .  0  .  1  .  .  .  ó  t  q  k  Ä  Ä  Ä  Ä  Ä  Ä
+Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  .  .  !  6  p  ~  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+·  é  .  .  ˝  w  q  .  3  Ë  q  .  V  h  Ä  .  .  1  Ä  .  [  H  Ä  .  †  ’  |  .  ¡  œ  |  .
+/  Œ  |  .  }  ß  ü  .  .  —  |  .  e  R  .  .  º  .  .  .  º  .  .  .  ™  w  q  .  Ù  Í  q  .
+.  Á  q  .  ﬂ  í  q  .  .  Õ  |  .  V  h  Ä  .  I  —  ~  .  Û  è  q  .  Ê  –  |  .  Û  è  q  .
+§  @  .  .  .  .  .  .  .  .  .  .  ∑  }  .  ä  î  ‹  -  .  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä
+Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  H  Ç  ‚  u  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  .  .  .  .  ¡  4  p  ~
+.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  ç  ›  .  .  ˝  w  q  .  3  Ë  q  .  ö  È  q  .
+
+--------------------------------2024/9/2 16:56:17--------------------------------
+Essa aplicaÁ„o teve vazamentos de memÛria. Os vazamentos dos blocos pequenos s„o (excluindo os vazamentos esperados registrados por ponteiro):
+
+21 - 36 bytes: UnicodeString x 1
+
+Nota: O detalhe do vazamento de memÛria est· logado em um arquivo texto na mesma pasta que essa aplicaÁ„o. Para desabilitar essa checagem de vazamento de memÛria, desabilite o DEFINE "EnableMemoryLeakReporting".

@@ -76,7 +76,6 @@ procedure TViewCadTabEmpresaGrupo.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresaGrupo.New(FConnection);
   FControllerForm := TControllerFormEmpresaGrupo.New(FModelEntidade.DataSet);
-
   inherited;
 end;
 

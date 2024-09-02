@@ -3,19 +3,15 @@ unit Model.Entidade.Interfaces;
 interface
 
 uses
-  Data.DB;
+  Data.DB, ZPlainOleDBDriver;
 
 type
   iModelEntidade = interface
   ['{8F7433CA-3CAC-48BA-8376-F84054F5A29D}']
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;
-    function Field_DisplayFormat(AColumnName: string): string;
-    function Field_ID: string;
-    function Field_MaskEdit(AColumnName: string): string;
-    function Field_Name: string;
-    function SetValueId(AValueId: string): Boolean;
-    function Table_Name: string;
+    function SetValueId(AColumnName, AValue: string): Boolean;
+    function EntityClass: TClass;
     procedure Append;
     procedure Cancel;
     procedure Close;

@@ -68,7 +68,7 @@ type
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
-    procedure editCadCodigoChange(Sender: TObject);
+    procedure editCadCodigoExit(Sender: TObject);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
@@ -79,6 +79,7 @@ type
     function DoAction: Boolean;
     function DoActionBrowse: Boolean;
     function DoActionCancel: Boolean;
+    function DoActionClose: Boolean;
     function DoActionCopy: Boolean;
     function DoActionDelete: Boolean;
     function DoActionEdit: Boolean;
@@ -162,6 +163,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
   labelAcao.Caption := '';
+  panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
@@ -169,6 +171,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
   labelAcao.Caption := 'Consultar';
+  panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -181,6 +184,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickDelete;
 begin
   labelAcao.Caption := 'Excluir';
+  panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -188,6 +192,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
   labelAcao.Caption := 'Alterar';
+  panelCadastro.Enabled := True;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -195,6 +200,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
   labelAcao.Caption := 'Incluir';
+  panelCadastro.Enabled := True;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -212,6 +218,7 @@ begin
   case FActionState of
     asBrowse:   Result := DoActionBrowse;
     asCancel:   Result := DoActionCancel;
+    asClose:    Result := DoActionClose;
     asConsult:  Result := DoActionOpen;
     asCopy:     Result := DoActionCopy;
     asDelete:   Result := DoActionDelete;
@@ -220,8 +227,6 @@ begin
     asNull:     Result := DoActionCancel;
     asSave:     Result := DoActionSave;
   end;
-  if (Result) and (FActionState in asEditModes) then
-    DoSetFocus;
 end;
 
 function TViewBaseDBCad.DoActionBrowse: Boolean;
@@ -233,6 +238,12 @@ end;
 function TViewBaseDBCad.DoActionCancel: Boolean;
 begin
   FControllerEntidade.Cancel;
+  FControllerEntidade.Close;
+end;
+
+function TViewBaseDBCad.DoActionClose: Boolean;
+begin
+  FControllerEntidade.Close;
 end;
 
 function TViewBaseDBCad.DoActionOpen: Boolean;
@@ -252,14 +263,45 @@ end;
 
 function TViewBaseDBCad.DoActionDelete: Boolean;
 begin
-  FControllerEntidade.Delete;
+  editCadCodigo.ReadOnly := True;
+  if FControllerEntidade.Open(editCadCodigo.Text) then
+  begin
+    if FControllerEntidade.Delete then
+    begin
+      editCadCodigo.Clear;
+      FControllerEntidade.Close;
+      MyMessage.Atencao('Excluir',Concat('O registro foi excluído!'));
+    end;
+  end
+  else
+  begin
+    MyMessage.Atencao('Excluir',Concat('O código informado não está cadastrado!',sLineBreak,
+      'Defina outro código e tente novamente.'));
+    FControllerEntidade.Close;
+    editCadCodigo.Clear;
+    editCadCodigo.ReadOnly := False;
+    editCadCodigo.SetFocus;
+  end;
 end;
 
 function TViewBaseDBCad.DoActionEdit: Boolean;
 begin
   buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
-  FControllerEntidade.Edit;
+  if FControllerEntidade.Open(editCadCodigo.Text) then
+  begin
+    FControllerEntidade.Edit;
+    DoSetFocus;
+  end
+  else
+  begin
+    MyMessage.Atencao('Alterar',Concat('O código informado não está cadastrado!',sLineBreak,
+      'Defina outro código e tente novamente.'));
+    FControllerEntidade.Close;
+    editCadCodigo.Clear;
+    editCadCodigo.ReadOnly := False;
+    editCadCodigo.SetFocus;
+  end;
 end;
 
 function TViewBaseDBCad.DoActionInsert: Boolean;
@@ -268,20 +310,15 @@ begin
   editCadCodigo.ReadOnly := True;
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
-    //o método open retorna true se já existe um registro com
-    //  o código passado por parâmetros;
-    //se retornou falso, entra neste bloco e prepara o dataset
-    //  para inserção de dados;
     FControllerEntidade.Close;
     FControllerEntidade.Append;
+    DoSetFocus;
   end
   else
   begin
-    //se já existe um registro na tabela com o mesmo código
-    //  exibe a mensagem para o usuário, e prepara o formulário
-    //  para digitação do novo código e repetir a operação;
-    MyMessage.Atencao('Incluir',Concat('O código informado já existe!',sLineBreak,
+    MyMessage.Atencao('Incluir',Concat('O código informado já está cadastrado!',sLineBreak,
       'Defina outro código e tente novamente.'));
+    FControllerEntidade.Close;
     editCadCodigo.Clear;
     editCadCodigo.ReadOnly := False;
     editCadCodigo.SetFocus;
@@ -300,7 +337,10 @@ begin
       OnButtonClick(buttonConsult);
   finally
     if Assigned(LFocusedControl) then
-      LFocusedControl.SetFocus;
+    begin
+      if LFocusedControl.Enabled = True then
+        LFocusedControl.SetFocus;
+    end;
     Screen.Cursor := crDefault;
   end;
 end;
@@ -439,12 +479,11 @@ begin
   ConfigBtnLeft;
 end;
 
-procedure TViewBaseDBCad.editCadCodigoChange(Sender: TObject);
-var
-  LFormat: string;
+procedure TViewBaseDBCad.editCadCodigoExit(Sender: TObject);
 begin
-  LFormat := Concat('%.',Length('0000').ToString,'d');
-  ShowMessage(Format(LFormat,[1]));
+  var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
+  if (LFormat <> '') and (editCadCodigo.Text <> '') then
+    editCadCodigo.Text := Formatar.Custom(editCadCodigo.Text,LFormat);
 end;
 
 procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;
@@ -460,11 +499,12 @@ begin
   inherited;
   FPopupRecursoVisible := False;
   OnButtonClick(buttonCancel);
+  panelCadastro.Enabled := False;
 end;
 
 procedure TViewBaseDBCad.OnFormCreate;
 begin
-  FActionState := asCancel;
+  FActionState := asClose;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
   datasourceDB.DataSet := FModelEntidade.DataSet;
   inherited;
