@@ -74,6 +74,7 @@ type
     function CanStateChange(AActName: string): Boolean;
     procedure ConfigBtnLeft;
     procedure ConfigBtnVisible;
+    procedure ConfigBtnVisibleBeforeAction;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
     //DoActions
     function DoAction: Boolean;
@@ -105,6 +106,7 @@ type
   protected
     { Protected declarations }
     FPopupRecursoVisible: Boolean;
+    FPopupRecursoDoOpen: Boolean;
     // <View.Base.DB.Cad> inheritance methods (usar override)
     procedure OnButtonClickCopy; virtual;
     // <View.Base.DB> inherited methods (usar override)
@@ -151,8 +153,7 @@ begin
     asNull:     OnButtonClickCancel;
     asSave:     OnButtonClickSave;
   end;
-  if FActionState <> asSave then
-    ConfigBtnVisible;
+  ConfigBtnVisible;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickBrowse;
@@ -163,6 +164,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
   labelAcao.Caption := '';
+  labelAcao.Font.Color := $003F3838;
   panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
@@ -171,6 +173,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
   labelAcao.Caption := 'Consultar';
+  labelAcao.Font.Color := $003F3838;
   panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
@@ -184,6 +187,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickDelete;
 begin
   labelAcao.Caption := 'Excluir';
+  labelAcao.Font.Color := $00304ACA;
   panelCadastro.Enabled := False;
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
@@ -250,9 +254,18 @@ function TViewBaseDBCad.DoActionOpen: Boolean;
 begin
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
-    MyMessage.Error('Pesquisar',Concat('A pesquisa não encontrou nenhum resultado.',sLineBreak,
-      'Altere as condições do filtro e tente novamente.'));
+    MyMessage.Error('Pesquisar',Concat('Não existe nenhum registro com este código.',sLineBreak,
+      'Defina outro código e tente novamente.'));
     OnButtonClick(buttonCancel);
+  end
+  else
+  begin
+    buttonInsert.Visible    := (FActionState = asConsult);
+    buttonEdit.Visible      := (FActionState = asConsult);
+    buttonDelete.Visible    := (FActionState = asConsult);
+    buttonRecursos.Visible  := (FActionState = asConsult) and (FPopupRecursoDoOpen);
+    buttonCancel.Visible    := (FActionState = asConsult);
+    ConfigBtnLeft;
   end;
 end;
 
@@ -286,11 +299,13 @@ end;
 
 function TViewBaseDBCad.DoActionEdit: Boolean;
 begin
-  buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
   if FControllerEntidade.Open(editCadCodigo.Text) then
   begin
     FControllerEntidade.Edit;
+    labelAcao.Font.Color := $0080FFFF;
+    buttonSave.Visible := True;
+    ConfigBtnLeft;
     DoSetFocus;
   end
   else
@@ -306,12 +321,14 @@ end;
 
 function TViewBaseDBCad.DoActionInsert: Boolean;
 begin
-  buttonSave.Visible := True;
   editCadCodigo.ReadOnly := True;
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
     FControllerEntidade.Close;
     FControllerEntidade.Append;
+    labelAcao.Font.Color := $00C08000;
+    buttonSave.Visible := True;
+    ConfigBtnLeft;
     DoSetFocus;
   end
   else
@@ -383,7 +400,7 @@ begin
   Result := True;
   if (AActName.ToLower = 'save') then
     Exit;
-  if FActionState in asEditModes then
+  if Database.InEditModes(FModelEntidade.DataSet) then
   begin
     Result := MyMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
       sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo);
@@ -411,6 +428,7 @@ begin
   FControllerForm.SetFieldEvents;
 end;
 
+{$REGION 'ConfigBtn'}
 procedure TViewBaseDBCad.ConfigBtnLeft;
 var
   Left: Integer;
@@ -423,6 +441,7 @@ begin
   end;
   if buttonEdit.Visible then
   begin
+//    Left := IfThen(FActionState=asConsult,Left+65,Left);
     buttonEdit.Left := Left;
     Left := Left + buttonEdit.Width;
   end;
@@ -451,15 +470,16 @@ begin
     panelCtrlNavgator.Left := Left;
     Left := Left + panelCtrlNavgator.Width;
   end;
+  //
   if buttonSave.Visible then
   begin
-    Left := IfThen(Left=1,_BtnSaveLeft,Left);
+    Left := IfThen(Left<_BtnSaveLeft,_BtnSaveLeft,Left);
     buttonSave.Left := Left;
     Left := Left + buttonSave.Width;
   end;
   if buttonCancel.Visible then
   begin
-    Left := IfThen(Left=1,_BtnCancelLeft,Left);
+    Left := IfThen(Left<_BtnCancelLeft,_BtnCancelLeft,Left);
     buttonCancel.Left := Left;
     Left := Left + buttonCancel.Width;
   end;
@@ -467,17 +487,30 @@ end;
 
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
-  buttonInsert.Visible    := FActionState in _BtnActionsVisible;
-  buttonEdit.Visible      := FActionState in _BtnActionsVisible;
-  buttonConsult.Visible   := FActionState in _BtnActionsVisible;
-  buttonDelete.Visible    := FActionState in _BtnActionsVisible;
-  buttonRecursos.Visible  := FActionState in _BtnActionsVisible;
-  buttonBrowse.Visible    := FActionState in _BtnActionsVisible;
-  buttonSave.Visible      := FActionState in _BtnSaveVisible;
-  buttonCancel.Visible    := FActionState in _BtnCancelVisible;
-
+  buttonInsert.Visible    := (FActionState in _BtnActionsVisible);
+  buttonEdit.Visible      := (FActionState in _BtnActionsVisible);
+  buttonConsult.Visible   := (FActionState in _BtnActionsVisible);
+  buttonDelete.Visible    := (FActionState in _BtnActionsVisible);
+  buttonRecursos.Visible  := (FActionState in _BtnActionsVisible) and (FPopupRecursoDoOpen);
+  buttonBrowse.Visible    := (FActionState in _BtnActionsVisible);
+  buttonSave.Visible      := (FActionState in _BtnSaveVisible) and (Database.InEditModes(FModelEntidade.DataSet));
+  buttonCancel.Visible    := (FActionState in _BtnCancelVisible);
   ConfigBtnLeft;
 end;
+
+procedure TViewBaseDBCad.ConfigBtnVisibleBeforeAction;
+begin
+  buttonInsert.Visible    := False;
+  buttonEdit.Visible      := False;
+  buttonConsult.Visible   := False;
+  buttonDelete.Visible    := False;
+  buttonRecursos.Visible  := False;
+  buttonBrowse.Visible    := False;
+  buttonSave.Visible      := False;
+  buttonCancel.Visible    := True;
+  ConfigBtnLeft;
+end;
+{$ENDREGION}
 
 procedure TViewBaseDBCad.editCadCodigoExit(Sender: TObject);
 begin
@@ -497,7 +530,8 @@ end;
 procedure TViewBaseDBCad.FormShow(Sender: TObject);
 begin
   inherited;
-  FPopupRecursoVisible := False;
+  FPopupRecursoDoOpen   := Component.PopupMenu(menuRecursos).IsItemVisible;
+  FPopupRecursoVisible  := False;
   OnButtonClick(buttonCancel);
   panelCadastro.Enabled := False;
 end;
