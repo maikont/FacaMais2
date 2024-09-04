@@ -19,12 +19,28 @@ interface
 
 uses
   // Winapi
-  Winapi.Messages, Winapi.Windows,
+  Winapi.Messages,
+  Winapi.Windows,
   //
-  ChromeTabs, ChromeTabsClasses, System.Classes, System.ImageList,
-  System.SysUtils, System.Variants, Vcl.AppEvnts, Vcl.Buttons, Vcl.Controls,
-  Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Forms, Vcl.Graphics, Vcl.Imaging.pngimage,
-  Vcl.ImgList, Vcl.Menus, Vcl.StdCtrls, Vcl.WinXPanels, View.Base;
+  ChromeTabs,
+  ChromeTabsClasses,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.AppEvnts,
+  Vcl.Buttons,
+  Vcl.Controls,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.Imaging.pngimage,
+  Vcl.ImgList,
+  Vcl.Menus,
+  Vcl.StdCtrls,
+  Vcl.WinXPanels,
+  View.Base;
 
 type
   TViewMain = class(TViewBase)
@@ -49,9 +65,9 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormShow(Sender: TObject);
+    procedure mitemInspecionarSQLClick(Sender: TObject);
     procedure tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
     procedure tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
-    procedure mitemInspecionarSQLClick(Sender: TObject);
   private
     { Private declarations }
     function ExitSistem: Boolean;
@@ -72,8 +88,13 @@ var
 implementation
 
 uses
-  Tools4D, Tools4D.Router, Tools4D.Types, Model.Connection, System.MyUtils,
-  View.Fundo, View.Menu;
+  Model.Connection,
+  System.MyUtils,
+  Tools4D,
+  Tools4D.Router,
+  Tools4D.Types,
+  View.Fundo,
+  View.Menu;
 
 {$R *.dfm}
 

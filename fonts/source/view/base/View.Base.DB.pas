@@ -9,13 +9,15 @@ uses
   // OrmBr
   dbebr.factory.interfaces,
   //
+  Controller.Interfaces,
   Data.DB,
-  Tools4D.Types,
-  Tools4D.Router.Conexao,
+  Model.Entidade.Interfaces,
   System.Classes,
   System.ImageList,
   System.SysUtils,
   System.Variants,
+  Tools4D.Router.Conexao,
+  Tools4D.Types,
   Vcl.Controls,
   Vcl.Dialogs,
   Vcl.Forms,
@@ -30,6 +32,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
     procedure Connect;
@@ -65,7 +68,8 @@ uses
   Model.Connection,
   System.MyUtils,
   System.StrUtils,
-  Tools4D;
+  Tools4D,
+  Tools4D.Router;
 
 {$R *.dfm}
 
@@ -136,6 +140,22 @@ procedure TViewBaseDB.FormDestroy(Sender: TObject);
 begin
   inherited;
   Self.Close;
+end;
+
+procedure TViewBaseDB.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+//  case Key of
+//    VK_ESCAPE:
+//    with ViewMain do
+//    begin
+//      if CanCloseForm(Self.Caption,Self.Tag) then
+//      begin
+//        if Component.ChromeTab(tabPrincipal).TabDestroy(tabPrincipal.ActiveTab) then
+//          Component.CardPanel(cardpanelPrincipal).CardDestroy(Self.Caption);
+//      end;
+//    end;
+//  end;
 end;
 
 procedure TViewBaseDB.FormShow(Sender: TObject);

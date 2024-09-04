@@ -100,8 +100,8 @@ type
     procedure ScrollTable(AActionScroll: string); virtual;
   public
     { Public declarations }
-    FControllerEntidade: iControllerEntidade;
     FControllerForm: iControllerForm;
+    FControllerEntidade: iControllerEntidade;
     FModelEntidade: iModelEntidade;
   protected
     { Protected declarations }
@@ -212,6 +212,38 @@ end;
 procedure TViewBaseDBCad.OnButtonClickSave;
 begin
   DoActionSave;
+end;
+
+procedure TViewBaseDBCad.buttonAnteriorClick(Sender: TObject);
+begin
+  ScrollTable(StringReplace(TComponent(Sender).Name,'button','',[rfReplaceAll]));
+end;
+
+procedure TViewBaseDBCad.buttonInsertClick(Sender: TObject);
+begin
+  Screen.Cursor := crHourGlass;
+  OnButtonClick(TComponent(Sender));
+  Screen.Cursor := crDefault;
+end;
+
+procedure TViewBaseDBCad.buttonOpenClick(Sender: TObject);
+begin
+  DoAction;
+end;
+
+procedure TViewBaseDBCad.buttonRecursosClick(Sender: TObject);
+begin
+  inherited;
+  if FPopupRecursoVisible then
+  begin
+    Component.PopupMenu(menuRecursos).Close;
+    FPopupRecursoVisible := False;
+  end
+  else
+  begin
+    Component.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
+    FPopupRecursoVisible := True;
+  end;
 end;
 {$ENDREGION}
 
@@ -362,38 +394,6 @@ begin
   end;
 end;
 {$ENDREGION}
-
-procedure TViewBaseDBCad.buttonAnteriorClick(Sender: TObject);
-begin
-  ScrollTable(StringReplace(TComponent(Sender).Name,'button','',[rfReplaceAll]));
-end;
-
-procedure TViewBaseDBCad.buttonInsertClick(Sender: TObject);
-begin
-  Screen.Cursor := crHourGlass;
-  OnButtonClick(TComponent(Sender));
-  Screen.Cursor := crDefault;
-end;
-
-procedure TViewBaseDBCad.buttonOpenClick(Sender: TObject);
-begin
-  DoAction;
-end;
-
-procedure TViewBaseDBCad.buttonRecursosClick(Sender: TObject);
-begin
-  inherited;
-  if FPopupRecursoVisible then
-  begin
-    Component.PopupMenu(menuRecursos).Close;
-    FPopupRecursoVisible := False;
-  end
-  else
-  begin
-    Component.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
-    FPopupRecursoVisible := True;
-  end;
-end;
 
 function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
 begin
