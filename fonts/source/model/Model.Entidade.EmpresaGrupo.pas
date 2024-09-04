@@ -157,6 +157,8 @@ begin
     FTableEMPRESA_GRUPO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
+    on e:Exception do
+      MyMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 
