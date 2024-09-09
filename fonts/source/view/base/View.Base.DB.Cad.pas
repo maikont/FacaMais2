@@ -66,9 +66,9 @@ type
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
+    procedure editCadCodigoExit(Sender: TObject);
     procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
-    procedure editCadCodigoExit(Sender: TObject);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
@@ -100,7 +100,7 @@ type
     procedure ScrollTable(AActionScroll: string); virtual;
   public
     { Public declarations }
-    FControllerForm: iControllerForm;
+    FControllerCad: iControllerCad;
     FControllerEntidade: iControllerEntidade;
     FModelEntidade: iModelEntidade;
   protected
@@ -159,6 +159,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickBrowse;
 begin
   //Implementar tela de consulta;
+  Search(modelConnection.FConnQuery,nil,editCadCodigo)
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;
@@ -425,7 +426,7 @@ end;
 procedure TViewBaseDBCad.ConfigEvents;
 begin
   inherited;
-  FControllerForm.SetFieldEvents;
+  FControllerCad.SetFieldEvents;
 end;
 
 {$REGION 'ConfigBtn'}

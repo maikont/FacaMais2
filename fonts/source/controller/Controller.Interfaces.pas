@@ -23,9 +23,9 @@ type
     function Table_NAME: string;
   end;
 
-  iControllerForm = interface
+  iControllerCad = interface
   ['{651773CF-DF86-4E6D-9785-4CF4F03048C5}']
-    function LoadValues: iControllerForm;
+    function LoadValues: iControllerCad;
     procedure SetFieldEvents;
   end;
 

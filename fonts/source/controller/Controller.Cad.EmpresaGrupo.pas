@@ -1,4 +1,4 @@
-unit Controller.Form.EmpresaGrupo;
+unit Controller.Cad.EmpresaGrupo;
 
 interface
 
@@ -7,7 +7,7 @@ uses
   Data.DB;
 
 type
-  TControllerFormEmpresaGrupo = class(TInterfacedObject, iControllerForm)
+  TControllerCadEmpresaGrupo = class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -15,9 +15,9 @@ type
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
     destructor Destroy; override;
-    class function New(ADataSet: TDataSet) : iControllerForm;
-  { declarations of iControllerForm }
-    function LoadValues: iControllerForm;
+    class function New(ADataSet: TDataSet) : iControllerCad;
+  { declarations of iControllerCad }
+    function LoadValues: iControllerCad;
     procedure SetFieldEvents;
   protected
   { Protected declarations }
@@ -29,30 +29,30 @@ uses
   System.MyUtils,
   System.SysUtils;
 
-{ TControllerFormEmpresaGrupo }
+{ TControllerCadEmpresaGrupo }
 
-constructor TControllerFormEmpresaGrupo.Create(ADataSet: TDataSet);
+constructor TControllerCadEmpresaGrupo.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-destructor TControllerFormEmpresaGrupo.Destroy;
+destructor TControllerCadEmpresaGrupo.Destroy;
 begin
 
   inherited;
 end;
 
-function TControllerFormEmpresaGrupo.LoadValues: iControllerForm;
+function TControllerCadEmpresaGrupo.LoadValues: iControllerCad;
 begin
   Result := Self;
 end;
 
-class function TControllerFormEmpresaGrupo.New(ADataSet: TDataSet) : iControllerForm;
+class function TControllerCadEmpresaGrupo.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-procedure TControllerFormEmpresaGrupo.SetFieldEvents;
+procedure TControllerCadEmpresaGrupo.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then

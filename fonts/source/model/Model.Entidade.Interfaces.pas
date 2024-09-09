@@ -3,7 +3,7 @@ unit Model.Entidade.Interfaces;
 interface
 
 uses
-  Data.DB, ZPlainOleDBDriver;
+  Data.DB;
 
 type
   iModelEntidade = interface

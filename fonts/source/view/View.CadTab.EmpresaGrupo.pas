@@ -48,7 +48,7 @@ var
 implementation
 
 uses
-  Controller.Form.EmpresaGrupo,
+  Controller.Cad.EmpresaGrupo,
   Model.Entidade.EmpresaGrupo,
   Tools4D.Router,
   Tools4D.Types;
@@ -75,7 +75,7 @@ end;
 procedure TViewCadTabEmpresaGrupo.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresaGrupo.New(FConnection);
-  FControllerForm := TControllerFormEmpresaGrupo.New(FModelEntidade.DataSet);
+  FControllerForm := TControllerCadEmpresaGrupo.New(FModelEntidade.DataSet);
   inherited;
 end;
 
