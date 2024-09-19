@@ -10,7 +10,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   object panelLine01: TPanel [0]
     AlignWithMargins = True
     Left = 0
-    Top = 68
+    Top = 43
     Width = 986
     Height = 1
     Margins.Left = 0
@@ -21,12 +21,13 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Color = 12615680
     ParentBackground = False
     TabOrder = 1
+    ExplicitTop = 68
   end
   object panelToolBarFundo: TPanel [1]
     Left = 0
     Top = 0
     Width = 986
-    Height = 65
+    Height = 40
     CustomHint = BalloonHint
     Align = alTop
     BevelOuter = bvNone
@@ -41,7 +42,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Left = 1
       Top = 1
       Width = 984
-      Height = 63
+      Height = 38
       Margins.Left = 0
       Margins.Right = 0
       CustomHint = BalloonHint
@@ -50,6 +51,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
+      ExplicitHeight = 63
       object labelCadCodigo: TLabel
         Left = 10
         Top = 13
@@ -59,30 +61,30 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Caption = 'C'#243'digo'
       end
       object labelCadNome: TLabel
-        Left = 16
-        Top = 39
+        Left = 216
+        Top = 13
         Width = 33
         Height = 15
         CustomHint = BalloonHint
         Caption = 'Nome'
+        Visible = False
       end
       object panelTbHelp: TPanel
         Left = 884
         Top = 0
         Width = 100
-        Height = 63
+        Height = 38
         CustomHint = BalloonHint
         Align = alRight
         BevelOuter = bvNone
-        Padding.Bottom = 15
         TabOrder = 3
+        ExplicitHeight = 63
         object buttonHelp: TSpeedButton
           AlignWithMargins = True
           Left = 75
           Top = 3
           Width = 22
-          Height = 20
-          Margins.Bottom = 25
+          Height = 32
           CustomHint = BalloonHint
           Align = alRight
           Flat = True
@@ -122,7 +124,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           Left = 3
           Top = 3
           Width = 66
-          Height = 20
+          Height = 10
           Margins.Bottom = 25
           CustomHint = BalloonHint
           Align = alClient
@@ -176,8 +178,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         OnClick = buttonOpenClick
       end
       object dbeditCadNome: TDBEdit
-        Left = 55
-        Top = 35
+        Left = 255
+        Top = 9
         Width = 400
         Height = 23
         CustomHint = BalloonHint
@@ -185,6 +187,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Color = 16765098
         ReadOnly = True
         TabOrder = 4
+        Visible = False
       end
       object editCadCodigo: TEdit
         Left = 55
@@ -1033,13 +1036,15 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   end
   object panelCadastro: TPanel [4]
     Left = 0
-    Top = 72
+    Top = 47
     Width = 986
-    Height = 283
+    Height = 308
     CustomHint = BalloonHint
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 4
+    ExplicitTop = 72
+    ExplicitHeight = 283
   end
   inherited ImageHint: TImageList
     Left = 125

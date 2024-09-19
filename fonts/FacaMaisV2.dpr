@@ -32,7 +32,10 @@ uses
   Controller.Entidade in 'source\controller\Controller.Entidade.pas',
   Controller.Interfaces in 'source\controller\Controller.Interfaces.pas',
   Controller.Cad.EmpresaGrupo in 'source\controller\Controller.Cad.EmpresaGrupo.pas',
-  Controller.Mapping.Entity in 'source\controller\Controller.Mapping.Entity.pas';
+  Controller.Mapping.Entity in 'source\controller\Controller.Mapping.Entity.pas',
+  Entidade.Empresa in 'source\entidade\Entidade.Empresa.pas',
+  Model.Entidade.Empresa in 'source\model\Model.Entidade.Empresa.pas',
+  View.CadTab.Empresa in 'source\view\View.CadTab.Empresa.pas' {ViewCadTabEmpresa};
 
 {$R *.res}
 

@@ -31,15 +31,9 @@ type
     { Public declarations }
   protected
     { Protected declarations }
-    // <View.Base.DB.Cad> inheritance methods (usar override)
-//    procedure OnButtonClickCopy; override;
-    // <View.Base.DB> inherited methods (usar override)
-//    procedure ConfigEvents; override;
     procedure OnFormCreate; override;
     procedure ConfigFields; override;
-//    procedure ConfigLoadValues; override;
     procedure DoSetFocus; override;
-//    procedure OnFormShow; override;
   end;
 
 var
@@ -61,7 +55,6 @@ procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
   inherited;
   DataBase.Config(datasourceDB)
-    .Field(dbeditCadNome,'NOME',[flReadOnly])
     .Field(dbeditNOME,[flRequired])
     .Field(dbcheckboxINATIVO,[flNull],'N');
 end;
@@ -75,7 +68,7 @@ end;
 procedure TViewCadTabEmpresaGrupo.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresaGrupo.New(FConnection);
-  FControllerForm := TControllerCadEmpresaGrupo.New(FModelEntidade.DataSet);
+  FControllerCad := TControllerCadEmpresaGrupo.New(FModelEntidade.DataSet);
   inherited;
 end;
 

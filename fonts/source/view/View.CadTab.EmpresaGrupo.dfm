@@ -1,10 +1,10 @@
 inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   Caption = '[1.2.1] Grupo Empresarial'
-  ClientHeight = 196
+  ClientHeight = 181
   ClientWidth = 784
   Position = poDesigned
   ExplicitWidth = 800
-  ExplicitHeight = 235
+  ExplicitHeight = 220
   TextHeight = 15
   inherited panelLine01: TPanel
     Width = 784
@@ -19,16 +19,11 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
       inherited panelTbHelp: TPanel
         Left = 682
         ExplicitLeft = 682
-        inherited labelAcao: TLabel
-          Left = 3
-          Width = 66
-          Height = 20
-        end
       end
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 147
+    Top = 132
     Width = 784
     ExplicitTop = 147
     ExplicitWidth = 784
@@ -38,14 +33,14 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelLine02: TPanel
-    Top = 143
+    Top = 128
     Width = 784
     ExplicitTop = 143
     ExplicitWidth = 784
   end
   inherited panelCadastro: TPanel
     Width = 784
-    Height = 68
+    Height = 78
     ExplicitWidth = 784
     ExplicitHeight = 68
     object labelNOME: TLabel

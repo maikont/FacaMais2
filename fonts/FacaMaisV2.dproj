@@ -163,6 +163,12 @@
         <DCCReference Include="source\controller\Controller.Interfaces.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.EmpresaGrupo.pas"/>
         <DCCReference Include="source\controller\Controller.Mapping.Entity.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Empresa.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Empresa.pas"/>
+        <DCCReference Include="source\view\View.CadTab.Empresa.pas">
+            <Form>ViewCadTabEmpresa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
