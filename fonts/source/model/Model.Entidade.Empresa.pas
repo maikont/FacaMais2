@@ -36,8 +36,8 @@ type
     procedure Close;
     procedure Delete;
     procedure Edit;
-    procedure Open(AValue: string=');
-    procedure OpenWhere(const AWhere: string; const AOrderBy: string=');
+    procedure Open(AValue: string='');
+    procedure OpenWhere(const AWhere: string; const AOrderBy: string='');
   protected
   { Protected declarations }
   end;
@@ -158,7 +158,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId';
+      MyMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

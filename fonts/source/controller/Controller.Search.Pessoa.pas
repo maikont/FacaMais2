@@ -41,6 +41,9 @@ type
 
 implementation
 
+uses
+  Search.Types;
+
 { iSearchPessoa }
 
 constructor TSearchPessoa.Create(ARelacionamento:TRelacionamento);
@@ -81,7 +84,7 @@ begin
     FTable.Columns[c].DisplayName := 'Fantasia';
     FTable.Columns[c].Name := 'FANTASIA';
     FTable.Columns[c].OrderBy := True;
-    FTable.Columns[c].ResultType := rtDesc;
+    FTable.Columns[c].ResultType := rtDescription;
     FTable.Columns[c].SearchBy := True;
     FTable.Columns[c].Width := 250;
   end;

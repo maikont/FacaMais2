@@ -1,14 +1,27 @@
 inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
+  ClientHeight = 452
+  ClientWidth = 885
+  OnDblClick = dbtextTEL1_ROTDblClick
+  ExplicitWidth = 901
+  ExplicitHeight = 491
   TextHeight = 15
   inherited panelLine01: TPanel
+    Width = 885
     ExplicitTop = 43
+    ExplicitWidth = 885
   end
   inherited panelToolBarFundo: TPanel
+    Width = 885
+    ExplicitWidth = 885
     inherited panelTb: TPanel
+      Width = 883
+      ExplicitWidth = 883
       ExplicitHeight = 38
       inherited panelTbHelp: TPanel
+        Left = 783
         TabOrder = 0
+        ExplicitLeft = 783
         ExplicitHeight = 38
         inherited labelAcao: TLabel
           Left = 3
@@ -19,25 +32,49 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
       inherited editCadCodigo: TEdit
         TabOrder = 3
       end
+      object dbcheckboxINATIVO: TDBCheckBox
+        Left = 663
+        Top = 13
+        Width = 97
+        Height = 17
+        CustomHint = BalloonHint
+        Caption = 'Inativo'
+        TabOrder = 5
+      end
     end
   end
   inherited panelControleFundo: TPanel
+    Top = 403
+    Width = 885
     TabOrder = 4
+    ExplicitTop = 403
+    ExplicitWidth = 885
+    inherited panelCtrl: TPanel
+      Width = 883
+      ExplicitWidth = 883
+    end
   end
   inherited panelLine02: TPanel
+    Top = 399
+    Width = 885
     TabOrder = 3
+    ExplicitTop = 399
+    ExplicitWidth = 885
   end
   inherited panelCadastro: TPanel
+    Width = 885
+    Height = 349
     ParentBackground = False
     ParentColor = True
     TabOrder = 2
     ExplicitTop = 47
-    ExplicitHeight = 308
+    ExplicitWidth = 885
+    ExplicitHeight = 349
     object pageEmpresa: TPageControl
       Left = 0
       Top = 0
-      Width = 986
-      Height = 308
+      Width = 885
+      Height = 349
       CustomHint = BalloonHint
       ActivePage = tabCadastro
       Align = alClient
@@ -45,489 +82,682 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
       object tabCadastro: TTabSheet
         CustomHint = BalloonHint
         Caption = '1.Cadastro'
-        object labelID_EMPRESA_GRUPO: TLabel
-          Left = 7
-          Top = 5
-          Width = 97
-          Height = 15
+        object groupCadastro: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 3
+          Width = 871
+          Height = 313
           CustomHint = BalloonHint
-          Caption = 'Grupo Empresarial'
-        end
-        object labelNOME: TLabel
-          Left = 7
-          Top = 45
-          Width = 65
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Raz'#227'o Social'
-        end
-        object labelFANTASIA: TLabel
-          Left = 429
-          Top = 45
-          Width = 43
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Fantasia'
-        end
-        object labelSIGLA: TLabel
-          Left = 735
-          Top = 45
-          Width = 25
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Sigla'
-        end
-        object labelCNPJ: TLabel
-          Left = 264
-          Top = 5
-          Width = 27
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'CNPJ'
-        end
-        object labelIE: TLabel
-          Left = 429
-          Top = 5
-          Width = 71
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Insc. Estadual'
-        end
-        object labelID_ENQUADRAMENTO: TLabel
-          Left = 641
-          Top = 5
-          Width = 85
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Enquadramento'
-        end
-        object labelDATA_FUNDACAO: TLabel
-          Left = 555
-          Top = 5
-          Width = 79
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Data Funda'#231#227'o'
-        end
-        object labelLOOGRADOURO: TLabel
-          Left = 113
-          Top = 85
-          Width = 49
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Endere'#231'o'
-        end
-        object labelNUMERO: TLabel
-          Left = 429
-          Top = 85
-          Width = 44
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'N'#250'mero'
-        end
-        object labelCOMPLEMENTO: TLabel
-          Left = 505
-          Top = 85
-          Width = 77
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Complemento'
-        end
-        object labelBAIRRO: TLabel
-          Left = 661
-          Top = 85
-          Width = 31
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Bairro'
-        end
-        object labelCEP: TLabel
-          Left = 7
-          Top = 85
-          Width = 21
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Cep'
-        end
-        object labelID_CIDADE: TLabel
-          Left = 7
-          Top = 125
-          Width = 37
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Cidade'
-        end
-        object labelID_ESTADO: TLabel
-          Left = 296
-          Top = 125
-          Width = 35
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Estado'
-        end
-        object labelID_PAIS: TLabel
-          Left = 585
-          Top = 125
-          Width = 21
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Pa'#237's'
-        end
-        object dbtextTEL1_ROT: TDBText
-          Left = 7
-          Top = 165
-          Width = 120
-          Height = 17
-          CustomHint = BalloonHint
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = 4143160
-          Font.Height = -12
-          Font.Name = 'Segoe UI'
-          Font.Style = []
-          ParentFont = False
-        end
-        object dbtextTEL2_ROT: TDBText
-          Left = 133
-          Top = 165
-          Width = 120
-          Height = 17
-          CustomHint = BalloonHint
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = 4143160
-          Font.Height = -12
-          Font.Name = 'Segoe UI'
-          Font.Style = []
-          ParentFont = False
-        end
-        object dbtextTEL3_ROT: TDBText
-          Left = 259
-          Top = 165
-          Width = 120
-          Height = 17
-          CustomHint = BalloonHint
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = 4143160
-          Font.Height = -12
-          Font.Name = 'Segoe UI'
-          Font.Style = []
-          ParentFont = False
-        end
-        object labelEMAIL: TLabel
-          Left = 385
-          Top = 165
-          Width = 34
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'E-mail'
-        end
-        object labelEMAIL_NFE: TLabel
-          Left = 7
-          Top = 205
-          Width = 113
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'E-mail NF-e (receber)'
-        end
-        object labelEMAIL_PED: TLabel
-          Left = 385
-          Top = 205
-          Width = 124
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'E-mail Pedido (receber)'
-        end
-        object dbeditNOME: TDBEdit
-          Left = 7
-          Top = 60
-          Width = 417
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 8
-        end
-        object dbeditID_EMPRESA_GRUPO: TDBEdit
-          Left = 7
-          Top = 20
-          Width = 50
-          Height = 23
-          CustomHint = BalloonHint
+          Align = alClient
+          Caption = '  Dados principais  '
+          DefaultHeaderFont = False
+          HeaderFont.Charset = DEFAULT_CHARSET
+          HeaderFont.Color = 4143160
+          HeaderFont.Height = -12
+          HeaderFont.Name = 'Segoe UI'
+          HeaderFont.Style = [fsBold]
           TabOrder = 0
-        end
-        object dbcheckboxINATIVO: TDBCheckBox
-          Left = 792
-          Top = 23
-          Width = 97
-          Height = 17
-          CustomHint = BalloonHint
-          Caption = 'Inativo'
-          TabOrder = 7
-        end
-        object editEMPRESA_GRUPO: TEdit
-          Left = 58
-          Top = 20
-          Width = 200
-          Height = 23
-          CustomHint = BalloonHint
-          TabStop = False
-          Color = 16766122
-          TabOrder = 1
-        end
-        object dbeditCNPJ: TDBEdit
-          Left = 264
-          Top = 20
-          Width = 130
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 2
-        end
-        object dbeditIE: TDBEdit
-          Left = 429
-          Top = 20
-          Width = 120
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 4
-        end
-        object dbeditDATA_FUNDACAO: TJvDBDateEdit
-          Left = 555
-          Top = 20
-          Width = 80
-          Height = 23
-          CustomHint = BalloonHint
-          ShowButton = False
-          ShowNullDate = False
-          StartOfWeek = Sun
-          Weekends = [Sun, Sat]
-          TabOrder = 5
-        end
-        object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
-          Left = 641
-          Top = 20
-          Width = 145
-          Height = 23
-          CustomHint = BalloonHint
-          Style = csDropDownList
-          TabOrder = 6
-        end
-        object dbeditFANTASIA: TDBEdit
-          Left = 429
-          Top = 60
-          Width = 300
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 9
-        end
-        object DBEdit1: TDBEdit
-          Left = 735
-          Top = 60
-          Width = 51
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 10
-        end
-        object dbeditLOGRADOURO: TDBEdit
-          Left = 113
-          Top = 100
-          Width = 310
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 12
-        end
-        object dbeditNUMERO: TDBEdit
-          Left = 429
-          Top = 100
-          Width = 70
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 13
-        end
-        object dbeditCOMPLEMENTO: TDBEdit
-          Left = 505
-          Top = 100
-          Width = 150
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 14
-        end
-        object dbeditBAIRRO: TDBEdit
-          Left = 661
-          Top = 100
-          Width = 125
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 15
-        end
-        object buttonConsultaCNPJ: TBitBtn
-          Left = 394
-          Top = 19
-          Width = 25
-          Height = 25
-          CustomHint = BalloonHint
-          TabOrder = 3
-        end
-        object dbeditCEP: TDBEdit
-          Left = 7
-          Top = 100
-          Width = 100
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 11
-        end
-        object dbeditID_CIDADE: TDBEdit
-          Left = 7
-          Top = 140
-          Width = 50
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 16
-        end
-        object editCIDADE: TEdit
-          Left = 58
-          Top = 140
-          Width = 232
-          Height = 23
-          CustomHint = BalloonHint
-          TabStop = False
-          Color = 16766378
-          TabOrder = 17
-        end
-        object dbeditID_ESTADO: TDBEdit
-          Left = 296
-          Top = 140
-          Width = 50
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 18
-        end
-        object editESTADO: TEdit
-          Left = 347
-          Top = 140
-          Width = 232
-          Height = 23
-          CustomHint = BalloonHint
-          TabStop = False
-          Color = 16766378
-          TabOrder = 19
-        end
-        object dbeditID_PAIS: TDBEdit
-          Left = 585
-          Top = 140
-          Width = 50
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 20
-        end
-        object editPAIS: TEdit
-          Left = 636
-          Top = 140
-          Width = 150
-          Height = 23
-          CustomHint = BalloonHint
-          TabStop = False
-          Color = 16766378
-          TabOrder = 21
-        end
-        object dbeditTEL1_NUM: TDBEdit
-          Left = 7
-          Top = 180
-          Width = 120
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 22
-        end
-        object dbeditTEL2_NUM: TDBEdit
-          Left = 133
-          Top = 180
-          Width = 120
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 23
-        end
-        object dbeditTEL3_NUM: TDBEdit
-          Left = 259
-          Top = 180
-          Width = 120
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 24
-        end
-        object dbeditEMAIL: TDBEdit
-          Left = 385
-          Top = 180
-          Width = 401
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 25
-        end
-        object dbeditEMAIL_NFE: TDBEdit
-          Left = 7
-          Top = 220
-          Width = 372
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 26
-        end
-        object dbeditEMAIL_PED: TDBEdit
-          Left = 385
-          Top = 220
-          Width = 401
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 27
+          object labelID_EMPRESA_GRUPO: TLabel
+            Left = 10
+            Top = 20
+            Width = 97
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Grupo Empresarial'
+          end
+          object labelNOME: TLabel
+            Left = 10
+            Top = 60
+            Width = 65
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Raz'#227'o Social'
+          end
+          object labelFANTASIA: TLabel
+            Left = 432
+            Top = 60
+            Width = 43
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Fantasia'
+          end
+          object labelSIGLA: TLabel
+            Left = 738
+            Top = 60
+            Width = 25
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Sigla'
+          end
+          object labelCNPJ: TLabel
+            Left = 267
+            Top = 20
+            Width = 27
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'CNPJ'
+          end
+          object labelIE: TLabel
+            Left = 432
+            Top = 20
+            Width = 71
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Insc. Estadual'
+          end
+          object labelID_ENQUADRAMENTO: TLabel
+            Left = 644
+            Top = 20
+            Width = 85
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Enquadramento'
+          end
+          object labelDATA_FUNDACAO: TLabel
+            Left = 558
+            Top = 20
+            Width = 79
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Data Funda'#231#227'o'
+          end
+          object labelLOOGRADOURO: TLabel
+            Left = 116
+            Top = 100
+            Width = 49
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Endere'#231'o'
+          end
+          object labelNUMERO: TLabel
+            Left = 432
+            Top = 100
+            Width = 44
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'N'#250'mero'
+          end
+          object labelCOMPLEMENTO: TLabel
+            Left = 508
+            Top = 100
+            Width = 77
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Complemento'
+          end
+          object labelBAIRRO: TLabel
+            Left = 664
+            Top = 100
+            Width = 31
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Bairro'
+          end
+          object labelCEP: TLabel
+            Left = 10
+            Top = 100
+            Width = 21
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cep'
+          end
+          object labelID_CIDADE: TLabel
+            Left = 10
+            Top = 140
+            Width = 37
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cidade'
+          end
+          object labelID_ESTADO: TLabel
+            Left = 299
+            Top = 140
+            Width = 35
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Estado'
+          end
+          object labelID_PAIS: TLabel
+            Left = 588
+            Top = 140
+            Width = 21
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Pa'#237's'
+          end
+          object dbtextTEL1_ROT: TDBText
+            Left = 10
+            Top = 180
+            Width = 120
+            Height = 17
+            CustomHint = BalloonHint
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            Font.Style = []
+            ParentFont = False
+            OnDblClick = dbtextTEL1_ROTDblClick
+          end
+          object dbtextTEL2_ROT: TDBText
+            Left = 10
+            Top = 220
+            Width = 120
+            Height = 17
+            CustomHint = BalloonHint
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            Font.Style = []
+            ParentFont = False
+            OnDblClick = dbtextTEL1_ROTDblClick
+          end
+          object dbtextTEL3_ROT: TDBText
+            Left = 10
+            Top = 260
+            Width = 120
+            Height = 17
+            CustomHint = BalloonHint
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            Font.Style = []
+            ParentFont = False
+            OnDblClick = dbtextTEL1_ROTDblClick
+          end
+          object labelEMAIL: TLabel
+            Left = 180
+            Top = 180
+            Width = 34
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'E-mail'
+          end
+          object labelLOGOTIPO: TLabel
+            Left = 652
+            Top = 180
+            Width = 48
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Logotipo'
+          end
+          object labelEMAIL_PED: TLabel
+            Left = 180
+            Top = 260
+            Width = 124
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'E-mail Pedido (receber)'
+          end
+          object labelEMAIL_NFE: TLabel
+            Left = 180
+            Top = 220
+            Width = 113
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'E-mail NF-e (receber)'
+          end
+          object dbeditNOME: TDBEdit
+            Left = 10
+            Top = 75
+            Width = 417
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 0
+          end
+          object dbeditID_EMPRESA_GRUPO: TDBEdit
+            Left = 10
+            Top = 35
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 1
+          end
+          object editEMPRESA_GRUPO: TEdit
+            Left = 61
+            Top = 35
+            Width = 200
+            Height = 23
+            CustomHint = BalloonHint
+            TabStop = False
+            Color = 16766122
+            TabOrder = 2
+          end
+          object dbeditCNPJ: TDBEdit
+            Left = 267
+            Top = 35
+            Width = 130
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 3
+          end
+          object dbeditIE: TDBEdit
+            Left = 432
+            Top = 35
+            Width = 120
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 4
+          end
+          object dbeditDATA_FUNDACAO: TJvDBDateEdit
+            Left = 558
+            Top = 35
+            Width = 80
+            Height = 23
+            CustomHint = BalloonHint
+            ShowButton = False
+            ShowNullDate = False
+            StartOfWeek = Sun
+            Weekends = [Sun, Sat]
+            TabOrder = 5
+          end
+          object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
+            Left = 644
+            Top = 35
+            Width = 145
+            Height = 23
+            CustomHint = BalloonHint
+            Style = csDropDownList
+            Items.Strings = (
+              '0.N'#227'o informado'
+              '1.Geral'
+              '2.Simples Nacional')
+            TabOrder = 6
+          end
+          object dbeditFANTASIA: TDBEdit
+            Left = 432
+            Top = 75
+            Width = 300
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 7
+          end
+          object dbeditSIGLA: TDBEdit
+            Left = 738
+            Top = 75
+            Width = 51
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 8
+          end
+          object dbeditLOGRADOURO: TDBEdit
+            Left = 116
+            Top = 115
+            Width = 310
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 9
+          end
+          object dbeditNUMERO: TDBEdit
+            Left = 432
+            Top = 115
+            Width = 70
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 10
+          end
+          object dbeditCOMPLEMENTO: TDBEdit
+            Left = 508
+            Top = 115
+            Width = 150
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 11
+          end
+          object dbeditBAIRRO: TDBEdit
+            Left = 664
+            Top = 115
+            Width = 125
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 12
+          end
+          object buttonConsultaCNPJ: TBitBtn
+            Left = 397
+            Top = 34
+            Width = 25
+            Height = 25
+            CustomHint = BalloonHint
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBF7EEEC
+              D9B3EBD7AFFAF5EAFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFE6CD9BC3860DC18306C18306C3860CE7CF9FFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEDEBCC08102C18205EE
+              DDBBEEDDBBC18205C08102F0E2C4FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFD5AB56C08000E5CB97F5ECD8F5ECD8E5CB97C08000D6AC59FFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFEFDFBEE0C080F2E6CCCF9E3CC08000D0A041DB
+              B66CDBB66CD0A040C08000CE9C38F2E5CBE0C080F1E2C5FFFFFFE3C78EC08000
+              C08000E1C284D8B163C08000C08000DBB66CDBB66CC08000C08000D8B061E0C0
+              81C08000C08001E6CD9AC68C19C08000C08000CC9932F3E7CEC28408C08000D8
+              B060D8B060C08000C28409F4EAD4CC9830C08000C08000C78F1EC48811C08000
+              C08000C08000E3C78EECDAB4C78D1BC08000C08000C89122EFE0C0E2C58AC080
+              00C08000C08000C58A14DCB871C08000C08000C08000C08001D8B163F3E6CDF4
+              EAD4F5EBD7F3E7CFD8B061C08000C08000C08000C08000DFBE7DFFFEFDE6CC98
+              D09F3FC08000C08000C08000C08000C18205C18205C08000C08000C08000C080
+              00C78E1CE7CE9DFFFEFEFFFFFFFFFFFFFCF9F3C28409C08000C08000C08000C0
+              8000C08000C08000C08000C08000C08000E3C78FFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFDAB56BC08000C08000C08000C08000C08000C48912D4A952C88F1FD8B1
+              62FDFCF8FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFCF8D7AE5DC08001C08000C0
+              8000C89020F2E5CBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFF6EDDBEBD6ADEFDEBDFEFDFAFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+            TabOrder = 13
+          end
+          object dbeditCEP: TDBEdit
+            Left = 10
+            Top = 115
+            Width = 100
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 14
+          end
+          object dbeditID_CIDADE: TDBEdit
+            Left = 10
+            Top = 155
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 15
+          end
+          object editCIDADE: TEdit
+            Left = 61
+            Top = 155
+            Width = 232
+            Height = 23
+            CustomHint = BalloonHint
+            TabStop = False
+            Color = 16766378
+            TabOrder = 16
+          end
+          object dbeditID_ESTADO: TDBEdit
+            Left = 299
+            Top = 155
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 17
+          end
+          object editESTADO: TEdit
+            Left = 350
+            Top = 155
+            Width = 232
+            Height = 23
+            CustomHint = BalloonHint
+            TabStop = False
+            Color = 16766378
+            TabOrder = 18
+          end
+          object dbeditID_PAIS: TDBEdit
+            Left = 588
+            Top = 155
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 19
+          end
+          object editPAIS: TEdit
+            Left = 639
+            Top = 155
+            Width = 150
+            Height = 23
+            CustomHint = BalloonHint
+            TabStop = False
+            Color = 16766378
+            TabOrder = 20
+          end
+          object dbeditTEL1_NUM: TDBEdit
+            Left = 10
+            Top = 195
+            Width = 135
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 21
+          end
+          object dbeditTEL2_NUM: TDBEdit
+            Left = 10
+            Top = 235
+            Width = 135
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 22
+          end
+          object dbeditTEL3_NUM: TDBEdit
+            Left = 10
+            Top = 275
+            Width = 135
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 23
+          end
+          object dbeditEMAIL: TDBEdit
+            Left = 180
+            Top = 195
+            Width = 402
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 24
+          end
+          object dbimageLOGOTIPO: TDBImage
+            Left = 652
+            Top = 195
+            Width = 137
+            Height = 99
+            CustomHint = BalloonHint
+            TabOrder = 25
+          end
+          object dbeditEMAIL_NFE: TDBEdit
+            Left = 180
+            Top = 275
+            Width = 402
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 26
+          end
+          object dbeditEMAIL_PED: TDBEdit
+            Left = 180
+            Top = 235
+            Width = 402
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 27
+          end
+          object buttonLOGOTIPOClear: TBitBtn
+            Left = 627
+            Top = 219
+            Width = 25
+            Height = 25
+            Hint = 'Limpar logotipo'
+            CustomHint = BalloonHint
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFDFAF5FEFDFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE2C488C18306CE9C38FEFDFBFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFBF7DBB66DCD9933F5
+              EAD5C68D1AC08000E5CA95FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFF7F0E0F8F0E1E3C78FC08000D1A346D9B366C08000C78D1BFDFBF7FFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3E7CEC58913C08102D3A54BC08000C0
+              8000C08000C08000C08000EAD6ACFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              E1C284C08000C08000C08000C08000C08000C08000C99326EAD4A8F6ECD9FFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFEFDFBFCFAF4F6ECD9DDBB77C3850BC08000C7
+              8F1EE7CE9CF3E7CFD4A74FC08102FCF8F1FFFFFFFFFFFFFFFFFFFFFFFFE5CB96
+              D8B163FFFFFFFFFFFFF5EBD6E5CA95F4EAD4D6AD5BC08102C08000C18103FAF6
+              ECFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFDFBF8F0E1FDFCF8FFFFFFFDFBF7C8
+              9021C08000C08000C08000C68C19FEFCF9FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFD5A953EDDBB7FFFFFFFFFFFFFAF4E9DDBA74C78F1EC08000C08000E5CB
+              96FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFECD9B3C08000C08000C68C19FDFAF5FFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCE9C39C08000C080
+              00E4C993FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFEFDEBDC08000C08000DDBB77FFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE8D0A0DEBC
+              78FBF7EEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+            TabOrder = 28
+          end
+          object buttonLOOGOTIPOSelect: TBitBtn
+            Left = 627
+            Top = 195
+            Width = 25
+            Height = 25
+            Hint = 'Selecionar logotipo'
+            CustomHint = BalloonHint
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFEFEFCE4C992D6AC58D5AA55D5AA55D5AA55D5
+              AA55D5AA55D5AA55D5AA55D5AA55D6AC58E4C993FEFEFCFFFFFFFFFFFFE4C992
+              C08000C08000C08000C08000C08000C08000C08000C08000C08000C08000C080
+              00C08000E4C993FFFFFFFFFFFFD5AB57C08000C08000C08000C08000C08000C0
+              8000C08000C08000C08000C08000C08000C08000DBB66CFFFFFFFFFFFFF9F4E8
+              E8D1A2D7AE5DC68C18C08000CA9429F1E3C6F2E5CACE9C38C08000C08000C285
+              0AE3C68DFEFEFCFFFFFFFFFFFFEBD6ADEFDEBDFDFCF8FFFEFEF4E9D3FDFBF7F1
+              E4C8EFDEBDFFFEFDE7CE9CD3A64DF6EDDBFBF8F0EAD5AAFFFFFFFFFFFFD5AA55
+              C08000C2850AD2A448E2C58BDBB76EC18103C08000D5AB57F8F2E4FFFFFFECD9
+              B3C78D1BD5AA55FFFFFFFFFFFFD5AA55C08000C08000C08000C08000C08000C0
+              8000C08000C08000C3860CCF9E3DC08000C08000D5AA55FFFFFFFFFFFFD5AA55
+              C08000C08000C08000C08000C08000C08000C08000C08000C08000C08000C080
+              00C08000D5AA55FFFFFFFFFFFFD5AA55C08000C08000D4A74FE6CD9AC89020C0
+              8000C08000C08000C08000C08000C08000C08000D5AA55FFFFFFFFFFFFD5AA55
+              C08000C08000FBF8F0FFFFFFE6CD9AC08000C08000C08000C08000C08000C080
+              00C08000D5AA55FFFFFFFFFFFFD5AA55C08000C08000E7CE9CFBF8F0D4A74FC0
+              8000C08000C08000C08000C08000C08000C08000D5AA55FFFFFFFFFFFFD5AB57
+              C08000C08000C08000C08000C08000C08000C08000C08000C08000C08000C080
+              00C08000D6AC58FFFFFFFFFFFFE4C891C08000C08000C08000C08000C08000C0
+              8000C08000C08000C08000C08000C08000C08000E4C992FFFFFFFFFFFFFEFEFC
+              E4C891D6AC58D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D6AC
+              58E4C992FEFEFCFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+            TabOrder = 29
+          end
         end
       end
       object tabOpcoes: TTabSheet
         CustomHint = BalloonHint
         Caption = '2.Op'#231#245'es'
         ImageIndex = 1
-        object groupOpcoesOrcamento: TGroupBox
-          AlignWithMargins = True
-          Left = 3
-          Top = 3
-          Width = 972
-          Height = 206
+        object panelOpcoesA: TPanel
+          Left = 0
+          Top = 0
+          Width = 877
+          Height = 201
           CustomHint = BalloonHint
           Align = alTop
-          Caption = '  Op'#231#245'es do Or'#231'amento  '
+          BevelOuter = bvNone
           TabOrder = 0
-          object labelORCAMENTO_PASTA: TLabel
-            Left = 16
-            Top = 15
-            Width = 174
-            Height = 15
+          object groupOpcoesOrcamento: TGroupBox
+            AlignWithMargins = True
+            Left = 3
+            Top = 3
+            Width = 871
+            Height = 195
             CustomHint = BalloonHint
-            Caption = 'Pasta de or'#231'amentos (salvar em:)'
-          end
-          object labelORCAMENTO_FORMATO_NOME: TLabel
-            Left = 527
-            Top = 15
-            Width = 122
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Formato nome arquivo'
-          end
-          object labelORCAMENTO_OBSER: TLabel
-            Left = 16
-            Top = 87
-            Width = 145
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Observa'#231#245'es do or'#231'amento'
-          end
-          object dbeditORCAMENTO_PASTA: TDBEdit
-            Left = 16
-            Top = 30
-            Width = 500
-            Height = 23
-            CustomHint = BalloonHint
+            Align = alClient
+            Caption = '  Op'#231#245'es do Or'#231'amento  '
+            DefaultHeaderFont = False
+            HeaderFont.Charset = DEFAULT_CHARSET
+            HeaderFont.Color = 4143160
+            HeaderFont.Height = -12
+            HeaderFont.Name = 'Segoe UI'
+            HeaderFont.Style = [fsBold]
             TabOrder = 0
-          end
-          object DBMemo1: TDBMemo
-            Left = 16
-            Top = 102
-            Width = 185
-            Height = 65
-            CustomHint = BalloonHint
-            TabOrder = 1
+            ExplicitLeft = 7
+            ExplicitTop = 0
+            object labelORCAMENTO_PASTA: TLabel
+              Left = 10
+              Top = 20
+              Width = 174
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Pasta de or'#231'amentos (salvar em:)'
+            end
+            object labelORCAMENTO_FORMATO_NOME: TLabel
+              Left = 516
+              Top = 20
+              Width = 122
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Formato nome arquivo'
+              Visible = False
+            end
+            object labelORCAMENTO_OBSER: TLabel
+              Left = 10
+              Top = 60
+              Width = 145
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Observa'#231#245'es do or'#231'amento'
+            end
+            object dbeditORCAMENTO_PASTA: TDBEdit
+              Left = 10
+              Top = 35
+              Width = 475
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 0
+            end
+            object dbmemoORCAMENTO_OBSER: TDBMemo
+              Left = 10
+              Top = 75
+              Width = 500
+              Height = 65
+              CustomHint = BalloonHint
+              TabOrder = 1
+            end
+            object dbeditORCAMENTO_FMT_NOME: TDBEdit
+              Left = 516
+              Top = 35
+              Width = 145
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 2
+              Visible = False
+            end
+            object buttonOpenFolder: TBitBtn
+              Left = 485
+              Top = 34
+              Width = 25
+              Height = 25
+              CustomHint = BalloonHint
+              Glyph.Data = {
+                36030000424D3603000000000000360000002800000010000000100000000100
+                18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF64CBF36FD7FD
+                69D7FF62D5FF5CD3FF55D1FF4ECFFF48CCFF41CAFF3BC8FF34C7FF2EC5FF28C4
+                FF62D1FFFFFFFFFFFFFF41B2DE7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53
+                D1FF4CCFFF45CDFF3ECBFF37C9FF30C7FF2AC5FFEAF9FFFFFFFF1B9CD084DFFF
+                7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9
+                FF30C7FFA0E5FFFFFFFF139DD48FDDFA84DFFF7DDDFF76DBFF6FD9FF68D7FF61
+                D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9FF54D1FFFFFFFF15A3D998DCF7
+                8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CD
+                FF3ECBFF37C9FFD9F5FF17A9E09CDCF699E5FF8BE1FF84DFFF7DDDFF76DBFF6F
+                D9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF90E1FF17AFE59EDDF7
+                B8EDFF92E3FF8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1
+                FF4CCFFF45CDFF52D1FF18B5ECA0E0F9D9F3FFAFEAFFA6E7FFA0E6FF9BE5FF95
+                E3FF8FE1FF89DFFF83DEFF77D9FF4CCAFC5DD0FD7CDCFFA0E6FF1BBCF283DAFA
+                DCF3FFD9F1FFD6F1FFD4F0FFD2F0FFCFF0FFCDEFFFCAEEFFC8EDFFACE2FF27B4
+                FA77D0FBFFFFFFFFFFFF1CC0F710BCF75ACCFB60CDFC5ECCFC5CCAFC59C9FD58
+                C8FD55C8FD53C6FD50C5FD4CC3FE11B0FC8CD9FEFFFFFFFFFFFF1DC1F710BDF7
+                0FBCF70EBAF80DB9F80DB8F93DC5FAA3E3FDADE6FDADE6FDADE5FEACE5FEB6E7
+                FEF8FDFFFFFFFFFFFFFF6AD7F921C2F820C1F81FC0F825C0F97EDAFBF9FDFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+              TabOrder = 3
+            end
           end
         end
       end

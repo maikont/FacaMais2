@@ -169,6 +169,12 @@
             <Form>ViewCadTabEmpresa</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="source\view\View.Tool.EditCaption.pas">
+            <Form>ViewToolEditCaption</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\controller\Controller.Cad.Empresa.pas"/>
+        <DCCReference Include="source\controller\System.MyUtils.Search.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -190,6 +196,7 @@
                     <Source Name="MainSource">FacaMaisV2.dpr</Source>
                 </Source>
                 <Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k280.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp280.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
             </Delphi.Personality>

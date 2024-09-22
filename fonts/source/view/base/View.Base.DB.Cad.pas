@@ -159,7 +159,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickBrowse;
 begin
   //Implementar tela de consulta;
-  Search(modelConnection.FConnQuery,nil,editCadCodigo)
+//  Search(modelConnection.FConnQuery,nil,editCadCodigo)
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;

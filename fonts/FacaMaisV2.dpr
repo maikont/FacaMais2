@@ -35,7 +35,10 @@ uses
   Controller.Mapping.Entity in 'source\controller\Controller.Mapping.Entity.pas',
   Entidade.Empresa in 'source\entidade\Entidade.Empresa.pas',
   Model.Entidade.Empresa in 'source\model\Model.Entidade.Empresa.pas',
-  View.CadTab.Empresa in 'source\view\View.CadTab.Empresa.pas' {ViewCadTabEmpresa};
+  View.CadTab.Empresa in 'source\view\View.CadTab.Empresa.pas' {ViewCadTabEmpresa},
+  View.Tool.EditCaption in 'source\view\View.Tool.EditCaption.pas' {ViewToolEditCaption},
+  Controller.Cad.Empresa in 'source\controller\Controller.Cad.Empresa.pas',
+  System.MyUtils.Search in 'source\controller\System.MyUtils.Search.pas';
 
 {$R *.res}
 
