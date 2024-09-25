@@ -21,7 +21,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Color = 12615680
     ParentBackground = False
     TabOrder = 1
-    ExplicitTop = 68
   end
   object panelToolBarFundo: TPanel [1]
     Left = 0
@@ -51,7 +50,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
-      ExplicitHeight = 63
       object labelCadCodigo: TLabel
         Left = 10
         Top = 13
@@ -78,7 +76,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Align = alRight
         BevelOuter = bvNone
         TabOrder = 3
-        ExplicitHeight = 63
         object buttonHelp: TSpeedButton
           AlignWithMargins = True
           Left = 75
@@ -121,11 +118,11 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         end
         object labelAcao: TLabel
           AlignWithMargins = True
-          Left = 66
+          Left = 3
           Top = 3
-          Width = 3
+          Width = 66
           Height = 13
-          Margins.Bottom = 25
+          Margins.Bottom = 22
           CustomHint = BalloonHint
           Align = alClient
           Alignment = taRightJustify
@@ -135,6 +132,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
+          ExplicitLeft = 66
+          ExplicitWidth = 3
         end
       end
       object buttonOpen: TBitBtn
@@ -231,7 +230,17 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           AEFCF9F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 2
-        OnClick = buttonOpenClick
+      end
+      object dbcheckboxINATIVO: TDBCheckBox
+        Left = 663
+        Top = 13
+        Width = 97
+        Height = 17
+        CustomHint = BalloonHint
+        Caption = 'Inativo'
+        TabOrder = 5
+        ValueChecked = 'S'
+        ValueUnchecked = 'N'
       end
     end
   end
@@ -1040,8 +1049,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 4
-    ExplicitTop = 72
-    ExplicitHeight = 283
   end
   inherited ImageHint: TImageList
     Left = 125

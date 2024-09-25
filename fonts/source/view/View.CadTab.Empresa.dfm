@@ -2,13 +2,12 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
   ClientHeight = 452
   ClientWidth = 885
-  OnDblClick = dbtextTEL1_ROTDblClick
+  ExplicitTop = -8
   ExplicitWidth = 901
   ExplicitHeight = 491
   TextHeight = 15
   inherited panelLine01: TPanel
     Width = 885
-    ExplicitTop = 43
     ExplicitWidth = 885
   end
   inherited panelToolBarFundo: TPanel
@@ -17,29 +16,16 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     inherited panelTb: TPanel
       Width = 883
       ExplicitWidth = 883
-      ExplicitHeight = 38
       inherited panelTbHelp: TPanel
         Left = 783
         TabOrder = 0
         ExplicitLeft = 783
-        ExplicitHeight = 38
-        inherited labelAcao: TLabel
-          Left = 3
-          Width = 66
-          Height = 10
-        end
       end
       inherited editCadCodigo: TEdit
         TabOrder = 3
       end
-      object dbcheckboxINATIVO: TDBCheckBox
-        Left = 663
-        Top = 13
-        Width = 97
-        Height = 17
-        CustomHint = BalloonHint
-        Caption = 'Inativo'
-        TabOrder = 5
+      inherited buttonGerarId: TBitBtn
+        Visible = False
       end
     end
   end
@@ -67,7 +53,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     ParentBackground = False
     ParentColor = True
     TabOrder = 2
-    ExplicitTop = 47
     ExplicitWidth = 885
     ExplicitHeight = 349
     object pageEmpresa: TPageControl
@@ -226,48 +211,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             CustomHint = BalloonHint
             Caption = 'Pa'#237's'
           end
-          object dbtextTEL1_ROT: TDBText
-            Left = 10
-            Top = 180
-            Width = 120
-            Height = 17
-            CustomHint = BalloonHint
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = 4143160
-            Font.Height = -12
-            Font.Name = 'Segoe UI'
-            Font.Style = []
-            ParentFont = False
-            OnDblClick = dbtextTEL1_ROTDblClick
-          end
-          object dbtextTEL2_ROT: TDBText
-            Left = 10
-            Top = 220
-            Width = 120
-            Height = 17
-            CustomHint = BalloonHint
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = 4143160
-            Font.Height = -12
-            Font.Name = 'Segoe UI'
-            Font.Style = []
-            ParentFont = False
-            OnDblClick = dbtextTEL1_ROTDblClick
-          end
-          object dbtextTEL3_ROT: TDBText
-            Left = 10
-            Top = 260
-            Width = 120
-            Height = 17
-            CustomHint = BalloonHint
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = 4143160
-            Font.Height = -12
-            Font.Name = 'Segoe UI'
-            Font.Style = []
-            ParentFont = False
-            OnDblClick = dbtextTEL1_ROTDblClick
-          end
           object labelEMAIL: TLabel
             Left = 180
             Top = 180
@@ -306,7 +249,14 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 417
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 0
+            CharCase = ecUpperCase
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 7
           end
           object dbeditID_EMPRESA_GRUPO: TDBEdit
             Left = 10
@@ -314,7 +264,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 50
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 1
+            TabOrder = 0
+            OnExit = dbeditID_EMPRESA_GRUPOExit
           end
           object editEMPRESA_GRUPO: TEdit
             Left = 61
@@ -323,8 +274,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 23
             CustomHint = BalloonHint
             TabStop = False
+            CharCase = ecUpperCase
             Color = 16766122
-            TabOrder = 2
+            TabOrder = 1
           end
           object dbeditCNPJ: TDBEdit
             Left = 267
@@ -332,7 +284,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 130
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 3
+            TabOrder = 2
           end
           object dbeditIE: TDBEdit
             Left = 432
@@ -364,7 +316,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Items.Strings = (
               '0.N'#227'o informado'
               '1.Geral'
-              '2.Simples Nacional')
+              '2.Simples Nacional'
+              '3.N'#227'o se aplica')
             TabOrder = 6
           end
           object dbeditFANTASIA: TDBEdit
@@ -373,7 +326,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 300
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 7
+            CharCase = ecUpperCase
+            TabOrder = 8
           end
           object dbeditSIGLA: TDBEdit
             Left = 738
@@ -381,7 +335,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 51
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 8
+            CharCase = ecUpperCase
+            TabOrder = 9
           end
           object dbeditLOGRADOURO: TDBEdit
             Left = 116
@@ -389,7 +344,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 310
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 9
+            CharCase = ecUpperCase
+            TabOrder = 11
           end
           object dbeditNUMERO: TDBEdit
             Left = 432
@@ -397,7 +353,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 70
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 10
+            CharCase = ecUpperCase
+            TabOrder = 12
           end
           object dbeditCOMPLEMENTO: TDBEdit
             Left = 508
@@ -405,7 +362,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 150
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 11
+            CharCase = ecUpperCase
+            TabOrder = 13
           end
           object dbeditBAIRRO: TDBEdit
             Left = 664
@@ -413,7 +371,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 125
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 12
+            CharCase = ecUpperCase
+            TabOrder = 14
           end
           object buttonConsultaCNPJ: TBitBtn
             Left = 397
@@ -448,7 +407,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               FFFFFFFFFFFFFFFFFFF6EDDBEBD6ADEFDEBDFEFDFAFFFFFFFFFFFFFFFFFFFFFF
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-            TabOrder = 13
+            TabOrder = 3
+            OnClick = buttonConsultaCNPJClick
           end
           object dbeditCEP: TDBEdit
             Left = 10
@@ -456,7 +416,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 100
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 14
+            TabOrder = 10
           end
           object dbeditID_CIDADE: TDBEdit
             Left = 10
@@ -473,6 +433,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 23
             CustomHint = BalloonHint
             TabStop = False
+            CharCase = ecUpperCase
             Color = 16766378
             TabOrder = 16
           end
@@ -491,6 +452,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 23
             CustomHint = BalloonHint
             TabStop = False
+            CharCase = ecUpperCase
             Color = 16766378
             TabOrder = 18
           end
@@ -509,6 +471,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 23
             CustomHint = BalloonHint
             TabStop = False
+            CharCase = ecUpperCase
             Color = 16766378
             TabOrder = 20
           end
@@ -518,7 +481,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 135
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 21
+            TabOrder = 22
+            OnEnter = dbeditTEL1_NUMEnter
+            OnExit = dbeditTEL1_NUMExit
           end
           object dbeditTEL2_NUM: TDBEdit
             Left = 10
@@ -526,7 +491,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 135
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 22
+            TabOrder = 24
+            OnEnter = dbeditTEL1_NUMEnter
+            OnExit = dbeditTEL1_NUMExit
           end
           object dbeditTEL3_NUM: TDBEdit
             Left = 10
@@ -534,7 +501,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 135
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 23
+            TabOrder = 26
+            OnEnter = dbeditTEL1_NUMEnter
+            OnExit = dbeditTEL1_NUMExit
           end
           object dbeditEMAIL: TDBEdit
             Left = 180
@@ -542,7 +511,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 402
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 24
+            CharCase = ecLowerCase
+            TabOrder = 27
           end
           object dbimageLOGOTIPO: TDBImage
             Left = 652
@@ -550,7 +520,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 137
             Height = 99
             CustomHint = BalloonHint
-            TabOrder = 25
+            TabOrder = 32
           end
           object dbeditEMAIL_NFE: TDBEdit
             Left = 180
@@ -558,7 +528,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 402
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 26
+            CharCase = ecLowerCase
+            TabOrder = 28
           end
           object dbeditEMAIL_PED: TDBEdit
             Left = 180
@@ -566,7 +537,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Width = 402
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 27
+            CharCase = ecLowerCase
+            TabOrder = 29
           end
           object buttonLOGOTIPOClear: TBitBtn
             Left = 627
@@ -602,7 +574,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE8D0A0DEBC
               78FBF7EEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-            TabOrder = 28
+            TabOrder = 31
+            OnClick = buttonLOGOTIPOClearClick
           end
           object buttonLOOGOTIPOSelect: TBitBtn
             Left = 627
@@ -638,7 +611,50 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               E4C891D6AC58D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D6AC
               58E4C992FEFEFCFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-            TabOrder = 29
+            TabOrder = 30
+            OnClick = buttonLOOGOTIPOSelectClick
+          end
+          object dbeditTEL1_ROT: TDBEdit
+            Left = 10
+            Top = 180
+            Width = 121
+            Height = 13
+            Cursor = crArrow
+            CustomHint = BalloonHint
+            TabStop = False
+            AutoSize = False
+            BevelInner = bvNone
+            BevelOuter = bvNone
+            BorderStyle = bsNone
+            TabOrder = 21
+          end
+          object dbeditTEL2_ROT: TDBEdit
+            Left = 10
+            Top = 220
+            Width = 121
+            Height = 13
+            Cursor = crArrow
+            CustomHint = BalloonHint
+            TabStop = False
+            AutoSize = False
+            BevelInner = bvNone
+            BevelOuter = bvNone
+            BorderStyle = bsNone
+            TabOrder = 23
+          end
+          object dbeditTEL3_ROT: TDBEdit
+            Left = 10
+            Top = 260
+            Width = 121
+            Height = 13
+            Cursor = crArrow
+            CustomHint = BalloonHint
+            TabStop = False
+            AutoSize = False
+            BevelInner = bvNone
+            BevelOuter = bvNone
+            BorderStyle = bsNone
+            TabOrder = 25
           end
         end
       end
@@ -650,7 +666,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Left = 0
           Top = 0
           Width = 877
-          Height = 201
+          Height = 161
           CustomHint = BalloonHint
           Align = alTop
           BevelOuter = bvNone
@@ -660,7 +676,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Left = 3
             Top = 3
             Width = 871
-            Height = 195
+            Height = 155
             CustomHint = BalloonHint
             Align = alClient
             Caption = '  Op'#231#245'es do Or'#231'amento  '
@@ -671,8 +687,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             HeaderFont.Name = 'Segoe UI'
             HeaderFont.Style = [fsBold]
             TabOrder = 0
-            ExplicitLeft = 7
-            ExplicitTop = 0
             object labelORCAMENTO_PASTA: TLabel
               Left = 10
               Top = 20
@@ -712,7 +726,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               Width = 500
               Height = 65
               CustomHint = BalloonHint
-              TabOrder = 1
+              TabOrder = 3
             end
             object dbeditORCAMENTO_FMT_NOME: TDBEdit
               Left = 516
@@ -756,7 +770,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
                 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
                 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
                 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-              TabOrder = 3
+              TabOrder = 1
+              OnClick = buttonOpenFolderClick
             end
           end
         end

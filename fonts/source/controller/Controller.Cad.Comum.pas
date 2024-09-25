@@ -1,0 +1,161 @@
+unit Controller.Cad.Comum;
+
+interface
+
+uses
+  Data.DB;
+
+type
+  iControllerCadComum = interface
+  ['{D1EA48A3-ED05-4291-8648-66558B1E9BE7}']
+    function EnquadramentoGetText(const ASender: TField) : string;
+    function EnquadramentoSetText(const AText: string) : string;
+    function InEditMode(ADataSet: TDataSet): Boolean;
+    procedure ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
+  end;
+
+  TControllerCadComum = class(TInterfacedObject, iControllerCadComum)
+  private
+  { Private declarations }
+    function GetIdEnquadramento(AEnquadramento: string): string;
+    function ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
+  public
+  { Public declarations }
+    constructor Create;
+    destructor Destroy; override;
+    class function New : iControllerCadComum;
+  { declarations of iControllerCadComum }
+    function EnquadramentoGetText(const ASender: TField) : string;
+    function EnquadramentoSetText(const AText: string) : string;
+    function InEditMode(ADataSet: TDataSet): Boolean;
+    procedure ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
+  protected
+  { Protected declarations }
+  end;
+
+implementation
+
+uses
+  CadastroCNPJ,
+  CadastroCNPJ.Classes.Cadastro,
+  Tools4D.Router,
+  System.MyUtils,
+  System.StrUtils, Vcl.Controls, Winapi.Windows, Vcl.Forms;
+
+{ TControllerCadComum }
+
+procedure TControllerCadComum.ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
+var
+  FCNPJCadastro: TCNPJCadastro;
+begin
+  Screen.Cursor := crHourGlass;
+  if (not InEditMode(ADataSet)) or (ACNPJ = '') then
+  begin
+    MyMessage.Error('Consulta CNPJ','O componente DataSet não está em modo de editção ou o CNPJ não foi informado.');
+    Exit;
+  end;
+  try
+    FCNPJCadastro := TCadastroCNPJ.New(ACNPJ).CNPJws.CNPJCadastro;
+    if Assigned(FCNPJCadastro) then
+    begin
+      with ADataSet do
+      begin
+        FieldByName('NOME').AsString := FCNPJCadastro.RazaoSocial;
+        FieldByName('FANTASIA').AsString := FCNPJCadastro.Fantasia;
+        FieldByName('CNPJ').AsString := FCNPJCadastro.CNPJ;
+        FieldByName('IE').AsString := FCNPJCadastro.IE;
+        FieldByName('ID_ENQUADRAMENTO').AsString := GetIdEnquadramento(FCNPJCadastro.Enquadramento);
+        FieldByName('DATA_FUNDACAO').AsString := FCNPJCadastro.DataInicioAtividade;
+        FieldByName('LOGRADOURO').AsString := FCNPJCadastro.EndLogradouro;
+        FieldByName('NUMERO').AsString := FCNPJCadastro.EndNumero;
+        FieldByName('COMPLEMENTO').AsString := FCNPJCadastro.EndComplemento;
+        FieldByName('BAIRRO').AsString := FCNPJCadastro.EndBairro;
+        FieldByName('CEP').AsString := FCNPJCadastro.EndCep;
+        FieldByName('ID_CIDADE').AsString := FCNPJCadastro.EndCidadeIbge;
+        FieldByName('ID_ESTADO').AsString := FCNPJCadastro.EndEstadoIbge;
+        FieldByName('ID_PAIS').AsString := FCNPJCadastro.EndPaisComex;
+        if ValueNullOrDifferent('Telefone.1',FieldByName('TEL1_NUM').AsString,FCNPJCadastro.Telefone1) then
+          FieldByName('TEL1_NUM').AsString := FCNPJCadastro.Telefone1;
+        if ValueNullOrDifferent('Telefone.2',FieldByName('TEL2_NUM').AsString,FCNPJCadastro.Telefone2) then
+          FieldByName('TEL2_NUM').AsString := FCNPJCadastro.Telefone2;
+        if ValueNullOrDifferent('Telefone.3',FieldByName('TEL3_NUM').AsString,FCNPJCadastro.Telefone3) then
+          FieldByName('TEL3_NUM').AsString := FCNPJCadastro.Telefone3;
+        if ValueNullOrDifferent('Email',FieldByName('EMAIL').AsString,FCNPJCadastro.Email) then
+          FieldByName('EMAIL').AsString := FCNPJCadastro.Email;
+      end;
+    end;
+  finally
+    //libera o objeto da memória
+    FCNPJCadastro.Free;
+    Screen.Cursor := crDefault;
+  end;
+end;
+
+constructor TControllerCadComum.Create;
+begin
+
+end;
+
+destructor TControllerCadComum.Destroy;
+begin
+
+  inherited;
+end;
+
+function TControllerCadComum.EnquadramentoGetText(
+  const ASender: TField): string;
+begin
+  Result := '';
+  case IndexStr(ASender.AsString, ['0','1','2','3']) of
+    0: Result := '0.Não informado';
+    1: Result := '1.Geral';
+    2: Result := '2.Simples Nacional';
+    3: Result := '3.Não se aplica';
+  end;
+end;
+
+function TControllerCadComum.EnquadramentoSetText(const AText: string): string;
+begin
+  Result := '';
+  if AText = '0.Não informado' then Result := '0';
+  if AText = '1.Geral' then Result := '1';
+  if AText = '2.Simples Nacional' then Result := '2';
+  if AText = '3.Não se aplica' then Result := '3';
+end;
+
+function TControllerCadComum.GetIdEnquadramento(AEnquadramento: string): string;
+begin
+  case IndexStr(AEnquadramento,['Geral','Simples Nacional','MEI']) of
+    0: Result := '1';
+    1,2: Result := '2';
+  else
+    Result := '0';
+  end;
+end;
+
+function TControllerCadComum.InEditMode(ADataSet: TDataSet): Boolean;
+begin
+  if Assigned(ADataSet) then
+    Result := Database.InEditModes(ADataSet)
+  else
+    Result := False;
+end;
+
+class function TControllerCadComum.New: iControllerCadComum;
+begin
+  Result := Self.Create;
+end;
+
+function TControllerCadComum.ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
+begin
+  Result := (AValueOld = '');
+  if Result then Exit;
+
+  if AValueOld <> AValueNew then
+  begin
+    Result := MyMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +
+      ' é diferente do obtido na pesquisa.' +sLineBreak +' Deseja atualizar?');
+  end;
+end;
+
+end.

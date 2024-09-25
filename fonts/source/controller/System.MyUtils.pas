@@ -4,20 +4,23 @@ interface
 
 uses
   MessageBox,
+  System.Classes,
+  System.MyUtils.GetValue,
   Tools4D.Types;
 
   function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
-  function MyMessage:iMessageBox;
   function MappingName(ACaption:string): string;
+  function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyUtilsGetValue;
+  function MyMessage: iMessageBox;
 
 const
   //tratamento para todos os botões,
   //  exceto salvar e cancelar;
-  _BtnActionsVisible  = [asBrowse,asCancel,asNull];
-  _BtnConsultVisible  = [asBrowse,asCancel,asNull];
+  _BtnActionsVisible = [asBrowse,asCancel,asNull];
+  _BtnConsultVisible = [asBrowse,asCancel,asNull];
   //tratamento dos botões salvar e cancelar;
-  _BtnCancelVisible  = [asEdit,asDelete,asInsert,asConsult];
-  _BtnSaveVisible    = [asEdit,asInsert];
+  _BtnCancelVisible = [asEdit,asDelete,asInsert,asConsult];
+  _BtnSaveVisible = [asEdit,asInsert];
   _BtnSaveLeft = 141;
   _BtnCancelLeft = 271;
 
@@ -51,6 +54,11 @@ begin
                   'não foram salvas sejam perdidas.',sDblLineBreak,
                   'Deseja fechar o formulário mesmo assim?'),dfNo,mdYesNo);
   end;
+end;
+
+function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyUtilsGetValue;
+begin
+  Result := TMyUtilsGetValue.New(AComponent_CODE,AComponent_DESCRIPTION);
 end;
 
 function MyMessage: iMessageBox;

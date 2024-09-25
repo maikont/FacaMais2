@@ -58,14 +58,14 @@ type
     { Public declarations }
     constructor Create;
     destructor Destroy; override;
-
+    {DisplayLabel,ConstraintErrorMessage,DefaultExpression,DisplayFormat,EditMask,Alignment}
     [Restrictions([NotNull])]
     [Column('ID_EMPRESA', ftInteger)]
-    [Dictionary('ID_EMPRESA', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ID_EMPRESA', 'Mensagem de validação', '', '00000', '',taLeftJustify)]
     property ID_EMPRESA: Integer read FID_EMPRESA write FID_EMPRESA;
 
     [Column('ID_EMPRESA_GRUPO', ftInteger)]
-    [Dictionary('ID_EMPRESA_GRUPO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ID_EMPRESA_GRUPO', 'Mensagem de validação', '', '00000', '', taLeftJustify)]
     property ID_EMPRESA_GRUPO: Integer read FID_EMPRESA_GRUPO write FID_EMPRESA_GRUPO;
 
     [Column('INATIVO', ftString, 1)]

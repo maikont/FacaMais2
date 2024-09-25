@@ -174,7 +174,9 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.Empresa.pas"/>
-        <DCCReference Include="source\controller\System.MyUtils.Search.pas"/>
+        <DCCReference Include="source\controller\System.MyUtils.GetValue.pas"/>
+        <DCCReference Include="source\controller\System.MyUtils.BrowseClass.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.Comum.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

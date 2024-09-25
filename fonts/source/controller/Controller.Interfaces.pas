@@ -26,6 +26,7 @@ type
   iControllerCad = interface
   ['{651773CF-DF86-4E6D-9785-4CF4F03048C5}']
     function LoadValues: iControllerCad;
+    procedure SetDefaultValues;
     procedure SetFieldEvents;
   end;
 

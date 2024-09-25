@@ -13,7 +13,6 @@ type
     buttonConsultaCNPJ: TBitBtn;
     buttonLOGOTIPOClear: TBitBtn;
     buttonLOOGOTIPOSelect: TBitBtn;
-    dbcheckboxINATIVO: TDBCheckBox;
     dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
     dbeditBAIRRO: TDBEdit;
     dbeditCEP: TDBEdit;
@@ -40,9 +39,6 @@ type
     dbeditTEL3_NUM: TDBEdit;
     dbimageLOGOTIPO: TDBImage;
     dbmemoORCAMENTO_OBSER: TDBMemo;
-    dbtextTEL1_ROT: TDBText;
-    dbtextTEL2_ROT: TDBText;
-    dbtextTEL3_ROT: TDBText;
     editCIDADE: TEdit;
     editEMPRESA_GRUPO: TEdit;
     editESTADO: TEdit;
@@ -77,7 +73,17 @@ type
     tabCadastro: TTabSheet;
     tabOpcoes: TTabSheet;
     buttonOpenFolder: TBitBtn;
-    procedure dbtextTEL1_ROTDblClick(Sender: TObject);
+    dbeditTEL1_ROT: TDBEdit;
+    dbeditTEL2_ROT: TDBEdit;
+    dbeditTEL3_ROT: TDBEdit;
+    procedure dbeditTEL1_NUMEnter(Sender: TObject);
+    procedure dbeditTEL1_NUMExit(Sender: TObject);
+    procedure buttonOpenFolderClick(Sender: TObject);
+    procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
+    procedure buttonLOGOTIPOClearClick(Sender: TObject);
+    procedure dbeditTEL1_ROTDblClick(Sender: TObject);
+    procedure buttonConsultaCNPJClick(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
   private
     { Private declarations }
   public
@@ -95,14 +101,44 @@ var
 implementation
 
 uses
+  Controller.Cad.Comum,
   System.MyUtils,
   Model.Entidade.Empresa,
   Tools4D.Router,
-  Tools4D.Types, View.Tool.EditCaption;
+  Tools4D.Types, View.Tool.EditCaption, Controller.Cad.Empresa;
 
 {$R *.dfm}
 
 { TViewCadTabEmpresa }
+
+procedure TViewCadTabEmpresa.buttonConsultaCNPJClick(Sender: TObject);
+begin
+  TControllerCadComum.New.ConsultaCNPJ(FModelEntidade.DataSet,dbeditCNPJ.Field.AsString);
+end;
+
+procedure TViewCadTabEmpresa.buttonLOGOTIPOClearClick(Sender: TObject);
+begin
+  if not Database.InEditModes(FModelEntidade.DataSet) then
+    Exit;
+  FModelEntidade.DataSet.FieldByName('LOGOTIPO').Clear;
+end;
+
+procedure TViewCadTabEmpresa.buttonLOOGOTIPOSelectClick(Sender: TObject);
+begin
+  if not Database.InEditModes(FModelEntidade.DataSet) then
+    Exit;
+  var LFileName: string := OpenDialog('Escolher imagem do logotipo').SelectPicture('bmp,jpg,jpeg');
+  if LFileName <> '' then TBlobField(FModelEntidade.DataSet.FieldByName('LOGOTIPO')).LoadFromFile(LFileName);
+end;
+
+procedure TViewCadTabEmpresa.buttonOpenFolderClick(Sender: TObject);
+begin
+  if not Database.InEditModes(FModelEntidade.DataSet) then
+    Exit;
+  var LDirName: string := OpenDialog('Escolher local para salvar orçamentos').SelectPath;
+  if LDirName <> '' then
+    FModelEntidade.DataSet.FieldByName('FORCAMENTO_PASTA').AsString := LDirName;
+end;
 
 procedure TViewCadTabEmpresa.ConfigFields;
 begin
@@ -135,35 +171,50 @@ begin
     .Field(dbeditTEL3_NUM)
     .Field(dbimageLOGOTIPO)
     .Field(dbmemoORCAMENTO_OBSER)
-    .Field(dbtextTEL1_ROT)
-    .Field(dbtextTEL2_ROT)
-    .Field(dbtextTEL3_ROT);
+    .Field(dbeditTEL1_ROT)
+    .Field(dbeditTEL2_ROT)
+    .Field(dbeditTEL3_ROT);
 end;
 
-procedure TViewCadTabEmpresa.dbtextTEL1_ROTDblClick(Sender: TObject);
+procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
+begin
+  MyGetValue(dbeditID_EMPRESA_GRUPO,editEMPRESA_GRUPO).EmpresaGrupo;
+end;
+
+procedure TViewCadTabEmpresa.dbeditTEL1_NUMEnter(Sender: TObject);
+begin
+  TDBEdit(Sender).Field.EditMask := '';
+end;
+
+procedure TViewCadTabEmpresa.dbeditTEL1_NUMExit(Sender: TObject);
+begin
+  TDBEdit(Sender).Field.EditMask := MaskEdit.Phone(TDBEdit(Sender).Field.AsString.Length);
+end;
+
+procedure TViewCadTabEmpresa.dbeditTEL1_ROTDblClick(Sender: TObject);
 begin
   inherited;
   //  altera o rótulo do telefone:
-  if Database.InEditModes(FModelEntidade.DataSet) then
-    with TDBText(Sender) do
-    begin
-      Field.AsString := TViewToolEditCaption.New(Self).ChangeCaption(Field.AsString);
-    end
-  else
-    MyMessage.Atencao(Self.Caption,'O formulário não está em modo de edição!');
+//  if Database.InEditModes(FModelEntidade.DataSet) then
+//    with TDBEdit(Sender) do
+//    begin
+//      Field.AsString := TViewToolEditCaption.New(Self).ChangeCaption(Field.AsString);
+//    end
+//  else
+//    MyMessage.Atencao(Self.Caption,'O formulário não está em modo de edição!');
 end;
 
 procedure TViewCadTabEmpresa.DoSetFocus;
 begin
   inherited;
   pageEmpresa.ActivePageIndex := 0;
-  dbeditNOME.SetFocus;
+  dbeditID_EMPRESA_GRUPO.SetFocus;
 end;
 
 procedure TViewCadTabEmpresa.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresa.New(FConnection);
-//  FControllerCad := TControllerCadEmpresaGrupo.New(FModelEntidade.DataSet);
+  FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
 
   inherited;
 end;

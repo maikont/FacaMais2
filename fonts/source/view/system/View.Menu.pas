@@ -153,6 +153,8 @@ procedure TViewMenu.ConfigMenu;
 var
   i: Integer;
   j: Integer;
+  LCardPanel: TComponent;
+  LName: string;
 begin
   ///  Quando o formulário for aberto, exibe o card Menu do menu principal.
   cardpanelMenu.ActiveCardIndex := cardMenu.CardIndex;
@@ -161,10 +163,11 @@ begin
   ///  o submenu em exibicao esteja em acordo com o cabecalho da pagina.
   for i := 0 to cardpanelMenu.CardCount - 1 do
   begin
-    for j := 0 to cardpanelMenu.Cards[i].ComponentCount - 1 do
+    for j := 0 to Pred(cardpanelMenu.Cards[i].ControlCount) do
     begin
-      if cardpanelMenu.Cards[i].Components[i] is TCardPanel then
-        TCardPanel(cardpanelMenu.Cards[i].Components[i]).ActiveCardIndex := 0;
+      LCardPanel := cardpanelMenu.Cards[i].Controls[j];
+      if LCardPanel.ClassType = TCardPanel then
+        TCardPanel(cardpanelMenu.Cards[i].Controls[j]).ActiveCardIndex := 0;
     end;
   end;
 end;

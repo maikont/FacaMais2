@@ -58,7 +58,7 @@ object ViewMenu: TViewMenu
     Height = 441
     CustomHint = BalloonHint
     Align = alClient
-    ActiveCard = cardCadastro
+    ActiveCard = cardBase
     BevelOuter = bvNone
     ParentBackground = False
     ParentColor = True
@@ -81,7 +81,7 @@ object ViewMenu: TViewMenu
         Height = 408
         CustomHint = BalloonHint
         Align = alClient
-        ActiveCard = cardCadastros
+        ActiveCard = cardTabelas
         BevelOuter = bvNone
         Padding.Top = 5
         ParentColor = True
@@ -212,9 +212,6 @@ object ViewMenu: TViewMenu
           Color = clWindow
           ParentBackground = False
           TabOrder = 1
-          ExplicitTop = 0
-          ExplicitWidth = 185
-          ExplicitHeight = 41
           object panelcatrelCadastroTabelas: TPanel
             AlignWithMargins = True
             Left = 208
@@ -233,12 +230,11 @@ object ViewMenu: TViewMenu
             ParentBackground = False
             TabOrder = 0
             Visible = False
-            ExplicitLeft = 8
             object labelrelCadastroTabelas: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 55
+              Width = 190
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -251,6 +247,7 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
+              ExplicitWidth = 55
             end
             object catmenurelCadastroTabelas: TCategoryButtons
               Left = 0
@@ -341,8 +338,6 @@ object ViewMenu: TViewMenu
             SelectedButtonColor = clWindow
             TabOrder = 1
             StyleName = 'Windows'
-            ExplicitLeft = 13
-            ExplicitTop = 6
           end
         end
       end
@@ -579,7 +574,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 55
+              Width = 190
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -592,6 +587,7 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
+              ExplicitWidth = 55
             end
             object catmenuRelFabricaPCP: TCategoryButtons
               Left = 0
@@ -649,8 +645,8 @@ object ViewMenu: TViewMenu
         object imageMenu: TImage
           Left = 0
           Top = 0
-          Width = 512
-          Height = 512
+          Width = 686
+          Height = 310
           CustomHint = BalloonHint
           Align = alClient
           AutoSize = True
@@ -1079,11 +1075,13 @@ object ViewMenu: TViewMenu
             400111000000141001000040011100000014D0FF03CCE9654BB12842F8000000
             0049454E44AE426082}
           Proportional = True
+          ExplicitWidth = 512
+          ExplicitHeight = 512
         end
         object labelMenu: TLabel
           Left = 0
           Top = 310
-          Width = 603
+          Width = 686
           Height = 71
           CustomHint = BalloonHint
           Align = alBottom
@@ -1096,6 +1094,7 @@ object ViewMenu: TViewMenu
           Font.Style = []
           ParentFont = False
           Visible = False
+          ExplicitWidth = 603
         end
       end
     end
@@ -1108,8 +1107,6 @@ object ViewMenu: TViewMenu
       Caption = 'Base'
       CardIndex = 3
       TabOrder = 3
-      ExplicitWidth = 185
-      ExplicitHeight = 41
       object cardpanelBase: TCardPanel
         Left = 0
         Top = 33
@@ -1133,7 +1130,6 @@ object ViewMenu: TViewMenu
           ParentBackground = False
           ParentColor = True
           TabOrder = 0
-          ExplicitHeight = 436
           object catmenuSubMenu: TCategoryButtons
             AlignWithMargins = True
             Left = 5
@@ -1170,7 +1166,6 @@ object ViewMenu: TViewMenu
             SelectedButtonColor = clWindow
             TabOrder = 0
             StyleName = 'Windows'
-            ExplicitHeight = 430
           end
           object panelcatrelSubMenu: TPanel
             AlignWithMargins = True
@@ -1190,12 +1185,11 @@ object ViewMenu: TViewMenu
             ParentBackground = False
             TabOrder = 1
             Visible = False
-            ExplicitHeight = 431
             object labelrelSubMenu: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 55
+              Width = 190
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -1208,6 +1202,7 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
+              ExplicitWidth = 55
             end
             object catmenurelSubMenu: TCategoryButtons
               Left = 0
@@ -1234,7 +1229,6 @@ object ViewMenu: TViewMenu
               SelectedButtonColor = 16772317
               TabOrder = 0
               Visible = False
-              ExplicitHeight = 406
             end
           end
         end
@@ -1256,7 +1250,6 @@ object ViewMenu: TViewMenu
         ParentBackground = False
         ParentFont = False
         TabOrder = 1
-        ExplicitTop = 8
         object panelmenulineBase: TPanel
           Left = 0
           Top = 32

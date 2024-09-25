@@ -46,6 +46,7 @@ type
   protected
     { Protected declarations }
     // <View.Base.DB> inheritance methods (usar override)
+    procedure ConfigDefaultValues; virtual;
     procedure ConfigEvents; virtual;
     procedure ConfigFields; virtual;
     procedure ConfigLoadValues; virtual;
@@ -166,6 +167,11 @@ end;
 
 {$REGION 'inheritance methods'}
 procedure TViewBaseDB.OnFormShow;
+begin
+  //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.ConfigDefaultValues;
 begin
   //Implementar nas classes herdadas;
 end;

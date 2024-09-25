@@ -9,6 +9,7 @@ uses
   //
   Controller.Interfaces,
   Data.DB,
+  Model.Entidade.Interfaces,
   System.Classes,
   System.ImageList,
   System.StrUtils,
@@ -25,26 +26,26 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB,
-  Model.Entidade.Interfaces;
+  View.Base.DB;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
-    buttonEdit: TBitBtn;
     buttonAnterior: TBitBtn;
-    buttonConsult: TBitBtn;
+    buttonBrowse: TBitBtn;
     buttonCancel: TBitBtn;
+    buttonConsult: TBitBtn;
     buttonDelete: TBitBtn;
+    buttonEdit: TBitBtn;
     buttonGerarId: TBitBtn;
     buttonHelp: TSpeedButton;
     buttonInsert: TBitBtn;
     buttonOpen: TBitBtn;
     buttonPrimeiro: TBitBtn;
-    buttonBrowse: TBitBtn;
     buttonProximo: TBitBtn;
     buttonRecursos: TBitBtn;
     buttonSave: TBitBtn;
     buttonUltimo: TBitBtn;
+    dbcheckboxINATIVO: TDBCheckBox;
     dbeditCadNome: TDBEdit;
     editCadCodigo: TEdit;
     labelAcao: TLabel;
@@ -52,6 +53,7 @@ type
     labelCadNome: TLabel;
     menuRecCopiar: TMenuItem;
     menuRecursos: TPopupMenu;
+    panelCadastro: TPanel;
     panelControleFundo: TPanel;
     panelCtrl: TPanel;
     panelCtrlNavegatorLN: TPanel;
@@ -61,7 +63,6 @@ type
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
-    panelCadastro: TPanel;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
@@ -110,6 +111,7 @@ type
     // <View.Base.DB.Cad> inheritance methods (usar override)
     procedure OnButtonClickCopy; virtual;
     // <View.Base.DB> inherited methods (usar override)
+    procedure ConfigDefaultValues; override;
     procedure ConfigEvents; override;
     procedure OnFormCreate; override;
 //    procedure ConfigFields; override;
@@ -362,6 +364,7 @@ begin
     labelAcao.Font.Color := $00C08000;
     buttonSave.Visible := True;
     ConfigBtnLeft;
+    ConfigDefaultValues;
     DoSetFocus;
   end
   else
@@ -511,6 +514,11 @@ begin
   buttonCancel.Visible    := True;
   ConfigBtnLeft;
 end;
+procedure TViewBaseDBCad.ConfigDefaultValues;
+begin
+  FControllerCad.SetDefaultValues;
+end;
+
 {$ENDREGION}
 
 procedure TViewBaseDBCad.editCadCodigoExit(Sender: TObject);
@@ -542,6 +550,11 @@ begin
   FActionState := asClose;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
   datasourceDB.DataSet := FModelEntidade.DataSet;
+  //configura posicionamento do checkbox Inativo;
+  labelCadNome.Visible := dbeditCadNome.Visible;
+  if (dbcheckboxINATIVO.Visible) and (not dbeditCadNome.Visible) then
+    dbcheckboxINATIVO.Left := 216;
+
   inherited;
 end;
 

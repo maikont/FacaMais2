@@ -38,7 +38,9 @@ uses
   View.CadTab.Empresa in 'source\view\View.CadTab.Empresa.pas' {ViewCadTabEmpresa},
   View.Tool.EditCaption in 'source\view\View.Tool.EditCaption.pas' {ViewToolEditCaption},
   Controller.Cad.Empresa in 'source\controller\Controller.Cad.Empresa.pas',
-  System.MyUtils.Search in 'source\controller\System.MyUtils.Search.pas';
+  System.MyUtils.GetValue in 'source\controller\System.MyUtils.GetValue.pas',
+  System.MyUtils.BrowseClass in 'source\controller\System.MyUtils.BrowseClass.pas',
+  Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas';
 
 {$R *.res}
 

@@ -24,7 +24,6 @@ type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
     labelNOME: TLabel;
     dbeditNOME: TDBEdit;
-    dbcheckboxINATIVO: TDBCheckBox;
   private
     { Private declarations }
   public
