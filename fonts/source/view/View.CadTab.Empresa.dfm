@@ -1,25 +1,28 @@
 inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
   ClientHeight = 452
-  ClientWidth = 885
-  ExplicitTop = -8
-  ExplicitWidth = 901
+  ClientWidth = 1001
+  ExplicitWidth = 1017
   ExplicitHeight = 491
   TextHeight = 15
   inherited panelLine01: TPanel
-    Width = 885
-    ExplicitWidth = 885
+    Width = 1001
+    ExplicitWidth = 1001
   end
   inherited panelToolBarFundo: TPanel
-    Width = 885
-    ExplicitWidth = 885
+    Width = 1001
+    ExplicitWidth = 1001
     inherited panelTb: TPanel
-      Width = 883
-      ExplicitWidth = 883
+      Width = 999
+      ExplicitWidth = 999
       inherited panelTbHelp: TPanel
-        Left = 783
+        Left = 899
         TabOrder = 0
-        ExplicitLeft = 783
+        ExplicitLeft = 899
+        inherited labelAcao: TLabel
+          Left = 3
+          Width = 66
+        end
       end
       inherited editCadCodigo: TEdit
         TabOrder = 3
@@ -30,36 +33,36 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 403
-    Width = 885
+    Top = 384
+    Width = 1001
     TabOrder = 4
-    ExplicitTop = 403
-    ExplicitWidth = 885
+    ExplicitTop = 384
+    ExplicitWidth = 1001
     inherited panelCtrl: TPanel
-      Width = 883
-      ExplicitWidth = 883
+      Width = 999
+      ExplicitWidth = 999
     end
   end
   inherited panelLine02: TPanel
-    Top = 399
-    Width = 885
+    Top = 380
+    Width = 1001
     TabOrder = 3
-    ExplicitTop = 399
-    ExplicitWidth = 885
+    ExplicitTop = 380
+    ExplicitWidth = 1001
   end
   inherited panelCadastro: TPanel
-    Width = 885
-    Height = 349
+    Width = 1001
+    Height = 330
     ParentBackground = False
     ParentColor = True
     TabOrder = 2
-    ExplicitWidth = 885
-    ExplicitHeight = 349
+    ExplicitWidth = 1001
+    ExplicitHeight = 330
     object pageEmpresa: TPageControl
       Left = 0
       Top = 0
-      Width = 885
-      Height = 349
+      Width = 1001
+      Height = 330
       CustomHint = BalloonHint
       ActivePage = tabCadastro
       Align = alClient
@@ -71,8 +74,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           AlignWithMargins = True
           Left = 3
           Top = 3
-          Width = 871
-          Height = 313
+          Width = 987
+          Height = 294
           CustomHint = BalloonHint
           Align = alClient
           Caption = '  Dados principais  '
@@ -90,6 +93,12 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 15
             CustomHint = BalloonHint
             Caption = 'Grupo Empresarial'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -12
+            Font.Name = 'Segoe UI Semibold'
+            Font.Style = []
+            ParentFont = False
           end
           object labelNOME: TLabel
             Left = 10
@@ -253,8 +262,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Font.Charset = DEFAULT_CHARSET
             Font.Color = 4143160
             Font.Height = -12
-            Font.Name = 'Segoe UI'
-            Font.Style = [fsBold]
+            Font.Name = 'Segoe UI Semibold'
+            Font.Style = []
             ParentFont = False
             TabOrder = 7
           end
@@ -265,13 +274,16 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 23
             CustomHint = BalloonHint
             TabOrder = 0
+            OnEnter = dbeditID_EMPRESA_GRUPOEnter
             OnExit = dbeditID_EMPRESA_GRUPOExit
+            OnKeyDown = dbeditID_EMPRESA_GRUPOKeyDown
           end
           object editEMPRESA_GRUPO: TEdit
             Left = 61
             Top = 35
             Width = 200
             Height = 23
+            Cursor = crHandPoint
             CustomHint = BalloonHint
             TabStop = False
             CharCase = ecUpperCase
@@ -431,6 +443,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Top = 155
             Width = 232
             Height = 23
+            Cursor = crHandPoint
             CustomHint = BalloonHint
             TabStop = False
             CharCase = ecUpperCase
@@ -450,6 +463,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Top = 155
             Width = 232
             Height = 23
+            Cursor = crHandPoint
             CustomHint = BalloonHint
             TabStop = False
             CharCase = ecUpperCase
@@ -469,6 +483,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Top = 155
             Width = 150
             Height = 23
+            Cursor = crHandPoint
             CustomHint = BalloonHint
             TabStop = False
             CharCase = ecUpperCase
@@ -665,7 +680,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
         object panelOpcoesA: TPanel
           Left = 0
           Top = 0
-          Width = 877
+          Width = 993
           Height = 161
           CustomHint = BalloonHint
           Align = alTop
@@ -675,7 +690,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 871
+            Width = 987
             Height = 155
             CustomHint = BalloonHint
             Align = alClient
@@ -777,5 +792,16 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
         end
       end
     end
+  end
+  inherited statusbarDB: TStatusBar
+    Top = 433
+    Width = 1001
+    Panels = <
+      item
+        Alignment = taCenter
+        Width = 50
+      end>
+    ExplicitTop = 433
+    ExplicitWidth = 1001
   end
 end

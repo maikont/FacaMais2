@@ -315,12 +315,11 @@ inherited ViewBaseList: TViewBaseList
     ParentBackground = False
     TabOrder = 1
   end
-  object stbarList: TStatusBar [3]
-    Left = 0
-    Top = 362
-    Width = 984
-    Height = 19
-    CustomHint = BalloonHint
-    Panels = <>
+  inherited StatusBar1: TStatusBar
+    Panels = <
+      item
+        Alignment = taCenter
+        Width = 50
+      end>
   end
 end

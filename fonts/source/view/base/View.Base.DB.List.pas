@@ -20,7 +20,6 @@ type
     btnPesquisar: TSpeedButton;
     dbgridList: TDBGrid;
     panelLine: TPanel;
-    stbarList: TStatusBar;
   private
     { Private declarations }
   public

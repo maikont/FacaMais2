@@ -29,8 +29,6 @@ type
     function EnquadramentoSetText(const AText: string) : string;
     function InEditMode(ADataSet: TDataSet): Boolean;
     procedure ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
-  protected
-  { Protected declarations }
   end;
 
 implementation
@@ -75,11 +73,11 @@ begin
         FieldByName('ID_ESTADO').AsString := FCNPJCadastro.EndEstadoIbge;
         FieldByName('ID_PAIS').AsString := FCNPJCadastro.EndPaisComex;
         if ValueNullOrDifferent('Telefone.1',FieldByName('TEL1_NUM').AsString,FCNPJCadastro.Telefone1) then
-          FieldByName('TEL1_NUM').AsString := FCNPJCadastro.Telefone1;
+          FieldByName('TEL1_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone1);
         if ValueNullOrDifferent('Telefone.2',FieldByName('TEL2_NUM').AsString,FCNPJCadastro.Telefone2) then
-          FieldByName('TEL2_NUM').AsString := FCNPJCadastro.Telefone2;
+          FieldByName('TEL2_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone2);
         if ValueNullOrDifferent('Telefone.3',FieldByName('TEL3_NUM').AsString,FCNPJCadastro.Telefone3) then
-          FieldByName('TEL3_NUM').AsString := FCNPJCadastro.Telefone3;
+          FieldByName('TEL3_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone3);
         if ValueNullOrDifferent('Email',FieldByName('EMAIL').AsString,FCNPJCadastro.Email) then
           FieldByName('EMAIL').AsString := FCNPJCadastro.Email;
       end;

@@ -18,7 +18,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, Vcl.ComCtrls;
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)

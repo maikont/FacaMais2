@@ -5,12 +5,13 @@ interface
 uses
   MessageBox,
   System.Classes,
-  System.MyUtils.GetValue,
+  System.MyUtils.Browse,
   Tools4D.Types;
 
   function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
   function MappingName(ACaption:string): string;
-  function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyUtilsGetValue;
+  function MyDialog(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AKey: Word): iMyBrowseDialog;
+  function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
   function MyMessage: iMessageBox;
 
 const
@@ -56,9 +57,14 @@ begin
   end;
 end;
 
-function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyUtilsGetValue;
+function MyDialog(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AKey: Word): iMyBrowseDialog;
 begin
-  Result := TMyUtilsGetValue.New(AComponent_CODE,AComponent_DESCRIPTION);
+  Result := TMyBrowseDialog.New(AComponent_CODE,AComponent_DESCRIPTION,AKey);
+end;
+
+function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
+begin
+  Result := TMyBrowseGetValue.New(AComponent_CODE,AComponent_DESCRIPTION);
 end;
 
 function MyMessage: iMessageBox;

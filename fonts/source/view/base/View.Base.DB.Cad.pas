@@ -26,7 +26,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB;
+  View.Base.DB, Vcl.ComCtrls, Tools4D.Types;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -96,7 +96,7 @@ type
     procedure OnButtonClickDelete;
     procedure OnButtonClickEdit;
     procedure OnButtonClickInsert;
-    procedure OnButtonClickSave;
+    procedure OnButtonClickSave(AInActionState: TActionState);
     //
     procedure ScrollTable(AActionScroll: string); virtual;
   public
@@ -130,8 +130,7 @@ uses
   System.Math,
   System.MyUtils,
   Tools4D,
-  Tools4D.Router,
-  Tools4D.Types;
+  Tools4D.Router;
 
 {$R *.dfm}
 
@@ -140,6 +139,8 @@ procedure TViewBaseDBCad.OnButtonClick(ASender:TComponent);
 begin
   if not CanStateChange(Copy(ASender.Name,7,Length(ASender.Name))) then
     Exit;
+
+  var LActionState := FActionState;
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
   case FActionState of
     asBrowse:   OnButtonClickBrowse;
@@ -153,7 +154,7 @@ begin
     asEdit:     OnButtonClickEdit;
     asInsert:   OnButtonClickInsert;
     asNull:     OnButtonClickCancel;
-    asSave:     OnButtonClickSave;
+    asSave:     OnButtonClickSave(LActionState);
   end;
   ConfigBtnVisible;
 end;
@@ -212,8 +213,9 @@ begin
   editCadCodigo.SetFocus;
 end;
 
-procedure TViewBaseDBCad.OnButtonClickSave;
+procedure TViewBaseDBCad.OnButtonClickSave(AInActionState: TActionState);
 begin
+  FActionState := AInActionState;
   DoActionSave;
 end;
 

@@ -23,11 +23,12 @@ uses
   Vcl.Forms,
   Vcl.Graphics,
   Vcl.ImgList,
-  View.Base;
+  View.Base, Vcl.ComCtrls;
 
 type
   TViewBaseDB = class(TViewBase)
     datasourceDB: TDataSource;
+    statusbarDB: TStatusBar;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);

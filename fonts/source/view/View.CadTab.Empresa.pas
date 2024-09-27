@@ -6,7 +6,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, Vcl.Menus, Data.DB,
   System.ImageList, Vcl.ImgList, Vcl.StdCtrls, Vcl.Mask, Vcl.ExtCtrls,
-  Vcl.DBCtrls, Vcl.Buttons, Vcl.ComCtrls, JvExMask, JvToolEdit, JvDBControls;
+  Vcl.DBCtrls, Vcl.Buttons, Vcl.ComCtrls, JvExMask, JvToolEdit, JvDBControls, Controller.Cad.Empresa;
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
@@ -84,8 +84,11 @@ type
     procedure dbeditTEL1_ROTDblClick(Sender: TObject);
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
+    FControllerView: iControllerViewEmpresa;
   public
     { Public declarations }
   protected
@@ -101,11 +104,13 @@ var
 implementation
 
 uses
+  Tools4D,
+  System.StrUtils,
   Controller.Cad.Comum,
   System.MyUtils,
   Model.Entidade.Empresa,
   Tools4D.Router,
-  Tools4D.Types, View.Tool.EditCaption, Controller.Cad.Empresa;
+  Tools4D.Types, View.Tool.EditCaption;
 
 {$R *.dfm}
 
@@ -176,9 +181,20 @@ begin
     .Field(dbeditTEL3_ROT);
 end;
 
+procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
+begin
+  WriteValueStatusBar(statusbarDB,'F9: Pesquisar | F11: Novo | F12: Alterar');
+end;
+
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
 begin
-  MyGetValue(dbeditID_EMPRESA_GRUPO,editEMPRESA_GRUPO).EmpresaGrupo;
+  FControllerView.DoGetValue(Sender);
+end;
+
+procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  FControllerView.OnKeyDown(Sender,Key,Shift);
 end;
 
 procedure TViewCadTabEmpresa.dbeditTEL1_NUMEnter(Sender: TObject);
@@ -215,7 +231,7 @@ procedure TViewCadTabEmpresa.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresa.New(FConnection);
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
-
+  FControllerView := TControllerViewEmpresa.New(Self);
   inherited;
 end;
 

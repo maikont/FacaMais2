@@ -32,7 +32,9 @@ FORMULARIO MENU:
 		Color:					$00FFECDD
 		HotButtonColor:			$00FFD0AA
 		RegularButtonColor:		$00FFECDD
-		SelectedButtonColor: 	$00FFECDD		
+		SelectedButtonColor: 	$00FFECDD
+	Ícones e imagens:
+		Color:					$00C08000 #0080C0
 		
 TELA DE PESQUISA: 24px
 	Botão pesquisar	: https://www.flaticon.com/free-icon/search_3249897

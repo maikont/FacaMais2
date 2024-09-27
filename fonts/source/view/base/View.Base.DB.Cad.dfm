@@ -246,7 +246,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   end
   object panelControleFundo: TPanel [2]
     Left = 0
-    Top = 362
+    Top = 343
     Width = 986
     Height = 49
     CustomHint = BalloonHint
@@ -1028,7 +1028,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   object panelLine02: TPanel [3]
     AlignWithMargins = True
     Left = 0
-    Top = 358
+    Top = 339
     Width = 986
     Height = 1
     Margins.Left = 0
@@ -1044,11 +1044,17 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Left = 0
     Top = 47
     Width = 986
-    Height = 308
+    Height = 289
     CustomHint = BalloonHint
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 4
+  end
+  inherited statusbarDB: TStatusBar
+    Top = 392
+    Width = 986
+    ExplicitTop = 392
+    ExplicitWidth = 986
   end
   inherited ImageHint: TImageList
     Left = 125

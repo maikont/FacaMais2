@@ -87,8 +87,7 @@ begin
         .FieldName('NOME')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome')
-        .ValueAs(asString);
+        .TitleCaption('Nome');
     end;
   end;
 end;
