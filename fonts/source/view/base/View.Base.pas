@@ -73,7 +73,7 @@ begin
   ATabCaption := Component.ActiveTabCaption(FContainerTab);
   for i := 0 to Pred(Screen.FormCount) do
   begin
-    name := Screen.Forms[i].Name;
+    Name := Screen.Forms[i].Name;
     if (Screen.Forms[i].Caption = ATabCaption) and
        (Screen.Forms[i].InheritsFrom(TViewBaseDBCad))
     then

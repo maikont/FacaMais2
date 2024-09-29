@@ -9,8 +9,11 @@ uses
 type
   iBorwseClass = interface
   ['{4F01FE7F-B749-4D43-823C-5CAE82F4C1B9}']
+    function Cidade: TSBrowse;
     function Empresa: TSBrowse;
     function EmpresaGrupo: TSBrowse;
+    function Estado: TSBrowse;
+    function Pais: TSBrowse;
   end;
 
   TBrowseClass = class(TInterfacedObject, iBorwseClass)
@@ -23,10 +26,13 @@ type
     destructor Destroy; override;
     class function New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBorwseClass;
   { declarations of iBorwseClass }
-  protected
-  { Protected declarations }
+    function Cidade: TSBrowse;
     function Empresa: TSBrowse;
     function EmpresaGrupo: TSBrowse;
+    function Estado: TSBrowse;
+    function Pais: TSBrowse;
+  protected
+
   end;
 
 implementation
@@ -44,6 +50,45 @@ uses
 
 { TBrowseClass }
 
+function TBrowseClass.Cidade: TSBrowse;
+begin
+  Result := FSBrowse;
+  with Result do
+  begin
+    Caption := 'Cidades';
+    with Table do
+    begin
+      Name := 'CIDADE';
+//      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
+      TableRelation := trPrimary;
+      //--------------------------------------
+      //Columns
+      Component.ColumnAdd(Columns)
+        .DisplayFormat('0000000')
+        .FieldName('ID_CIDADE')
+        .ResultType(rtCode)
+        .SelecterFlags([sfOrderBy,sfFilterBy])
+        .TitleCaption('Código')
+        .Width(75);
+      Component.ColumnAdd(Columns)
+        .FieldName('NOME')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('Nome');
+      Component.ColumnAdd(Columns)
+        .FieldName('ID_ESTADO')
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('Estado')
+        .Width(50);
+      Component.ColumnAdd(Columns)
+        .FieldName('ID_PAIS')
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('País')
+        .Width(50);
+    end;
+  end;
+end;
+
 constructor TBrowseClass.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
 begin
   FSBrowse := TSBrowse.Create;
@@ -59,13 +104,16 @@ end;
 
 destructor TBrowseClass.Destroy;
 begin
+  if Assigned(FSBrowse) then
+    FSBrowse.Free;
 
   inherited;
 end;
 
 function TBrowseClass.Empresa: TSBrowse;
 begin
-  with FSBrowse do
+  Result := FSBrowse;
+  with Result do
   begin
     Caption := 'Empresas';
     with Table do
@@ -123,9 +171,68 @@ begin
   end;
 end;
 
+function TBrowseClass.Estado: TSBrowse;
+begin
+  Result := FSBrowse;
+  with Result do
+  begin
+    Caption := 'Estados';
+    with Table do
+    begin
+      Name := 'ESTADO';
+      TableRelation := trPrimary;
+      //--------------------------------------
+      //Columns
+      Component.ColumnAdd(Columns)
+        .FieldName('ID_ESTADO')
+        .ResultType(rtCode)
+        .SelecterFlags([sfOrderBy,sfFilterBy])
+        .TitleCaption('UF')
+        .Width(75);
+      Component.ColumnAdd(Columns)
+        .FieldName('NOME')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('Nome');
+      Component.ColumnAdd(Columns)
+        .FieldName('ID_PAIS')
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('País')
+        .Width(50);
+    end;
+  end;
+end;
+
 class function TBrowseClass.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBorwseClass;
 begin
   Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
+end;
+
+function TBrowseClass.Pais: TSBrowse;
+begin
+  Result := FSBrowse;
+  with Result do
+  begin
+    Caption := 'Países';
+    with Table do
+    begin
+      Name := 'PAIS';
+      TableRelation := trPrimary;
+      //--------------------------------------
+      //Columns
+      Component.ColumnAdd(Columns)
+        .FieldName('ID_PAIS')
+        .ResultType(rtCode)
+        .SelecterFlags([sfOrderBy,sfFilterBy])
+        .TitleCaption('Sigla')
+        .Width(75);
+      Component.ColumnAdd(Columns)
+        .FieldName('NOME')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('Nome');
+    end;
+  end;
 end;
 
 end.

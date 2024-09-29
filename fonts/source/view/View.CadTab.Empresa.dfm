@@ -1,9 +1,10 @@
 inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
-  ClientHeight = 452
+  ClientHeight = 467
   ClientWidth = 1001
+  Color = clBtnFace
   ExplicitWidth = 1017
-  ExplicitHeight = 491
+  ExplicitHeight = 506
   TextHeight = 15
   inherited panelLine01: TPanel
     Width = 1001
@@ -33,10 +34,10 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 384
+    Top = 399
     Width = 1001
     TabOrder = 4
-    ExplicitTop = 384
+    ExplicitTop = 399
     ExplicitWidth = 1001
     inherited panelCtrl: TPanel
       Width = 999
@@ -44,25 +45,25 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     end
   end
   inherited panelLine02: TPanel
-    Top = 380
+    Top = 395
     Width = 1001
     TabOrder = 3
-    ExplicitTop = 380
+    ExplicitTop = 395
     ExplicitWidth = 1001
   end
   inherited panelCadastro: TPanel
     Width = 1001
-    Height = 330
+    Height = 345
     ParentBackground = False
     ParentColor = True
     TabOrder = 2
     ExplicitWidth = 1001
-    ExplicitHeight = 330
+    ExplicitHeight = 345
     object pageEmpresa: TPageControl
       Left = 0
       Top = 0
       Width = 1001
-      Height = 330
+      Height = 345
       CustomHint = BalloonHint
       ActivePage = tabCadastro
       Align = alClient
@@ -75,16 +76,19 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Left = 3
           Top = 3
           Width = 987
-          Height = 294
+          Height = 309
           CustomHint = BalloonHint
           Align = alClient
           Caption = '  Dados principais  '
+          Color = clBtnFace
           DefaultHeaderFont = False
           HeaderFont.Charset = DEFAULT_CHARSET
           HeaderFont.Color = 4143160
           HeaderFont.Height = -12
           HeaderFont.Name = 'Segoe UI'
           HeaderFont.Style = [fsBold]
+          ParentBackground = False
+          ParentColor = False
           TabOrder = 0
           object labelID_EMPRESA_GRUPO: TLabel
             Left = 10
@@ -536,6 +540,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             Height = 99
             CustomHint = BalloonHint
             TabOrder = 32
+            TabStop = False
           end
           object dbeditEMAIL_NFE: TDBEdit
             Left = 180
@@ -641,6 +646,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             BevelInner = bvNone
             BevelOuter = bvNone
             BorderStyle = bsNone
+            ParentColor = True
             TabOrder = 21
           end
           object dbeditTEL2_ROT: TDBEdit
@@ -655,6 +661,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             BevelInner = bvNone
             BevelOuter = bvNone
             BorderStyle = bsNone
+            ParentColor = True
             TabOrder = 23
           end
           object dbeditTEL3_ROT: TDBEdit
@@ -669,6 +676,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             BevelInner = bvNone
             BevelOuter = bvNone
             BorderStyle = bsNone
+            ParentColor = True
             TabOrder = 25
           end
         end
@@ -794,14 +802,15 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     end
   end
   inherited statusbarDB: TStatusBar
-    Top = 433
+    Top = 448
     Width = 1001
     Panels = <
       item
         Alignment = taCenter
         Width = 50
       end>
-    ExplicitTop = 433
+    ParentColor = False
+    ExplicitTop = 448
     ExplicitWidth = 1001
   end
 end

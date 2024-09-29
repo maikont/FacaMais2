@@ -119,6 +119,15 @@ uses
 procedure TViewCadTabEmpresa.buttonConsultaCNPJClick(Sender: TObject);
 begin
   TControllerCadComum.New.ConsultaCNPJ(FModelEntidade.DataSet,dbeditCNPJ.Field.AsString);
+  //carregar valores
+  try
+    Screen.Cursor := crHourGlass;
+    FControllerView.DoGetValue(dbeditID_CIDADE);
+    FControllerView.DoGetValue(dbeditID_ESTADO);
+    FControllerView.DoGetValue(dbeditID_PAIS);
+  finally
+    Screen.Cursor := crDefault
+  end;
 end;
 
 procedure TViewCadTabEmpresa.buttonLOGOTIPOClearClick(Sender: TObject);

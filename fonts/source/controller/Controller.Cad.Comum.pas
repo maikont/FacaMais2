@@ -18,6 +18,8 @@ type
   private
   { Private declarations }
     function GetIdEnquadramento(AEnquadramento: string): string;
+    function IdEstado(ACodIbge: string): string;
+    function IdPais(ACodSped: string): string;
     function ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
   public
   { Public declarations }
@@ -36,8 +38,9 @@ implementation
 uses
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
+  Tools4D,
   Tools4D.Router,
-  System.MyUtils,
+  System.MyUtils, System.SysUtils,
   System.StrUtils, Vcl.Controls, Winapi.Windows, Vcl.Forms;
 
 { TControllerCadComum }
@@ -70,14 +73,21 @@ begin
         FieldByName('BAIRRO').AsString := FCNPJCadastro.EndBairro;
         FieldByName('CEP').AsString := FCNPJCadastro.EndCep;
         FieldByName('ID_CIDADE').AsString := FCNPJCadastro.EndCidadeIbge;
-        FieldByName('ID_ESTADO').AsString := FCNPJCadastro.EndEstadoIbge;
-        FieldByName('ID_PAIS').AsString := FCNPJCadastro.EndPaisComex;
+        FieldByName('ID_ESTADO').AsString := IdEstado(FCNPJCadastro.EndEstadoIbge);
+        FieldByName('ID_PAIS').AsString := IdPais(FCNPJCadastro.EndPaisSped);
+        //tratamento telefone 1
+        FCNPJCadastro.Telefone1 := OnlyNumber(FCNPJCadastro.Telefone1);
         if ValueNullOrDifferent('Telefone.1',FieldByName('TEL1_NUM').AsString,FCNPJCadastro.Telefone1) then
           FieldByName('TEL1_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone1);
+        //tratamento telefone 2
+        FCNPJCadastro.Telefone2 := OnlyNumber(FCNPJCadastro.Telefone2);
         if ValueNullOrDifferent('Telefone.2',FieldByName('TEL2_NUM').AsString,FCNPJCadastro.Telefone2) then
           FieldByName('TEL2_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone2);
+        //tratamento telefone 3
+        FCNPJCadastro.Telefone3 := OnlyNumber(FCNPJCadastro.Telefone3);
         if ValueNullOrDifferent('Telefone.3',FieldByName('TEL3_NUM').AsString,FCNPJCadastro.Telefone3) then
           FieldByName('TEL3_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone3);
+        //tratamento email
         if ValueNullOrDifferent('Email',FieldByName('EMAIL').AsString,FCNPJCadastro.Email) then
           FieldByName('EMAIL').AsString := FCNPJCadastro.Email;
       end;
@@ -131,6 +141,32 @@ begin
   end;
 end;
 
+function TControllerCadComum.IdEstado(ACodIbge: string): string;
+begin
+  Result := '';
+  if ACodIbge='' then
+    Exit;
+  var LQuery: TDataSet := FactoryQuery;
+  try
+    Result := Database.DataSet(LQuery).Select('ID_ESTADO','ESTADO','COD_IBGE = ' +QuotedStr(ACodIbge));
+  finally
+    FreeObject(LQuery);
+  end;
+end;
+
+function TControllerCadComum.IdPais(ACodSped: string): string;
+begin
+  Result := '';
+  if ACodSped='' then
+    Exit;
+  var LQuery: TDataSet := FactoryQuery;
+  try
+    Result := Database.DataSet(LQuery).Select('ID_PAIS','PAIS','COD_SPED = ' +QuotedStr(ACodSped));
+  finally
+    FreeObject(LQuery);
+  end;
+end;
+
 function TControllerCadComum.InEditMode(ADataSet: TDataSet): Boolean;
 begin
   if Assigned(ADataSet) then
@@ -147,8 +183,8 @@ end;
 function TControllerCadComum.ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
 begin
   Result := (AValueOld = '');
-  if Result then Exit;
-
+  if Result then
+    Exit;
   if AValueOld <> AValueNew then
   begin
     Result := MyMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +

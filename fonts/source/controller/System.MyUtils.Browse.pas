@@ -17,7 +17,7 @@ type
   TMyBrowseDialog = class(TInterfacedObject, iMyBrowseDialog)
   private
   { Private declarations }
-    FBrowse: iBorwseClass;
+    FBrowse: TBrowseClass;
     FKey: Word;
   public
   { Public declarations }
@@ -32,13 +32,16 @@ type
 
   iMyBrowseGetValue = interface
   ['{7399EAFA-BC3C-49BD-B1E1-55D7B124052C}']
+    function Cidade: Boolean;
     function EmpresaGrupo: Boolean;
+    function Estado: Boolean;
+    function Pais: Boolean;
   end;
 
   TMyBrowseGetValue = class(TInterfacedObject, iMyBrowseGetValue)
   private
   { Private declarations }
-    FBrowse: iBorwseClass;
+    FBrowse: TBrowseClass;
   public
   { Public declarations }
     constructor Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
@@ -47,23 +50,33 @@ type
   { declarations of iMyBrowseGetValue }
   protected
   { Protected declarations }
+    function Cidade: Boolean;
     function EmpresaGrupo: Boolean;
+    function Estado: Boolean;
+    function Pais: Boolean;
   end;
 
 implementation
 
 uses
+  Tools4D,
   Tools4D.Router;
 
 { TMyBrowseGetValue }
 
+function TMyBrowseGetValue.Cidade: Boolean;
+begin
+  Result := Browse.GetValue(FBrowse.Cidade,rtDescription).GetValue;
+end;
+
 constructor TMyBrowseGetValue.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
 begin
-  FBrowse := TBrowseClass.New(AComponent_CODE,AComponent_DESCRIPTION);
+  FBrowse := TBrowseClass.Create(AComponent_CODE,AComponent_DESCRIPTION);
 end;
 
 destructor TMyBrowseGetValue.Destroy;
 begin
+  FreeObject(FBrowse);
 
   inherited;
 end;
@@ -73,21 +86,33 @@ begin
   Result := Browse.GetValue(FBrowse.EmpresaGrupo,rtDescription).GetValue;
 end;
 
+function TMyBrowseGetValue.Estado: Boolean;
+begin
+  Result := Browse.GetValue(FBrowse.Estado,rtDescription).GetValue;
+end;
+
 class function TMyBrowseGetValue.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
 begin
   Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
+end;
+
+function TMyBrowseGetValue.Pais: Boolean;
+begin
+Result := Browse.GetValue(FBrowse.Pais,rtDescription).GetValue;
 end;
 
 { TMyBrowseDialog }
 
 constructor TMyBrowseDialog.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AKey: Word);
 begin
-  FBrowse := TBrowseClass.New(AComponent_CODE,AComponent_DESCRIPTION);
+  FBrowse := TBrowseClass.Create(AComponent_CODE,AComponent_DESCRIPTION);
   FKey := AKey;
 end;
 
 destructor TMyBrowseDialog.Destroy;
 begin
+  if Assigned(FBrowse) then
+    FBrowse.Free;
 
   inherited;
 end;

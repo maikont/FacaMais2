@@ -40,6 +40,7 @@ type
     procedure CreateSQLMonitor;
     procedure ConfigForm;
     procedure ConfigDBCtrls;
+    procedure ConfigFieldRequired;
   public
     { Public declarations }
     FActionState: TActionState;
@@ -100,6 +101,7 @@ end;
 procedure TViewBaseDB.ConfigDBCtrls;
 begin
   ConfigFields;
+  ConfigFieldRequired;
   ConfigEvents;
   ConfigLoadValues;
 end;
@@ -180,6 +182,15 @@ end;
 procedure TViewBaseDB.ConfigEvents;
 begin
   //Implementar nas classes herdadas;
+end;
+
+procedure TViewBaseDB.ConfigFieldRequired;
+begin
+  for var i := 0 to Pred(Self.ComponentCount) do
+    if (Self.Components[i].InheritsFrom(TComponent)) and
+       (flRequired in FieldFlag(Self.Components[i].Tag))
+    then
+      Component.Custom.SetColor(Self.Components[i],clInfoBk);
 end;
 
 procedure TViewBaseDB.ConfigFields;

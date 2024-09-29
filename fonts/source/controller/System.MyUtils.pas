@@ -6,9 +6,10 @@ uses
   MessageBox,
   System.Classes,
   System.MyUtils.Browse,
-  Tools4D.Types;
+  Tools4D.Types, Data.DB;
 
   function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
+  function FactoryQuery: TDataSet;
   function MappingName(ACaption:string): string;
   function MyDialog(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AKey: Word): iMyBrowseDialog;
   function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
@@ -34,7 +35,7 @@ uses
   Vcl.Forms,
   View.Fundo,
   View.Principal,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, Model.Connection;
 
 { MyUtils }
 
@@ -70,6 +71,11 @@ end;
 function MyMessage: iMessageBox;
 begin
   Result := TMessageBox.New(ViewFundo);
+end;
+
+function FactoryQuery: TDataSet;
+begin
+  Result := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
 end;
 
 function MappingName(ACaption:string): string;

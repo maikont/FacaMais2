@@ -118,9 +118,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         end
         object labelAcao: TLabel
           AlignWithMargins = True
-          Left = 3
+          Left = 66
           Top = 3
-          Width = 66
+          Width = 3
           Height = 13
           Margins.Bottom = 22
           CustomHint = BalloonHint
@@ -132,8 +132,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           Font.Name = 'Segoe UI'
           Font.Style = []
           ParentFont = False
-          ExplicitLeft = 66
-          ExplicitWidth = 3
         end
       end
       object buttonOpen: TBitBtn

@@ -105,6 +105,7 @@ begin
   Result := Self;
   if (not TControllerCadComum.New.InEditMode(FDataSet)) or (FDataSet.RecordCount = 0) then
     Exit;
+
 end;
 
 class function TControllerCadEmpresa.New(ADataSet: TDataSet) : iControllerCad;
@@ -195,7 +196,11 @@ end;
 
 procedure TControllerViewEmpresa.GetValueCidade;
 begin
-
+  with TViewCadTabEmpresa(FView) do
+  begin
+    if MyGetValue(dbeditID_CIDADE,editCIDADE).Cidade then
+      WriteValueStatusBar(statusbarDB,'');
+  end;
 end;
 
 procedure TControllerViewEmpresa.GetValueEmpresaGrupo;
@@ -209,12 +214,20 @@ end;
 
 procedure TControllerViewEmpresa.GetValueEstado;
 begin
-
+  with TViewCadTabEmpresa(FView) do
+  begin
+    if MyGetValue(dbeditID_ESTADO,editESTADO).Estado then
+      WriteValueStatusBar(statusbarDB,'');
+  end;
 end;
 
 procedure TControllerViewEmpresa.GetValuePais;
 begin
-
+  with TViewCadTabEmpresa(FView) do
+  begin
+    if MyGetValue(dbeditID_PAIS,editPAIS).Pais then
+      WriteValueStatusBar(statusbarDB,'');
+  end;
 end;
 
 class function TControllerViewEmpresa.New(AView: TForm) : iControllerViewEmpresa;

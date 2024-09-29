@@ -204,7 +204,7 @@ end;
 procedure TViewLogin.FormShow(Sender: TObject);
 begin
   labelVersao.Caption := SystemVersion;
-  editUsuario.SetFocus;
+  comboboxBancoDados.SetFocus;
 end;
 
 procedure TViewLogin.panelAcessarClick(Sender: TObject);

@@ -280,6 +280,11 @@ function TViewBaseDBCad.DoActionCancel: Boolean;
 begin
   FControllerEntidade.Cancel;
   FControllerEntidade.Close;
+  for var i := 0 to Pred(Self.ComponentCount) do
+  begin
+    if Self.Components[i].ClassType = TEdit then
+      TEdit(Self.Components[i]).Clear;
+  end;
 end;
 
 function TViewBaseDBCad.DoActionClose: Boolean;
