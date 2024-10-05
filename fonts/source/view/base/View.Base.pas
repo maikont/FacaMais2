@@ -24,6 +24,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormKeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
     function IsDBForm: Boolean;
@@ -56,6 +57,17 @@ begin
   FOpenning := True;
   FContainerDock := ViewMain.cardpanelPrincipal;
   FContainerTab := ViewMain.tabPrincipal;
+end;
+
+procedure TViewBase.FormKeyPress(Sender: TObject; var Key: Char);
+begin
+  //se clicar em ENTER muda o cursor para o próximo componente.
+  //  este código utiliza a tecla ENTER como se fosse o TAB;
+  if Key = #13 then
+  begin
+    Key := #0;
+    Perform(WM_NEXTDLGCTL,0,0);
+  end;
 end;
 
 procedure TViewBase.FormShow(Sender: TObject);

@@ -1,4 +1,4 @@
-inherited ViewCadTabEmpresa: TViewCadTabEmpresa
+﻿inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
   ClientHeight = 467
   ClientWidth = 1001
@@ -20,10 +20,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
         Left = 899
         TabOrder = 0
         ExplicitLeft = 899
-        inherited labelAcao: TLabel
-          Left = 3
-          Width = 66
-        end
       end
       inherited editCadCodigo: TEdit
         TabOrder = 3
@@ -681,27 +677,32 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           end
         end
       end
-      object tabOpcoes: TTabSheet
+      object tabComplemento: TTabSheet
         CustomHint = BalloonHint
-        Caption = '2.Op'#231#245'es'
+        Caption = '2.Complemento'
+        ImageIndex = 2
+      end
+      object tabOpções: TTabSheet
+        CustomHint = BalloonHint
+        Caption = '3.Op'#231#245'es'
         ImageIndex = 1
         object panelOpcoesA: TPanel
           Left = 0
           Top = 0
           Width = 993
-          Height = 161
+          Height = 201
           CustomHint = BalloonHint
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
           object groupOpcoesOrcamento: TGroupBox
             AlignWithMargins = True
-            Left = 3
+            Left = 472
             Top = 3
-            Width = 987
-            Height = 155
+            Width = 518
+            Height = 195
             CustomHint = BalloonHint
-            Align = alClient
+            Align = alRight
             Caption = '  Op'#231#245'es do Or'#231'amento  '
             DefaultHeaderFont = False
             HeaderFont.Charset = DEFAULT_CHARSET
@@ -710,6 +711,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             HeaderFont.Name = 'Segoe UI'
             HeaderFont.Style = [fsBold]
             TabOrder = 0
+            ExplicitLeft = 3
             object labelORCAMENTO_PASTA: TLabel
               Left = 10
               Top = 20
@@ -719,8 +721,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               Caption = 'Pasta de or'#231'amentos (salvar em:)'
             end
             object labelORCAMENTO_FORMATO_NOME: TLabel
-              Left = 516
-              Top = 20
+              Left = 10
+              Top = 60
               Width = 122
               Height = 15
               CustomHint = BalloonHint
@@ -729,7 +731,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             end
             object labelORCAMENTO_OBSER: TLabel
               Left = 10
-              Top = 60
+              Top = 100
               Width = 145
               Height = 15
               CustomHint = BalloonHint
@@ -745,15 +747,15 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             end
             object dbmemoORCAMENTO_OBSER: TDBMemo
               Left = 10
-              Top = 75
+              Top = 115
               Width = 500
               Height = 65
               CustomHint = BalloonHint
               TabOrder = 3
             end
-            object dbeditORCAMENTO_FMT_NOME: TDBEdit
-              Left = 516
-              Top = 35
+            object dbeditORCAMENTO_ARQ_PREFIX: TDBEdit
+              Left = 10
+              Top = 75
               Width = 145
               Height = 23
               CustomHint = BalloonHint
@@ -797,6 +799,123 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
               OnClick = buttonOpenFolderClick
             end
           end
+          object groupMargens: TGroupBox
+            AlignWithMargins = True
+            Left = 3
+            Top = 3
+            Width = 463
+            Height = 195
+            CustomHint = BalloonHint
+            Align = alClient
+            Caption = '  Margens e valores para c'#225'lculo de custo  '
+            DefaultHeaderFont = False
+            HeaderFont.Charset = DEFAULT_CHARSET
+            HeaderFont.Color = 4143160
+            HeaderFont.Height = -12
+            HeaderFont.Name = 'Segoe UI'
+            HeaderFont.Style = [fsBold]
+            TabOrder = 1
+            ExplicitLeft = 72
+            ExplicitTop = 48
+            ExplicitWidth = 185
+            ExplicitHeight = 105
+            object labelCTO_OPER: TLabel
+              Left = 10
+              Top = 20
+              Width = 64
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Operacional'
+            end
+            object labelCTO_COM: TLabel
+              Left = 80
+              Top = 20
+              Width = 52
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Comiss'#227'o'
+            end
+            object labelCTO_FRETE: TLabel
+              Left = 150
+              Top = 20
+              Width = 26
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Frete'
+            end
+            object labelCTO_FIN: TLabel
+              Left = 220
+              Top = 20
+              Width = 55
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Financeiro'
+            end
+            object labelCTO_LUCRO: TLabel
+              Left = 290
+              Top = 20
+              Width = 30
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Lucro'
+            end
+            object labelCTO_MAR_NEG: TLabel
+              Left = 360
+              Top = 20
+              Width = 73
+              Height = 15
+              CustomHint = BalloonHint
+              Caption = 'Margem Neg.'
+            end
+            object dbeditCTO_OPER: TDBEdit
+              Left = 10
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 0
+            end
+            object dbeditCTO_COM: TDBEdit
+              Left = 80
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 1
+            end
+            object dbeditCTO_FRETE: TDBEdit
+              Left = 150
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 2
+            end
+            object dbeditCTO_FIN: TDBEdit
+              Left = 220
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 3
+            end
+            object dbeditCTO_LUCRO: TDBEdit
+              Left = 290
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 4
+            end
+            object dbeditCTO_MAR_NEG: TDBEdit
+              Left = 360
+              Top = 35
+              Width = 60
+              Height = 23
+              CustomHint = BalloonHint
+              TabOrder = 5
+            end
+          end
         end
       end
     end
@@ -804,6 +923,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   inherited statusbarDB: TStatusBar
     Top = 448
     Width = 1001
+    Color = clBtnFace
     Panels = <
       item
         Alignment = taCenter

@@ -538,9 +538,9 @@ end;
 procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
-  case Key of
-    VK_RETURN: buttonOpen.SetFocus;
-  end;
+//  case Key of
+//    VK_RETURN: buttonOpen.SetFocus;
+//  end;
 end;
 
 procedure TViewBaseDBCad.FormShow(Sender: TObject);

@@ -94,6 +94,7 @@ object ViewBase: TViewBase
   Position = poOwnerFormCenter
   OnClose = FormClose
   OnCreate = FormCreate
+  OnKeyPress = FormKeyPress
   OnShow = FormShow
   TextHeight = 15
   object ImageHint: TImageList

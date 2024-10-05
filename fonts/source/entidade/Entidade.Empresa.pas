@@ -39,9 +39,9 @@ type
     FCOMPLEMENTO: String;
     FBAIRRO: String;
     FCEP: String;
-    FID_CIDADE: String;
-    FID_ESTADO: String;
-    FID_PAIS: String;
+    FID_CIDADE: Integer;
+    FID_ESTADO: Integer;
+    FID_PAIS: Integer;
     FTEL1_ROT: String;
     FTEL1_NUM: String;
     FTEL2_ROT: String;
@@ -54,6 +54,7 @@ type
     FLOGOTIPO: Nullable<TBlob>;
     FORCAMENTO_PASTA: String;
     FORCAMENTO_OBSER: String;
+    FORCAMENTO_ARQ_PREFIX: String;
   public
     { Public declarations }
     constructor Create;
@@ -85,7 +86,7 @@ type
     property SIGLA: String read FSIGLA write FSIGLA;
 
     [Column('CNPJ', ftString, 14)]
-    [Dictionary('CNPJ', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('CNPJ', 'Mensagem de validação', '', '', '!99.999.999/9999-99;0;', taLeftJustify)]
     property CNPJ: String read FCNPJ write FCNPJ;
 
     [Column('IE', ftString, 20)]
@@ -117,20 +118,20 @@ type
     property BAIRRO: String read FBAIRRO write FBAIRRO;
 
     [Column('CEP', ftString, 14)]
-    [Dictionary('CEP', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('CEP', 'Mensagem de validação', '', '', '!99.999-999;0;', taLeftJustify)]
     property CEP: String read FCEP write FCEP;
 
-    [Column('ID_CIDADE', ftString, 7)]
+    [Column('ID_CIDADE', ftInteger)]
     [Dictionary('ID_CIDADE', 'Mensagem de validação', '', '', '', taLeftJustify)]
-    property ID_CIDADE: String read FID_CIDADE write FID_CIDADE;
+    property ID_CIDADE: Integer read FID_CIDADE write FID_CIDADE;
 
-    [Column('ID_ESTADO', ftString, 5)]
+    [Column('ID_ESTADO', ftInteger)]
     [Dictionary('ID_ESTADO', 'Mensagem de validação', '', '', '', taLeftJustify)]
-    property ID_ESTADO: String read FID_ESTADO write FID_ESTADO;
+    property ID_ESTADO: Integer read FID_ESTADO write FID_ESTADO;
 
-    [Column('ID_PAIS', ftString, 5)]
+    [Column('ID_PAIS', ftInteger)]
     [Dictionary('ID_PAIS', 'Mensagem de validação', '', '', '', taLeftJustify)]
-    property ID_PAIS: String read FID_PAIS write FID_PAIS;
+    property ID_PAIS: Integer read FID_PAIS write FID_PAIS;
 
     [Column('TEL1_ROT', ftString, 20)]
     [Dictionary('TEL1_ROT', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -179,6 +180,10 @@ type
     [Column('ORCAMENTO_OBSER', ftString, 1000)]
     [Dictionary('ORCAMENTO_OBSER', 'Mensagem de validação', '', '', '', taLeftJustify)]
     property ORCAMENTO_OBSER: String read FORCAMENTO_OBSER write FORCAMENTO_OBSER;
+
+    [Column('ORCAMENTO_ARQ_PREFIX', ftString, 10)]
+    [Dictionary('ORCAMENTO_OBSER', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    property ORCAMENTO_ARQ_PREFIX: String read FORCAMENTO_ARQ_PREFIX write FORCAMENTO_ARQ_PREFIX;
   end;
 
 implementation

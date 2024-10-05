@@ -3,21 +3,50 @@ unit View.CadTab.Empresa;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, Vcl.Menus, Data.DB,
-  System.ImageList, Vcl.ImgList, Vcl.StdCtrls, Vcl.Mask, Vcl.ExtCtrls,
-  Vcl.DBCtrls, Vcl.Buttons, Vcl.ComCtrls, JvExMask, JvToolEdit, JvDBControls, Controller.Cad.Empresa;
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
+  Controller.Cad.Empresa,
+  Data.DB,
+  JvDBControls,
+  JvExMask,
+  JvToolEdit,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBCtrls,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.ImgList,
+  Vcl.Mask,
+  Vcl.Menus,
+  Vcl.StdCtrls,
+  View.Base.DB.Cad;
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
     buttonConsultaCNPJ: TBitBtn;
     buttonLOGOTIPOClear: TBitBtn;
     buttonLOOGOTIPOSelect: TBitBtn;
+    buttonOpenFolder: TBitBtn;
     dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
     dbeditBAIRRO: TDBEdit;
     dbeditCEP: TDBEdit;
     dbeditCNPJ: TDBEdit;
     dbeditCOMPLEMENTO: TDBEdit;
+    dbeditCTO_COM: TDBEdit;
+    dbeditCTO_FIN: TDBEdit;
+    dbeditCTO_FRETE: TDBEdit;
+    dbeditCTO_LUCRO: TDBEdit;
+    dbeditCTO_MAR_NEG: TDBEdit;
+    dbeditCTO_OPER: TDBEdit;
     dbeditDATA_FUNDACAO: TJvDBDateEdit;
     dbeditEMAIL: TDBEdit;
     dbeditEMAIL_NFE: TDBEdit;
@@ -31,12 +60,15 @@ type
     dbeditLOGRADOURO: TDBEdit;
     dbeditNOME: TDBEdit;
     dbeditNUMERO: TDBEdit;
-    dbeditORCAMENTO_FMT_NOME: TDBEdit;
+    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
     dbeditORCAMENTO_PASTA: TDBEdit;
     dbeditSIGLA: TDBEdit;
     dbeditTEL1_NUM: TDBEdit;
+    dbeditTEL1_ROT: TDBEdit;
     dbeditTEL2_NUM: TDBEdit;
+    dbeditTEL2_ROT: TDBEdit;
     dbeditTEL3_NUM: TDBEdit;
+    dbeditTEL3_ROT: TDBEdit;
     dbimageLOGOTIPO: TDBImage;
     dbmemoORCAMENTO_OBSER: TDBMemo;
     editCIDADE: TEdit;
@@ -44,11 +76,18 @@ type
     editESTADO: TEdit;
     editPAIS: TEdit;
     groupCadastro: TGroupBox;
+    groupMargens: TGroupBox;
     groupOpcoesOrcamento: TGroupBox;
     labelBAIRRO: TLabel;
     labelCEP: TLabel;
     labelCNPJ: TLabel;
     labelCOMPLEMENTO: TLabel;
+    labelCTO_COM: TLabel;
+    labelCTO_FIN: TLabel;
+    labelCTO_FRETE: TLabel;
+    labelCTO_LUCRO: TLabel;
+    labelCTO_MAR_NEG: TLabel;
+    labelCTO_OPER: TLabel;
     labelDATA_FUNDACAO: TLabel;
     labelEMAIL: TLabel;
     labelEMAIL_NFE: TLabel;
@@ -71,21 +110,17 @@ type
     pageEmpresa: TPageControl;
     panelOpcoesA: TPanel;
     tabCadastro: TTabSheet;
-    tabOpcoes: TTabSheet;
-    buttonOpenFolder: TBitBtn;
-    dbeditTEL1_ROT: TDBEdit;
-    dbeditTEL2_ROT: TDBEdit;
-    dbeditTEL3_ROT: TDBEdit;
+    tabComplemento: TTabSheet;
+    tabOpções: TTabSheet;
+    procedure buttonConsultaCNPJClick(Sender: TObject);
+    procedure buttonLOGOTIPOClearClick(Sender: TObject);
+    procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
+    procedure buttonOpenFolderClick(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
+    procedure dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure dbeditTEL1_NUMEnter(Sender: TObject);
     procedure dbeditTEL1_NUMExit(Sender: TObject);
-    procedure buttonOpenFolderClick(Sender: TObject);
-    procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
-    procedure buttonLOGOTIPOClearClick(Sender: TObject);
-    procedure dbeditTEL1_ROTDblClick(Sender: TObject);
-    procedure buttonConsultaCNPJClick(Sender: TObject);
-    procedure dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
-    procedure dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
-    procedure dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
     FControllerView: iControllerViewEmpresa;
@@ -104,13 +139,14 @@ var
 implementation
 
 uses
-  Tools4D,
-  System.StrUtils,
   Controller.Cad.Comum,
-  System.MyUtils,
   Model.Entidade.Empresa,
+  System.MyUtils,
+  System.StrUtils,
+  Tools4D,
   Tools4D.Router,
-  Tools4D.Types, View.Tool.EditCaption;
+  Tools4D.Types,
+  View.Tool.EditCaption;
 
 {$R *.dfm}
 
@@ -164,6 +200,12 @@ begin
     .Field(dbeditCEP)
     .Field(dbeditCNPJ,[flRequired])
     .Field(dbeditCOMPLEMENTO)
+    .Field(dbeditCTO_COM)
+    .Field(dbeditCTO_FIN)
+    .Field(dbeditCTO_FRETE)
+    .Field(dbeditCTO_LUCRO)
+    .Field(dbeditCTO_MAR_NEG)
+    .Field(dbeditCTO_OPER)
     .Field(dbeditDATA_FUNDACAO)
     .Field(dbeditEMAIL)
     .Field(dbeditEMAIL_NFE)
@@ -177,17 +219,17 @@ begin
     .Field(dbeditLOGRADOURO)
     .Field(dbeditNOME,[flRequired])
     .Field(dbeditNUMERO)
-//    .Field(dbeditORCAMENTO_FMT_NOME)
+    .Field(dbeditORCAMENTO_ARQ_PREFIX)
     .Field(dbeditORCAMENTO_PASTA)
     .Field(dbeditSIGLA)
     .Field(dbeditTEL1_NUM)
-    .Field(dbeditTEL2_NUM)
-    .Field(dbeditTEL3_NUM)
-    .Field(dbimageLOGOTIPO)
-    .Field(dbmemoORCAMENTO_OBSER)
     .Field(dbeditTEL1_ROT)
+    .Field(dbeditTEL2_NUM)
     .Field(dbeditTEL2_ROT)
-    .Field(dbeditTEL3_ROT);
+    .Field(dbeditTEL3_NUM)
+    .Field(dbeditTEL3_ROT)
+    .Field(dbimageLOGOTIPO)
+    .Field(dbmemoORCAMENTO_OBSER);
 end;
 
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
@@ -216,19 +258,6 @@ begin
   TDBEdit(Sender).Field.EditMask := MaskEdit.Phone(TDBEdit(Sender).Field.AsString.Length);
 end;
 
-procedure TViewCadTabEmpresa.dbeditTEL1_ROTDblClick(Sender: TObject);
-begin
-  inherited;
-  //  altera o rótulo do telefone:
-//  if Database.InEditModes(FModelEntidade.DataSet) then
-//    with TDBEdit(Sender) do
-//    begin
-//      Field.AsString := TViewToolEditCaption.New(Self).ChangeCaption(Field.AsString);
-//    end
-//  else
-//    MyMessage.Atencao(Self.Caption,'O formulário não está em modo de edição!');
-end;
-
 procedure TViewCadTabEmpresa.DoSetFocus;
 begin
   inherited;
@@ -241,6 +270,10 @@ begin
   FModelEntidade := TModelEmpresa.New(FConnection);
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
   FControllerView := TControllerViewEmpresa.New(Self);
+  //esconde a tab Complemento enquanto não for implemetado
+  //nenhum controle através dela.
+  tabComplemento.TabVisible := False;
+
   inherited;
 end;
 
