@@ -40,7 +40,8 @@ uses
   Controller.Cad.Empresa in 'source\controller\Controller.Cad.Empresa.pas',
   System.MyUtils.Browse in 'source\controller\System.MyUtils.Browse.pas',
   System.MyUtils.BrowseClass in 'source\controller\System.MyUtils.BrowseClass.pas',
-  Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas';
+  Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
+  View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser};
 
 {$R *.res}
 
@@ -48,6 +49,7 @@ begin
   Application.Initialize;
   Application.MainFormOnTaskbar := False;
   Application.CreateForm(TViewMain, ViewMain);
+  Application.CreateForm(TViewBaseBrowser, ViewBaseBrowser);
   Application.Run;
   {<summary> Report Memory Leak: em mode de debug }
   ReportMemoryLeaksOnShutdown := (DebugHook <> 0);

@@ -5,7 +5,9 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
-  System.Classes, Vcl.Forms, Tools4D.Types;
+  System.Classes,
+  Tools4D.Types,
+  Vcl.Forms;
 
 type
   TControllerCadEmpresa = class(TInterfacedObject, iControllerCad)
@@ -20,7 +22,7 @@ type
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function LoadValues: iControllerCad;
+    procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
   end;
@@ -28,6 +30,7 @@ type
   iControllerViewEmpresa = interface
   ['{C061D6E4-D9C3-448F-A7DA-D5EA60C28817}']
     procedure DoGetValue(Sender: TObject);
+    procedure LoadValues;
     procedure OnKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure TelefoneMaskEdit(Sender: TObject);
   end;
@@ -59,6 +62,7 @@ type
     class function New(AView: TForm) : iControllerViewEmpresa;
   { declarations of iControllerViewEmpresa }
     procedure DoGetValue(Sender: TObject);
+    procedure LoadValues;
     procedure OnKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure TelefoneMaskEdit(Sender: TObject);
   end;
@@ -69,11 +73,16 @@ const _ComponentName: array[0..3] of string = (
 implementation
 
 uses
+  // Winapi
+  Winapi.Windows,
+  //
   Controller.Cad.Comum,
   System.MyUtils,
+  System.StrUtils,
   System.SysUtils,
   Tools4D,
-  View.CadTab.Empresa, Tools4D.Router, System.StrUtils, Winapi.Windows;
+  Tools4D.Router,
+  View.CadTab.Empresa, Vcl.DBCtrls, Vcl.Mask;
 
 { TControllerCadEmpresa }
 
@@ -100,12 +109,11 @@ begin
   Sender.AsString := TControllerCadComum.New.EnquadramentoSetText(Text);
 end;
 
-function TControllerCadEmpresa.LoadValues: iControllerCad;
+procedure TControllerCadEmpresa.LoadValues(AView: TForm);
 begin
-  Result := Self;
-  if (not TControllerCadComum.New.InEditMode(FDataSet)) or (FDataSet.RecordCount = 0) then
+  if FDataSet.RecordCount = 0 then
     Exit;
-
+  TControllerViewEmpresa.New(AView).LoadValues;
 end;
 
 class function TControllerCadEmpresa.New(ADataSet: TDataSet) : iControllerCad;
@@ -230,6 +238,20 @@ begin
   end;
 end;
 
+procedure TControllerViewEmpresa.LoadValues;
+begin
+  GetValueCidade;
+  GetValueEmpresaGrupo;
+  GetValueEstado;
+  GetValuePais;
+  with TViewCadTabEmpresa(FView) do
+  begin
+    TelefoneMaskEdit(dbeditTEL1_NUM);
+    TelefoneMaskEdit(dbeditTEL2_NUM);
+    TelefoneMaskEdit(dbeditTEL3_NUM);
+  end;
+end;
+
 class function TControllerViewEmpresa.New(AView: TForm) : iControllerViewEmpresa;
 begin
   Result := Self.Create(AView);
@@ -296,7 +318,10 @@ end;
 
 procedure TControllerViewEmpresa.TelefoneMaskEdit(Sender: TObject);
 begin
-
+  case IndexStr(Sender.ClassName,['TDBEdit','TMaskEdit']) of
+    0: with TDBEdit(Sender) do Field.EditMask := MaskEdit.Phone(Field.AsString.Length);
+    1: with TMaskEdit(Sender) do EditMask := MaskEdit.Phone(Length(Text));
+  end;
 end;
 
 end.

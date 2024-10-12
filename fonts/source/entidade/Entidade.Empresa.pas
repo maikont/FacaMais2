@@ -51,22 +51,28 @@ type
     FEMAIL: String;
     FEMAIL_NFE: String;
     FEMAIL_PED: String;
-    FLOGOTIPO: Nullable<TBlob>;
+    FLOGOTIPO: TBlob;
     FORCAMENTO_PASTA: String;
     FORCAMENTO_OBSER: String;
     FORCAMENTO_ARQ_PREFIX: String;
+    FCTO_COM: Double;
+    FCTO_FIN: Double;
+    FCTO_FRETE: Double;
+    FCTO_LUCRO: Double;
+    FCTO_MAR_NEG: Double;
+    FCTO_OPER: Double;
   public
     { Public declarations }
     constructor Create;
     destructor Destroy; override;
-    {DisplayLabel,ConstraintErrorMessage,DefaultExpression,DisplayFormat,EditMask,Alignment}
     [Restrictions([NotNull])]
     [Column('ID_EMPRESA', ftInteger)]
-    [Dictionary('ID_EMPRESA', 'Mensagem de validação', '', '00000', '',taLeftJustify)]
+    //[Dictionary(DisplayLabel,ConstraintErrorMessage,DefaultExpression,DisplayFormat,EditMask,Alignment)]
+    [Dictionary('ID_EMPRESA', 'Mensagem de validação', '', '0000', '', taLeftJustify)]
     property ID_EMPRESA: Integer read FID_EMPRESA write FID_EMPRESA;
 
     [Column('ID_EMPRESA_GRUPO', ftInteger)]
-    [Dictionary('ID_EMPRESA_GRUPO', 'Mensagem de validação', '', '00000', '', taLeftJustify)]
+    [Dictionary('ID_EMPRESA_GRUPO', 'Mensagem de validação', '', '0000', '', taLeftJustify)]
     property ID_EMPRESA_GRUPO: Integer read FID_EMPRESA_GRUPO write FID_EMPRESA_GRUPO;
 
     [Column('INATIVO', ftString, 1)]
@@ -122,15 +128,15 @@ type
     property CEP: String read FCEP write FCEP;
 
     [Column('ID_CIDADE', ftInteger)]
-    [Dictionary('ID_CIDADE', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ID_CIDADE', 'Mensagem de validação', '', '0000000', '', taLeftJustify)]
     property ID_CIDADE: Integer read FID_CIDADE write FID_CIDADE;
 
     [Column('ID_ESTADO', ftInteger)]
-    [Dictionary('ID_ESTADO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ID_ESTADO', 'Mensagem de validação', '', '00', '', taLeftJustify)]
     property ID_ESTADO: Integer read FID_ESTADO write FID_ESTADO;
 
     [Column('ID_PAIS', ftInteger)]
-    [Dictionary('ID_PAIS', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ID_PAIS', 'Mensagem de validação', '', '0000', '', taLeftJustify)]
     property ID_PAIS: Integer read FID_PAIS write FID_PAIS;
 
     [Column('TEL1_ROT', ftString, 20)]
@@ -171,7 +177,7 @@ type
 
     [Column('LOGOTIPO', ftBlob)]
     [Dictionary('LOGOTIPO', 'Mensagem de validação', '', '', '', taLeftJustify)]
-    property LOGOTIPO: Nullable<TBlob> read FLOGOTIPO write FLOGOTIPO;
+    property LOGOTIPO: TBlob read FLOGOTIPO write FLOGOTIPO;
 
     [Column('ORCAMENTO_PASTA', ftString, 200)]
     [Dictionary('ORCAMENTO_PASTA', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -182,8 +188,32 @@ type
     property ORCAMENTO_OBSER: String read FORCAMENTO_OBSER write FORCAMENTO_OBSER;
 
     [Column('ORCAMENTO_ARQ_PREFIX', ftString, 10)]
-    [Dictionary('ORCAMENTO_OBSER', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('ORCAMENTO_ARQ_PREFIX', 'Mensagem de validação', '', '', '', taLeftJustify)]
     property ORCAMENTO_ARQ_PREFIX: String read FORCAMENTO_ARQ_PREFIX write FORCAMENTO_ARQ_PREFIX;
+
+    [Column('CTO_COM', ftBCD, 15, 2)]
+    [Dictionary('CTO_COM', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_COM: Double read FCTO_COM write FCTO_COM;
+
+    [Column('CTO_FIN', ftBCD, 15, 2)]
+    [Dictionary('CTO_FIN', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_FIN: Double read FCTO_FIN write FCTO_FIN;
+
+    [Column('CTO_FRETE', ftBCD, 15, 2)]
+    [Dictionary('CTO_FRETE', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_FRETE: Double read FCTO_FRETE write FCTO_FRETE;
+
+    [Column('CTO_LUCRO', ftBCD, 15, 2)]
+    [Dictionary('CTO_LUCRO', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_LUCRO: Double read FCTO_LUCRO write FCTO_LUCRO;
+
+    [Column('CTO_MAR_NEG', ftBCD, 15, 2)]
+    [Dictionary('CTO_MAR_NEG', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_MAR_NEG: Double read FCTO_MAR_NEG write FCTO_MAR_NEG;
+
+    [Column('CTO_OPER', ftBCD, 15, 2)]
+    [Dictionary('CTO_OPER', 'Mensagem de validação', '0', '#,##0.00', '', taLeftJustify)]
+    property CTO_OPER: Double read FCTO_OPER write FCTO_OPER;
   end;
 
 implementation

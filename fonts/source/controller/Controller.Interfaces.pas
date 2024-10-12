@@ -3,13 +3,15 @@ unit Controller.Interfaces;
 interface
 
 uses
-  Data.DB;
+  Data.DB,
+  Tools4D.Types,
+  Vcl.Forms;
 
 type
   iControllerEntidade = interface
   ['{41D70D00-2806-4838-8C1F-787984E75735}']
     function Append: Boolean;
-    function ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValue_ID: string; AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
     function Cancel: Boolean;
     function Close: Boolean;
     function Column_DisplayFormat(AColumnName: string): string;
@@ -25,7 +27,7 @@ type
 
   iControllerCad = interface
   ['{651773CF-DF86-4E6D-9785-4CF4F03048C5}']
-    function LoadValues: iControllerCad;
+    procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
   end;

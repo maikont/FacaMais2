@@ -59,7 +59,7 @@ begin
     with Table do
     begin
       Name := 'CIDADE';
-//      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
+      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
       TableRelation := trPrimary;
       //--------------------------------------
       //Columns
@@ -180,6 +180,7 @@ begin
     with Table do
     begin
       Name := 'ESTADO';
+      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
       TableRelation := trPrimary;
       //--------------------------------------
       //Columns
@@ -187,7 +188,7 @@ begin
         .FieldName('ID_ESTADO')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('UF')
+        .TitleCaption('Cód. IBGE')
         .Width(75);
       Component.ColumnAdd(Columns)
         .FieldName('NOME')
@@ -217,6 +218,7 @@ begin
     with Table do
     begin
       Name := 'PAIS';
+      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
       TableRelation := trPrimary;
       //--------------------------------------
       //Columns
@@ -224,7 +226,7 @@ begin
         .FieldName('ID_PAIS')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Sigla')
+        .TitleCaption('Cód. Sped')
         .Width(75);
       Component.ColumnAdd(Columns)
         .FieldName('NOME')

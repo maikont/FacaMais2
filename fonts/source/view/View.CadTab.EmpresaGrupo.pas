@@ -22,8 +22,9 @@ uses
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
-    labelNOME: TLabel;
+    tabCadastro: TTabSheet;
     dbeditNOME: TDBEdit;
+    labelNOME: TLabel;
   private
     { Private declarations }
   public

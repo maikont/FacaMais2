@@ -38,10 +38,13 @@ implementation
 uses
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
+  System.MyUtils,
+  System.StrUtils,
+  System.SysUtils,
   Tools4D,
   Tools4D.Router,
-  System.MyUtils, System.SysUtils,
-  System.StrUtils, Vcl.Controls, Winapi.Windows, Vcl.Forms;
+  Vcl.Controls,
+  Vcl.Forms;
 
 { TControllerCadComum }
 
@@ -73,20 +76,20 @@ begin
         FieldByName('BAIRRO').AsString := FCNPJCadastro.EndBairro;
         FieldByName('CEP').AsString := FCNPJCadastro.EndCep;
         FieldByName('ID_CIDADE').AsString := FCNPJCadastro.EndCidadeIbge;
-        FieldByName('ID_ESTADO').AsString := IdEstado(FCNPJCadastro.EndEstadoIbge);
-        FieldByName('ID_PAIS').AsString := IdPais(FCNPJCadastro.EndPaisSped);
+        FieldByName('ID_ESTADO').AsString := FCNPJCadastro.EndEstadoIbge;
+        FieldByName('ID_PAIS').AsString := FCNPJCadastro.EndPaisSped;
         //tratamento telefone 1
         FCNPJCadastro.Telefone1 := OnlyNumber(FCNPJCadastro.Telefone1);
         if ValueNullOrDifferent('Telefone.1',FieldByName('TEL1_NUM').AsString,FCNPJCadastro.Telefone1) then
-          FieldByName('TEL1_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone1);
+          FieldByName('TEL1_NUM').AsString := FCNPJCadastro.Telefone1;
         //tratamento telefone 2
         FCNPJCadastro.Telefone2 := OnlyNumber(FCNPJCadastro.Telefone2);
         if ValueNullOrDifferent('Telefone.2',FieldByName('TEL2_NUM').AsString,FCNPJCadastro.Telefone2) then
-          FieldByName('TEL2_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone2);
+          FieldByName('TEL2_NUM').AsString := FCNPJCadastro.Telefone2;
         //tratamento telefone 3
         FCNPJCadastro.Telefone3 := OnlyNumber(FCNPJCadastro.Telefone3);
         if ValueNullOrDifferent('Telefone.3',FieldByName('TEL3_NUM').AsString,FCNPJCadastro.Telefone3) then
-          FieldByName('TEL3_NUM').AsString := MaskEdit.Phone(FCNPJCadastro.Telefone3);
+          FieldByName('TEL3_NUM').AsString := FCNPJCadastro.Telefone3;
         //tratamento email
         if ValueNullOrDifferent('Email',FieldByName('EMAIL').AsString,FCNPJCadastro.Email) then
           FieldByName('EMAIL').AsString := FCNPJCadastro.Email;
@@ -133,7 +136,7 @@ end;
 
 function TControllerCadComum.GetIdEnquadramento(AEnquadramento: string): string;
 begin
-  case IndexStr(AEnquadramento,['Geral','Simples Nacional','MEI']) of
+  case IndexStr(AEnquadramento.ToUpper,['GERAL','SIMPLES NACIONAL','MEI']) of
     0: Result := '1';
     1,2: Result := '2';
   else

@@ -15,7 +15,9 @@ uses
   System.StrUtils,
   System.SysUtils,
   System.Variants,
+  Tools4D.Types,
   Vcl.Buttons,
+  Vcl.ComCtrls,
   Vcl.Controls,
   Vcl.DBCtrls,
   Vcl.Dialogs,
@@ -26,7 +28,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB, Vcl.ComCtrls, Tools4D.Types;
+  View.Base.DB;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -53,7 +55,6 @@ type
     labelCadNome: TLabel;
     menuRecCopiar: TMenuItem;
     menuRecursos: TPopupMenu;
-    panelCadastro: TPanel;
     panelControleFundo: TPanel;
     panelCtrl: TPanel;
     panelCtrlNavegatorLN: TPanel;
@@ -63,6 +64,8 @@ type
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
+    pageCadastro: TPageControl;
+    panelLegenda: TPanel;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
@@ -98,7 +101,8 @@ type
     procedure OnButtonClickInsert;
     procedure OnButtonClickSave(AInActionState: TActionState);
     //
-    procedure ScrollTable(AActionScroll: string); virtual;
+    procedure EnableComponents(AEnable: Boolean);
+    procedure ScrollTable(AActionScroll: string);
   public
     { Public declarations }
     FControllerCad: iControllerCad;
@@ -113,6 +117,7 @@ type
     // <View.Base.DB> inherited methods (usar override)
     procedure ConfigDefaultValues; override;
     procedure ConfigEvents; override;
+    procedure DoSetFocus; override;
     procedure OnFormCreate; override;
 //    procedure ConfigFields; override;
 //    procedure ConfigLoadValues; override;
@@ -168,8 +173,8 @@ end;
 procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
   labelAcao.Caption := '';
-  labelAcao.Font.Color := $003F3838;
-  panelCadastro.Enabled := False;
+  panelLegenda.Color := clWhite;
+  EnableComponents(False);
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
@@ -177,8 +182,8 @@ end;
 procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
   labelAcao.Caption := 'Consultar';
-  labelAcao.Font.Color := $003F3838;
-  panelCadastro.Enabled := False;
+  panelLegenda.Color := clWhite;
+  EnableComponents(False);
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -191,8 +196,8 @@ end;
 procedure TViewBaseDBCad.OnButtonClickDelete;
 begin
   labelAcao.Caption := 'Excluir';
-  labelAcao.Font.Color := $00304ACA;
-  panelCadastro.Enabled := False;
+  panelLegenda.Color := $00B0B0FF;
+  EnableComponents(False);
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -200,7 +205,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
   labelAcao.Caption := 'Alterar';
-  panelCadastro.Enabled := True;
+  EnableComponents(True);
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -208,7 +213,7 @@ end;
 procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
   labelAcao.Caption := 'Incluir';
-  panelCadastro.Enabled := True;
+  EnableComponents(True);
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -302,6 +307,7 @@ begin
   end
   else
   begin
+    FControllerCad.LoadValues(Self);
     buttonInsert.Visible    := (FActionState = asConsult);
     buttonEdit.Visible      := (FActionState = asConsult);
     buttonDelete.Visible    := (FActionState = asConsult);
@@ -345,7 +351,8 @@ begin
   if FControllerEntidade.Open(editCadCodigo.Text) then
   begin
     FControllerEntidade.Edit;
-    labelAcao.Font.Color := $0080FFFF;
+    FControllerCad.LoadValues(Self);
+    panelLegenda.Color := $00B0FFB0;
     buttonSave.Visible := True;
     ConfigBtnLeft;
     DoSetFocus;
@@ -368,7 +375,7 @@ begin
   begin
     FControllerEntidade.Close;
     FControllerEntidade.Append;
-    labelAcao.Font.Color := $00C08000;
+    panelLegenda.Color := $00FFC082;
     buttonSave.Visible := True;
     ConfigBtnLeft;
     ConfigDefaultValues;
@@ -393,17 +400,22 @@ begin
   try
     Screen.Cursor := crHourGlass;
     panelCtrl.SetFocus;
-    if FControllerEntidade.ApplyUpdates(editCadCodigo.Text) then
+    if FControllerEntidade.ApplyUpdates(editCadCodigo.Text,FActionState) then
       OnButtonClick(buttonConsult);
   finally
     if Assigned(LFocusedControl) then
-    begin
-      if LFocusedControl.Enabled = True then
+      if LFocusedControl.Parent.Enabled = True then
         LFocusedControl.SetFocus;
-    end;
     Screen.Cursor := crDefault;
   end;
 end;
+
+procedure TViewBaseDBCad.DoSetFocus;
+begin
+  inherited;
+  pageCadastro.ActivePageIndex := 0;
+end;
+
 {$ENDREGION}
 
 function TViewBaseDBCad.CanStateChange(AActName: string): Boolean;
@@ -543,13 +555,27 @@ begin
 //  end;
 end;
 
+procedure TViewBaseDBCad.EnableComponents(AEnable: Boolean);
+begin
+  with pageCadastro do
+  begin
+    for var i := 0 to Pred(PageCount) do
+      for var c := 0 to Pred(Pages[i].ControlCount) do
+        if Pages[i].Controls[c].InheritsFrom(TWinControl) then
+        begin
+          Pages[i].Controls[c].Enabled := AEnable;
+        end;
+  end;
+end;
+
 procedure TViewBaseDBCad.FormShow(Sender: TObject);
 begin
   inherited;
   FPopupRecursoDoOpen   := Component.PopupMenu(menuRecursos).IsItemVisible;
   FPopupRecursoVisible  := False;
   OnButtonClick(buttonCancel);
-  panelCadastro.Enabled := False;
+  EnableComponents(False);
+//  panelCadastro.Enabled := False;
 end;
 
 procedure TViewBaseDBCad.OnFormCreate;

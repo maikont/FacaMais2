@@ -14,7 +14,7 @@ type
   private
   { Private declarations }
     FModelEntidade: iModelEntidade;
-    function CanApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+    function CanApplyUpdates(AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
     function ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
     function ExistsName(AQuery: TDataSet): Boolean;
   public
@@ -24,7 +24,7 @@ type
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
     function Append: Boolean;
-    function ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
+    function ApplyUpdates(AValue_ID: string; AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
     function Cancel: Boolean;
     function Close: Boolean;
     function Column_DisplayFormat(AColumnName: string): string;
@@ -81,11 +81,11 @@ begin
   end;
 end;
 
-function TControllerEntidade.ApplyUpdates(AValue_ID: string; AAutoGenerateID: Boolean=False): Boolean;
+function TControllerEntidade.ApplyUpdates(AValue_ID: string; AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := False;
   FModelEntidade.SetValueId(Column_ID, AValue_ID);
-  if CanApplyUpdates then
+  if CanApplyUpdates(AActionState,AAutoGenerateID) then
   begin
     ReplaceCharacters(FModelEntidade.DataSet);
     Result := FModelEntidade.ApplyUpdates;
@@ -93,7 +93,7 @@ begin
   end;
 end;
 
-function TControllerEntidade.CanApplyUpdates(AAutoGenerateID: Boolean=False): Boolean;
+function TControllerEntidade.CanApplyUpdates(AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
 var
   LQuery: TDataSet;
 begin
@@ -104,6 +104,12 @@ begin
     //  se não estiverem sai do método;
     if not Database.RequiredFields(FModelEntidade.DataSet) then
       Exit;
+    //Se a ação for igual a asEdit permite a operação.
+    if AActionState = asEdit then
+    begin
+      Result := True;
+      Exit;
+    end;
     //verifica se já existe um registro com o mesmo ID na tabela;
     //  se existir, interrompe a operação.
     //  a função retorna false se existe e true se não existe;

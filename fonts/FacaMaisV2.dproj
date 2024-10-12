@@ -177,6 +177,10 @@
         <DCCReference Include="source\controller\System.MyUtils.Browse.pas"/>
         <DCCReference Include="source\controller\System.MyUtils.BrowseClass.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Comum.pas"/>
+        <DCCReference Include="source\view\base\View.Base.Browser.pas">
+            <Form>ViewBaseBrowser</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

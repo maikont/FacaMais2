@@ -32,86 +32,96 @@ uses
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
-    buttonConsultaCNPJ: TBitBtn;
-    buttonLOGOTIPOClear: TBitBtn;
-    buttonLOOGOTIPOSelect: TBitBtn;
-    buttonOpenFolder: TBitBtn;
-    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
-    dbeditBAIRRO: TDBEdit;
-    dbeditCEP: TDBEdit;
-    dbeditCNPJ: TDBEdit;
-    dbeditCOMPLEMENTO: TDBEdit;
-    dbeditCTO_COM: TDBEdit;
-    dbeditCTO_FIN: TDBEdit;
-    dbeditCTO_FRETE: TDBEdit;
-    dbeditCTO_LUCRO: TDBEdit;
-    dbeditCTO_MAR_NEG: TDBEdit;
-    dbeditCTO_OPER: TDBEdit;
-    dbeditDATA_FUNDACAO: TJvDBDateEdit;
-    dbeditEMAIL: TDBEdit;
-    dbeditEMAIL_NFE: TDBEdit;
-    dbeditEMAIL_PED: TDBEdit;
-    dbeditFANTASIA: TDBEdit;
-    dbeditID_CIDADE: TDBEdit;
-    dbeditID_EMPRESA_GRUPO: TDBEdit;
-    dbeditID_ESTADO: TDBEdit;
-    dbeditID_PAIS: TDBEdit;
-    dbeditIE: TDBEdit;
-    dbeditLOGRADOURO: TDBEdit;
-    dbeditNOME: TDBEdit;
-    dbeditNUMERO: TDBEdit;
-    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
-    dbeditORCAMENTO_PASTA: TDBEdit;
-    dbeditSIGLA: TDBEdit;
-    dbeditTEL1_NUM: TDBEdit;
-    dbeditTEL1_ROT: TDBEdit;
-    dbeditTEL2_NUM: TDBEdit;
-    dbeditTEL2_ROT: TDBEdit;
-    dbeditTEL3_NUM: TDBEdit;
-    dbeditTEL3_ROT: TDBEdit;
-    dbimageLOGOTIPO: TDBImage;
-    dbmemoORCAMENTO_OBSER: TDBMemo;
-    editCIDADE: TEdit;
-    editEMPRESA_GRUPO: TEdit;
-    editESTADO: TEdit;
-    editPAIS: TEdit;
-    groupCadastro: TGroupBox;
-    groupMargens: TGroupBox;
+    tabCad: TTabSheet;
+    tabOpcoes: TTabSheet;
+    panelOpcoesA: TPanel;
     groupOpcoesOrcamento: TGroupBox;
-    labelBAIRRO: TLabel;
-    labelCEP: TLabel;
-    labelCNPJ: TLabel;
-    labelCOMPLEMENTO: TLabel;
-    labelCTO_COM: TLabel;
-    labelCTO_FIN: TLabel;
-    labelCTO_FRETE: TLabel;
-    labelCTO_LUCRO: TLabel;
-    labelCTO_MAR_NEG: TLabel;
-    labelCTO_OPER: TLabel;
-    labelDATA_FUNDACAO: TLabel;
-    labelEMAIL: TLabel;
-    labelEMAIL_NFE: TLabel;
-    labelEMAIL_PED: TLabel;
-    labelFANTASIA: TLabel;
-    labelID_CIDADE: TLabel;
-    labelID_EMPRESA_GRUPO: TLabel;
-    labelID_ENQUADRAMENTO: TLabel;
-    labelID_ESTADO: TLabel;
-    labelID_PAIS: TLabel;
-    labelIE: TLabel;
-    labelLOGOTIPO: TLabel;
-    labelLOOGRADOURO: TLabel;
-    labelNOME: TLabel;
-    labelNUMERO: TLabel;
+    labelORCAMENTO_PASTA: TLabel;
     labelORCAMENTO_FORMATO_NOME: TLabel;
     labelORCAMENTO_OBSER: TLabel;
-    labelORCAMENTO_PASTA: TLabel;
+    dbeditORCAMENTO_PASTA: TDBEdit;
+    dbmemoORCAMENTO_OBSER: TDBMemo;
+    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
+    buttonOpenFolder: TBitBtn;
+    groupMargens: TGroupBox;
+    panelCTO_OPER: TPanel;
+    labelCTO_OPER: TLabel;
+    labelCTO_OPER_V: TLabel;
+    dbeditCTO_OPER: TDBEdit;
+    panelCTO_COM: TPanel;
+    labelCTO_COM: TLabel;
+    labelCTO_COM_P: TLabel;
+    dbeditCTO_COM: TDBEdit;
+    panelCTO_FRETE: TPanel;
+    labelCTO_FRETE: TLabel;
+    labelCTO_FRETE_P: TLabel;
+    dbeditCTO_FRETE: TDBEdit;
+    panelCTO_FIN: TPanel;
+    labelCTO_FIN: TLabel;
+    labelCTO_FIN_P: TLabel;
+    dbeditCTO_FIN: TDBEdit;
+    panelCTO_LUCRO: TPanel;
+    labelCTO_LUCRO: TLabel;
+    labelCTO_LUCRO_P: TLabel;
+    dbeditCTO_LUCRO: TDBEdit;
+    panelCTO_MAR_NEG: TPanel;
+    labelCTO_MAR_NEG: TLabel;
+    labelCTO_MAR_NEG_P: TLabel;
+    dbeditCTO_MAR_NEG: TDBEdit;
+    groupCadastro: TGroupBox;
+    labelID_EMPRESA_GRUPO: TLabel;
+    labelNOME: TLabel;
+    labelFANTASIA: TLabel;
     labelSIGLA: TLabel;
-    pageEmpresa: TPageControl;
-    panelOpcoesA: TPanel;
-    tabCadastro: TTabSheet;
-    tabComplemento: TTabSheet;
-    tabOpções: TTabSheet;
+    labelCNPJ: TLabel;
+    labelIE: TLabel;
+    labelID_ENQUADRAMENTO: TLabel;
+    labelDATA_FUNDACAO: TLabel;
+    labelLOOGRADOURO: TLabel;
+    labelNUMERO: TLabel;
+    labelCOMPLEMENTO: TLabel;
+    labelBAIRRO: TLabel;
+    labelCEP: TLabel;
+    labelID_CIDADE: TLabel;
+    labelID_ESTADO: TLabel;
+    labelID_PAIS: TLabel;
+    labelEMAIL: TLabel;
+    labelLOGOTIPO: TLabel;
+    labelEMAIL_PED: TLabel;
+    labelEMAIL_NFE: TLabel;
+    dbeditNOME: TDBEdit;
+    dbeditID_EMPRESA_GRUPO: TDBEdit;
+    editEMPRESA_GRUPO: TEdit;
+    dbeditCNPJ: TDBEdit;
+    dbeditIE: TDBEdit;
+    dbdateDATA_FUNDACAO: TJvDBDateEdit;
+    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
+    dbeditFANTASIA: TDBEdit;
+    dbeditSIGLA: TDBEdit;
+    dbeditLOGRADOURO: TDBEdit;
+    dbeditNUMERO: TDBEdit;
+    dbeditCOMPLEMENTO: TDBEdit;
+    dbeditBAIRRO: TDBEdit;
+    buttonConsultaCNPJ: TBitBtn;
+    dbeditCEP: TDBEdit;
+    dbeditID_CIDADE: TDBEdit;
+    editCIDADE: TEdit;
+    dbeditID_ESTADO: TDBEdit;
+    editESTADO: TEdit;
+    dbeditID_PAIS: TDBEdit;
+    editPAIS: TEdit;
+    dbeditTEL1_NUM: TDBEdit;
+    dbeditTEL2_NUM: TDBEdit;
+    dbeditTEL3_NUM: TDBEdit;
+    dbeditEMAIL: TDBEdit;
+    dbimageLOGOTIPO: TDBImage;
+    dbeditEMAIL_NFE: TDBEdit;
+    dbeditEMAIL_PED: TDBEdit;
+    buttonLOGOTIPOClear: TBitBtn;
+    buttonLOOGOTIPOSelect: TBitBtn;
+    dbeditTEL1_ROT: TDBEdit;
+    dbeditTEL2_ROT: TDBEdit;
+    dbeditTEL3_ROT: TDBEdit;
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
@@ -161,8 +171,11 @@ begin
     FControllerView.DoGetValue(dbeditID_CIDADE);
     FControllerView.DoGetValue(dbeditID_ESTADO);
     FControllerView.DoGetValue(dbeditID_PAIS);
+    dbeditTEL1_NUMExit(dbeditTEL1_NUM);
+    dbeditTEL1_NUMExit(dbeditTEL2_NUM);
+    dbeditTEL1_NUMExit(dbeditTEL3_NUM);
   finally
-    Screen.Cursor := crDefault
+    Screen.Cursor := crDefault;
   end;
 end;
 
@@ -187,7 +200,7 @@ begin
     Exit;
   var LDirName: string := OpenDialog('Escolher local para salvar orçamentos').SelectPath;
   if LDirName <> '' then
-    FModelEntidade.DataSet.FieldByName('FORCAMENTO_PASTA').AsString := LDirName;
+    FModelEntidade.DataSet.FieldByName('ORCAMENTO_PASTA').AsString := LDirName;
 end;
 
 procedure TViewCadTabEmpresa.ConfigFields;
@@ -206,7 +219,7 @@ begin
     .Field(dbeditCTO_LUCRO)
     .Field(dbeditCTO_MAR_NEG)
     .Field(dbeditCTO_OPER)
-    .Field(dbeditDATA_FUNDACAO)
+    .Field(dbdateDATA_FUNDACAO)
     .Field(dbeditEMAIL)
     .Field(dbeditEMAIL_NFE)
     .Field(dbeditEMAIL_PED)
@@ -255,13 +268,12 @@ end;
 
 procedure TViewCadTabEmpresa.dbeditTEL1_NUMExit(Sender: TObject);
 begin
-  TDBEdit(Sender).Field.EditMask := MaskEdit.Phone(TDBEdit(Sender).Field.AsString.Length);
+  FControllerView.TelefoneMaskEdit(Sender);
 end;
 
 procedure TViewCadTabEmpresa.DoSetFocus;
 begin
   inherited;
-  pageEmpresa.ActivePageIndex := 0;
   dbeditID_EMPRESA_GRUPO.SetFocus;
 end;
 
@@ -270,10 +282,6 @@ begin
   FModelEntidade := TModelEmpresa.New(FConnection);
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
   FControllerView := TControllerViewEmpresa.New(Self);
-  //esconde a tab Complemento enquanto não for implemetado
-  //nenhum controle através dela.
-  tabComplemento.TabVisible := False;
-
   inherited;
 end;
 

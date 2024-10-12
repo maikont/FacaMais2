@@ -4,7 +4,8 @@ interface
 
 uses
   Controller.Interfaces,
-  Data.DB;
+  Data.DB,
+  Vcl.Forms;
 
 type
   TControllerCadEmpresaGrupo = class(TInterfacedObject, iControllerCad)
@@ -17,7 +18,7 @@ type
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function LoadValues: iControllerCad;
+    procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
   protected
@@ -44,9 +45,9 @@ begin
   inherited;
 end;
 
-function TControllerCadEmpresaGrupo.LoadValues: iControllerCad;
+procedure TControllerCadEmpresaGrupo.LoadValues(AView: TForm);
 begin
-  Result := Self;
+
 end;
 
 class function TControllerCadEmpresaGrupo.New(ADataSet: TDataSet) : iControllerCad;

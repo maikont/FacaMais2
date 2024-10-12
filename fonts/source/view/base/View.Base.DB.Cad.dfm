@@ -116,24 +116,46 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           ExplicitLeft = 40
           ExplicitHeight = 27
         end
-        object labelAcao: TLabel
+        object panelLegenda: TPanel
           AlignWithMargins = True
           Left = 3
           Top = 3
           Width = 66
-          Height = 13
-          Margins.Bottom = 22
+          Height = 17
+          Margins.Bottom = 18
           CustomHint = BalloonHint
           Align = alClient
-          Alignment = taRightJustify
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = 4143160
-          Font.Height = -11
-          Font.Name = 'Segoe UI'
-          Font.Style = []
-          ParentFont = False
-          ExplicitLeft = 66
-          ExplicitWidth = 3
+          BevelOuter = bvNone
+          Color = clWhite
+          ParentBackground = False
+          TabOrder = 0
+          ExplicitLeft = 40
+          ExplicitTop = 24
+          ExplicitWidth = 185
+          ExplicitHeight = 41
+          object labelAcao: TLabel
+            Left = 0
+            Top = 0
+            Width = 66
+            Height = 17
+            CustomHint = BalloonHint
+            Align = alClient
+            Alignment = taCenter
+            Caption = 'Legenda'
+            Color = clBtnFace
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = 4143160
+            Font.Height = -11
+            Font.Name = 'Segoe UI'
+            Font.Style = []
+            ParentColor = False
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitLeft = 25
+            ExplicitTop = 3
+            ExplicitWidth = 44
+            ExplicitHeight = 13
+          end
         end
       end
       object buttonOpen: TBitBtn
@@ -1040,21 +1062,20 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     ParentBackground = False
     TabOrder = 2
   end
-  object panelCadastro: TPanel [4]
+  inherited statusbarDB: TStatusBar
+    Top = 392
+    Width = 986
+    ExplicitTop = 392
+    ExplicitWidth = 986
+  end
+  object pageCadastro: TPageControl [5]
     Left = 0
     Top = 47
     Width = 986
     Height = 289
     CustomHint = BalloonHint
     Align = alClient
-    BevelOuter = bvNone
-    TabOrder = 4
-  end
-  inherited statusbarDB: TStatusBar
-    Top = 392
-    Width = 986
-    ExplicitTop = 392
-    ExplicitWidth = 986
+    TabOrder = 5
   end
   inherited ImageHint: TImageList
     Left = 125
