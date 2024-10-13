@@ -1116,8 +1116,9 @@ object ViewMenu: TViewMenu
         Align = alClient
         ActiveCard = cardSubMenu
         BevelOuter = bvNone
+        Color = clWindow
         Padding.Top = 5
-        ParentColor = True
+        ParentBackground = False
         TabOrder = 0
         object cardSubMenu: TCard
           Left = 0

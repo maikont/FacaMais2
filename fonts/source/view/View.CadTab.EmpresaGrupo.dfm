@@ -1,15 +1,11 @@
 inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   Caption = '[1.2.1] Grupo Empresarial'
-  ClientHeight = 191
+  ClientHeight = 506
   ClientWidth = 784
   Position = poDesigned
   ExplicitWidth = 800
-  ExplicitHeight = 230
+  ExplicitHeight = 545
   TextHeight = 15
-  inherited panelLine01: TPanel
-    Width = 784
-    ExplicitWidth = 784
-  end
   inherited panelToolBarFundo: TPanel
     Width = 784
     ExplicitWidth = 784
@@ -27,9 +23,9 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 123
+    Top = 438
     Width = 784
-    ExplicitTop = 101
+    ExplicitTop = 123
     ExplicitWidth = 784
     inherited panelCtrl: TPanel
       Width = 782
@@ -37,44 +33,60 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelLine02: TPanel
-    Top = 119
+    Top = 434
     Width = 784
-    ExplicitTop = 97
+    ExplicitTop = 119
     ExplicitWidth = 784
   end
   inherited statusbarDB: TStatusBar
-    Top = 172
+    Top = 487
     Width = 784
-    ExplicitTop = 150
+    ExplicitTop = 172
     ExplicitWidth = 784
   end
-  inherited pageCadastro: TPageControl
+  inherited catCadastro: TCategoryButtons
     Width = 784
-    Height = 69
-    ActivePage = tabCadastro
-    ExplicitTop = 160
+    ExplicitTop = 40
     ExplicitWidth = 784
-    ExplicitHeight = 109
-    object tabCadastro: TTabSheet
-      CustomHint = BalloonHint
-      Caption = '1.Cadastro'
-      TabVisible = False
-      object labelNOME: TLabel
-        Left = 10
-        Top = 10
-        Width = 33
-        Height = 15
-        CustomHint = BalloonHint
-        Caption = 'Nome'
-      end
-      object dbeditNOME: TDBEdit
-        Left = 10
-        Top = 25
-        Width = 400
-        Height = 23
-        CustomHint = BalloonHint
-        CharCase = ecUpperCase
-        TabOrder = 0
+  end
+  inherited cardpanelCadastro: TCardPanel
+    Width = 784
+    Height = 368
+    ExplicitLeft = 0
+    ExplicitTop = 116
+    ExplicitWidth = 784
+    ExplicitHeight = 0
+    inherited cardCadastro: TCard
+      Width = 782
+      Height = 366
+      ExplicitLeft = 1
+      ExplicitTop = 1
+      ExplicitWidth = 782
+      ExplicitHeight = 197
+      inherited groupCadastro: TGroupBox
+        Width = 782
+        Height = 366
+        ExplicitLeft = 0
+        ExplicitTop = 48
+        ExplicitWidth = 782
+        ExplicitHeight = 265
+        object labelNOME: TLabel
+          Left = 10
+          Top = 10
+          Width = 33
+          Height = 15
+          CustomHint = BalloonHint
+          Caption = 'Nome'
+        end
+        object dbeditNOME: TDBEdit
+          Left = 10
+          Top = 25
+          Width = 400
+          Height = 23
+          CustomHint = BalloonHint
+          CharCase = ecUpperCase
+          TabOrder = 0
+        end
       end
     end
   end

@@ -28,7 +28,8 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB;
+  View.Base.DB, Vcl.CategoryButtons, System.Actions, Vcl.ActnList,
+  Vcl.WinXPanels;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -59,13 +60,16 @@ type
     panelCtrl: TPanel;
     panelCtrlNavegatorLN: TPanel;
     panelCtrlNavgator: TPanel;
-    panelLine01: TPanel;
     panelLine02: TPanel;
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
-    pageCadastro: TPageControl;
     panelLegenda: TPanel;
+    actionCadastro: TActionList;
+    catCadastro: TCategoryButtons;
+    cardpanelCadastro: TCardPanel;
+    cardCadastro: TCard;
+    groupCadastro: TGroupBox;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
@@ -73,6 +77,8 @@ type
     procedure editCadCodigoExit(Sender: TObject);
     procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
+    procedure catCadastroButtonClicked(Sender: TObject;
+      const Button: TButtonItem);
   private
     { Private declarations }
     function CanStateChange(AActName: string): Boolean;
@@ -430,6 +436,14 @@ begin
   end;
 end;
 
+procedure TViewBaseDBCad.catCadastroButtonClicked(Sender: TObject;
+  const Button: TButtonItem);
+begin
+  var LCardName: string := MappingName(TCategoryButtons(Sender).Name);
+  var LCardPanel: TCardPanel := TCardPanel(FindComponent(Concat('cardpanel',LCardName)));
+  Component.CardPanel(LCardPanel).CardChange(Button.Index);
+end;
+
 procedure TViewBaseDBCad.ConfigEditCad(const ASetFocusCodigo:Boolean=True);
 begin
   if (FActionState <> asConsult) then
@@ -557,14 +571,16 @@ end;
 
 procedure TViewBaseDBCad.EnableComponents(AEnable: Boolean);
 begin
-  with pageCadastro do
+  with cardpanelCadastro do
   begin
-    for var i := 0 to Pred(PageCount) do
-      for var c := 0 to Pred(Pages[i].ControlCount) do
-        if Pages[i].Controls[c].InheritsFrom(TWinControl) then
+    for var i := 0 to Pred(CardCount) do
+    begin
+      for var c := 0 to Pred(Cards[i].ControlCount) do
+        if Cards[i].Controls[c].InheritsFrom(TWinControl) then
         begin
-          Pages[i].Controls[c].Enabled := AEnable;
+          Cards[i].Controls[c].Enabled := AEnable;
         end;
+    end;
   end;
 end;
 

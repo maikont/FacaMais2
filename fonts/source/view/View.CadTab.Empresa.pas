@@ -28,47 +28,12 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, System.Actions, Vcl.ActnList, Vcl.CategoryButtons,
+  Vcl.WinXPanels;
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
-    tabCad: TTabSheet;
-    tabOpcoes: TTabSheet;
-    panelOpcoesA: TPanel;
-    groupOpcoesOrcamento: TGroupBox;
-    labelORCAMENTO_PASTA: TLabel;
-    labelORCAMENTO_FORMATO_NOME: TLabel;
-    labelORCAMENTO_OBSER: TLabel;
-    dbeditORCAMENTO_PASTA: TDBEdit;
-    dbmemoORCAMENTO_OBSER: TDBMemo;
-    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
-    buttonOpenFolder: TBitBtn;
-    groupMargens: TGroupBox;
-    panelCTO_OPER: TPanel;
-    labelCTO_OPER: TLabel;
-    labelCTO_OPER_V: TLabel;
-    dbeditCTO_OPER: TDBEdit;
-    panelCTO_COM: TPanel;
-    labelCTO_COM: TLabel;
-    labelCTO_COM_P: TLabel;
-    dbeditCTO_COM: TDBEdit;
-    panelCTO_FRETE: TPanel;
-    labelCTO_FRETE: TLabel;
-    labelCTO_FRETE_P: TLabel;
-    dbeditCTO_FRETE: TDBEdit;
-    panelCTO_FIN: TPanel;
-    labelCTO_FIN: TLabel;
-    labelCTO_FIN_P: TLabel;
-    dbeditCTO_FIN: TDBEdit;
-    panelCTO_LUCRO: TPanel;
-    labelCTO_LUCRO: TLabel;
-    labelCTO_LUCRO_P: TLabel;
-    dbeditCTO_LUCRO: TDBEdit;
-    panelCTO_MAR_NEG: TPanel;
-    labelCTO_MAR_NEG: TLabel;
-    labelCTO_MAR_NEG_P: TLabel;
-    dbeditCTO_MAR_NEG: TDBEdit;
-    groupCadastro: TGroupBox;
+    groupDadosPrincipais: TGroupBox;
     labelID_EMPRESA_GRUPO: TLabel;
     labelNOME: TLabel;
     labelFANTASIA: TLabel;
@@ -122,6 +87,41 @@ type
     dbeditTEL1_ROT: TDBEdit;
     dbeditTEL2_ROT: TDBEdit;
     dbeditTEL3_ROT: TDBEdit;
+    cardOpcoes: TCard;
+    panelOpcoesA: TPanel;
+    groupOpcoesOrcamento: TGroupBox;
+    labelORCAMENTO_PASTA: TLabel;
+    labelORCAMENTO_FORMATO_NOME: TLabel;
+    labelORCAMENTO_OBSER: TLabel;
+    dbeditORCAMENTO_PASTA: TDBEdit;
+    dbmemoORCAMENTO_OBSER: TDBMemo;
+    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
+    buttonOpenFolder: TBitBtn;
+    groupMargens: TGroupBox;
+    panelCTO_OPER: TPanel;
+    labelCTO_OPER: TLabel;
+    labelCTO_OPER_V: TLabel;
+    dbeditCTO_OPER: TDBEdit;
+    panelCTO_COM: TPanel;
+    labelCTO_COM: TLabel;
+    labelCTO_COM_P: TLabel;
+    dbeditCTO_COM: TDBEdit;
+    panelCTO_FRETE: TPanel;
+    labelCTO_FRETE: TLabel;
+    labelCTO_FRETE_P: TLabel;
+    dbeditCTO_FRETE: TDBEdit;
+    panelCTO_FIN: TPanel;
+    labelCTO_FIN: TLabel;
+    labelCTO_FIN_P: TLabel;
+    dbeditCTO_FIN: TDBEdit;
+    panelCTO_LUCRO: TPanel;
+    labelCTO_LUCRO: TLabel;
+    labelCTO_LUCRO_P: TLabel;
+    dbeditCTO_LUCRO: TDBEdit;
+    panelCTO_MAR_NEG: TPanel;
+    labelCTO_MAR_NEG: TLabel;
+    labelCTO_MAR_NEG_P: TLabel;
+    dbeditCTO_MAR_NEG: TDBEdit;
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
@@ -247,7 +247,7 @@ end;
 
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
 begin
-  WriteValueStatusBar(statusbarDB,'F9: Pesquisar | F11: Novo | F12: Alterar');
+  labelStbarCadastro.Caption := 'F9: Pesquisar | F11: Novo | F12: Alterar';
 end;
 
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
@@ -283,6 +283,13 @@ begin
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
   FControllerView := TControllerViewEmpresa.New(Self);
   inherited;
+end;
+
+procedure TViewCadTabEmpresa.pageCadastroDrawTab(Control: TCustomTabControl;
+  TabIndex: Integer; const Rect: TRect; Active: Boolean);
+begin
+  inherited;
+  Control.Brush.Color := clWindow;
 end;
 
 initialization

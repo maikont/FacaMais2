@@ -207,7 +207,7 @@ begin
   with TViewCadTabEmpresa(FView) do
   begin
     if MyGetValue(dbeditID_CIDADE,editCIDADE).Cidade then
-      WriteValueStatusBar(statusbarDB,'');
+      labelStbarCadastro.Caption := '';
   end;
 end;
 
@@ -216,7 +216,7 @@ begin
   with TViewCadTabEmpresa(FView) do
   begin
     if MyGetValue(dbeditID_EMPRESA_GRUPO,editEMPRESA_GRUPO).EmpresaGrupo then
-      WriteValueStatusBar(statusbarDB,'');
+      labelStbarCadastro.Caption := '';
   end;
 end;
 
@@ -225,7 +225,7 @@ begin
   with TViewCadTabEmpresa(FView) do
   begin
     if MyGetValue(dbeditID_ESTADO,editESTADO).Estado then
-      WriteValueStatusBar(statusbarDB,'');
+      labelStbarCadastro.Caption := '';
   end;
 end;
 
@@ -234,7 +234,7 @@ begin
   with TViewCadTabEmpresa(FView) do
   begin
     if MyGetValue(dbeditID_PAIS,editPAIS).Pais then
-      WriteValueStatusBar(statusbarDB,'');
+      labelStbarCadastro.Caption := '';
   end;
 end;
 

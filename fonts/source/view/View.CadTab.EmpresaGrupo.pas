@@ -18,11 +18,11 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad, Vcl.ComCtrls;
+  View.Base.DB.Cad, Vcl.ComCtrls, System.Actions, Vcl.ActnList,
+  Vcl.CategoryButtons, Vcl.WinXPanels;
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
     dbeditNOME: TDBEdit;
     labelNOME: TLabel;
   private
