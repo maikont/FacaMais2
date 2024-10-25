@@ -130,9 +130,6 @@
         <DCCReference Include="source\view\base\View.Base.DB.List.pas">
             <Form>ViewBaseList</Form>
         </DCCReference>
-        <DCCReference Include="source\view\View.CadCad.Pessoa.pas">
-            <Form>ViewCadCadPessoa</Form>
-        </DCCReference>
         <DCCReference Include="source\view\system\View.Fundo.pas">
             <Form>ViewFundo</Form>
         </DCCReference>

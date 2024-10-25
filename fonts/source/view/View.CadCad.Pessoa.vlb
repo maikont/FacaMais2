@@ -34,11 +34,8 @@ Coordinates=296,214,97,58
 [labelRelacionamento]
 Coordinates=10,146,135,58
 
-[groupCadastro]
-Coordinates=655,78,99,58
-
 []
-Coordinates=184,282,85,58
+Coordinates=655,78,99,58
 Visible=True
 
 [dbcomboNATUREZA_RELACAO]

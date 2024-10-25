@@ -98,9 +98,6 @@ inherited ViewBaseBrowser: TViewBaseBrowser
     Color = 12615680
     ParentBackground = False
     TabOrder = 1
-    ExplicitLeft = -252
-    ExplicitTop = 43
-    ExplicitWidth = 986
   end
   object dbgridBrowser: TDBGrid [2]
     AlignWithMargins = True
@@ -125,9 +122,6 @@ inherited ViewBaseBrowser: TViewBaseBrowser
     Height = 19
     CustomHint = BalloonHint
     Panels = <>
-    ExplicitLeft = 88
-    ExplicitTop = 328
-    ExplicitWidth = 0
   end
   object datasourceBrowser: TDataSource
     Left = 432

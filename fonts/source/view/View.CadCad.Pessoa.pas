@@ -31,7 +31,8 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, System.Actions, Vcl.ActnList, Vcl.WinXPanels,
+  Vcl.CategoryButtons;
 
 type
   TViewCadCadPessoa = class(TViewBaseDBCad)
@@ -50,27 +51,21 @@ type
     dbcomboTIPO_PESSOA: TDBComboBox;
     dbeditCNPJ_CPF: TDBEdit;
     dbeditCOBRANCA_DESCRICAO: TDBEdit;
-    dbeditCOMISSAO: TDBEdit;
-    dbeditCONTA_CPA: TDBEdit;
     dbeditCONTA_FLX: TDBEdit;
     dbeditDATA_FUNDACAO: TJvDBDateEdit;
     dbeditEMAIL: TDBEdit;
     dbeditEND_COBRA_BAIRRO: TDBEdit;
     dbeditEND_COBRA_CEP: TDBEdit;
-    dbeditEND_COBRA_CIDADE: TDBEdit;
     dbeditEND_COBRA_CIDADE_IBGE: TDBEdit;
     dbeditEND_COBRA_COMPLEMENTO: TDBEdit;
     dbeditEND_COBRA_LOGRADOURO: TDBEdit;
     dbeditEND_COBRA_NUMERO: TDBEdit;
     dbeditEND_PRINC_BAIRRO: TDBEdit;
-    dbeditEND_PRINC_CEP: TDBEdit;
     dbeditEND_PRINC_CIDADE: TDBEdit;
-    dbeditEND_PRINC_CIDADE_IBGE: TDBEdit;
     dbeditEND_PRINC_COMPLEMENTO: TDBEdit;
     dbeditEND_PRINC_ESTADO: TDBEdit;
     dbeditEND_PRINC_ESTADO_SIGLA: TDBEdit;
     dbeditEND_PRINC_LOGRADOURO: TDBEdit;
-    dbeditEND_PRINC_NUMERO: TDBEdit;
     dbeditEND_PRINC_PAIS: TDBEdit;
     dbeditEND_PRINC_PAIS_ID: TDBEdit;
     dbeditFANTASIA: TDBEdit;
@@ -94,7 +89,6 @@ type
     dbeditTELEFONE_4: TDBEdit;
     editCondPagto: TEdit;
     editRepresentante: TEdit;
-    editTransportadora: TEdit;
     groupCadastro: TGroupBox;
     groupEndCobranca: TGroupBox;
     groupRelacao: TGroupBox;
@@ -108,17 +102,13 @@ type
     labelComplemento: TLabel;
     labelCondicaoPagamento: TLabel;
     labelContaCPA: TLabel;
-    labelContaFLX: TLabel;
-    labelDataFundacao: TLabel;
     labelECobBairro: TLabel;
     labelECobCEP: TLabel;
     labelECobCidade: TLabel;
-    labelECobComplemento: TLabel;
     labelECobEndereco: TLabel;
     labelECobNumero: TLabel;
     labelEmail: TLabel;
     labelEndereco: TLabel;
-    labelEnquadramento: TLabel;
     labelEstado: TLabel;
     labelFantasia: TLabel;
     labelIE: TLabel;
@@ -134,13 +124,10 @@ type
     labelTelefone: TLabel;
     labelTipo: TLabel;
     labelTipoCobranca: TLabel;
-    labelTipoFrete: TLabel;
     labelTransportador: TLabel;
     pagePessoa: TPageControl;
     panelCadCntrl: TPanel;
-    panelCadComp: TPanel;
     panelCadDados: TPanel;
-    panelCadLine01: TPanel;
     sheetCadastro: TTabSheet;
     sheetContato: TTabSheet;
     procedure FormResize(Sender: TObject);

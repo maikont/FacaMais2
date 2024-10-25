@@ -33,6 +33,7 @@ uses
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
+    tabCadastro: TTabSheet;
     groupDadosPrincipais: TGroupBox;
     labelID_EMPRESA_GRUPO: TLabel;
     labelNOME: TLabel;
@@ -87,7 +88,7 @@ type
     dbeditTEL1_ROT: TDBEdit;
     dbeditTEL2_ROT: TDBEdit;
     dbeditTEL3_ROT: TDBEdit;
-    cardOpcoes: TCard;
+    tabOpcoes: TTabSheet;
     panelOpcoesA: TPanel;
     groupOpcoesOrcamento: TGroupBox;
     labelORCAMENTO_PASTA: TLabel;

@@ -23,6 +23,8 @@ uses
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
+    tabCadastro: TTabSheet;
+    groupCadastro1: TGroupBox;
     dbeditNOME: TDBEdit;
     labelNOME: TLabel;
   private

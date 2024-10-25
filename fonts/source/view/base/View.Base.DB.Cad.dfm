@@ -260,7 +260,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Padding.Bottom = 1
     ParentBackground = False
     TabOrder = 2
-    ExplicitTop = 343
     object panelCtrl: TPanel
       Left = 1
       Top = 1
@@ -1042,98 +1041,28 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     ParentBackground = False
     TabOrder = 1
   end
-  object catCadastro: TCategoryButtons [3]
-    AlignWithMargins = True
-    Left = 0
-    Top = 40
-    Width = 986
-    Height = 23
-    Margins.Left = 0
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 0
-    CustomHint = BalloonHint
-    Align = alTop
-    BevelOuter = bvNone
-    BorderStyle = bsNone
-    ButtonFlow = cbfHorizontal
-    ButtonHeight = 20
-    ButtonWidth = 100
-    ButtonOptions = [boGradientFill, boShowCaptions]
-    Categories = <
-      item
-        Color = 16053492
-        Collapsed = False
-        Items = <
-          item
-            Caption = '&1.Cadastro'
-          end>
-        VisibleGutter = False
-      end>
-    Font.Charset = DEFAULT_CHARSET
-    Font.Color = clWindowText
-    Font.Height = -12
-    Font.Name = 'Segoe UI'
-    Font.Style = []
-    HotButtonColor = 16765098
-    RegularButtonColor = clWindow
-    SelectedButtonColor = 16765098
-    TabOrder = 3
-    OnButtonClicked = catCadastroButtonClicked
-    ExplicitTop = 48
-  end
-  object cardpanelCadastro: TCardPanel [4]
-    Left = 0
-    Top = 63
-    Width = 986
-    Height = 273
-    CustomHint = BalloonHint
-    Align = alClient
-    ActiveCard = cardCadastro
-    BevelOuter = bvNone
-    TabOrder = 4
-    ExplicitLeft = 72
-    ExplicitTop = 168
-    ExplicitWidth = 300
-    ExplicitHeight = 200
-    object cardCadastro: TCard
-      Left = 0
-      Top = 0
-      Width = 986
-      Height = 273
-      CustomHint = BalloonHint
-      Caption = 'Cadastro'
-      CardIndex = 0
-      TabOrder = 0
-      ExplicitWidth = 185
-      ExplicitHeight = 41
-      object groupCadastro: TGroupBox
-        AlignWithMargins = True
-        Left = 3
-        Top = 1
-        Width = 980
-        Height = 272
-        Margins.Top = 1
-        Margins.Bottom = 0
-        CustomHint = BalloonHint
-        Align = alClient
-        TabOrder = 0
-        ExplicitLeft = 72
-        ExplicitTop = 32
-        ExplicitWidth = 185
-        ExplicitHeight = 105
-      end
-    end
-  end
   inherited panelbarCadastro: TPanel
     Top = 343
     Width = 986
-    TabOrder = 5
+    TabOrder = 3
     ExplicitLeft = 0
     ExplicitTop = 343
     inherited labelStbarCadastro: TLabel
       Width = 986
+      Height = 19
     end
+  end
+  object pageCadastro: TPageControl [4]
+    AlignWithMargins = True
+    Left = 3
+    Top = 43
+    Width = 980
+    Height = 290
+    CustomHint = BalloonHint
+    Align = alClient
+    TabOrder = 4
+    ExplicitTop = 148
+    ExplicitHeight = 185
   end
   inherited ImageHint: TImageList
     Left = 125

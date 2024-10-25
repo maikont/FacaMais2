@@ -66,10 +66,7 @@ type
     panelToolBarFundo: TPanel;
     panelLegenda: TPanel;
     actionCadastro: TActionList;
-    catCadastro: TCategoryButtons;
-    cardpanelCadastro: TCardPanel;
-    cardCadastro: TCard;
-    groupCadastro: TGroupBox;
+    pageCadastro: TPageControl;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);

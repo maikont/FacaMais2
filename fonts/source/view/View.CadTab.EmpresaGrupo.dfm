@@ -1,10 +1,10 @@
 inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   Caption = '[1.2.1] Grupo Empresarial'
-  ClientHeight = 506
+  ClientHeight = 226
   ClientWidth = 784
   Position = poDesigned
   ExplicitWidth = 800
-  ExplicitHeight = 545
+  ExplicitHeight = 265
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
     Width = 784
@@ -23,9 +23,9 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 438
+    Top = 177
     Width = 784
-    ExplicitTop = 123
+    ExplicitTop = 457
     ExplicitWidth = 784
     inherited panelCtrl: TPanel
       Width = 782
@@ -33,43 +33,40 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     end
   end
   inherited panelLine02: TPanel
-    Top = 434
+    Top = 173
     Width = 784
-    ExplicitTop = 119
+    ExplicitTop = 453
     ExplicitWidth = 784
   end
-  inherited statusbarDB: TStatusBar
-    Top = 487
+  inherited panelbarCadastro: TPanel
+    Top = 151
     Width = 784
-    ExplicitTop = 172
-    ExplicitWidth = 784
+    inherited labelStbarCadastro: TLabel
+      Width = 784
+    end
   end
-  inherited catCadastro: TCategoryButtons
-    Width = 784
-    ExplicitTop = 40
-    ExplicitWidth = 784
-  end
-  inherited cardpanelCadastro: TCardPanel
-    Width = 784
-    Height = 368
-    ExplicitLeft = 0
-    ExplicitTop = 116
-    ExplicitWidth = 784
-    ExplicitHeight = 0
-    inherited cardCadastro: TCard
-      Width = 782
-      Height = 366
-      ExplicitLeft = 1
-      ExplicitTop = 1
-      ExplicitWidth = 782
-      ExplicitHeight = 197
-      inherited groupCadastro: TGroupBox
-        Width = 782
-        Height = 366
-        ExplicitLeft = 0
-        ExplicitTop = 48
-        ExplicitWidth = 782
-        ExplicitHeight = 265
+  inherited pageCadastro: TPageControl
+    Width = 778
+    Height = 105
+    ActivePage = tabCadastro
+    ExplicitWidth = 778
+    ExplicitHeight = 280
+    object tabCadastro: TTabSheet
+      CustomHint = BalloonHint
+      Caption = '1.Cadastro'
+      object groupCadastro1: TGroupBox
+        AlignWithMargins = True
+        Left = 3
+        Top = 3
+        Width = 764
+        Height = 69
+        CustomHint = BalloonHint
+        Align = alClient
+        TabOrder = 0
+        ExplicitLeft = 40
+        ExplicitTop = 80
+        ExplicitWidth = 185
+        ExplicitHeight = 105
         object labelNOME: TLabel
           Left = 10
           Top = 10

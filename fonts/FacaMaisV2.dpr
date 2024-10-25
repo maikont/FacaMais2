@@ -15,7 +15,6 @@ uses
   View.Base.DB in 'source\view\base\View.Base.DB.pas' {ViewBaseDB},
   View.Base.DB.Cad in 'source\view\base\View.Base.DB.Cad.pas' {ViewBaseDBCad},
   View.Base.DB.List in 'source\view\base\View.Base.DB.List.pas' {ViewBaseList},
-  View.CadCad.Pessoa in 'source\view\View.CadCad.Pessoa.pas' {ViewCadCadPessoa},
   View.Fundo in 'source\view\system\View.Fundo.pas' {ViewFundo},
   View.Login in 'source\view\system\View.Login.pas' {ViewLogin},
   View.Principal in 'source\view\system\View.Principal.pas' {ViewMain},
