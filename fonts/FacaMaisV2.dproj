@@ -178,6 +178,7 @@
             <Form>ViewBaseBrowser</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="source\controller\Controller.Base.Browser.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

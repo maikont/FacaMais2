@@ -10,12 +10,15 @@ uses
   Controller.Interfaces,
   Data.DB,
   Model.Entidade.Interfaces,
+  Search.Classes,
+  System.Actions,
   System.Classes,
   System.ImageList,
   System.StrUtils,
   System.SysUtils,
   System.Variants,
   Tools4D.Types,
+  Vcl.ActnList,
   Vcl.Buttons,
   Vcl.ComCtrls,
   Vcl.Controls,
@@ -28,11 +31,11 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB, Vcl.CategoryButtons, System.Actions, Vcl.ActnList,
-  Vcl.WinXPanels;
+  View.Base.DB;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
+    actionCadastro: TActionList;
     buttonAnterior: TBitBtn;
     buttonBrowse: TBitBtn;
     buttonCancel: TBitBtn;
@@ -48,41 +51,42 @@ type
     buttonRecursos: TBitBtn;
     buttonSave: TBitBtn;
     buttonUltimo: TBitBtn;
-    dbcheckboxINATIVO: TDBCheckBox;
-    dbeditCadNome: TDBEdit;
+    checkboxInativo: TCheckBox;
     editCadCodigo: TEdit;
+    editCadNome: TEdit;
     labelAcao: TLabel;
     labelCadCodigo: TLabel;
     labelCadNome: TLabel;
     menuRecCopiar: TMenuItem;
     menuRecursos: TPopupMenu;
+    pageCadastro: TPageControl;
     panelControleFundo: TPanel;
     panelCtrl: TPanel;
     panelCtrlNavegatorLN: TPanel;
     panelCtrlNavgator: TPanel;
+    panelLegenda: TPanel;
     panelLine02: TPanel;
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
-    panelLegenda: TPanel;
-    actionCadastro: TActionList;
-    pageCadastro: TPageControl;
     procedure buttonAnteriorClick(Sender: TObject);
     procedure buttonInsertClick(Sender: TObject);
     procedure buttonOpenClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoExit(Sender: TObject);
-    procedure editCadCodigoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
-    procedure catCadastroButtonClicked(Sender: TObject;
-      const Button: TButtonItem);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
+    FSBrowse: TSBrowse;
+    //
     function CanStateChange(AActName: string): Boolean;
+    function FormatCodeMask(AValue: string): string;
     procedure ConfigBtnLeft;
     procedure ConfigBtnVisible;
     procedure ConfigBtnVisibleBeforeAction;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
+    procedure LoadCadValues(AClear: Boolean = False);
     //DoActions
     function DoAction: Boolean;
     function DoActionBrowse: Boolean;
@@ -133,6 +137,7 @@ var
 implementation
 
 uses
+  View.Base.Browser,
   Controller.Entidade,
   Model.Connection,
   System.Math,
@@ -169,8 +174,16 @@ end;
 
 procedure TViewBaseDBCad.OnButtonClickBrowse;
 begin
-  //Implementar tela de consulta;
-//  Search(modelConnection.FConnQuery,nil,editCadCodigo)
+  if TViewBaseBrowser.Start(Application).Browse(FSBrowse) then
+  begin
+    var LEnabled := editCadCodigo.Enabled;
+    editCadCodigo.Enabled := True;
+    editCadCodigo.Text := FormatCodeMask(FSBrowse.OutValue_CODE);
+    editCadCodigo.Enabled := LEnabled;
+    DoActionOpen;
+  end
+  else
+    OnButtonClick(buttonCancel);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;
@@ -280,19 +293,19 @@ end;
 
 function TViewBaseDBCad.DoActionBrowse: Boolean;
 begin
-//todo: Implementar tela de pesquisa de cadastro.
-  Result := False;
+  Result := DoActionOpen;
 end;
 
 function TViewBaseDBCad.DoActionCancel: Boolean;
 begin
   FControllerEntidade.Cancel;
   FControllerEntidade.Close;
+  LoadCadValues(True);
   for var i := 0 to Pred(Self.ComponentCount) do
-  begin
     if Self.Components[i].ClassType = TEdit then
+    begin
       TEdit(Self.Components[i]).Clear;
-  end;
+    end;
 end;
 
 function TViewBaseDBCad.DoActionClose: Boolean;
@@ -310,6 +323,7 @@ begin
   end
   else
   begin
+    LoadCadValues;
     FControllerCad.LoadValues(Self);
     buttonInsert.Visible    := (FActionState = asConsult);
     buttonEdit.Visible      := (FActionState = asConsult);
@@ -433,14 +447,6 @@ begin
   end;
 end;
 
-procedure TViewBaseDBCad.catCadastroButtonClicked(Sender: TObject;
-  const Button: TButtonItem);
-begin
-  var LCardName: string := MappingName(TCategoryButtons(Sender).Name);
-  var LCardPanel: TCardPanel := TCardPanel(FindComponent(Concat('cardpanel',LCardName)));
-  Component.CardPanel(LCardPanel).CardChange(Button.Index);
-end;
-
 procedure TViewBaseDBCad.ConfigEditCad(const ASetFocusCodigo:Boolean=True);
 begin
   if (FActionState <> asConsult) then
@@ -553,32 +559,35 @@ end;
 
 procedure TViewBaseDBCad.editCadCodigoExit(Sender: TObject);
 begin
-  var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
-  if (LFormat <> '') and (editCadCodigo.Text <> '') then
-    editCadCodigo.Text := Formatar.Custom(editCadCodigo.Text,LFormat);
-end;
-
-procedure TViewBaseDBCad.editCadCodigoKeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
-begin
-//  case Key of
-//    VK_RETURN: buttonOpen.SetFocus;
-//  end;
+  editCadCodigo.Text := FormatCodeMask(editCadCodigo.Text);
 end;
 
 procedure TViewBaseDBCad.EnableComponents(AEnable: Boolean);
 begin
-  with cardpanelCadastro do
+  with pageCadastro do
   begin
-    for var i := 0 to Pred(CardCount) do
-    begin
-      for var c := 0 to Pred(Cards[i].ControlCount) do
-        if Cards[i].Controls[c].InheritsFrom(TWinControl) then
+    for var i := 0 to Pred(PageCount) do
+      for var c := 0 to Pred(Pages[i].ControlCount) do
+        with Pages[i].Controls[c] do
         begin
-          Cards[i].Controls[c].Enabled := AEnable;
+          if InheritsFrom(TWinControl) then
+            Enabled := AEnable;
         end;
-    end;
   end;
+end;
+
+function TViewBaseDBCad.FormatCodeMask(AValue: string): string;
+begin
+  Result := AValue;
+  var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
+  if (LFormat <> '') and (AValue <> '') then Result := Formatar.Custom(AValue,LFormat);
+end;
+
+procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  FreeObject(FSBrowse);
+
+  inherited;
 end;
 
 procedure TViewBaseDBCad.FormShow(Sender: TObject);
@@ -588,19 +597,30 @@ begin
   FPopupRecursoVisible  := False;
   OnButtonClick(buttonCancel);
   EnableComponents(False);
-//  panelCadastro.Enabled := False;
+end;
+
+procedure TViewBaseDBCad.LoadCadValues(AClear: Boolean = False);
+begin
+  // campo NOME
+  var LField: TField := FModelEntidade.DataSet.FindField('NOME');
+  if (TField <> nil) and (editCadNome.Visible) then
+    editCadNome.Text := IIf(AClear,'',LField.AsString);
+  // campo INATIVO
+  LField := FModelEntidade.DataSet.FindField('INATIVO');
+  if (TField <> nil) and (checkboxInativo.Visible) then
+    checkboxInativo.Checked := (LField.AsString = 'S');
 end;
 
 procedure TViewBaseDBCad.OnFormCreate;
 begin
   FActionState := asClose;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
+  FSBrowse := FControllerCad.SBrowse;
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
-  labelCadNome.Visible := dbeditCadNome.Visible;
-  if (dbcheckboxINATIVO.Visible) and (not dbeditCadNome.Visible) then
-    dbcheckboxINATIVO.Left := 216;
-
+  labelCadNome.Visible := editCadNome.Visible;
+  if (checkboxINATIVO.Visible) and (not editCadNome.Visible) then
+    checkboxINATIVO.Left := 216;
   inherited;
 end;
 

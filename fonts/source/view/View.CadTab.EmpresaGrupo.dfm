@@ -16,16 +16,12 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
         Left = 682
         ExplicitLeft = 682
       end
-      inherited dbcheckboxINATIVO: TDBCheckBox
-        Width = 78
-        ExplicitWidth = 78
-      end
     end
   end
   inherited panelControleFundo: TPanel
     Top = 177
     Width = 784
-    ExplicitTop = 457
+    ExplicitTop = 177
     ExplicitWidth = 784
     inherited panelCtrl: TPanel
       Width = 782
@@ -35,12 +31,14 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   inherited panelLine02: TPanel
     Top = 173
     Width = 784
-    ExplicitTop = 453
+    ExplicitTop = 173
     ExplicitWidth = 784
   end
   inherited panelbarCadastro: TPanel
     Top = 151
     Width = 784
+    ExplicitTop = 151
+    ExplicitWidth = 784
     inherited labelStbarCadastro: TLabel
       Width = 784
     end
@@ -50,7 +48,7 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
     Height = 105
     ActivePage = tabCadastro
     ExplicitWidth = 778
-    ExplicitHeight = 280
+    ExplicitHeight = 105
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
@@ -63,10 +61,6 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
         CustomHint = BalloonHint
         Align = alClient
         TabOrder = 0
-        ExplicitLeft = 40
-        ExplicitTop = 80
-        ExplicitWidth = 185
-        ExplicitHeight = 105
         object labelNOME: TLabel
           Left = 10
           Top = 10

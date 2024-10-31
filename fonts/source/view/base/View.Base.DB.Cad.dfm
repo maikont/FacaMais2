@@ -174,18 +174,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         TabOrder = 1
         OnClick = buttonOpenClick
       end
-      object dbeditCadNome: TDBEdit
-        Left = 255
-        Top = 9
-        Width = 400
-        Height = 23
-        CustomHint = BalloonHint
-        TabStop = False
-        Color = 16765098
-        ReadOnly = True
-        TabOrder = 4
-        Visible = False
-      end
       object editCadCodigo: TEdit
         Left = 55
         Top = 9
@@ -194,7 +182,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         CustomHint = BalloonHint
         TabOrder = 0
         OnExit = editCadCodigoExit
-        OnKeyDown = editCadCodigoKeyDown
       end
       object buttonGerarId: TBitBtn
         Left = 180
@@ -232,16 +219,23 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 2
       end
-      object dbcheckboxINATIVO: TDBCheckBox
-        Left = 663
+      object checkboxInativo: TCheckBox
+        Left = 661
         Top = 13
         Width = 97
         Height = 17
         CustomHint = BalloonHint
         Caption = 'Inativo'
+        TabOrder = 4
+      end
+      object editCadNome: TEdit
+        Left = 255
+        Top = 9
+        Width = 400
+        Height = 23
+        CustomHint = BalloonHint
+        Color = 16765610
         TabOrder = 5
-        ValueChecked = 'S'
-        ValueUnchecked = 'N'
       end
     end
   end
@@ -1061,8 +1055,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     CustomHint = BalloonHint
     Align = alClient
     TabOrder = 4
-    ExplicitTop = 148
-    ExplicitHeight = 185
   end
   inherited ImageHint: TImageList
     Left = 125

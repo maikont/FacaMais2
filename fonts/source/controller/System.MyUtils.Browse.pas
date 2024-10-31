@@ -111,8 +111,7 @@ end;
 
 destructor TMyBrowseDialog.Destroy;
 begin
-  if Assigned(FBrowse) then
-    FBrowse.Free;
+  FreeObject(FBrowse);
 
   inherited;
 end;

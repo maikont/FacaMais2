@@ -5,7 +5,7 @@ interface
 uses
   Data.DB,
   Tools4D.Types,
-  Vcl.Forms;
+  Vcl.Forms, Search.Classes;
 
 type
   iControllerEntidade = interface
@@ -27,6 +27,7 @@ type
 
   iControllerCad = interface
   ['{651773CF-DF86-4E6D-9785-4CF4F03048C5}']
+    function SBrowse: TSBrowse;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;

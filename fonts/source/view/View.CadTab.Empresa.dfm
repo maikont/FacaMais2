@@ -13,24 +13,17 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
       ExplicitWidth = 1268
       inherited panelTbHelp: TPanel
         Left = 1168
-        TabOrder = 5
         ExplicitLeft = 1168
-      end
-      inherited dbeditCadNome: TDBEdit
-        TabOrder = 3
       end
       inherited buttonGerarId: TBitBtn
         Visible = False
-      end
-      inherited dbcheckboxINATIVO: TDBCheckBox
-        TabOrder = 4
       end
     end
   end
   inherited panelControleFundo: TPanel
     Top = 423
     Width = 1270
-    ExplicitTop = 523
+    ExplicitTop = 423
     ExplicitWidth = 1270
     inherited panelCtrl: TPanel
       Width = 1268
@@ -40,13 +33,13 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   inherited panelLine02: TPanel
     Top = 419
     Width = 1270
-    ExplicitTop = 519
+    ExplicitTop = 419
     ExplicitWidth = 1270
   end
   inherited panelbarCadastro: TPanel
     Top = 397
     Width = 1270
-    ExplicitTop = 497
+    ExplicitTop = 397
     ExplicitWidth = 1270
     inherited labelStbarCadastro: TLabel
       Width = 1270
@@ -56,9 +49,8 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     Width = 1264
     Height = 351
     ActivePage = tabCadastro
-    ExplicitTop = 396
     ExplicitWidth = 1264
-    ExplicitHeight = 98
+    ExplicitHeight = 351
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
@@ -80,9 +72,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
         HeaderFont.Style = [fsBold]
         ParentColor = False
         TabOrder = 0
-        ExplicitLeft = 6
-        ExplicitTop = 6
-        ExplicitHeight = 62
         object labelID_EMPRESA_GRUPO: TLabel
           Left = 10
           Top = 20
@@ -684,7 +673,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
         Align = alTop
         BevelOuter = bvNone
         TabOrder = 0
-        ExplicitTop = -133
         object groupOpcoesOrcamento: TGroupBox
           AlignWithMargins = True
           Left = 631
@@ -701,7 +689,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           HeaderFont.Name = 'Segoe UI Semibold'
           HeaderFont.Style = [fsBold]
           TabOrder = 0
-          ExplicitLeft = 480
           object labelORCAMENTO_PASTA: TLabel
             Left = 10
             Top = 20
@@ -803,7 +790,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           HeaderFont.Name = 'Segoe UI Semibold'
           HeaderFont.Style = []
           TabOrder = 1
-          ExplicitWidth = 502
           object panelCTO_OPER: TPanel
             Left = 10
             Top = 18

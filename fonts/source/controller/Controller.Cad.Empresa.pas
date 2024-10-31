@@ -5,6 +5,7 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
+  Search.Classes,
   System.Classes,
   Tools4D.Types,
   Vcl.Forms;
@@ -22,6 +23,7 @@ type
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
+    function SBrowse: TSBrowse;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -78,11 +80,14 @@ uses
   //
   Controller.Cad.Comum,
   System.MyUtils,
+  System.MyUtils.BrowseClass,
   System.StrUtils,
   System.SysUtils,
   Tools4D,
   Tools4D.Router,
-  View.CadTab.Empresa, Vcl.DBCtrls, Vcl.Mask;
+  Vcl.DBCtrls,
+  Vcl.Mask,
+  View.CadTab.Empresa;
 
 { TControllerCadEmpresa }
 
@@ -119,6 +124,11 @@ end;
 class function TControllerCadEmpresa.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
+end;
+
+function TControllerCadEmpresa.SBrowse: TSBrowse;
+begin
+  Result := TBrowseClass.New.Empresa;
 end;
 
 procedure TControllerCadEmpresa.SetDefaultValues;

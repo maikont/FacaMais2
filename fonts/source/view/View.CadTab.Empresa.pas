@@ -12,10 +12,12 @@ uses
   JvDBControls,
   JvExMask,
   JvToolEdit,
+  System.Actions,
   System.Classes,
   System.ImageList,
   System.SysUtils,
   System.Variants,
+  Vcl.ActnList,
   Vcl.Buttons,
   Vcl.ComCtrls,
   Vcl.Controls,
@@ -28,101 +30,100 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad, System.Actions, Vcl.ActnList, Vcl.CategoryButtons,
-  Vcl.WinXPanels;
+  View.Base.DB.Cad;
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
-    groupDadosPrincipais: TGroupBox;
-    labelID_EMPRESA_GRUPO: TLabel;
-    labelNOME: TLabel;
-    labelFANTASIA: TLabel;
-    labelSIGLA: TLabel;
-    labelCNPJ: TLabel;
-    labelIE: TLabel;
-    labelID_ENQUADRAMENTO: TLabel;
-    labelDATA_FUNDACAO: TLabel;
-    labelLOOGRADOURO: TLabel;
-    labelNUMERO: TLabel;
-    labelCOMPLEMENTO: TLabel;
-    labelBAIRRO: TLabel;
-    labelCEP: TLabel;
-    labelID_CIDADE: TLabel;
-    labelID_ESTADO: TLabel;
-    labelID_PAIS: TLabel;
-    labelEMAIL: TLabel;
-    labelLOGOTIPO: TLabel;
-    labelEMAIL_PED: TLabel;
-    labelEMAIL_NFE: TLabel;
-    dbeditNOME: TDBEdit;
-    dbeditID_EMPRESA_GRUPO: TDBEdit;
-    editEMPRESA_GRUPO: TEdit;
-    dbeditCNPJ: TDBEdit;
-    dbeditIE: TDBEdit;
-    dbdateDATA_FUNDACAO: TJvDBDateEdit;
-    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
-    dbeditFANTASIA: TDBEdit;
-    dbeditSIGLA: TDBEdit;
-    dbeditLOGRADOURO: TDBEdit;
-    dbeditNUMERO: TDBEdit;
-    dbeditCOMPLEMENTO: TDBEdit;
-    dbeditBAIRRO: TDBEdit;
     buttonConsultaCNPJ: TBitBtn;
-    dbeditCEP: TDBEdit;
-    dbeditID_CIDADE: TDBEdit;
-    editCIDADE: TEdit;
-    dbeditID_ESTADO: TDBEdit;
-    editESTADO: TEdit;
-    dbeditID_PAIS: TDBEdit;
-    editPAIS: TEdit;
-    dbeditTEL1_NUM: TDBEdit;
-    dbeditTEL2_NUM: TDBEdit;
-    dbeditTEL3_NUM: TDBEdit;
-    dbeditEMAIL: TDBEdit;
-    dbimageLOGOTIPO: TDBImage;
-    dbeditEMAIL_NFE: TDBEdit;
-    dbeditEMAIL_PED: TDBEdit;
     buttonLOGOTIPOClear: TBitBtn;
     buttonLOOGOTIPOSelect: TBitBtn;
-    dbeditTEL1_ROT: TDBEdit;
-    dbeditTEL2_ROT: TDBEdit;
-    dbeditTEL3_ROT: TDBEdit;
-    tabOpcoes: TTabSheet;
-    panelOpcoesA: TPanel;
-    groupOpcoesOrcamento: TGroupBox;
-    labelORCAMENTO_PASTA: TLabel;
-    labelORCAMENTO_FORMATO_NOME: TLabel;
-    labelORCAMENTO_OBSER: TLabel;
-    dbeditORCAMENTO_PASTA: TDBEdit;
-    dbmemoORCAMENTO_OBSER: TDBMemo;
-    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
     buttonOpenFolder: TBitBtn;
-    groupMargens: TGroupBox;
-    panelCTO_OPER: TPanel;
-    labelCTO_OPER: TLabel;
-    labelCTO_OPER_V: TLabel;
+    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
+    dbdateDATA_FUNDACAO: TJvDBDateEdit;
+    dbeditBAIRRO: TDBEdit;
+    dbeditCEP: TDBEdit;
+    dbeditCNPJ: TDBEdit;
+    dbeditCOMPLEMENTO: TDBEdit;
+    dbeditCTO_COM: TDBEdit;
+    dbeditCTO_FIN: TDBEdit;
+    dbeditCTO_FRETE: TDBEdit;
+    dbeditCTO_LUCRO: TDBEdit;
+    dbeditCTO_MAR_NEG: TDBEdit;
     dbeditCTO_OPER: TDBEdit;
-    panelCTO_COM: TPanel;
+    dbeditEMAIL: TDBEdit;
+    dbeditEMAIL_NFE: TDBEdit;
+    dbeditEMAIL_PED: TDBEdit;
+    dbeditFANTASIA: TDBEdit;
+    dbeditID_CIDADE: TDBEdit;
+    dbeditID_EMPRESA_GRUPO: TDBEdit;
+    dbeditID_ESTADO: TDBEdit;
+    dbeditID_PAIS: TDBEdit;
+    dbeditIE: TDBEdit;
+    dbeditLOGRADOURO: TDBEdit;
+    dbeditNOME: TDBEdit;
+    dbeditNUMERO: TDBEdit;
+    dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
+    dbeditORCAMENTO_PASTA: TDBEdit;
+    dbeditSIGLA: TDBEdit;
+    dbeditTEL1_NUM: TDBEdit;
+    dbeditTEL1_ROT: TDBEdit;
+    dbeditTEL2_NUM: TDBEdit;
+    dbeditTEL2_ROT: TDBEdit;
+    dbeditTEL3_NUM: TDBEdit;
+    dbeditTEL3_ROT: TDBEdit;
+    dbimageLOGOTIPO: TDBImage;
+    dbmemoORCAMENTO_OBSER: TDBMemo;
+    editCIDADE: TEdit;
+    editEMPRESA_GRUPO: TEdit;
+    editESTADO: TEdit;
+    editPAIS: TEdit;
+    groupDadosPrincipais: TGroupBox;
+    groupMargens: TGroupBox;
+    groupOpcoesOrcamento: TGroupBox;
+    labelBAIRRO: TLabel;
+    labelCEP: TLabel;
+    labelCNPJ: TLabel;
+    labelCOMPLEMENTO: TLabel;
     labelCTO_COM: TLabel;
     labelCTO_COM_P: TLabel;
-    dbeditCTO_COM: TDBEdit;
-    panelCTO_FRETE: TPanel;
-    labelCTO_FRETE: TLabel;
-    labelCTO_FRETE_P: TLabel;
-    dbeditCTO_FRETE: TDBEdit;
-    panelCTO_FIN: TPanel;
     labelCTO_FIN: TLabel;
     labelCTO_FIN_P: TLabel;
-    dbeditCTO_FIN: TDBEdit;
-    panelCTO_LUCRO: TPanel;
+    labelCTO_FRETE: TLabel;
+    labelCTO_FRETE_P: TLabel;
     labelCTO_LUCRO: TLabel;
     labelCTO_LUCRO_P: TLabel;
-    dbeditCTO_LUCRO: TDBEdit;
-    panelCTO_MAR_NEG: TPanel;
     labelCTO_MAR_NEG: TLabel;
     labelCTO_MAR_NEG_P: TLabel;
-    dbeditCTO_MAR_NEG: TDBEdit;
+    labelCTO_OPER: TLabel;
+    labelCTO_OPER_V: TLabel;
+    labelDATA_FUNDACAO: TLabel;
+    labelEMAIL: TLabel;
+    labelEMAIL_NFE: TLabel;
+    labelEMAIL_PED: TLabel;
+    labelFANTASIA: TLabel;
+    labelID_CIDADE: TLabel;
+    labelID_EMPRESA_GRUPO: TLabel;
+    labelID_ENQUADRAMENTO: TLabel;
+    labelID_ESTADO: TLabel;
+    labelID_PAIS: TLabel;
+    labelIE: TLabel;
+    labelLOGOTIPO: TLabel;
+    labelLOOGRADOURO: TLabel;
+    labelNOME: TLabel;
+    labelNUMERO: TLabel;
+    labelORCAMENTO_FORMATO_NOME: TLabel;
+    labelORCAMENTO_OBSER: TLabel;
+    labelORCAMENTO_PASTA: TLabel;
+    labelSIGLA: TLabel;
+    panelCTO_COM: TPanel;
+    panelCTO_FIN: TPanel;
+    panelCTO_FRETE: TPanel;
+    panelCTO_LUCRO: TPanel;
+    panelCTO_MAR_NEG: TPanel;
+    panelCTO_OPER: TPanel;
+    panelOpcoesA: TPanel;
+    tabCadastro: TTabSheet;
+    tabOpcoes: TTabSheet;
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
@@ -208,7 +209,6 @@ procedure TViewCadTabEmpresa.ConfigFields;
 begin
   inherited;
   DataBase.Config(datasourceDB)
-    .Field(dbcheckboxINATIVO,[flNull],'N')
     .Field(dbcomboboxID_ENQUADRAMENTO,[flRequired])
     .Field(dbeditBAIRRO)
     .Field(dbeditCEP)
@@ -254,6 +254,7 @@ end;
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
 begin
   FControllerView.DoGetValue(Sender);
+  labelStbarCadastro.Caption := '';
 end;
 
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject;
@@ -284,13 +285,6 @@ begin
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
   FControllerView := TControllerViewEmpresa.New(Self);
   inherited;
-end;
-
-procedure TViewCadTabEmpresa.pageCadastroDrawTab(Control: TCustomTabControl;
-  TabIndex: Integer; const Rect: TRect; Active: Boolean);
-begin
-  inherited;
-  Control.Brush.Color := clWindow;
 end;
 
 initialization

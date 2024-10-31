@@ -18,12 +18,15 @@ uses
   System.Variants,
   Tools4D.Router.Conexao,
   Tools4D.Types,
+  Vcl.ComCtrls,
   Vcl.Controls,
   Vcl.Dialogs,
+  Vcl.ExtCtrls,
   Vcl.Forms,
   Vcl.Graphics,
   Vcl.ImgList,
-  View.Base, Vcl.ComCtrls, Vcl.ExtCtrls, Vcl.StdCtrls;
+  Vcl.StdCtrls,
+  View.Base;
 
 type
   TViewBaseDB = class(TViewBase)

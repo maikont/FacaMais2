@@ -102,14 +102,15 @@ end;
 
 destructor TmodelConnection.Destroy;
 begin
-  if Assigned(FConnMain) then FConnMain.Free;
-  if Assigned(FConnQuery) then FConnQuery.Free;
+  FreeObject(FConnMain);
+  FreeObject(FConnQuery);
+
   inherited;
 end;
 
 procedure TmodelConnection.DestroyViewLogin;
 begin
-  if Assigned(ViewLogin) then ViewLogin.Free;
+  FreeObject(ViewLogin);
 end;
 
 function TmodelConnection.IniFilePath: string;

@@ -5,6 +5,7 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
+  Search.Classes,
   Vcl.Forms;
 
 type
@@ -12,12 +13,14 @@ type
   private
   { Private declarations }
     FDataSet: TDataSet;
+
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
+    function SBrowse: TSBrowse;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -30,6 +33,7 @@ implementation
 uses
   Controller.Cad.Comum,
   System.MyUtils,
+  System.MyUtils.BrowseClass,
   System.SysUtils;
 
 { TControllerCadEmpresaGrupo }
@@ -53,6 +57,11 @@ end;
 class function TControllerCadEmpresaGrupo.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
+end;
+
+function TControllerCadEmpresaGrupo.SBrowse: TSBrowse;
+begin
+  Result := TBrowseClass.New.EmpresaGrupo;
 end;
 
 procedure TControllerCadEmpresaGrupo.SetDefaultValues;

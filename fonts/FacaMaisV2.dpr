@@ -40,7 +40,8 @@ uses
   System.MyUtils.Browse in 'source\controller\System.MyUtils.Browse.pas',
   System.MyUtils.BrowseClass in 'source\controller\System.MyUtils.BrowseClass.pas',
   Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
-  View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser};
+  View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser},
+  Controller.Base.Browser in 'source\controller\Controller.Base.Browser.pas';
 
 {$R *.res}
 

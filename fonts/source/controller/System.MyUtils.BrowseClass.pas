@@ -7,7 +7,7 @@ uses
   System.Classes;
 
 type
-  iBorwseClass = interface
+  iBrowseClass = interface
   ['{4F01FE7F-B749-4D43-823C-5CAE82F4C1B9}']
     function Cidade: TSBrowse;
     function Empresa: TSBrowse;
@@ -16,16 +16,19 @@ type
     function Pais: TSBrowse;
   end;
 
-  TBrowseClass = class(TInterfacedObject, iBorwseClass)
+  TBrowseClass = class(TInterfacedObject, iBrowseClass)
   private
   { Private declarations }
+    FDestroyBrowse: Boolean;
     FSBrowse: TSBrowse;
   public
   { Public declarations }
-    constructor Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
+    constructor Create; overload;
+    constructor Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent); overload;
     destructor Destroy; override;
-    class function New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBorwseClass;
-  { declarations of iBorwseClass }
+    class function New: iBrowseClass; overload;
+    class function New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBrowseClass; overload;
+  { declarations of iBrowseClass }
     function Cidade: TSBrowse;
     function Empresa: TSBrowse;
     function EmpresaGrupo: TSBrowse;
@@ -42,6 +45,7 @@ uses
   Search.Table,
   Search.Types,
   System.SysUtils,
+  Tools4D,
   Tools4D.Component.Column,
   Tools4D.Router,
   Tools4D.Types,
@@ -91,21 +95,26 @@ end;
 
 constructor TBrowseClass.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
 begin
+  FDestroyBrowse := True;
   FSBrowse := TSBrowse.Create;
-  with FSBrowse do
-  begin
-    Background := ViewFundo;
-    Connection := modelConnection.FConnQuery;
-    Icon := Application.Icon;
-    Component_CODE := AComponent_CODE;
-    Component_DESCRIPTION := AComponent_DESCRIPTION;
-  end;
+  FSBrowse.Icon := Application.Icon;
+  FSBrowse.Component_CODE := AComponent_CODE;
+  FSBrowse.Component_DESCRIPTION := AComponent_DESCRIPTION;
+  FSBrowse.Connection := modelConnection.FConnQuery;
+end;
+
+constructor TBrowseClass.Create;
+begin
+  FDestroyBrowse := False;
+  FSBrowse := TSBrowse.Create;
+  FSBrowse.Background := ViewFundo;
+  FSBrowse.Connection := modelConnection.FConnQuery;
 end;
 
 destructor TBrowseClass.Destroy;
 begin
-  if Assigned(FSBrowse) then
-    FSBrowse.Free;
+  if FDestroyBrowse then
+    FreeObject(FSBrowse);
 
   inherited;
 end;
@@ -125,7 +134,7 @@ begin
       //Columns
       Component.ColumnAdd(Columns)
         .DisplayFormat('0000')
-        .FieldName('ID_GRUPO_EMPRESA')
+        .FieldName('ID_EMPRESA')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
         .TitleCaption('Código')
@@ -133,9 +142,14 @@ begin
         .Width(75);
       Component.ColumnAdd(Columns)
         .FieldName('NOME')
-        .ResultType(rtDescription)
+//        .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy])
         .TitleCaption('Nome');
+      Component.ColumnAdd(Columns)
+        .FieldName('FANTASIA')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy])
+        .TitleCaption('Fantasia');
     end;
   end;
 end;
@@ -204,7 +218,12 @@ begin
   end;
 end;
 
-class function TBrowseClass.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBorwseClass;
+class function TBrowseClass.New: iBrowseClass;
+begin
+  Result := Self.Create;
+end;
+
+class function TBrowseClass.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBrowseClass;
 begin
   Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
 end;

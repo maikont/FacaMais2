@@ -8,9 +8,13 @@ uses
   Winapi.Windows,
   //
   Data.DB,
+  System.Actions,
   System.Classes,
   System.ImageList,
+  Vcl.ActnList,
   Vcl.Buttons,
+  Vcl.CategoryButtons,
+  Vcl.ComCtrls,
   Vcl.Controls,
   Vcl.DBCtrls,
   Vcl.ExtCtrls,
@@ -18,15 +22,15 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad, Vcl.ComCtrls, System.Actions, Vcl.ActnList,
-  Vcl.CategoryButtons, Vcl.WinXPanels;
+  Vcl.WinXPanels,
+  View.Base.DB.Cad;
 
 type
   TViewCadTabEmpresaGrupo = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
-    groupCadastro1: TGroupBox;
     dbeditNOME: TDBEdit;
+    groupCadastro1: TGroupBox;
     labelNOME: TLabel;
+    tabCadastro: TTabSheet;
   private
     { Private declarations }
   public
@@ -57,8 +61,7 @@ procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
   inherited;
   DataBase.Config(datasourceDB)
-    .Field(dbeditNOME,[flRequired])
-    .Field(dbcheckboxINATIVO,[flNull],'N');
+    .Field(dbeditNOME,[flRequired]);
 end;
 
 procedure TViewCadTabEmpresaGrupo.DoSetFocus;
