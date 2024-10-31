@@ -92,7 +92,8 @@ type
     property SIGLA: String read FSIGLA write FSIGLA;
 
     [Column('CNPJ', ftString, 14)]
-    [Dictionary('CNPJ', 'Mensagem de validação', '', '', '!99.999.999/9999-99;0;', taLeftJustify)]
+//    [Dictionary('CNPJ', 'Mensagem de validação', '', '', '!99.999.999/9999-99;0;', taLeftJustify)]
+    [Dictionary('CNPJ', 'Mensagem de validação', '', '', '', taLeftJustify)]
     property CNPJ: String read FCNPJ write FCNPJ;
 
     [Column('IE', ftString, 20)]
@@ -124,7 +125,8 @@ type
     property BAIRRO: String read FBAIRRO write FBAIRRO;
 
     [Column('CEP', ftString, 14)]
-    [Dictionary('CEP', 'Mensagem de validação', '', '', '!99.999-999;0;', taLeftJustify)]
+//    [Dictionary('CEP', 'Mensagem de validação', '', '', '!99.999-999;0;', taLeftJustify)]
+    [Dictionary('CEP', 'Mensagem de validação', '', '', '', taLeftJustify)]
     property CEP: String read FCEP write FCEP;
 
     [Column('ID_CIDADE', ftInteger)]

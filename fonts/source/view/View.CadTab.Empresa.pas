@@ -30,7 +30,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, Vcl.Imaging.pngimage;
 
 type
   TViewCadTabEmpresa = class(TViewBaseDBCad)
@@ -124,6 +124,7 @@ type
     panelOpcoesA: TPanel;
     tabCadastro: TTabSheet;
     tabOpcoes: TTabSheet;
+    imageCNPJError: TImage;
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
@@ -131,8 +132,10 @@ type
     procedure dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
     procedure dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
     procedure dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-    procedure dbeditTEL1_NUMEnter(Sender: TObject);
-    procedure dbeditTEL1_NUMExit(Sender: TObject);
+    procedure dbeditTEL1_NUMChange(Sender: TObject);
+    procedure dbeditTEL2_NUMChange(Sender: TObject);
+    procedure dbeditTEL3_NUMChange(Sender: TObject);
+    procedure dbeditCNPJChange(Sender: TObject);
   private
     { Private declarations }
     FControllerView: iControllerViewEmpresa;
@@ -173,9 +176,9 @@ begin
     FControllerView.DoGetValue(dbeditID_CIDADE);
     FControllerView.DoGetValue(dbeditID_ESTADO);
     FControllerView.DoGetValue(dbeditID_PAIS);
-    dbeditTEL1_NUMExit(dbeditTEL1_NUM);
-    dbeditTEL1_NUMExit(dbeditTEL2_NUM);
-    dbeditTEL1_NUMExit(dbeditTEL3_NUM);
+//    dbeditTEL1_NUMExit(dbeditTEL1_NUM);
+//    dbeditTEL1_NUMExit(dbeditTEL2_NUM);
+//    dbeditTEL1_NUMExit(dbeditTEL3_NUM);
   finally
     Screen.Cursor := crDefault;
   end;
@@ -246,6 +249,15 @@ begin
     .Field(dbmemoORCAMENTO_OBSER);
 end;
 
+procedure TViewCadTabEmpresa.dbeditCNPJChange(Sender: TObject);
+begin
+  with dbeditCNPJ do
+  begin
+    Text := DynamicMask(Text).Text(meCNPJ);
+    SelStart := Length(Text);
+  end;
+end;
+
 procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
 begin
   labelStbarCadastro.Caption := 'F9: Pesquisar | F11: Novo | F12: Alterar';
@@ -263,14 +275,29 @@ begin
   FControllerView.OnKeyDown(Sender,Key,Shift);
 end;
 
-procedure TViewCadTabEmpresa.dbeditTEL1_NUMEnter(Sender: TObject);
+procedure TViewCadTabEmpresa.dbeditTEL1_NUMChange(Sender: TObject);
 begin
-  TDBEdit(Sender).Field.EditMask := '';
+  if Length(dbeditTEL1_NUM.Text) < 5 then Exit;
+  dbeditTEL1_NUM.Text := DynamicMask(dbeditTEL1_NUM.Text).Text(mePhoneNumber);
+  dbeditTEL1_NUM.SelStart := Length(dbeditTEL1_NUM.Text);
 end;
 
-procedure TViewCadTabEmpresa.dbeditTEL1_NUMExit(Sender: TObject);
+procedure TViewCadTabEmpresa.dbeditTEL2_NUMChange(Sender: TObject);
 begin
-  FControllerView.TelefoneMaskEdit(Sender);
+//  with dbeditTEL2_NUM do
+//  begin
+//    Text := DynamicMask.Text(Text,mePhoneNumber,Length(Text));
+//    SelStart := Length(Text);
+//  end;
+end;
+
+procedure TViewCadTabEmpresa.dbeditTEL3_NUMChange(Sender: TObject);
+begin
+//  with dbeditTEL3_NUM do
+//  begin
+//    Text := DynamicMask.Text(Text,mePhoneNumber,Length(Text));
+//    SelStart := Length(Text);
+//  end;
 end;
 
 procedure TViewCadTabEmpresa.DoSetFocus;

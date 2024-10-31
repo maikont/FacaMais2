@@ -74,8 +74,9 @@ type
     procedure buttonOpenClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoExit(Sender: TObject);
-    procedure FormShow(Sender: TObject);
+    procedure editOnlyNumberKeyPress(Sender: TObject; var Key: char);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
     FSBrowse: TSBrowse;
@@ -560,6 +561,12 @@ end;
 procedure TViewBaseDBCad.editCadCodigoExit(Sender: TObject);
 begin
   editCadCodigo.Text := FormatCodeMask(editCadCodigo.Text);
+end;
+
+procedure TViewBaseDBCad.editOnlyNumberKeyPress(Sender: TObject; var Key: char);
+begin
+  if not CharInSet( Key, [#8,#13,'0'..'9'] ) then
+    Key := #0;
 end;
 
 procedure TViewBaseDBCad.EnableComponents(AEnable: Boolean);

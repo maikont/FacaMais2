@@ -256,9 +256,9 @@ begin
   GetValuePais;
   with TViewCadTabEmpresa(FView) do
   begin
-    TelefoneMaskEdit(dbeditTEL1_NUM);
-    TelefoneMaskEdit(dbeditTEL2_NUM);
-    TelefoneMaskEdit(dbeditTEL3_NUM);
+//    TelefoneMaskEdit(dbeditTEL1_NUM);
+//    TelefoneMaskEdit(dbeditTEL2_NUM);
+//    TelefoneMaskEdit(dbeditTEL3_NUM);
   end;
 end;
 
@@ -328,10 +328,10 @@ end;
 
 procedure TControllerViewEmpresa.TelefoneMaskEdit(Sender: TObject);
 begin
-  case IndexStr(Sender.ClassName,['TDBEdit','TMaskEdit']) of
-    0: with TDBEdit(Sender) do Field.EditMask := MaskEdit.Phone(Field.AsString.Length);
-    1: with TMaskEdit(Sender) do EditMask := MaskEdit.Phone(Length(Text));
-  end;
+//  case IndexStr(Sender.ClassName,['TDBEdit','TMaskEdit']) of
+//    0: with TDBEdit(Sender) do Field.EditMask := MaskEdit.Phone(Field.AsString.Length);
+//    1: with TMaskEdit(Sender) do EditMask := MaskEdit.Phone(Length(Text));
+//  end;
 end;
 
 end.
