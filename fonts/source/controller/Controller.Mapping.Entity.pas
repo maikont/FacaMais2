@@ -38,6 +38,7 @@ uses
   dbcbr.mapping.classes,
   dbcbr.mapping.explorer,
   //
+  System.Classes,
   System.StrUtils,
   Tools4D;
 
@@ -51,7 +52,6 @@ begin
   Result := '';
   if not Assigned(FClass) then
     Exit;
-
   LPK_Mapping := TMappingExplorer.GetMappingPrimaryKey(FClass);
   if LPK_Mapping <> nil then
   begin

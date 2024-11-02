@@ -31,6 +31,7 @@ implementation
 
 uses
   Tools4d.Router,
+  System.Classes,
   Vcl.Graphics;
 
 { TControllerViewBrowser }

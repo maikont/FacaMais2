@@ -31,7 +31,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB;
+  View.Base.DB, Controller.Cad.Comum;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -74,7 +74,11 @@ type
     procedure buttonOpenClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
     procedure editCadCodigoExit(Sender: TObject);
+    procedure editIdEnter(Sender: TObject);
+    procedure editIdExit(Sender: TObject);
+    procedure editIdKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure editOnlyNumberKeyPress(Sender: TObject; var Key: char);
+    procedure editTelefoneChange(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
   private
@@ -114,6 +118,7 @@ type
   public
     { Public declarations }
     FControllerCad: iControllerCad;
+    FControllerCadComum: iControllerCadComum;
     FControllerEntidade: iControllerEntidade;
     FModelEntidade: iModelEntidade;
   protected
@@ -171,6 +176,7 @@ begin
     asSave:     OnButtonClickSave(LActionState);
   end;
   ConfigBtnVisible;
+  EnableComponents(FActionState in _EnabledControl);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickBrowse;
@@ -191,7 +197,6 @@ procedure TViewBaseDBCad.OnButtonClickCancel;
 begin
   labelAcao.Caption := '';
   panelLegenda.Color := clWhite;
-  EnableComponents(False);
   editCadCodigo.ReadOnly := True;
   editCadCodigo.Clear;
 end;
@@ -200,9 +205,8 @@ procedure TViewBaseDBCad.OnButtonClickConsult;
 begin
   labelAcao.Caption := 'Consultar';
   panelLegenda.Color := clWhite;
-  EnableComponents(False);
   editCadCodigo.ReadOnly := False;
-  editCadCodigo.SetFocus;
+  Component.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCopy;
@@ -214,23 +218,20 @@ procedure TViewBaseDBCad.OnButtonClickDelete;
 begin
   labelAcao.Caption := 'Excluir';
   panelLegenda.Color := $00B0B0FF;
-  EnableComponents(False);
   editCadCodigo.ReadOnly := False;
-  editCadCodigo.SetFocus;
+  Component.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
   labelAcao.Caption := 'Alterar';
-  EnableComponents(True);
   editCadCodigo.ReadOnly := False;
-  editCadCodigo.SetFocus;
+  Component.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
   labelAcao.Caption := 'Incluir';
-  EnableComponents(True);
   editCadCodigo.ReadOnly := False;
   editCadCodigo.SetFocus;
 end;
@@ -317,11 +318,7 @@ end;
 function TViewBaseDBCad.DoActionOpen: Boolean;
 begin
   if not FControllerEntidade.Open(editCadCodigo.Text) then
-  begin
-    MyMessage.Error('Pesquisar',Concat('Não existe nenhum registro com este código.',sLineBreak,
-      'Defina outro código e tente novamente.'));
-    OnButtonClick(buttonCancel);
-  end
+    OnButtonClick(buttonCancel)
   else
   begin
     LoadCadValues;
@@ -359,7 +356,7 @@ begin
     FControllerEntidade.Close;
     editCadCodigo.Clear;
     editCadCodigo.ReadOnly := False;
-    editCadCodigo.SetFocus;
+    Component.SetFocus(editCadCodigo);
   end;
 end;
 
@@ -382,7 +379,7 @@ begin
     FControllerEntidade.Close;
     editCadCodigo.Clear;
     editCadCodigo.ReadOnly := False;
-    editCadCodigo.SetFocus;
+    Component.SetFocus(editCadCodigo);
   end;
 end;
 
@@ -406,7 +403,7 @@ begin
     FControllerEntidade.Close;
     editCadCodigo.Clear;
     editCadCodigo.ReadOnly := False;
-    editCadCodigo.SetFocus;
+    Component.SetFocus(editCadCodigo);
   end;
 end;
 
@@ -417,13 +414,17 @@ begin
   LFocusedControl := GetFocusedControl(Self);
   try
     Screen.Cursor := crHourGlass;
-    panelCtrl.SetFocus;
+    Component.SetFocus(editCadCodigo);
     if FControllerEntidade.ApplyUpdates(editCadCodigo.Text,FActionState) then
+    begin
       OnButtonClick(buttonConsult);
+      DoAction;
+    end;
   finally
-    if Assigned(LFocusedControl) then
-      if LFocusedControl.Parent.Enabled = True then
-        LFocusedControl.SetFocus;
+    if (Assigned(LFocusedControl)) and
+       (LFocusedControl.Enabled) and
+       (LFocusedControl.Visible)
+    then LFocusedControl.SetFocus;
     Screen.Cursor := crDefault;
   end;
 end;
@@ -455,7 +456,7 @@ begin
   else
   begin
     editCadCodigo.ReadOnly := False;
-    editCadCodigo.SetFocus;
+    Component.SetFocus(editCadCodigo);
   end;
   if FActionState = asCancel then
   begin
@@ -563,22 +564,44 @@ begin
   editCadCodigo.Text := FormatCodeMask(editCadCodigo.Text);
 end;
 
+procedure TViewBaseDBCad.editIdEnter(Sender: TObject);
+begin
+  FControllerCadComum.editIdEnter(TComponent(Sender),TComponent(labelStbarCadastro));
+end;
+
+procedure TViewBaseDBCad.editIdExit(Sender: TObject);
+begin
+  var LRetrunedName: string := FControllerCadComum.GetReturnedName(TComponent(Sender));
+  var LReturned: TComponent := Component.FindComponent(Self,LRetrunedName,True);
+  FControllerCadComum.editIdExit(TComponent(Sender),LReturned,labelStbarCadastro);
+end;
+
+procedure TViewBaseDBCad.editIdKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  FControllerCadComum.editIdKeyDown(TComponent(Sender),Key,Shift);
+end;
+
 procedure TViewBaseDBCad.editOnlyNumberKeyPress(Sender: TObject; var Key: char);
 begin
-  if not CharInSet( Key, [#8,#13,'0'..'9'] ) then
-    Key := #0;
+  Component.OnlyNumberKeyPress(Sender,Key);
+end;
+
+procedure TViewBaseDBCad.editTelefoneChange(Sender: TObject);
+begin
+  Component.PhoneNumberChange(Sender);
 end;
 
 procedure TViewBaseDBCad.EnableComponents(AEnable: Boolean);
 begin
+  checkboxInativo.Enabled := AEnable;
   with pageCadastro do
   begin
     for var i := 0 to Pred(PageCount) do
       for var c := 0 to Pred(Pages[i].ControlCount) do
         with Pages[i].Controls[c] do
         begin
-          if InheritsFrom(TWinControl) then
-            Enabled := AEnable;
+          if InheritsFrom(TWinControl) then Enabled := AEnable;
         end;
   end;
 end;
@@ -621,6 +644,7 @@ end;
 procedure TViewBaseDBCad.OnFormCreate;
 begin
   FActionState := asClose;
+  FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
   FSBrowse := FControllerCad.SBrowse;
   datasourceDB.DataSet := FModelEntidade.DataSet;

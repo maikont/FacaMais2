@@ -2,7 +2,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
   Caption = '[1.2.2] Empresa'
   ClientHeight = 472
   ClientWidth = 1270
-  ExplicitTop = -60
   ExplicitWidth = 1286
   ExplicitHeight = 511
   TextHeight = 15
@@ -15,6 +14,12 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
       inherited panelTbHelp: TPanel
         Left = 1168
         ExplicitLeft = 1168
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
       end
       inherited buttonGerarId: TBitBtn
         Visible = False
@@ -44,6 +49,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     ExplicitWidth = 1270
     inherited labelStbarCadastro: TLabel
       Width = 1270
+      Height = 19
     end
   end
   inherited pageCadastro: TPageControl
@@ -324,9 +330,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 0
-          OnEnter = dbeditID_EMPRESA_GRUPOEnter
-          OnExit = dbeditID_EMPRESA_GRUPOExit
-          OnKeyDown = dbeditID_EMPRESA_GRUPOKeyDown
+          OnEnter = editIdEnter
+          OnExit = editIdExit
+          OnKeyDown = editIdKeyDown
         end
         object editEMPRESA_GRUPO: TEdit
           Left = 61
@@ -347,7 +353,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 2
-          OnChange = dbeditCNPJChange
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditIE: TDBEdit
@@ -370,6 +375,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           StartOfWeek = Sun
           Weekends = [Sun, Sat]
           TabOrder = 5
+          OnKeyPress = editOnlyNumberKeyPress
         end
         object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
           Left = 644
@@ -446,6 +452,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 10
+          OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditID_CIDADE: TDBEdit
           Left = 10
@@ -454,6 +461,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 15
+          OnEnter = editIdEnter
+          OnExit = editIdExit
+          OnKeyDown = editIdKeyDown
         end
         object editCIDADE: TEdit
           Left = 61
@@ -474,6 +484,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 17
+          OnEnter = editIdEnter
+          OnExit = editIdExit
+          OnKeyDown = editIdKeyDown
         end
         object editESTADO: TEdit
           Left = 350
@@ -494,6 +507,9 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 19
+          OnEnter = editIdEnter
+          OnExit = editIdExit
+          OnKeyDown = editIdKeyDown
         end
         object editPAIS: TEdit
           Left = 639
@@ -514,7 +530,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 22
-          OnChange = dbeditTEL1_NUMChange
+          OnChange = editTelefoneChange
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditTEL2_NUM: TDBEdit
@@ -524,7 +540,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 24
-          OnChange = dbeditTEL2_NUMChange
+          OnChange = editTelefoneChange
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditTEL3_NUM: TDBEdit
@@ -534,7 +550,7 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 26
-          OnChange = dbeditTEL3_NUMChange
+          OnChange = editTelefoneChange
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditEMAIL: TDBEdit

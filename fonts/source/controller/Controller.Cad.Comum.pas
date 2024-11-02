@@ -3,23 +3,29 @@ unit Controller.Cad.Comum;
 interface
 
 uses
-  Data.DB;
+  Data.DB,
+  System.Classes;
 
 type
   iControllerCadComum = interface
   ['{D1EA48A3-ED05-4291-8648-66558B1E9BE7}']
+    function DoGetValue(ASender, AReturner: TComponent): Boolean;
     function EnquadramentoGetText(const ASender: TField) : string;
     function EnquadramentoSetText(const AText: string) : string;
     function InEditMode(ADataSet: TDataSet): Boolean;
+    function GetReturnedName(ASender: TComponent): string;
     procedure ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
+    procedure editIdEnter(ASender: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+    procedure editIdExit(ASender, AReturner: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+    procedure editIdKeyDown(ASender: TComponent; var AKey: Word; AShift: TShiftState);
   end;
 
   TControllerCadComum = class(TInterfacedObject, iControllerCadComum)
   private
   { Private declarations }
-    function GetIdEnquadramento(AEnquadramento: string): string;
     function IdEstado(ACodIbge: string): string;
     function IdPais(ACodSped: string): string;
+    function GetIdEnquadramento(AEnquadramento: string): string;
     function ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
   public
   { Public declarations }
@@ -27,10 +33,15 @@ type
     destructor Destroy; override;
     class function New : iControllerCadComum;
   { declarations of iControllerCadComum }
+    function DoGetValue(ASender, AReturner: TComponent): Boolean;
     function EnquadramentoGetText(const ASender: TField) : string;
     function EnquadramentoSetText(const AText: string) : string;
     function InEditMode(ADataSet: TDataSet): Boolean;
+    function GetReturnedName(ASender: TComponent): string;
     procedure ConsultaCNPJ(ADataSet: TDataSet; ACNPJ: string);
+    procedure editIdEnter(ASender: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+    procedure editIdExit(ASender, AReturner: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+    procedure editIdKeyDown(ASender: TComponent; var AKey: Word; AShift: TShiftState);
   end;
 
 implementation
@@ -38,11 +49,13 @@ implementation
 uses
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
+  Controller.Cad.Comum.KeyDown,
   System.MyUtils,
   System.StrUtils,
   System.SysUtils,
   Tools4D,
   Tools4D.Router,
+  Vcl.StdCtrls,
   Vcl.Controls,
   Vcl.Forms;
 
@@ -113,6 +126,34 @@ begin
   inherited;
 end;
 
+function TControllerCadComum.DoGetValue(ASender, AReturner: TComponent): Boolean;
+begin
+  with MyGetValue(ASender,AReturner) do
+    case IndexStr(ExtractName(ASender),_ComponentName) of
+      0: Result := EmpresaGrupo;
+      1: Result := Cidade;
+      2: Result := Estado;
+      3: Result := Pais;
+    end;
+end;
+
+procedure TControllerCadComum.editIdEnter(ASender: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+begin
+  WriteValue(TComponent(AStatusBar),'F9: Pesquisar | F11: Novo | F12: Alterar');
+end;
+
+procedure TControllerCadComum.editIdExit(ASender, AReturner: TComponent; AStatusBar: TComponent; APanel: Integer = 0);
+begin
+  if DoGetValue(ASender,AReturner) then
+    WriteValue(TComponent(AStatusBar),'');
+end;
+
+procedure TControllerCadComum.editIdKeyDown(ASender: TComponent; var AKey: Word;
+  AShift: TShiftState);
+begin
+  TControllerCadComumKeyDown.New(ASender,AKey,AShift);
+end;
+
 function TControllerCadComum.EnquadramentoGetText(
   const ASender: TField): string;
 begin
@@ -181,6 +222,22 @@ end;
 class function TControllerCadComum.New: iControllerCadComum;
 begin
   Result := Self.Create;
+end;
+
+function TControllerCadComum.GetReturnedName(ASender: TComponent): string;
+var
+  LPrefix: array of string;
+begin
+  LPrefix := ['ID_'];
+  Result := ExtractName(ASender);
+  for var S: string in LPrefix do
+    if not FindStr(Result,S) then
+      Continue
+    else
+    begin
+      Result := StringReplace(Result,S,'',[rfReplaceAll]);
+      Break;
+    end;
 end;
 
 function TControllerCadComum.ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;

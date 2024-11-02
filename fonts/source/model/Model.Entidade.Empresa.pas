@@ -18,6 +18,7 @@ type
   { Private declarations }
     FConnection: IDBConnection;
     FTableEMPRESA: TDataSet;
+    procedure OnBeforePost;
   public
   { Public declarations }
     // Entities
@@ -71,7 +72,10 @@ begin
   Result := False;
   try
     if Database.DataSet(DataSet).InEditModes then
+    begin
+      OnBeforePost;
       FEMPRESA.Post;
+    end;
     FEMPRESA.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
       FConnection.Commit;
@@ -133,6 +137,16 @@ end;
 class function TModelEmpresa.New(AConnection: IDBConnection) : iModelEntidade;
 begin
   Result := Self.Create(AConnection);
+end;
+
+procedure TModelEmpresa.OnBeforePost;
+begin
+  with FEMPRESA.DataSet do
+  begin
+    FieldByName('TEL1_NUM').AsString := OnlyNumber(FieldByName('TEL1_NUM').AsString);
+    FieldByName('TEL2_NUM').AsString := OnlyNumber(FieldByName('TEL2_NUM').AsString);
+    FieldByName('TEL3_NUM').AsString := OnlyNumber(FieldByName('TEL3_NUM').AsString);
+  end;
 end;
 
 procedure TModelEmpresa.Open(AValue: string);

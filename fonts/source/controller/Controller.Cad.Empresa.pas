@@ -254,12 +254,6 @@ begin
   GetValueEmpresaGrupo;
   GetValueEstado;
   GetValuePais;
-  with TViewCadTabEmpresa(FView) do
-  begin
-//    TelefoneMaskEdit(dbeditTEL1_NUM);
-//    TelefoneMaskEdit(dbeditTEL2_NUM);
-//    TelefoneMaskEdit(dbeditTEL3_NUM);
-  end;
 end;
 
 class function TControllerViewEmpresa.New(AView: TForm) : iControllerViewEmpresa;

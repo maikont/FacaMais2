@@ -154,7 +154,6 @@ var
   i: Integer;
   j: Integer;
   LCardPanel: TComponent;
-  LName: string;
 begin
   ///  Quando o formulário for aberto, exibe o card Menu do menu principal.
   cardpanelMenu.ActiveCardIndex := cardMenu.CardIndex;

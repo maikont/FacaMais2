@@ -41,7 +41,8 @@ uses
   System.MyUtils.BrowseClass in 'source\controller\System.MyUtils.BrowseClass.pas',
   Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
   View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser},
-  Controller.Base.Browser in 'source\controller\Controller.Base.Browser.pas';
+  Controller.Base.Browser in 'source\controller\Controller.Base.Browser.pas',
+  Controller.Cad.Comum.KeyDown in 'source\controller\Controller.Cad.Comum.KeyDown.pas';
 
 {$R *.res}
 

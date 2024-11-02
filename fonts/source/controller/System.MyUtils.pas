@@ -18,13 +18,14 @@ uses
 const
   //tratamento para todos os botões,
   //  exceto salvar e cancelar;
-  _BtnActionsVisible = [asBrowse,asCancel,asNull];
-  _BtnConsultVisible = [asBrowse,asCancel,asNull];
+  _BtnActionsVisible = [asConsult,asCancel,asNull];
+//  _BtnConsultVisible = [asConsult,asCancel,asNull];
   //tratamento dos botões salvar e cancelar;
   _BtnCancelVisible = [asEdit,asDelete,asInsert,asConsult];
   _BtnSaveVisible = [asEdit,asInsert];
   _BtnSaveLeft = 141;
   _BtnCancelLeft = 271;
+  _EnabledControl = [asEdit,asInsert];
 
 implementation
 
