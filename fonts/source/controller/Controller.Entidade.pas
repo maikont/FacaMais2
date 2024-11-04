@@ -291,7 +291,6 @@ begin
   if AValue = '' then Exit;
   FModelEntidade.Open(AValue);
   Result := (FModelEntidade.DataSet.RecordCount > 0);
-  if not Result then MyMessage.Atencao('Pesquisar','Este código informado não está cadastrado.');
 end;
 
 function TControllerEntidade.OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;

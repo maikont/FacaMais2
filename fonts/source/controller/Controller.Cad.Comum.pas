@@ -151,7 +151,7 @@ end;
 procedure TControllerCadComum.editIdKeyDown(ASender: TComponent; var AKey: Word;
   AShift: TShiftState);
 begin
-  TControllerCadComumKeyDown.New(ASender,AKey,AShift);
+  TControllerCadComumKeyDown.New(ASender,AKey,AShift).OnKeyDown;
 end;
 
 function TControllerCadComum.EnquadramentoGetText(

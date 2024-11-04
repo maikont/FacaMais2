@@ -21,18 +21,14 @@ type
   TViewBase = class(TForm)
     BalloonHint: TBalloonHint;
     ImageHint: TImageList;
-    procedure FormCreate(Sender: TObject);
-    procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
+    procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
-    function IsDBForm: Boolean;
   public
     { Public declarations }
-    FOpenning : Boolean;
-    FContainerDock: TComponent;
-    FContainerTab: TComponent;
   end;
 
 var
@@ -42,8 +38,7 @@ implementation
 
 uses
   Tools4D.Router,
-  View.Base.DB.Cad,
-  View.Principal;
+  View.Base.DB.Cad;
 
 {$R *.dfm}
 
@@ -54,15 +49,12 @@ end;
 
 procedure TViewBase.FormCreate(Sender: TObject);
 begin
-  FOpenning := True;
-  FContainerDock := ViewMain.cardpanelPrincipal;
-  FContainerTab := ViewMain.tabPrincipal;
+//
 end;
 
 procedure TViewBase.FormKeyPress(Sender: TObject; var Key: Char);
 begin
-  //se clicar em ENTER muda o cursor para o próximo componente.
-  //  este código utiliza a tecla ENTER como se fosse o TAB;
+  // utilizar tecla ENTER para pular para o próximo campo:
   if Key = #13 then
   begin
     Key := #0;
@@ -72,28 +64,8 @@ end;
 
 procedure TViewBase.FormShow(Sender: TObject);
 begin
-  FOpenning := False;
-end;
-
-function TViewBase.IsDBForm: Boolean;
-var
-  i: Integer;
-  ATabCaption: string;
-  Name: string;
-begin
-  Result := False;
-  ATabCaption := Component.ActiveTabCaption(FContainerTab);
-  for i := 0 to Pred(Screen.FormCount) do
-  begin
-    Name := Screen.Forms[i].Name;
-    if (Screen.Forms[i].Caption = ATabCaption) and
-       (Screen.Forms[i].InheritsFrom(TViewBaseDBCad))
-    then
-    begin
-      Result := True;
-      Break;
-    end;
-  end;
+  // não remover esta instrução:
+  // formulário principal utiliza este evento para inicializar a aplicação
 end;
 
 end.

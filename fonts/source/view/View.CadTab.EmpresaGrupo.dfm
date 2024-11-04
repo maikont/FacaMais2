@@ -16,6 +16,9 @@ inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
         Left = 682
         ExplicitLeft = 682
       end
+      inherited editCadNome: TEdit
+        Visible = False
+      end
     end
   end
   inherited panelControleFundo: TPanel

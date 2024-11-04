@@ -3,6 +3,10 @@ unit View.Menu;
 interface
 
 uses
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
   System.Actions,
   System.Classes,
   System.ImageList,
@@ -19,10 +23,9 @@ uses
   Vcl.Graphics,
   Vcl.Imaging.pngimage,
   Vcl.ImgList,
+  Vcl.Menus,
   Vcl.StdCtrls,
-  Vcl.WinXPanels,
-  Winapi.Messages,
-  Winapi.Windows, Vcl.Menus;
+  Vcl.WinXPanels;
 
 type
   TViewMenu = class(TForm)
@@ -33,71 +36,70 @@ type
     act05Estoque: TAction;
     act06Fabrica: TAction;
     act99Configuracoes: TAction;
-    actMenu: TAction;
+    actCadCadPessoa: TAction;
+    actCadTabCidade: TAction;
+    actCadTabContinente: TAction;
+    actCadTabEmpresa: TAction;
+    actCadTabEmpresaGrupo: TAction;
+    actCadTabEstado: TAction;
+    actCadTabMicrorregiao: TAction;
+    actCadTabPais: TAction;
+    actCadTabRegiao: TAction;
+    actCadTabSubContinente: TAction;
     actFabPCPGeraLote: TAction;
     actionMappingForm: TActionList;
     actionMenu: TActionList;
     actMappingForm: TAction;
+    actMenu: TAction;
     BalloonHint: TBalloonHint;
+    cardBase: TCard;
     cardCadastro: TCard;
+    cardCadastros: TCard;
     cardFabrica: TCard;
     cardFabricaPCP: TCard;
     cardMenu: TCard;
+    cardpanelBase: TCardPanel;
     cardpanelCadastro: TCardPanel;
     cardpanelFabrica: TCardPanel;
     cardpanelMenu: TCardPanel;
-    cardCadastros: TCard;
+    cardSubMenu: TCard;
+    cardTabelas: TCard;
     catbutMenu: TCategoryButtons;
+    catmenuBase: TCategoryButtons;
     catmenuCadastro: TCategoryButtons;
     catmenuCadastroCadastros: TCategoryButtons;
+    catmenuCadastroTabelas: TCategoryButtons;
     catmenuFabrica: TCategoryButtons;
     catmenuFabricaPCP: TCategoryButtons;
     catmenurelCadastroCadastros: TCategoryButtons;
+    catmenurelCadastroTabelas: TCategoryButtons;
     catmenuRelFabricaPCP: TCategoryButtons;
+    catmenurelSubMenu: TCategoryButtons;
+    catmenuSubMenu: TCategoryButtons;
     ImageHint: TImageList;
     imagelistMenu: TImageList;
     imageMenu: TImage;
     labelMenu: TLabel;
     labelrelCadastroCadastros: TLabel;
+    labelrelCadastroTabelas: TLabel;
     labelRelFabricaPCP: TLabel;
+    labelrelSubMenu: TLabel;
     panelcatrelCadastroCadastros: TPanel;
+    panelcatrelCadastroTabelas: TPanel;
     panelCatRelFabricaPCP: TPanel;
+    panelcatrelSubMenu: TPanel;
     panelMenu: TPanel;
     panelmenuCadastro: TPanel;
     panelmenuFab: TPanel;
+    panelmenulineBase: TPanel;
     panelmenulineCadastro: TPanel;
     panelmenulineFabrica: TPanel;
-    actCadCadPessoa: TAction;
-    cardTabelas: TCard;
-    panelcatrelCadastroTabelas: TPanel;
-    labelrelCadastroTabelas: TLabel;
-    catmenurelCadastroTabelas: TCategoryButtons;
-    catmenuCadastroTabelas: TCategoryButtons;
-    actCadTabEmpresaGrupo: TAction;
-    actCadTabEmpresa: TAction;
-    actCadTabPais: TAction;
-    actCadTabRegiao: TAction;
-    actCadTabMicrorregiao: TAction;
-    actCadTabEstado: TAction;
-    actCadTabCidade: TAction;
-    actCadTabContinente: TAction;
-    actCadTabSubContinente: TAction;
-    cardBase: TCard;
-    cardpanelBase: TCardPanel;
-    cardSubMenu: TCard;
-    catmenuSubMenu: TCategoryButtons;
-    panelcatrelSubMenu: TPanel;
-    labelrelSubMenu: TLabel;
-    catmenurelSubMenu: TCategoryButtons;
     panelmenuSubMenu: TPanel;
-    panelmenulineBase: TPanel;
-    catmenuBase: TCategoryButtons;
-    procedure FormShow(Sender: TObject);
+    procedure actMappingFormExecute(Sender: TObject);
     procedure actMenuExecute(Sender: TObject);
     procedure cardpanelMenuCardChange(Sender: TObject; PrevCard, NextCard: TCard);
-    procedure actMappingFormExecute(Sender: TObject);
-    procedure catmenuBaseButtonClicked(Sender: TObject;
-      const Button: TButtonItem);
+    procedure catmenuBaseButtonClicked(Sender: TObject; const Button: TButtonItem);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
     procedure ConfigMenu;

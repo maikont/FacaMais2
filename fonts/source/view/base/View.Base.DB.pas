@@ -37,7 +37,6 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
     procedure Connect;
@@ -150,26 +149,19 @@ begin
   Self.Close;
 end;
 
-procedure TViewBaseDB.FormKeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
-begin
-//  case Key of
-//    VK_ESCAPE:
-//    with ViewMain do
-//    begin
-//      if CanCloseForm(Self.Caption,Self.Tag) then
-//      begin
-//        if Component.ChromeTab(tabPrincipal).TabDestroy(tabPrincipal.ActiveTab) then
-//          Component.CardPanel(cardpanelPrincipal).CardDestroy(Self.Caption);
-//      end;
-//    end;
-//  end;
-end;
-
 procedure TViewBaseDB.FormShow(Sender: TObject);
 begin
   inherited;
   OnFormShow;
+end;
+
+procedure TViewBaseDB.ConfigFieldRequired;
+begin
+  for var i := 0 to Pred(Self.ComponentCount) do
+    if (Self.Components[i].InheritsFrom(TComponent)) and
+       (flRequired in FieldFlag(Self.Components[i].Tag))
+    then
+      Component.Custom.SetColor(Self.Components[i],clInfoBk);
 end;
 
 {$REGION 'inheritance methods'}
@@ -186,15 +178,6 @@ end;
 procedure TViewBaseDB.ConfigEvents;
 begin
   //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.ConfigFieldRequired;
-begin
-  for var i := 0 to Pred(Self.ComponentCount) do
-    if (Self.Components[i].InheritsFrom(TComponent)) and
-       (flRequired in FieldFlag(Self.Components[i].Tag))
-    then
-      Component.Custom.SetColor(Self.Components[i],clInfoBk);
 end;
 
 procedure TViewBaseDB.ConfigFields;

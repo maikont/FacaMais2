@@ -19,14 +19,11 @@ type
     FReturned: TComponent;
     FKey: Word;
     FShift: TShiftState;
-    FFieldName: string;
+    FActionState: TActionState;
     //  Metodos de classe:--------------------------------------------------------
     function Browse: Boolean;
     function OpenCad(AActionState: TActionState): Boolean;
-    //  EmpresaGrupo:------------------------------------------------------------
-    function BrowseEmpresaGrupo: Boolean;
-    function InsertEmpresaGrupo: Boolean;
-    function EditEmpresaGrupo: Boolean;
+    function CanOpenCad(AActionState: TActionState): Boolean;
   public
   { Public declarations }
     constructor Create(ASender, AReturned: TObject; var AKey: Word; AShift: TShiftState);
@@ -51,36 +48,43 @@ uses
   // Winapi
   Winapi.Windows,
   //
+  System.MyUtils,
   System.StrUtils,
   Tools4D,
-  View.CadTab.EmpresaGrupo;
+  View.Base.DB.Cad,
+  View.CadTab.EmpresaGrupo,
+  Vcl.Forms;
 
 { TControllerCadComumKeyDown }
 
 function TControllerCadComumKeyDown.Browse: Boolean;
 begin
   case IndexStr(ExtractName(FSender),_ComponentName) of
-    0: Result := BrowseEmpresaGrupo;
+    0: Result := MyDialog(FSender,FReturned,FKey).EmpresaGrupo;
 //    1: Result := Cidade;
 //    2: Result := Estado;
 //    3: Result := Pais;
   end;
 end;
 
-function TControllerCadComumKeyDown.OpenCad(
+function TControllerCadComumKeyDown.OpenCad(AActionState: TActionState): Boolean;
+begin
+  Result := False;
+  if not CanOpenCad(AActionState) then
+    Exit;
+  case IndexStr(ExtractName(FSender),_ComponentName) of
+    0: Result:= TViewCadTabEmpresaGrupo.New(Application,AActionState).OpenCad(FSender);
+//    1: Result := Cidade;
+//    2: Result := Estado;
+//    3: Result := Pais;
+  end;
+end;
+
+function TControllerCadComumKeyDown.CanOpenCad(
   AActionState: TActionState): Boolean;
 begin
-  case IndexStr(ExtractName(FSender),_ComponentName) of
-    0: Result := BrowseEmpresaGrupo;
-//    1: Result := Cidade;
-//    2: Result := Estado;
-//    3: Result := Pais;
-  end;
-end;
-
-function TControllerCadComumKeyDown.BrowseEmpresaGrupo: Boolean;
-begin
-
+  FActionState := AActionState;
+  Result := ((FActionState in [asEdit,asInsert])) or ((FActionState = asEdit) and (ReadValue(FSender) <> ''));
 end;
 
 constructor TControllerCadComumKeyDown.Create(ASender, AReturned: TObject; var AKey: Word; AShift: TShiftState);
@@ -89,8 +93,6 @@ begin
   FReturned := TComponent(AReturned);
   FKey := AKey;
   FShift := AShift;
-  //  extrai o nome do componente para determinar a tabela que será acessada:
-  FFieldName := ExtractName(FSender);
 end;
 
 destructor TControllerCadComumKeyDown.Destroy;
@@ -99,21 +101,9 @@ begin
   inherited;
 end;
 
-function TControllerCadComumKeyDown.EditEmpresaGrupo: Boolean;
-begin
-
-end;
-
-function TControllerCadComumKeyDown.InsertEmpresaGrupo: Boolean;
-begin
-
-end;
-
 function TControllerCadComumKeyDown.OnKeyDown: Boolean;
 begin
   Result := False;
-  if FFieldName = '' then
-    Exit;
   case FKey of
     VK_F9 : Result := Browse;
     VK_F11: Result := OpenCad(asInsert);

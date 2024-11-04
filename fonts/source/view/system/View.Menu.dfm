@@ -1184,7 +1184,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 55
+              Width = 190
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -1197,6 +1197,7 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
+              ExplicitWidth = 55
             end
             object catmenurelSubMenu: TCategoryButtons
               Left = 0

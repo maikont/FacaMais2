@@ -50,7 +50,6 @@ begin
   Application.Initialize;
   Application.MainFormOnTaskbar := False;
   Application.CreateForm(TViewMain, ViewMain);
-  Application.CreateForm(TViewBaseBrowser, ViewBaseBrowser);
   Application.Run;
   {<summary> Report Memory Leak: em mode de debug }
   ReportMemoryLeaksOnShutdown := (DebugHook <> 0);

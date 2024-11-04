@@ -3,10 +3,11 @@ unit System.MyUtils;
 interface
 
 uses
+  Data.DB,
   MessageBox,
   System.Classes,
   System.MyUtils.Browse,
-  Tools4D.Types, Data.DB;
+  Tools4D.Types;
 
   function CanCloseForm(ACaption: string; ATag: Integer = 0): Boolean;
   function FactoryQuery: TDataSet;
@@ -21,22 +22,23 @@ const
   _BtnActionsVisible = [asConsult,asCancel,asNull];
 //  _BtnConsultVisible = [asConsult,asCancel,asNull];
   //tratamento dos botões salvar e cancelar;
-  _BtnCancelVisible = [asEdit,asDelete,asInsert,asConsult];
+  _BtnCancelVisible = [asConsult,asEdit,asDelete,asInsert];
   _BtnSaveVisible = [asEdit,asInsert];
-  _BtnSaveLeft = 141;
-  _BtnCancelLeft = 271;
+  _BtnSaveLeft = 326;//141;
+  _BtnCancelLeft = 456;//271;
   _EnabledControl = [asEdit,asInsert];
 
 implementation
 
 uses
+  Model.Connection,
+  System.SysUtils,
   Tools4D,
   Tools4D.Router,
-  System.SysUtils,
   Vcl.Forms,
+  View.Base.DB.Cad,
   View.Fundo,
-  View.Principal,
-  View.Base.DB.Cad, Model.Connection;
+  View.Principal;
 
 { MyUtils }
 

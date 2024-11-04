@@ -3,10 +3,32 @@ unit View.Base.Browser;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base, System.ImageList, Vcl.ImgList,
-  Vcl.StdCtrls, Data.DB, Vcl.ComCtrls, Vcl.Grids, Vcl.DBGrids, Vcl.ExtCtrls,
-  Vcl.Buttons, Model.Entidade.Interfaces, Search.Classes, Search.Interfaces, System.Generics.Collections, Tools4D.Component.Column;
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
+  Data.DB,
+  Model.Entidade.Interfaces,
+  Search.Classes,
+  Search.Interfaces,
+  System.Classes,
+  System.Generics.Collections,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Tools4D.Component.Column,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBGrids,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.Grids,
+  Vcl.ImgList,
+  Vcl.StdCtrls,
+  View.Base;
 
 type
   iViewBaseBrowser = interface
@@ -30,16 +52,16 @@ type
     labelRecordCountTitle: TLabel;
     panelLine01: TPanel;
     panelStatus: TPanel;
+    procedure buttonCancelarClick(Sender: TObject);
+    procedure buttonConfirmarClick(Sender: TObject);
+    procedure buttonPesquisarClick(Sender: TObject);
     procedure dbgridBrowserDblClick(Sender: TObject);
     procedure dbgridBrowserKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure dbgridBrowserTitleClick(Column: TColumn);
     procedure editConteudoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure FormShow(Sender: TObject);
-    procedure dbgridBrowserTitleClick(Column: TColumn);
-    procedure buttonPesquisarClick(Sender: TObject);
-    procedure buttonConfirmarClick(Sender: TObject);
-    procedure buttonCancelarClick(Sender: TObject);
   private
     { Private declarations }
     FCmdSelecter: string;
