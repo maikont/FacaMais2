@@ -57,8 +57,6 @@ type
     dbeditFANTASIA: TDBEdit;
     dbeditID_CIDADE: TDBEdit;
     dbeditID_EMPRESA_GRUPO: TDBEdit;
-    dbeditID_ESTADO: TDBEdit;
-    dbeditID_PAIS: TDBEdit;
     dbeditIE: TDBEdit;
     dbeditLOGRADOURO: TDBEdit;
     dbeditNOME: TDBEdit;
@@ -76,8 +74,6 @@ type
     dbmemoORCAMENTO_OBSER: TDBMemo;
     editCIDADE: TEdit;
     editEMPRESA_GRUPO: TEdit;
-    editESTADO: TEdit;
-    editPAIS: TEdit;
     groupDadosPrincipais: TGroupBox;
     groupMargens: TGroupBox;
     groupOpcoesOrcamento: TGroupBox;
@@ -106,8 +102,6 @@ type
     labelID_CIDADE: TLabel;
     labelID_EMPRESA_GRUPO: TLabel;
     labelID_ENQUADRAMENTO: TLabel;
-    labelID_ESTADO: TLabel;
-    labelID_PAIS: TLabel;
     labelIE: TLabel;
     labelLOGOTIPO: TLabel;
     labelLOOGRADOURO: TLabel;
@@ -130,6 +124,7 @@ type
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
     procedure buttonOpenFolderClick(Sender: TObject);
+    procedure dbeditID_CIDADEExit(Sender: TObject);
   private
     { Private declarations }
     FControllerView: iControllerViewEmpresa;
@@ -167,9 +162,7 @@ begin
   //carregar valores
   try
     Screen.Cursor := crHourGlass;
-    FControllerView.DoGetValue(dbeditID_CIDADE);
-    FControllerView.DoGetValue(dbeditID_ESTADO);
-    FControllerView.DoGetValue(dbeditID_PAIS);
+    FControllerCadComum.DoGetValue(dbeditID_CIDADE,editCIDADE);
   finally
     Screen.Cursor := crDefault;
   end;
@@ -221,8 +214,6 @@ begin
     .Field(dbeditFANTASIA)
     .Field(dbeditID_CIDADE,[flRequired])
     .Field(dbeditID_EMPRESA_GRUPO,[flRequired])
-    .Field(dbeditID_ESTADO,[flRequired])
-    .Field(dbeditID_PAIS,[flRequired])
     .Field(dbeditIE)
     .Field(dbeditLOGRADOURO)
     .Field(dbeditNOME,[flRequired])
@@ -240,22 +231,10 @@ begin
     .Field(dbmemoORCAMENTO_OBSER);
 end;
 
-//procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOEnter(Sender: TObject);
-//begin
-//  labelStbarCadastro.Caption := 'F9: Pesquisar | F11: Novo | F12: Alterar';
-//end;
-//
-//procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOExit(Sender: TObject);
-//begin
-//  FControllerView.DoGetValue(Sender);
-//  labelStbarCadastro.Caption := '';
-//end;
-//
-//procedure TViewCadTabEmpresa.dbeditID_EMPRESA_GRUPOKeyDown(Sender: TObject;
-//  var Key: Word; Shift: TShiftState);
-//begin
-//  FControllerView.OnKeyDown(Sender,Key,Shift);
-//end;
+procedure TViewCadTabEmpresa.dbeditID_CIDADEExit(Sender: TObject);
+begin
+  editIdExit(Sender);
+end;
 
 procedure TViewCadTabEmpresa.DoSetFocus;
 begin
@@ -267,7 +246,6 @@ procedure TViewCadTabEmpresa.OnFormCreate;
 begin
   FModelEntidade := TModelEmpresa.New(FConnection);
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
-  FControllerView := TControllerViewEmpresa.New(Self);
   inherited;
 end;
 

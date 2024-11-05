@@ -142,26 +142,23 @@ inherited ViewBaseBrowser: TViewBaseBrowser
       AlignWithMargins = True
       Left = 121
       Top = 3
-      Width = 860
-      Height = 19
+      Width = 6
+      Height = 15
       CustomHint = BalloonHint
       Align = alClient
       Caption = '0'
       Layout = tlCenter
-      ExplicitWidth = 6
-      ExplicitHeight = 15
     end
     object labelRecordCountTitle: TLabel
       AlignWithMargins = True
       Left = 3
       Top = 3
       Width = 112
-      Height = 19
+      Height = 15
       CustomHint = BalloonHint
       Align = alLeft
       Caption = 'Registros carregados:'
       Layout = tlCenter
-      ExplicitHeight = 15
     end
   end
   object datasourceBrowser: TDataSource

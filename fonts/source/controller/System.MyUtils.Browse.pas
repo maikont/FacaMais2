@@ -42,11 +42,12 @@ type
   private
   { Private declarations }
     FBrowse: TBrowseClass;
+    FResultType: TResultType;
   public
   { Public declarations }
-    constructor Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
+    constructor Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription);
     destructor Destroy; override;
-    class function New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
+    class function New(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription): iMyBrowseGetValue;
   { declarations of iMyBrowseGetValue }
   protected
   { Protected declarations }
@@ -66,12 +67,13 @@ uses
 
 function TMyBrowseGetValue.Cidade: Boolean;
 begin
-  Result := Browse.GetValue(FBrowse.Cidade,rtDescription).GetValue;
+  Result := Browse.GetValue(FBrowse.Cidade,FResultType).GetValue;
 end;
 
-constructor TMyBrowseGetValue.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
+constructor TMyBrowseGetValue.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription);
 begin
   FBrowse := TBrowseClass.Create(AComponent_CODE,AComponent_DESCRIPTION);
+  FResultType := AResultType;
 end;
 
 destructor TMyBrowseGetValue.Destroy;
@@ -83,22 +85,22 @@ end;
 
 function TMyBrowseGetValue.EmpresaGrupo: Boolean;
 begin
-  Result := Browse.GetValue(FBrowse.EmpresaGrupo,rtDescription).GetValue;
+  Result := Browse.GetValue(FBrowse.EmpresaGrupo,FResultType).GetValue;
 end;
 
 function TMyBrowseGetValue.Estado: Boolean;
 begin
-  Result := Browse.GetValue(FBrowse.Estado,rtDescription).GetValue;
+  Result := Browse.GetValue(FBrowse.Estado,FResultType).GetValue;
 end;
 
-class function TMyBrowseGetValue.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
+class function TMyBrowseGetValue.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription): iMyBrowseGetValue;
 begin
-  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
+  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION,AResultType);
 end;
 
 function TMyBrowseGetValue.Pais: Boolean;
 begin
-Result := Browse.GetValue(FBrowse.Pais,rtDescription).GetValue;
+Result := Browse.GetValue(FBrowse.Pais,FResultType).GetValue;
 end;
 
 { TMyBrowseDialog }

@@ -75,10 +75,10 @@ begin
         .TitleCaption('Código')
         .Width(75);
       Component.ColumnAdd(Columns)
-        .FieldName('NOME')
+        .FieldName('NOME_COMPLETO')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome');
+        .TitleCaption('Nome Completo');
       Component.ColumnAdd(Columns)
         .FieldName('ID_ESTADO')
         .SelecterFlags([sfFilterBy])

@@ -126,6 +126,7 @@ begin
     end;
   finally
     FreeObject(FQuery);
+    FreeObject(FColumns);
   end;
 end;
 

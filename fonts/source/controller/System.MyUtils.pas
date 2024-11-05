@@ -5,6 +5,7 @@ interface
 uses
   Data.DB,
   MessageBox,
+  Search.Types,
   System.Classes,
   System.MyUtils.Browse,
   Tools4D.Types;
@@ -13,8 +14,9 @@ uses
   function FactoryQuery: TDataSet;
   function MappingName(ACaption:string): string;
   function MyDialog(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AKey: Word): iMyBrowseDialog;
-  function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
+  function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription): iMyBrowseGetValue;
   function MyMessage: iMessageBox;
+  function MySelect(const AField, AFrom, AWhere : string): string;
 
 const
   //tratamento para todos os botões,
@@ -66,14 +68,19 @@ begin
   Result := TMyBrowseDialog.New(AComponent_CODE,AComponent_DESCRIPTION,AKey);
 end;
 
-function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iMyBrowseGetValue;
+function MyGetValue(AComponent_CODE, AComponent_DESCRIPTION: TComponent; AResultType: TResultType = rtDescription): iMyBrowseGetValue;
 begin
-  Result := TMyBrowseGetValue.New(AComponent_CODE,AComponent_DESCRIPTION);
+  Result := TMyBrowseGetValue.New(AComponent_CODE,AComponent_DESCRIPTION,AResultType);
 end;
 
 function MyMessage: iMessageBox;
 begin
   Result := TMessageBox.New(ViewFundo);
+end;
+
+function MySelect(const AField, AFrom, AWhere : string): string;
+begin
+  Result := Database.Connection(modelConnection.FConnQuery).Select(AField,AFrom,AWhere);
 end;
 
 function FactoryQuery: TDataSet;

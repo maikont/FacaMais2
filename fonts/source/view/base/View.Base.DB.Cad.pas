@@ -429,6 +429,7 @@ begin
     editCadCodigo.Enabled := True;
     editCadCodigo.Text := FormatCodeMask(FSBrowse.OutValue_CODE);
     editCadCodigo.Enabled := LEnabled;
+    OnButtonClick(buttonConsult);
     DoActionOpen;
   end
   else
