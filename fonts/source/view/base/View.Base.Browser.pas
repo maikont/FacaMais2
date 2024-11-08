@@ -62,10 +62,11 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
-    FCmdSelecter: string;
-    FCmdWhere: string;
+    FTextSelecter: string;
+    FTextFixedWhere: string;
     FColumns: TObjectList<TT4DColumn>;
     FDesc: Boolean;
     FIndexFieldNames: string;
@@ -99,7 +100,7 @@ uses
   System.MyUtils,
   Search.Types,
   Tools4D,
-  Tools4D.Router;
+  Tools4D.Router, System.StrUtils;
 
 {$R *.dfm}
 
@@ -126,7 +127,6 @@ begin
     end;
   finally
     FreeObject(FQuery);
-    FreeObject(FColumns);
   end;
 end;
 
@@ -146,17 +146,28 @@ begin
 end;
 
 function TViewBaseBrowser.CmdSelecter: string;
+var
+  LWhere: string;
 begin
-  Result := FCmdSelecter;
+  Result := FTextSelecter;
   if Result = '' then
   begin
     MyMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela, '
       +'o script de consulta está em branco.');
     Exit;
   end;
-  var LCmdWhere := CmdWhere;
-  if LCmdWhere <> '' then
-    Result := Result +LCmdWhere;
+  //filtros fixos:
+  Result := Result +IfThen(FTextFixedWhere<>'',FTextFixedWhere,'');
+  //filtros dinamicos:
+  if editConteudo.Text <> '' then
+  begin
+    if FTextFixedWhere = '' then
+      Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waWhere)
+    else
+      Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
+  end;
+
+  ShowMessage(Result);
 end;
 
 function TViewBaseBrowser.CmdWhere: string;
@@ -164,25 +175,12 @@ begin
   Result := '';
   if editConteudo.Text = '' then
     Exit;
-  Result := 'WHERE ';
+  Result := ' WHERE ';
   if comboboxColunas.Text <> 'Qualquer parte' then
     Result := Result +sLineBreak +GetFilterColumn(comboboxColunas.Text) +' CONTAINING '
       +QuotedStr(editConteudo.Text)
   else
-  begin
-    for var i := 0 to Pred(FColumns.Count) do
-    begin
-      if i > 0 then
-        Result := Result +sLineBreak +'   OR ';
 
-      Result := Result +FColumns[i].FieldName +' CONTAINING ';
-      case FColumns[i].ValueAs of
-        asInteger: Result := Result +editConteudo.Text;
-      else
-        Result := Result +QuotedStr(editConteudo.Text);
-      end;
-    end;
-  end;
 end;
 
 procedure TViewBaseBrowser.ConfigColumns;
@@ -218,8 +216,8 @@ begin
   FIndexFieldNames := FMappingTable.IndexFieldNames;
   //-------------------------------------------------------------------
   // Mapeia as variaveis globais
-  FCmdSelecter := FMappingTable.Selecter;
-  FCmdWhere := FMappingTable.Where(editConteudo.Text);
+  FTextSelecter := FMappingTable.Selecter;
+  FTextFixedWhere := FMappingTable.WhereFixed(waWhere);
   //-------------------------------------------------------------------
   // Configura componentes do formulario
   ConfigColumns;
@@ -265,6 +263,14 @@ begin
   inherited;
   if Key = VK_RETURN then
     Search;
+end;
+
+procedure TViewBaseBrowser.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  FColumns.Free;
+
+  inherited;
+
 end;
 
 procedure TViewBaseBrowser.FormKeyDown(Sender: TObject; var Key: Word;

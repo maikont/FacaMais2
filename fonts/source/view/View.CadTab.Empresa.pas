@@ -7,7 +7,6 @@ uses
   Winapi.Messages,
   Winapi.Windows,
   //
-  Controller.Cad.Empresa,
   Data.DB,
   JvDBControls,
   JvExMask,
@@ -124,10 +123,8 @@ type
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
     procedure buttonOpenFolderClick(Sender: TObject);
-    procedure dbeditID_CIDADEExit(Sender: TObject);
   private
     { Private declarations }
-    FControllerView: iControllerViewEmpresa;
   public
     { Public declarations }
   protected
@@ -144,13 +141,13 @@ implementation
 
 uses
   Controller.Cad.Comum,
+  Controller.Cad.Empresa,
   Model.Entidade.Empresa,
   System.MyUtils,
   System.StrUtils,
   Tools4D,
   Tools4D.Router,
-  Tools4D.Types,
-  View.Tool.EditCaption;
+  Tools4D.Types;
 
 {$R *.dfm}
 
@@ -159,7 +156,6 @@ uses
 procedure TViewCadTabEmpresa.buttonConsultaCNPJClick(Sender: TObject);
 begin
   TControllerCadComum.New.ConsultaCNPJ(FModelEntidade.DataSet,dbeditCNPJ.Field.AsString);
-  //carregar valores
   try
     Screen.Cursor := crHourGlass;
     FControllerCadComum.DoGetValue(dbeditID_CIDADE,editCIDADE);
@@ -229,11 +225,6 @@ begin
     .Field(dbeditTEL3_ROT)
     .Field(dbimageLOGOTIPO)
     .Field(dbmemoORCAMENTO_OBSER);
-end;
-
-procedure TViewCadTabEmpresa.dbeditID_CIDADEExit(Sender: TObject);
-begin
-  editIdExit(Sender);
 end;
 
 procedure TViewCadTabEmpresa.DoSetFocus;

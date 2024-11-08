@@ -136,13 +136,10 @@ begin
   while not LResultLogin do
   begin
     if ViewLogin.DoLogin(FDataBaseName,FUserName,FPassword) then
-    begin
       try
         Screen.Cursor := crHourGlass;
         if (not Connect) then
-        begin
-          Continue;
-        end
+          Continue
         else
         begin
           Result := True;
@@ -151,8 +148,8 @@ begin
       finally
         Screen.Cursor := crDefault;
       end;
-    end;
   end;
+  if Result then DeleteFile(ExtractFileDir(ParamStr(0)) +'\FacaMaisV2_MemoryManager_EventosLog.txt');
 end;
 
 end.

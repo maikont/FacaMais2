@@ -21,6 +21,7 @@ type
   { Private declarations }
     FDestroyBrowse: Boolean;
     FSBrowse: TSBrowse;
+    procedure CreateBrowse(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
   public
   { Public declarations }
     constructor Create; overload;
@@ -54,6 +55,52 @@ uses
 
 { TBrowseClass }
 
+{$REGION 'Constructos/Destructor'}
+constructor TBrowseClass.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
+begin
+  FDestroyBrowse := True;
+  CreateBrowse(AComponent_CODE,AComponent_DESCRIPTION);
+end;
+
+constructor TBrowseClass.Create;
+begin
+  FDestroyBrowse := False;
+  CreateBrowse(nil,nil);
+end;
+
+procedure TBrowseClass.CreateBrowse(AComponent_CODE,
+  AComponent_DESCRIPTION: TComponent);
+begin
+  FSBrowse := TSBrowse.Create;
+  FSBrowse.Background := ViewFundo;
+  FSBrowse.Icon := Application.Icon;
+  FSBrowse.Component_CODE := AComponent_CODE;
+  FSBrowse.Component_DESCRIPTION := AComponent_DESCRIPTION;
+  FSBrowse.Connection := modelConnection.FConnQuery;
+  with FSBrowse.Table do
+  begin
+    FieldActive := 'INATIVO';
+    ValueActive := 'N';
+  end;
+end;
+
+class function TBrowseClass.New: iBrowseClass;
+begin
+  Result := Self.Create;
+end;
+
+class function TBrowseClass.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBrowseClass;
+begin
+  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
+end;
+
+destructor TBrowseClass.Destroy;
+begin
+
+  inherited;
+end;
+{$ENDREGION}
+
 function TBrowseClass.Cidade: TSBrowse;
 begin
   Result := FSBrowse;
@@ -63,60 +110,24 @@ begin
     with Table do
     begin
       Name := 'CIDADE';
-      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
-      TableRelation := trPrimary;
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
-        .DisplayFormat('0000000')
+//        .TableName(Name)
         .FieldName('ID_CIDADE')
+        .TitleCaption('Código')
+        .DisplayFormat('0000000')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Código')
         .Width(75);
       Component.ColumnAdd(Columns)
+//        .TableName(Name)
         .FieldName('NOME_COMPLETO')
+        .TitleCaption('Nome Completo')
         .ResultType(rtDescription)
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome Completo');
-      Component.ColumnAdd(Columns)
-        .FieldName('ID_ESTADO')
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('Estado')
-        .Width(50);
-      Component.ColumnAdd(Columns)
-        .FieldName('ID_PAIS')
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('País')
-        .Width(50);
+        .SelecterFlags([sfFilterBy]);
     end;
   end;
-end;
-
-constructor TBrowseClass.Create(AComponent_CODE, AComponent_DESCRIPTION: TComponent);
-begin
-  FDestroyBrowse := True;
-  FSBrowse := TSBrowse.Create;
-  FSBrowse.Icon := Application.Icon;
-  FSBrowse.Component_CODE := AComponent_CODE;
-  FSBrowse.Component_DESCRIPTION := AComponent_DESCRIPTION;
-  FSBrowse.Connection := modelConnection.FConnQuery;
-end;
-
-constructor TBrowseClass.Create;
-begin
-  FDestroyBrowse := False;
-  FSBrowse := TSBrowse.Create;
-  FSBrowse.Background := ViewFundo;
-  FSBrowse.Connection := modelConnection.FConnQuery;
-end;
-
-destructor TBrowseClass.Destroy;
-begin
-  if FDestroyBrowse then
-    FreeObject(FSBrowse);
-
-  inherited;
 end;
 
 function TBrowseClass.Empresa: TSBrowse;
@@ -128,28 +139,28 @@ begin
     with Table do
     begin
       Name := 'EMPRESA';
-      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
-      TableRelation := trPrimary;
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
-        .DisplayFormat('0000')
+        .TableName(Name)
         .FieldName('ID_EMPRESA')
+        .TitleCaption('Código')
+        .DisplayFormat('0000')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Código')
         .ValueAs(asInteger)
         .Width(75);
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('NOME')
-//        .ResultType(rtDescription)
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome');
+        .TitleCaption('Nome')
+        .SelecterFlags([sfFilterBy]);
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('FANTASIA')
+        .TitleCaption('Fantasia')
         .ResultType(rtDescription)
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('Fantasia');
+        .SelecterFlags([sfFilterBy]);
     end;
   end;
 end;
@@ -163,23 +174,23 @@ begin
     with Table do
     begin
       Name := 'EMPRESA_GRUPO';
-      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
-      TableRelation := trPrimary;
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
-        .DisplayFormat('0000')
+        .TableName(Name)
         .FieldName('ID_GRUPO_EMPRESA')
+        .TitleCaption('Código')
+        .DisplayFormat('0000')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Código')
         .ValueAs(asInteger)
         .Width(75);
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('NOME')
+        .TitleCaption('Nome')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome')
         .ValueAs(asString);
     end;
   end;
@@ -194,38 +205,31 @@ begin
     with Table do
     begin
       Name := 'ESTADO';
-      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
-      TableRelation := trPrimary;
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('ID_ESTADO')
+        .TitleCaption('Código')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Cód. IBGE')
         .Width(75);
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('NOME')
+        .TitleCaption('Nome')
         .ResultType(rtDescription)
-        .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome');
+        .SelecterFlags([sfFilterBy]);
       Component.ColumnAdd(Columns)
-        .FieldName('ID_PAIS')
-        .SelecterFlags([sfFilterBy])
+        .TableName('PAIS')
+        .FieldName('NOME')
+        .FieldAlias('PAIS')
         .TitleCaption('País')
+        .SelecterFlags([sfFilterBy])
         .Width(50);
+        FixedFilters.Add('ESTADO.ID_PAIS = PAIS.ID_PAIS');
     end;
   end;
-end;
-
-class function TBrowseClass.New: iBrowseClass;
-begin
-  Result := Self.Create;
-end;
-
-class function TBrowseClass.New(AComponent_CODE, AComponent_DESCRIPTION: TComponent): iBrowseClass;
-begin
-  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
 end;
 
 function TBrowseClass.Pais: TSBrowse;
@@ -237,21 +241,23 @@ begin
     with Table do
     begin
       Name := 'PAIS';
-      PreFilters.Add('INATIVO = ' +QuotedStr('N'));
-      TableRelation := trPrimary;
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('ID_PAIS')
+        .TitleCaption('Cód. Sped')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-        .TitleCaption('Cód. Sped')
+
         .Width(75);
       Component.ColumnAdd(Columns)
+        .TableName(Name)
         .FieldName('NOME')
+        .TitleCaption('Nome')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy])
-        .TitleCaption('Nome');
+;
     end;
   end;
 end;

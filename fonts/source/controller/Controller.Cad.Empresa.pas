@@ -30,14 +30,6 @@ type
     procedure SetFieldEvents;
   end;
 
-  iControllerViewEmpresa = interface
-  ['{C061D6E4-D9C3-448F-A7DA-D5EA60C28817}']
-    procedure DoGetValue(Sender: TObject);
-    procedure LoadValues;
-    procedure OnKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-    procedure TelefoneMaskEdit(Sender: TObject);
-  end;
-
 implementation
 
 uses
@@ -101,11 +93,16 @@ procedure TControllerCadEmpresa.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
-    if RecordCount = 0 then Exit;
-    MyGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
-    MyGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
-    MyGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO')).Estado;
-    MyGetValue(FieldByName('ID_PAIS'),AView.FindComponent('editPAIS')).Pais;
+    if RecordCount > 0 then
+    begin
+      MyGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
+      MyGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
+    end
+    else
+    begin
+      ClearValue(FindComponent('editEMPRESA_GRUPO'));
+      ClearValue(FindComponent('editCIDADE'));
+    end;
   end;
 end;
 

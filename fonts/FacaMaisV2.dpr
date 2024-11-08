@@ -42,7 +42,11 @@ uses
   Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
   View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser},
   Controller.Base.Browser in 'source\controller\Controller.Base.Browser.pas',
-  Controller.Cad.Comum.KeyDown in 'source\controller\Controller.Cad.Comum.KeyDown.pas';
+  Controller.Cad.Comum.KeyDown in 'source\controller\Controller.Cad.Comum.KeyDown.pas',
+  Entidade.Cidade in 'source\entidade\Entidade.Cidade.pas',
+  Model.Entidade.Cidade in 'source\model\Model.Entidade.Cidade.pas',
+  View.CadTab.Cidade in 'source\view\View.CadTab.Cidade.pas' {ViewCadTabCidade},
+  Controller.Cad.Cidade in 'source\controller\Controller.Cad.Cidade.pas';
 
 {$R *.res}
 

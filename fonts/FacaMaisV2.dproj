@@ -180,6 +180,13 @@
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Base.Browser.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Comum.KeyDown.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Cidade.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Cidade.pas"/>
+        <DCCReference Include="source\view\View.CadTab.Cidade.pas">
+            <Form>ViewCadTabCidade</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\controller\Controller.Cad.Cidade.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

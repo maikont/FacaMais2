@@ -117,8 +117,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           object labelAcao: TLabel
             Left = 0
             Top = 0
-            Width = 44
-            Height = 13
+            Width = 66
+            Height = 17
             CustomHint = BalloonHint
             Align = alClient
             Alignment = taCenter
@@ -132,6 +132,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             ParentColor = False
             ParentFont = False
             Layout = tlCenter
+            ExplicitWidth = 44
+            ExplicitHeight = 13
           end
         end
       end
@@ -179,7 +181,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Height = 23
         CustomHint = BalloonHint
         TabOrder = 0
-        OnExit = editCadCodigoExit
+        OnExit = editCodExit
       end
       object buttonGerarId: TBitBtn
         Left = 180
@@ -220,7 +222,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       object checkboxInativo: TCheckBox
         Left = 661
         Top = 13
-        Width = 97
+        Width = 55
         Height = 17
         CustomHint = BalloonHint
         TabStop = False
@@ -238,6 +240,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Color = 16765610
         ReadOnly = True
         TabOrder = 5
+        Visible = False
       end
     end
   end
@@ -338,7 +341,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 1
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonCancel: TBitBtn
         Left = 586
@@ -411,7 +414,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 8
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonDelete: TBitBtn
         Left = 196
@@ -484,7 +487,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 3
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonSave: TBitBtn
         Left = 456
@@ -557,7 +560,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 7
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonBrowse: TBitBtn
         Left = 326
@@ -630,7 +633,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 5
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonInsert: TBitBtn
         Left = 1
@@ -703,7 +706,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 0
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object buttonConsult: TBitBtn
         Left = 131
@@ -776,7 +779,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Layout = blGlyphTop
         Spacing = 0
         TabOrder = 2
-        OnClick = buttonInsertClick
+        OnClick = buttonCrudClick
       end
       object panelCtrlNavgator: TPanel
         Left = 391
@@ -831,7 +834,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
               BBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
               FFFFFFFFFFFFFFFFF8F0E1C99326F2E6CCFFFFFFFFFFFFFFFFFF}
             TabOrder = 0
-            OnClick = buttonAnteriorClick
+            OnClick = buttonScrollClick
           end
           object buttonProximo: TBitBtn
             Left = 32
@@ -868,7 +871,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2E5CBC99326F8F0E1FFFFFFFF
               FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
             TabOrder = 1
-            OnClick = buttonAnteriorClick
+            OnClick = buttonScrollClick
           end
         end
         object buttonPrimeiro: TBitBtn
@@ -906,7 +909,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             FFFFFFFFF0E1C3CB972EFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
           TabOrder = 1
-          OnClick = buttonAnteriorClick
+          OnClick = buttonScrollClick
         end
         object buttonUltimo: TBitBtn
           Left = 32
@@ -943,7 +946,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
           TabOrder = 2
-          OnClick = buttonAnteriorClick
+          OnClick = buttonScrollClick
         end
       end
       object buttonRecursos: TBitBtn
@@ -1043,6 +1046,10 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     TabOrder = 3
     ExplicitLeft = 0
     ExplicitTop = 343
+    inherited labelStbarCadastro: TLabel
+      Width = 986
+      Height = 19
+    end
   end
   object pageCadastro: TPageControl [4]
     AlignWithMargins = True

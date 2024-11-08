@@ -89,6 +89,7 @@ uses
   System.MyUtils,
   System.StrUtils,
   Tools4D,
+  Tools4D.Router,
   View.Fundo;
 
 {$R *.dfm}
@@ -203,6 +204,7 @@ end;
 
 procedure TViewLogin.FormShow(Sender: TObject);
 begin
+  Component.RoundBorder(panelAcessar,5,5);
   labelVersao.Caption := SystemVersion;
   comboboxBancoDados.SetFocus;
 end;
