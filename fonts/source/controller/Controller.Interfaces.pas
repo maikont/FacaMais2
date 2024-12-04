@@ -20,6 +20,7 @@ type
     function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
+    function Gen_ID: string;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     function Table_NAME: string;

@@ -62,20 +62,18 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
-    FTextSelecter: string;
-    FTextFixedWhere: string;
-    FColumns: TObjectList<TT4DColumn>;
     FDesc: Boolean;
     FIndexFieldNames: string;
     FMappingTable: iSMappingTable;
     FQuery: TDataSet;
     FSBrowse: TSBrowse;
+    FTextFixedWhere: string;
+    FTextSelecter: string;
     function CmdSelecter: string;
     function CmdWhere: string;
-    function ConfigConnection: Boolean;
+    function ConfigConnection(ASBrowse: TSBrowse): Boolean;
     function GetFilterColumn(AColumnCaption: string): string;
     procedure ConfigColumns;
     procedure ConfigForm;
@@ -94,13 +92,14 @@ var
 implementation
 
 uses
+  Conexao.Factory,
   Controller.Base.Browser,
   Search.Mapping,
-  Conexao.Factory,
-  System.MyUtils,
   Search.Types,
+  System.MyUtils,
+  System.StrUtils,
   Tools4D,
-  Tools4D.Router, System.StrUtils;
+  Tools4D.Router;
 
 {$R *.dfm}
 
@@ -110,7 +109,8 @@ function TViewBaseBrowser.Browse(ASBrowse: TSBrowse): Boolean;
 begin
   Result := False;
   FSBrowse := ASBrowse;
-  if (not Assigned(FSBrowse)) or (not ConfigConnection) then
+
+  if (not Assigned(ASBrowse)) or (not ConfigConnection(ASBrowse)) then
   begin
     MessageBox.Error('[Procurar]',
       'A classe de pesquisa não foi instanciada ou a conexão com o banco de dados falhou!');
@@ -121,7 +121,7 @@ begin
     Result := (Self.ModalResult = mrOk);
     try
       if Result then
-        FSBrowse.OutValue_CODE := FQuery.FieldByName(FMappingTable.ColumnCode).AsString;
+        ASBrowse.OutValue_CODE := FQuery.FieldByName(FMappingTable.ColumnCode).AsString;
     except
       Result := False;
     end;
@@ -146,8 +146,6 @@ begin
 end;
 
 function TViewBaseBrowser.CmdSelecter: string;
-var
-  LWhere: string;
 begin
   Result := FTextSelecter;
   if Result = '' then
@@ -156,10 +154,19 @@ begin
       +'o script de consulta está em branco.');
     Exit;
   end;
-  //filtros fixos:
+  Result := Result +CmdWhere;
+end;
+
+function TViewBaseBrowser.CmdWhere: string;
+begin
   Result := Result +IfThen(FTextFixedWhere<>'',FTextFixedWhere,'');
-  //filtros dinamicos:
-  if editConteudo.Text <> '' then
+  if editConteudo.Text = '' then
+    Exit;
+
+  if comboboxColunas.Text <> 'Qualquer parte' then
+    Result := Result +sLineBreak +GetFilterColumn(comboboxColunas.Text) +' CONTAINING '
+      +QuotedStr(UpperCase(editConteudo.Text))
+  else
   begin
     if FTextFixedWhere = '' then
       Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waWhere)
@@ -167,40 +174,28 @@ begin
       Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
   end;
 
-  ShowMessage(Result);
-end;
-
-function TViewBaseBrowser.CmdWhere: string;
-begin
-  Result := '';
-  if editConteudo.Text = '' then
-    Exit;
-  Result := ' WHERE ';
-  if comboboxColunas.Text <> 'Qualquer parte' then
-    Result := Result +sLineBreak +GetFilterColumn(comboboxColunas.Text) +' CONTAINING '
-      +QuotedStr(editConteudo.Text)
-  else
-
+  if Result <> '' then
+    Result := sLineBreak +Result;
 end;
 
 procedure TViewBaseBrowser.ConfigColumns;
 begin
-  Component.DBGrid(dbgridBrowser).CreateColumns(FColumns);
+  Component.DBGrid(dbgridBrowser).CreateColumns(FMappingTable.Columns);
 end;
 
-function TViewBaseBrowser.ConfigConnection: Boolean;
+function TViewBaseBrowser.ConfigConnection(ASBrowse: TSBrowse): Boolean;
 begin
   Result := False;
-  if not Assigned(FSBrowse.Connection) then
+  if not Assigned(ASBrowse.Connection) then
     Abort;
   try
-    FQuery := TConexaoFactory.New.DataSet.Query(FSBrowse.Connection).AsDataSet;
+    FQuery := TConexaoFactory.New.DataSet.Query(ASBrowse.Connection).AsDataSet;
     datasourceBrowser.DataSet := FQuery;
     dbgridBrowser.DataSource := datasourceBrowser;
     Result := True;
   except
     on e:Exception do
-      MessageBox(FSBrowse.Background).Exception(e,Self.Name,'ConfigConnection');
+      MessageBox(ASBrowse.Background).Exception(e,Self.Name,'ConfigConnection');
   end;
 end;
 
@@ -212,7 +207,7 @@ begin
   //-------------------------------------------------------------------
   // Cria os objetos da tabela
   FMappingTable := TSMappingTable.New(FSBrowse.Table);
-  FColumns := FMappingTable.Columns(False);
+//  FColumns := FMappingTable.Columns(False);
   FIndexFieldNames := FMappingTable.IndexFieldNames;
   //-------------------------------------------------------------------
   // Mapeia as variaveis globais
@@ -265,14 +260,6 @@ begin
     Search;
 end;
 
-procedure TViewBaseBrowser.FormClose(Sender: TObject; var Action: TCloseAction);
-begin
-  FColumns.Free;
-
-  inherited;
-
-end;
-
 procedure TViewBaseBrowser.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
@@ -300,24 +287,24 @@ begin
   Result := '';
   if AColumnCaption = '' then
     Exit;
-  for var i := 0 to Pred(FColumns.Count) do
-    if FColumns[i].TitleCaption = AColumnCaption then
+  for var i := 0 to Pred(FSBrowse.Table.Columns.Count) do
+    if FSBrowse.Table.Columns[i].TitleCaption = AColumnCaption then
     begin
-      Result := FColumns[i].FieldName;
+      Result := FSBrowse.Table.Columns[i].FieldName;
       Break;
     end;
 end;
 
 procedure TViewBaseBrowser.LoadFilterColumns;
 begin
-  if FColumns.Count = 0 then
+  if FSBrowse.Table.Columns.Count = 0 then
     Exit;
   with comboboxColunas do
   begin
     Items.Clear;
     Items.Add('Qualquer parte');
-    for var i := 0 to Pred(FColumns.Count) do
-      Items.Add(FColumns.Items[i].TitleCaption);
+    for var i := 0 to Pred(FSBrowse.Table.Columns.Count) do
+      Items.Add(FSBrowse.Table.Columns.Items[i].TitleCaption);
     ItemIndex := 0;
   end;
 end;

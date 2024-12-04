@@ -33,6 +33,7 @@ type
     function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
+    function Gen_ID: string;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     function Table_NAME: string;
@@ -278,6 +279,15 @@ begin
     Result := MyMessage.Dialog('[Salvar] Existe nome',Concat('O nome ',LValueName,' já existe na tabela ',
                 LTable_NAME,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
   end;
+end;
+
+function TControllerEntidade.Gen_ID: string;
+var
+  LGen_ID: string;
+begin
+  Result := '';
+  LGen_ID := 'GEN_' +Table_NAME +'_ID';
+
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;
