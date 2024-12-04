@@ -1,0 +1,68 @@
+
+--------------------------------2024/12/4 19:40:08--------------------------------
+FastMM detectou uma tentativa de chamada a um mйtodo virtual de um objeto liberado. Uma violaзгo de acesso serб disparada para abortar a operaзгo corrente.
+
+Classe do objeto liberado: View.Login.TViewLogin
+
+Mйtodo virtual: Offset +392
+
+Endereзo do mйtodo virtual: B9E648
+
+O nъmero da alocaзгo era: 7968
+
+O objeto foi alocado pela thread 0xB88, e a anбlise da pilha interna (endereзos de retorno) no momento era:
+97778E [System.pas][System][@GetMem$qqri][4949]
+978EDF [System.pas][System][TObject.NewInstance][18306]
+9795DE [System.pas][System][@ClassCreate$qqrpvzc][19635]
+1511E1A [View.Login.pas][View.Login][Login.TViewLogin.Create][144]
+1512A1D [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.IniFilePath][119]
+151292F [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.CreateViewLogin][100]
+1512ADE [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.LoginSystem][135]
+15127F4 [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.Create][86]
+150E0E2 [View.Principal.pas][View.Principal][Principal.TViewMain.CreateDataModule][151]
+150DE57 [View.Principal.pas][View.Principal][Principal.TViewMain.ApplicationRun][115]
+150E318 [View.Principal.pas][View.Principal][Principal.TViewMain.FormShow][187]
+
+O objeto foi liberado posteriormente pela thread 0xB88, e a anбlise da pilha interna (endereзos de retorno) no momento era:
+9777AA [System.pas][System][@FreeMem$qqrpv][4997]
+978EFD [System.pas][System][TObject.FreeInstance][18315]
+979629 [System.pas][System][@ClassDestroy$qqrxp14System.TObject][19678]
+B97ED3 [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.Destroy][4154]
+978FF3 [System.pas][System][TObject.Free][18378]
+B9E4C1 [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.CMRelease][7707]
+ADD975 [Vcl.Controls.pas][Vcl.Controls][Controls.TControl.WndProc][7591]
+428FD9 [GetFrameBasedStackTrace]
+42901C [GetFrameBasedStackTrace]
+776D07F9 [RtlSetLastWin32Error]
+979855 [System.pas][System][TMonitor.CheckOwningThread][19889]
+
+O ID da thread atual й 0xB88, e a anбlise da pilha interna (endereзos de retorno) que levaram a este erro й:
+B9E6D5 [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.CloseModal][7794]
+B9EE48 [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.ShowModal][8061]
+1511EE5 [View.Login.pas][View.Login][Login.TViewLogin.DoLogin][157]
+1512B15 [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.LoginSystem][138]
+15127F4 [Model.Connection.pas][Model.Connection][Connection.TmodelConnection.Create][86]
+150E0E2 [View.Principal.pas][View.Principal][Principal.TViewMain.CreateDataModule][151]
+150DE57 [View.Principal.pas][View.Principal][Principal.TViewMain.ApplicationRun][115]
+150E318 [View.Principal.pas][View.Principal][Principal.TViewMain.FormShow][187]
+B98C4F [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.DoShow][4564]
+B9DDEA [Vcl.Forms.pas][Vcl.Forms][Forms.TCustomForm.CMShowingChanged][7555]
+776E916D [KiUserCallbackDispatcher]
+
+Dump de memуria atual de 256 bytes iniciando no endereзo 7EF15900:
+94 0C 5A 01 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+Ф  .  Z  .  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А
+А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А  А

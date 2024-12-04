@@ -130,6 +130,8 @@ end;
 
 procedure TViewLogin.ConfigForm;
 begin
+  Component.RoundBorder(panelAcessar,5,5);
+  labelVersao.Caption := SystemVersion;
   labelUsuario.Caption := '';
   labelSenha.Caption := '';
   LoadDataBase;
@@ -204,8 +206,6 @@ end;
 
 procedure TViewLogin.FormShow(Sender: TObject);
 begin
-  Component.RoundBorder(panelAcessar,5,5);
-  labelVersao.Caption := SystemVersion;
   comboboxBancoDados.SetFocus;
 end;
 

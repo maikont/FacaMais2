@@ -283,11 +283,17 @@ end;
 
 function TControllerEntidade.Gen_ID: string;
 var
-  LGen_ID: string;
+  LQuery: TDataSet;
 begin
   Result := '';
-  LGen_ID := 'GEN_' +Table_NAME +'_ID';
+  LQuery := Conexao.Factory.DataSet.Query()
+  if Database.Open() then
 
+
+  'SELECT RDB$GENERATOR_NAME'   +sLineBreak +
+  '  FROM RDB$GENERATORS'       +sLineBreak +
+  ' WHERE RDB$SYSTEM_FLAG = 0'  +sLineBreak +
+  '   AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID')
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;

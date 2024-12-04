@@ -140,7 +140,6 @@ type
     procedure DoSetFocus; override;
     procedure OnFormCreate; override;
     procedure OnFormShow; override;
-
   end;
 
 var
@@ -663,7 +662,7 @@ end;
 
 procedure TViewBaseDBCad.GeraId;
 begin
-  FControllerEntidade.Table_NAME;
+  FControllerEntidade.Gen_ID;
 end;
 
 procedure TViewBaseDBCad.LoadCadValues(AClear: Boolean = False);
