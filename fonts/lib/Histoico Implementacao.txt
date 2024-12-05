@@ -1,0 +1,4 @@
+[05/12/2024]
+View.Base.DB.Cad:
+- Correção no problema de vazamento de memória da classe TSBrowse;
+- Variável FSBrowse removida e substituida pela método que a invoca da interface FControllerCad.SBrowse;

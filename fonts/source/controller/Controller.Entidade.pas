@@ -34,6 +34,7 @@ type
     function Delete: Boolean;
     function Edit: Boolean;
     function Gen_ID: string;
+    function Next_ID: string;
     function Open(AValue: string = ''): Boolean;
     function OpenWhere(const AWhere: string; const AOrderBy: string = ''): Boolean;
     function Table_NAME: string;
@@ -285,20 +286,35 @@ function TControllerEntidade.Gen_ID: string;
 var
   LQuery: TDataSet;
 begin
-  Result := '';
-  LQuery := Conexao.Factory.DataSet.Query()
-  if Database.Open() then
-
-
-  'SELECT RDB$GENERATOR_NAME'   +sLineBreak +
-  '  FROM RDB$GENERATORS'       +sLineBreak +
-  ' WHERE RDB$SYSTEM_FLAG = 0'  +sLineBreak +
-  '   AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID')
+  LQuery := FactoryQuery;
+  Result := Database.DataSet(LQuery)
+    .Select({Select}'RDB$GENERATOR_NAME',
+              {From}'RDB$GENERATORS',
+             {Where}'RDB$SYSTEM_FLAG = 0 '+
+                'AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
+  LQuery.Free;
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;
 begin
   Result := Self.Create(AModelEntidade);
+end;
+
+function TControllerEntidade.Next_ID: string;
+var
+  LGen_ID: string;
+  LQuery: TDataSet;
+begin
+  LGen_ID := Gen_ID;
+  if LGen_ID = '' then
+  begin
+    Result := '';
+    Exit;
+  end;
+  LQuery := FactoryQuery;
+  if Database.DataSet(LQuery).Open('SELECT GEN_ID(' +LGen_ID +',0)+1 GEN_ID FROM RDB$DATABASE') then
+    Result := LQuery.FieldByName('GEN_ID').AsString;
+  LQuery.Free;
 end;
 
 function TControllerEntidade.Open(AValue: string = ''): Boolean;

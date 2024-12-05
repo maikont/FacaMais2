@@ -4,6 +4,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   ClientWidth = 986
   PopupMenu = menuRecursos
   StyleName = 'Windows'
+  OnClick = buttonActionClick
   ExplicitWidth = 1002
   ExplicitHeight = 450
   TextHeight = 15
@@ -172,7 +173,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFECDAB4D3A64DC58B16C18204C7
           8F1ED8B163F5EAD5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 1
-        OnClick = buttonOpenClick
+        OnClick = buttonActionClick
       end
       object editCadCodigo: TEdit
         Left = 55
@@ -218,6 +219,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           AEFCF9F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
           FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
         TabOrder = 2
+        OnClick = buttonActionClick
       end
       object checkboxInativo: TCheckBox
         Left = 661

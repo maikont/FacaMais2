@@ -70,7 +70,9 @@ type
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
+    procedure buttonActionClick(Sender: TObject);
     procedure buttonCrudClick(Sender: TObject);
+    procedure buttonRecursosClick(Sender: TObject);
     procedure buttonScrollClick(Sender: TObject);
     procedure editCodExit(Sender: TObject);
     procedure editIdEnter(Sender: TObject);
@@ -78,12 +80,9 @@ type
     procedure editIdKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure editOnlyNumberKeyPress(Sender: TObject; var Key: char);
     procedure editTelefoneChange(Sender: TObject);
-    procedure buttonOpenClick(Sender: TObject);
-    procedure buttonRecursosClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
-    FSBrowse: TSBrowse;
     FOpenCad: Boolean;
     //
     function CanStateChange(AActName: string): Boolean;
@@ -92,10 +91,9 @@ type
     function SetPnlLeft(APnl: TPanel; ALeft: Integer = 0): Integer;
     procedure ConfigBtnLeft;
     procedure ConfigBtnVisible;
-//    procedure ConfigBtnVisibleBeforeAction;
     procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
     procedure EnableComponents(AEnable: Boolean);
-    procedure GeraId;
+    procedure GerarId;
     procedure LoadCadValues(AClear: Boolean = False);
     procedure ScrollTable(AActionScroll: string);
     //DoActions
@@ -159,6 +157,16 @@ uses
 {$R *.dfm}
 
 {$REGION 'NoComponents Events Implementation'}
+procedure TViewBaseDBCad.buttonActionClick(Sender: TObject);
+begin
+  Screen.Cursor := crHourGlass;
+  case IndexStr(Copy(TComponent(Sender).Name,7,Length(TComponent(Sender).Name)),['Open','GerarId']) of
+    0: DoAction;
+    1: GerarId;
+  end;
+  Screen.Cursor := crDefault;
+end;
+
 procedure TViewBaseDBCad.buttonCrudClick(Sender: TObject);
 begin
   Screen.Cursor := crHourGlass;
@@ -255,19 +263,6 @@ begin
   buttonCancel.Visible    := (FActionState in _BtnCancelVisible);
   ConfigBtnLeft;
 end;
-
-//procedure TViewBaseDBCad.ConfigBtnVisibleBeforeAction;
-//begin
-//  buttonInsert.Visible    := False;
-//  buttonEdit.Visible      := False;
-//  buttonConsult.Visible   := False;
-//  buttonDelete.Visible    := False;
-//  buttonRecursos.Visible  := False;
-//  buttonBrowse.Visible    := False;
-//  buttonSave.Visible      := False;
-//  buttonCancel.Visible    := True;
-//  ConfigBtnLeft;
-//end;
 {$ENDREGION}
 
 {$REGION 'DoAction'}
@@ -469,17 +464,20 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  if TViewBaseBrowser.Start(Application).Browse(FSBrowse) then
+  with FControllerCad do
   begin
-    LEnabled := editCadCodigo.Enabled;
-    editCadCodigo.Enabled := True;
-    editCadCodigo.Text := FormatCodeMask(FSBrowse.OutValue_CODE);
-    editCadCodigo.Enabled := LEnabled;
-    OnButtonClick(buttonConsult);
-    DoActionOpen;
-  end
-  else
-    OnButtonClick(buttonCancel);
+    if TViewBaseBrowser.Start(Application).Browse(SBrowse) then
+    begin
+      LEnabled := editCadCodigo.Enabled;
+      editCadCodigo.Enabled := True;
+      editCadCodigo.Text := FormatCodeMask(SBrowse.OutValue_CODE);
+      editCadCodigo.Enabled := LEnabled;
+      OnButtonClick(buttonConsult);
+      DoActionOpen;
+    end
+    else
+      OnButtonClick(buttonCancel);
+  end;
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;
@@ -535,11 +533,6 @@ procedure TViewBaseDBCad.OnButtonClickSave(AInActionState: TActionState);
 begin
   FActionState := AInActionState;
   DoActionSave;
-end;
-
-procedure TViewBaseDBCad.buttonOpenClick(Sender: TObject);
-begin
-  DoAction;
 end;
 
 procedure TViewBaseDBCad.buttonRecursosClick(Sender: TObject);
@@ -655,14 +648,13 @@ end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  if not FOpenCad then
-    FSBrowse.Free;
   inherited FormClose(Sender,Action);
 end;
 
-procedure TViewBaseDBCad.GeraId;
+procedure TViewBaseDBCad.GerarId;
 begin
-  FControllerEntidade.Gen_ID;
+  editCadCodigo.Text := FControllerEntidade.Next_ID;
+  editCadCodigo.SetFocus;
 end;
 
 procedure TViewBaseDBCad.LoadCadValues(AClear: Boolean = False);
@@ -681,16 +673,13 @@ procedure TViewBaseDBCad.OnFormCreate;
 begin
   if not (FActionState in [asEdit,asInsert]) then
     FActionState := asClose;
-
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-  FSBrowse := FControllerCad.SBrowse;
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;
   if (checkboxINATIVO.Visible) and (not editCadNome.Visible) then
     checkboxINATIVO.Left := 216;
-  //arredonda cantos do painel de legenda;
   inherited;
 end;
 

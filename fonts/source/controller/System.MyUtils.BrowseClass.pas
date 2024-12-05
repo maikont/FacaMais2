@@ -96,6 +96,8 @@ end;
 
 destructor TBrowseClass.Destroy;
 begin
+  //todo: vazamento de memória desta classe.
+  FreeObject(FSBrowse);
 
   inherited;
 end;
@@ -113,7 +115,6 @@ begin
       //--------------------------------------
       //Columns
       Component.ColumnAdd(Columns)
-//        .TableName(Name)
         .FieldName('ID_CIDADE')
         .TitleCaption('Código')
         .DisplayFormat('0000000')
@@ -121,7 +122,6 @@ begin
         .SelecterFlags([sfOrderBy,sfFilterBy])
         .Width(75);
       Component.ColumnAdd(Columns)
-//        .TableName(Name)
         .FieldName('NOME_COMPLETO')
         .TitleCaption('Nome Completo')
         .ResultType(rtDescription)
@@ -227,7 +227,7 @@ begin
         .TitleCaption('País')
         .SelecterFlags([sfFilterBy])
         .Width(50);
-        FixedFilters.Add('ESTADO.ID_PAIS = PAIS.ID_PAIS');
+      FixedFilters.Add('ESTADO.ID_PAIS = PAIS.ID_PAIS');
     end;
   end;
 end;
@@ -249,15 +249,13 @@ begin
         .TitleCaption('Cód. Sped')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
-
         .Width(75);
       Component.ColumnAdd(Columns)
         .TableName(Name)
         .FieldName('NOME')
         .TitleCaption('Nome')
         .ResultType(rtDescription)
-        .SelecterFlags([sfFilterBy])
-;
+        .SelecterFlags([sfFilterBy]);
     end;
   end;
 end;
