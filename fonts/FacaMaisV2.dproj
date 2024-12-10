@@ -110,7 +110,7 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="source\controller\Controller.CadTab.Functions.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Pessoa.pas"/>
+        <DCCReference Include="source\entidade\Entidade.PESSOA.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaContato.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRep.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRepComissao.pas"/>
@@ -166,10 +166,6 @@
             <Form>ViewCadTabEmpresa</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\view\View.Tool.EditCaption.pas">
-            <Form>ViewToolEditCaption</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.Empresa.pas"/>
         <DCCReference Include="source\controller\System.MyUtils.Browse.pas"/>
         <DCCReference Include="source\controller\System.MyUtils.BrowseClass.pas"/>
@@ -187,6 +183,37 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.Cidade.pas"/>
+        <DCCReference Include="source\view\View.CadTab.Regiao.pas">
+            <Form>ViewCadTabRegiao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\controller\Controller.Cad.Regiao.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Regiao.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Regiao.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.Estado.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.EstadoIcms.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.Pais.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Estado.pas"/>
+        <DCCReference Include="source\entidade\Entidade.EstadoIcms.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Pais.pas"/>
+        <DCCReference Include="source\entidade\Entidade.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Estado.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.EstadoIcms.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Pais.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\view\View.CadTab.Microrregiao.pas">
+            <Form>ViewCadTabMicrorregiao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\view\View.CadTab.Estado.pas">
+            <Form>ViewTabCadEstado</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\view\View.CadTab.Pais.pas">
+            <Form>ViewTabCadPais</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

@@ -104,7 +104,6 @@ destructor TmodelConnection.Destroy;
 begin
   FreeObject(FConnMain);
   FreeObject(FConnQuery);
-
   inherited;
 end;
 
@@ -136,6 +135,7 @@ begin
   while not LResultLogin do
   begin
     if ViewLogin.DoLogin(FDataBaseName,FUserName,FPassword) then
+    begin
       try
         Screen.Cursor := crHourGlass;
         if (not Connect) then
@@ -148,6 +148,9 @@ begin
       finally
         Screen.Cursor := crDefault;
       end;
+    end
+    else
+      LResultLogin := True;
   end;
   if Result then DeleteFile(ExtractFileDir(ParamStr(0)) +'\FacaMaisV2_MemoryManager_EventosLog.txt');
 end;

@@ -20,7 +20,7 @@ type
     FKey: Word;
     FShift: TShiftState;
     FActionState: TActionState;
-    //  Metodos de classe:--------------------------------------------------------
+    // Metodos de classe:--------------------------------------------------------
     function Browse: Boolean;
     function OpenCad(AActionState: TActionState): Boolean;
     function CanOpenCad(AActionState: TActionState): Boolean;

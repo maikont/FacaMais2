@@ -118,6 +118,7 @@ type
     procedure OnButtonClickSave(AInActionState: TActionState);
   public
     { Public declarations }
+    FSBrowse: TSBrowse;
     FControllerCad: iControllerCad;
     FControllerCadComum: iControllerCadComum;
     FControllerEntidade: iControllerEntidade;
@@ -251,7 +252,7 @@ end;
 
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
-  buttonOpen.Visible      := True;
+  buttonOpen.Visible      := not (FActionState in [asCancel,asBrowse]);
   buttonGerarId.Visible   := (FActionState in [asInsert]);
   buttonInsert.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonEdit.Visible      := (FActionState in _BtnActionsVisible) and (not FOpenCad);
@@ -464,20 +465,17 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  with FControllerCad do
+  if TViewBaseBrowser.Start(Application).Browse(FSBrowse) then
   begin
-    if TViewBaseBrowser.Start(Application).Browse(SBrowse) then
-    begin
-      LEnabled := editCadCodigo.Enabled;
-      editCadCodigo.Enabled := True;
-      editCadCodigo.Text := FormatCodeMask(SBrowse.OutValue_CODE);
-      editCadCodigo.Enabled := LEnabled;
-      OnButtonClick(buttonConsult);
-      DoActionOpen;
-    end
-    else
-      OnButtonClick(buttonCancel);
-  end;
+    LEnabled := editCadCodigo.Enabled;
+    editCadCodigo.Enabled := True;
+    editCadCodigo.Text := FormatCodeMask(FSBrowse.OutValue_CODE);
+    editCadCodigo.Enabled := LEnabled;
+    OnButtonClick(buttonConsult);
+    DoActionOpen;
+  end
+  else
+    OnButtonClick(buttonCancel);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCancel;
@@ -648,6 +646,7 @@ end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
+  FSBrowse.Free;
   inherited FormClose(Sender,Action);
 end;
 
@@ -675,6 +674,9 @@ begin
     FActionState := asClose;
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
+
+  FSBrowse := FControllerCad.SBrowse;
+
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;

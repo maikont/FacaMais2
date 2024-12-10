@@ -18,23 +18,26 @@ inherited ViewLogin: TViewLogin
     CustomHint = BalloonHint
     BevelOuter = bvNone
     Color = 12615680
-    Padding.Left = 5
-    Padding.Top = 5
-    Padding.Right = 5
-    Padding.Bottom = 5
+    Padding.Left = 10
+    Padding.Top = 10
+    Padding.Right = 10
+    Padding.Bottom = 10
     ParentBackground = False
     TabOrder = 0
     object panelSystem: TPanel
-      Left = 5
-      Top = 5
+      Left = 10
+      Top = 10
       Width = 400
-      Height = 450
+      Height = 440
       CustomHint = BalloonHint
       Align = alLeft
       BevelOuter = bvNone
       Color = 16772317
       ParentBackground = False
       TabOrder = 0
+      ExplicitLeft = 5
+      ExplicitTop = 5
+      ExplicitHeight = 450
       object panelBemVindo: TPanel
         AlignWithMargins = True
         Left = 3
@@ -74,13 +77,14 @@ inherited ViewLogin: TViewLogin
         Left = 3
         Top = 140
         Width = 394
-        Height = 195
+        Height = 185
         Margins.Top = 35
         Margins.Bottom = 15
         CustomHint = BalloonHint
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 1
+        ExplicitHeight = 195
         object imageIcon: TImage
           AlignWithMargins = True
           Left = 3
@@ -224,13 +228,14 @@ inherited ViewLogin: TViewLogin
       end
       object panelLegenda: TPanel
         Left = 0
-        Top = 350
+        Top = 340
         Width = 400
         Height = 100
         CustomHint = BalloonHint
         Align = alBottom
         BevelOuter = bvNone
         TabOrder = 2
+        ExplicitTop = 350
         object labelLegenda: TLabel
           AlignWithMargins = True
           Left = 3
@@ -256,33 +261,39 @@ inherited ViewLogin: TViewLogin
       end
     end
     object panelLogin: TPanel
-      Left = 405
-      Top = 5
-      Width = 350
-      Height = 450
+      Left = 410
+      Top = 10
+      Width = 340
+      Height = 440
       CustomHint = BalloonHint
       Align = alClient
       BevelOuter = bvNone
       Color = clWindow
       ParentBackground = False
       TabOrder = 1
+      ExplicitLeft = 405
+      ExplicitTop = 5
+      ExplicitWidth = 350
+      ExplicitHeight = 450
       object panelUsuarioSenha: TPanel
         AlignWithMargins = True
         Left = 3
         Top = 140
-        Width = 344
-        Height = 190
+        Width = 334
+        Height = 180
         Margins.Top = 20
         Margins.Bottom = 20
         CustomHint = BalloonHint
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 1
+        ExplicitWidth = 344
+        ExplicitHeight = 190
         object panelUsuario: TPanel
           AlignWithMargins = True
           Left = 20
           Top = 50
-          Width = 304
+          Width = 294
           Height = 35
           Margins.Left = 20
           Margins.Top = 5
@@ -292,10 +303,11 @@ inherited ViewLogin: TViewLogin
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 1
+          ExplicitWidth = 304
           object labelUsuario: TLabel
             Left = 0
             Top = 0
-            Width = 304
+            Width = 294
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -311,18 +323,19 @@ inherited ViewLogin: TViewLogin
           object panelUsuarioLine: TPanel
             Left = 0
             Top = 34
-            Width = 304
+            Width = 294
             Height = 1
             CustomHint = BalloonHint
             Align = alBottom
             Color = 4144959
             ParentBackground = False
             TabOrder = 1
+            ExplicitWidth = 304
           end
           object editUsuario: TEdit
             Left = 0
             Top = 13
-            Width = 304
+            Width = 294
             Height = 21
             CustomHint = BalloonHint
             Align = alClient
@@ -337,13 +350,14 @@ inherited ViewLogin: TViewLogin
             TextHint = 'Digite o seu nome de usu'#225'rio'
             OnEnter = editUsuarioEnter
             OnExit = editUsuarioExit
+            ExplicitWidth = 304
           end
         end
         object panelSenha: TPanel
           AlignWithMargins = True
           Left = 20
           Top = 100
-          Width = 304
+          Width = 294
           Height = 35
           Margins.Left = 20
           Margins.Top = 10
@@ -353,10 +367,11 @@ inherited ViewLogin: TViewLogin
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 2
+          ExplicitWidth = 304
           object labelSenha: TLabel
             Left = 0
             Top = 0
-            Width = 304
+            Width = 294
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -372,18 +387,19 @@ inherited ViewLogin: TViewLogin
           object panelSenhaLine: TPanel
             Left = 0
             Top = 34
-            Width = 304
+            Width = 294
             Height = 1
             CustomHint = BalloonHint
             Align = alBottom
             Color = 4144959
             ParentBackground = False
             TabOrder = 1
+            ExplicitWidth = 304
           end
           object editSenha: TEdit
             Left = 0
             Top = 13
-            Width = 304
+            Width = 294
             Height = 21
             CustomHint = BalloonHint
             Align = alClient
@@ -399,13 +415,14 @@ inherited ViewLogin: TViewLogin
             TextHint = 'Digite a sua senha de usu'#225'rio!'
             OnEnter = editSenhaEnter
             OnExit = editSenhaExit
+            ExplicitWidth = 304
           end
         end
         object panelBancoDados: TPanel
           AlignWithMargins = True
           Left = 20
           Top = 0
-          Width = 304
+          Width = 294
           Height = 40
           Margins.Left = 20
           Margins.Top = 0
@@ -415,10 +432,11 @@ inherited ViewLogin: TViewLogin
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
+          ExplicitWidth = 304
           object labelNomeBanco: TLabel
             Left = 0
             Top = 0
-            Width = 304
+            Width = 294
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -434,7 +452,7 @@ inherited ViewLogin: TViewLogin
           object comboboxBancoDados: TComboBox
             Left = 0
             Top = 13
-            Width = 304
+            Width = 294
             Height = 25
             CustomHint = BalloonHint
             Align = alClient
@@ -446,23 +464,26 @@ inherited ViewLogin: TViewLogin
             ParentFont = False
             TabOrder = 0
             TextHint = 'Selecione o banco de dados'
+            ExplicitWidth = 304
           end
         end
       end
       object panelLoginButton: TPanel
         Left = 0
-        Top = 350
-        Width = 350
+        Top = 340
+        Width = 340
         Height = 100
         CustomHint = BalloonHint
         Align = alBottom
         BevelOuter = bvNone
         TabOrder = 2
+        ExplicitTop = 350
+        ExplicitWidth = 350
         object panelAcessar: TPanel
           AlignWithMargins = True
           Left = 50
           Top = 30
-          Width = 250
+          Width = 240
           Height = 40
           Cursor = crHandPoint
           Margins.Left = 50
@@ -483,13 +504,14 @@ inherited ViewLogin: TViewLogin
           ParentFont = False
           TabOrder = 0
           OnClick = panelAcessarClick
+          ExplicitWidth = 250
         end
       end
       object panelLoginTop: TPanel
         AlignWithMargins = True
         Left = 3
         Top = 0
-        Width = 344
+        Width = 334
         Height = 100
         Margins.Top = 0
         Margins.Bottom = 20
@@ -497,11 +519,12 @@ inherited ViewLogin: TViewLogin
         Align = alTop
         BevelOuter = bvNone
         TabOrder = 0
+        ExplicitWidth = 344
         object labelLoginMensagem: TLabel
           AlignWithMargins = True
           Left = 3
           Top = 35
-          Width = 338
+          Width = 328
           Height = 62
           CustomHint = BalloonHint
           Align = alClient
@@ -520,15 +543,16 @@ inherited ViewLogin: TViewLogin
         object panelFechar: TPanel
           Left = 0
           Top = 0
-          Width = 344
+          Width = 334
           Height = 32
           CustomHint = BalloonHint
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
+          ExplicitWidth = 344
           object buttonClose: TSpeedButton
             AlignWithMargins = True
-            Left = 316
+            Left = 306
             Top = 3
             Width = 26
             Height = 26

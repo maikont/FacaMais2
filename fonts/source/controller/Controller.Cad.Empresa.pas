@@ -6,8 +6,6 @@ uses
   Controller.Interfaces,
   Data.DB,
   Search.Classes,
-  System.Classes,
-  Tools4D.Types,
   Vcl.Forms;
 
 type
@@ -33,19 +31,11 @@ type
 implementation
 
 uses
-  // Winapi
-  Winapi.Windows,
-  //
   Controller.Cad.Comum,
   System.MyUtils,
   System.MyUtils.BrowseClass,
-  System.StrUtils,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Vcl.DBCtrls,
-  Vcl.Mask,
-  View.CadTab.Empresa;
+  Tools4D;
 
 { TControllerCadEmpresa }
 

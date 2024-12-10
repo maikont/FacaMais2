@@ -1,3 +1,11 @@
+[Correção]
+
+[Modifição]
+- Botão da lupa na tela de cadastro.
+	* Somente exibílo quando o usuário puder utiliza-lo;
+[Implementação]
+
+
 [05/12/2024]
 View.Base.DB.Cad:
 - Correção no problema de vazamento de memória da classe TSBrowse;

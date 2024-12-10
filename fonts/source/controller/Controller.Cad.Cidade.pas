@@ -6,8 +6,6 @@ uses
   Controller.Interfaces,
   Data.DB,
   Search.Classes,
-  System.Classes,
-  Tools4D.Types,
   Vcl.Forms;
 
 type
@@ -34,19 +32,11 @@ type
 implementation
 
 uses
-  // Winapi
-  Winapi.Windows,
-  //
   Controller.Cad.Comum,
   System.MyUtils,
   System.MyUtils.BrowseClass,
-  System.StrUtils,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Vcl.DBCtrls,
-  Vcl.Mask,
-  View.CadTab.Empresa;
+  Tools4D, System.StrUtils;
 
 { TControllerCadCidade }
 
@@ -91,7 +81,16 @@ procedure TControllerCadCidade.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
-
+    if RecordCount > 0 then
+    begin
+      MyGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO')).Estado;
+//      MyGetValue(FieldByName('ID_MICRORREGIAO'),AView.FindComponent('editMICROREGIAO')).Microregiao;
+    end
+    else
+    begin
+      ClearValue(FindComponent('editESTADO'));
+//      ClearValue(FindComponent('editMICROREGIAO'));
+    end;
   end;
 end;
 

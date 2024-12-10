@@ -109,7 +109,6 @@ function TViewBaseBrowser.Browse(ASBrowse: TSBrowse): Boolean;
 begin
   Result := False;
   FSBrowse := ASBrowse;
-
   if (not Assigned(ASBrowse)) or (not ConfigConnection(ASBrowse)) then
   begin
     MessageBox.Error('[Procurar]',
@@ -162,7 +161,6 @@ begin
   Result := Result +IfThen(FTextFixedWhere<>'',FTextFixedWhere,'');
   if editConteudo.Text = '' then
     Exit;
-
   if comboboxColunas.Text <> 'Qualquer parte' then
     Result := Result +sLineBreak +GetFilterColumn(comboboxColunas.Text) +' CONTAINING '
       +QuotedStr(UpperCase(editConteudo.Text))
@@ -173,7 +171,6 @@ begin
     else
       Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
   end;
-
   if Result <> '' then
     Result := sLineBreak +Result;
 end;
@@ -327,6 +324,7 @@ begin
       Database.DataSet(FQuery).IndexFiledName(FMappingTable.IndexFieldNames);
       labelRecordCount.Caption := FQuery.RecordCount.ToString;
       TControllerViewBrowser.New.ConfigColumnsWidth(dbgridBrowser,Self.Width);
+      dbgridBrowser.SetFocus;
     end;
   finally
     FQuery.EnableControls;

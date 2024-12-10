@@ -1,17 +1,17 @@
 inherited ViewBaseDBCad: TViewBaseDBCad
   Caption = 'Base Cadastro'
-  ClientHeight = 411
-  ClientWidth = 986
+  ClientHeight = 261
+  ClientWidth = 784
   PopupMenu = menuRecursos
   StyleName = 'Windows'
   OnClick = buttonActionClick
-  ExplicitWidth = 1002
-  ExplicitHeight = 450
+  ExplicitWidth = 800
+  ExplicitHeight = 300
   TextHeight = 15
   object panelToolBarFundo: TPanel [0]
     Left = 0
     Top = 0
-    Width = 986
+    Width = 784
     Height = 40
     CustomHint = BalloonHint
     Align = alTop
@@ -23,10 +23,11 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Padding.Bottom = 1
     ParentBackground = False
     TabOrder = 0
+    ExplicitWidth = 986
     object panelTb: TPanel
       Left = 1
       Top = 1
-      Width = 984
+      Width = 782
       Height = 38
       Margins.Left = 0
       Margins.Right = 0
@@ -36,6 +37,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
+      ExplicitWidth = 984
       object labelCadCodigo: TLabel
         Left = 10
         Top = 13
@@ -54,7 +56,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Visible = False
       end
       object panelTbHelp: TPanel
-        Left = 884
+        Left = 682
         Top = 0
         Width = 100
         Height = 38
@@ -62,6 +64,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Align = alRight
         BevelOuter = bvNone
         TabOrder = 3
+        ExplicitLeft = 884
         object buttonHelp: TSpeedButton
           AlignWithMargins = True
           Left = 75
@@ -248,8 +251,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   end
   object panelControleFundo: TPanel [1]
     Left = 0
-    Top = 362
-    Width = 986
+    Top = 212
+    Width = 784
     Height = 49
     CustomHint = BalloonHint
     Align = alBottom
@@ -261,10 +264,12 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Padding.Bottom = 1
     ParentBackground = False
     TabOrder = 2
+    ExplicitTop = 362
+    ExplicitWidth = 986
     object panelCtrl: TPanel
       Left = 1
       Top = 1
-      Width = 984
+      Width = 782
       Height = 47
       CustomHint = BalloonHint
       Align = alClient
@@ -272,6 +277,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
+      ExplicitWidth = 984
       object buttonEdit: TBitBtn
         Left = 66
         Top = 1
@@ -1030,8 +1036,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   object panelLine02: TPanel [2]
     AlignWithMargins = True
     Left = 0
-    Top = 339
-    Width = 986
+    Top = 189
+    Width = 784
     Height = 1
     Margins.Left = 0
     Margins.Right = 0
@@ -1041,15 +1047,17 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Color = 12616192
     ParentBackground = False
     TabOrder = 1
+    ExplicitTop = 339
+    ExplicitWidth = 986
   end
   inherited panelbarCadastro: TPanel
-    Top = 343
-    Width = 986
+    Top = 193
+    Width = 784
     TabOrder = 3
     ExplicitLeft = 0
     ExplicitTop = 343
     inherited labelStbarCadastro: TLabel
-      Width = 986
+      Width = 784
       Height = 19
     end
   end
@@ -1057,11 +1065,13 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     AlignWithMargins = True
     Left = 3
     Top = 43
-    Width = 980
-    Height = 290
+    Width = 778
+    Height = 140
     CustomHint = BalloonHint
     Align = alClient
     TabOrder = 4
+    ExplicitWidth = 980
+    ExplicitHeight = 290
   end
   inherited ImageHint: TImageList
     Left = 125

@@ -97,7 +97,7 @@ end;
 destructor TBrowseClass.Destroy;
 begin
   //todo: vazamento de memória desta classe.
-  FreeObject(FSBrowse);
+//  FreeObject(FSBrowse);
 
   inherited;
 end;
