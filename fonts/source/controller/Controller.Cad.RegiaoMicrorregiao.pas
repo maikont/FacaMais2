@@ -69,7 +69,8 @@ end;
 
 function TControllerCadRegiaoMicrorregiao.SBrowse: TSBrowse;
 begin
-  Result := TBrowseClass.New.Cidade;
+//todo: Implementar classe TSBrowse RegiaoMicrorregiao;
+//  Result := TBrowseClass.New.RegiaoMicrorregiao;
 end;
 
 procedure TControllerCadRegiaoMicrorregiao.SetDefaultValues;

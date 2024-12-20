@@ -121,8 +121,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           object labelAcao: TLabel
             Left = 0
             Top = 0
-            Width = 66
-            Height = 17
+            Width = 44
+            Height = 13
             CustomHint = BalloonHint
             Align = alClient
             Alignment = taCenter
@@ -136,8 +136,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             ParentColor = False
             ParentFont = False
             Layout = tlCenter
-            ExplicitWidth = 44
-            ExplicitHeight = 13
           end
         end
       end
@@ -1056,10 +1054,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     TabOrder = 3
     ExplicitLeft = 0
     ExplicitTop = 343
-    inherited labelStbarCadastro: TLabel
-      Width = 784
-      Height = 19
-    end
+    ExplicitWidth = 784
   end
   object pageCadastro: TPageControl [4]
     AlignWithMargins = True

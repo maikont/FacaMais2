@@ -31,9 +31,9 @@ uses
   View.Base.DB.Cad;
 
 type
-  TViewTabCadEstado = class(TViewBaseDBCad)
+  TViewCadTabEstado = class(TViewBaseDBCad)
     buttonICMSAlterar: TBitBtn;
-    buttonICMSCancelar: TBitBtn;
+    buttonICMSDesfazer: TBitBtn;
     buttonICMSExcluir: TBitBtn;
     buttonICMSIncluir: TBitBtn;
     dbeditALIQUOTA: TDBEdit;
@@ -59,6 +59,8 @@ type
     panelICMSControles: TPanel;
     tabCadastro: TTabSheet;
     tabICMS: TTabSheet;
+    menuRecIncluirICMSLote: TMenuItem;
+    procedure menuRecIncluirICMSLoteClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -71,17 +73,14 @@ type
   end;
 
 var
-  ViewTabCadEstado: TViewTabCadEstado;
+  ViewCadTabEstado: TViewCadTabEstado;
 
 implementation
 
 uses
-  Controller.Cad.Comum,
   Controller.Cad.Estado,
   Model.Entidade.Estado,
   System.MyUtils,
-  System.StrUtils,
-  Tools4D,
   Tools4D.Router,
   Tools4D.Types;
 
@@ -89,25 +88,31 @@ uses
 
 { TViewTabCadEstado }
 
-procedure TViewTabCadEstado.ConfigFields;
+procedure TViewCadTabEstado.ConfigFields;
 begin
   Database.Config(datasourceDB)
-    .Field(dbeditALIQUOTA)
-    .Field(dbeditALIQUOTA_ISENTO)
-    .Field(dbeditID_DESTINO)
     .Field(dbeditID_PAIS,[flRequired])
     .Field(dbeditID_REGIAO)
     .Field(dbeditNOME,[flRequired])
     .Field(dbeditSIGLA,[flRequired]);
+//    .Field(dbeditALIQUOTA)
+//    .Field(dbeditALIQUOTA_ISENTO)
+//    .Field(dbeditID_DESTINO)
 end;
 
-procedure TViewTabCadEstado.DoSetFocus;
+procedure TViewCadTabEstado.DoSetFocus;
 begin
   inherited;
   Component.SetFocus(dbeditNOME);
 end;
 
-procedure TViewTabCadEstado.OnFormCreate;
+procedure TViewCadTabEstado.menuRecIncluirICMSLoteClick(Sender: TObject);
+begin
+  // inlcuir todos os estados na lista de aliquota de ICMS:
+
+end;
+
+procedure TViewCadTabEstado.OnFormCreate;
 begin
   FModelEntidade := TModelEstado.New(FConnection);
   FControllerCad := TControllerCadEstado.New(FModelEntidade.DataSet);
@@ -115,9 +120,9 @@ begin
 end;
 
 initialization
-  RegisterClass(TViewTabCadEstado);
+  RegisterClass(TViewCadTabEstado);
 
 finalization
-  UnRegisterClass(TViewTabCadEstado);
+  UnRegisterClass(TViewCadTabEstado);
 
 end.

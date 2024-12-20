@@ -69,6 +69,7 @@ type
     FMappingTable: iSMappingTable;
     FQuery: TDataSet;
     FSBrowse: TSBrowse;
+    FSQLMonitor: Boolean;
     FTextFixedWhere: string;
     FTextSelecter: string;
     function CmdSelecter: string;
@@ -81,8 +82,8 @@ type
     procedure Search;
   public
     { Public declarations }
-    constructor Create(AOwner: TComponent); override;
-    class function Start(AOwner: TComponent): iViewBaseBrowser;
+    constructor Create(AOwner: TComponent; ASQLMonitor: Boolean=False); overload;
+    class function Start(AOwner: TComponent; ASQLMonitor: Boolean=False): iViewBaseBrowser;
     function Browse(ASBrowse: TSBrowse): Boolean;
   end;
 
@@ -153,7 +154,7 @@ begin
       +'o script de consulta está em branco.');
     Exit;
   end;
-  Result := Result +CmdWhere;
+  Result := Result +sLineBreak +'     ' +CmdWhere;
 end;
 
 function TViewBaseBrowser.CmdWhere: string;
@@ -169,7 +170,7 @@ begin
     if FTextFixedWhere = '' then
       Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waWhere)
     else
-      Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
+      Result := Result +sLineBreak +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
   end;
   if Result <> '' then
     Result := sLineBreak +Result;
@@ -218,8 +219,9 @@ begin
   Self.ShowModal;
 end;
 
-constructor TViewBaseBrowser.Create(AOwner: TComponent);
+constructor TViewBaseBrowser.Create(AOwner: TComponent; ASQLMonitor: Boolean=False);
 begin
+  FSQLMonitor := ASQLMonitor;
   inherited Create(AOwner);
 end;
 
@@ -317,7 +319,7 @@ begin
   try
     Screen.Cursor := crHourGlass;
     FQuery.DisableControls;
-    if not Database.DataSet(FQuery).Open(CmdSelecter) then
+    if not Database.DataSet(FQuery).Open(CmdSelecter,FSQLMonitor) then
       labelRecordCount.Caption := ''
     else
     begin
@@ -332,9 +334,9 @@ begin
   end;
 end;
 
-class function TViewBaseBrowser.Start(AOwner: TComponent): iViewBaseBrowser;
+class function TViewBaseBrowser.Start(AOwner: TComponent; ASQLMonitor: Boolean=False): iViewBaseBrowser;
 begin
-  Result := Self.Create(AOwner);
+  Result := Self.Create(AOwner,ASQLMonitor);
 end;
 
 end.

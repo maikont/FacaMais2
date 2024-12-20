@@ -3,20 +3,40 @@ unit View.CadTab.Microrregiao;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, System.Actions,
-  Vcl.ActnList, Vcl.Menus, Data.DB, System.ImageList, Vcl.ImgList, Vcl.ComCtrls,
-  Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls, Vcl.Mask, Vcl.DBCtrls;
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
+  Data.DB,
+  System.Actions,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.ActnList,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBCtrls,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.ImgList,
+  Vcl.Mask,
+  Vcl.Menus,
+  Vcl.StdCtrls,
+  View.Base.DB.Cad;
 
 type
   TViewCadTabMicrorregiao = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
+    dbeditID_REGIAO: TDBEdit;
+    dbeditNOME: TDBEdit;
+    editREGIAO: TEdit;
     groupCadastro: TGroupBox;
     labelNOME: TLabel;
     labelREGIAO: TLabel;
-    dbeditNOME: TDBEdit;
-    dbeditID_REGIAO: TDBEdit;
-    editREGIAO: TEdit;
+    tabCadastro: TTabSheet;
   private
     { Private declarations }
   public
@@ -34,12 +54,8 @@ var
 implementation
 
 uses
-  Controller.Cad.Comum,
   Controller.Cad.RegiaoMicrorregiao,
   Model.Entidade.RegiaoMicrorregiao,
-  System.MyUtils,
-  System.StrUtils,
-  Tools4D,
   Tools4D.Router,
   Tools4D.Types;
 
@@ -49,21 +65,21 @@ uses
 
 procedure TViewCadTabMicrorregiao.ConfigFields;
 begin
-  inherited;
-
+  Database.Config(datasourceDB)
+    .Field(dbeditID_REGIAO)
+    .Field(dbeditNOME,[flRequired]);
 end;
 
 procedure TViewCadTabMicrorregiao.DoSetFocus;
 begin
   inherited;
-
+  Component.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabMicrorregiao.OnFormCreate;
 begin
   FModelEntidade := TModelRegiaoMicrorregiao.New(FConnection);
   FControllerCad := TControllerCadRegiaoMicrorregiao.New(FModelEntidade.DataSet);
-
   inherited;
 end;
 

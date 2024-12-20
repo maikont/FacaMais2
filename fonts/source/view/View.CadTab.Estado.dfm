@@ -1,4 +1,4 @@
-inherited ViewTabCadEstado: TViewTabCadEstado
+inherited ViewCadTabEstado: TViewCadTabEstado
   Caption = '[1.4] Estado'
   ClientHeight = 301
   ExplicitHeight = 340
@@ -53,7 +53,7 @@ inherited ViewTabCadEstado: TViewTabCadEstado
   end
   inherited pageCadastro: TPageControl
     Height = 180
-    ActivePage = tabCadastro
+    ActivePage = tabICMS
     TabOrder = 1
     ExplicitWidth = 778
     ExplicitHeight = 180
@@ -179,7 +179,7 @@ inherited ViewTabCadEstado: TViewTabCadEstado
         object panelICMSControles: TPanel
           Left = 2
           Top = 17
-          Width = 317
+          Width = 327
           Height = 125
           CustomHint = BalloonHint
           Align = alLeft
@@ -215,16 +215,16 @@ inherited ViewTabCadEstado: TViewTabCadEstado
             Width = 75
             Height = 25
             CustomHint = BalloonHint
-            Caption = '&1.Incluir'
+            Caption = 'I&ncluir'
             TabOrder = 0
           end
           object buttonICMSExcluir: TBitBtn
-            Left = 232
+            Left = 236
             Top = 0
             Width = 75
             Height = 25
             CustomHint = BalloonHint
-            Caption = '&4.Excluir'
+            Caption = 'E&xcluir'
             TabOrder = 3
           end
           object buttonICMSAlterar: TBitBtn
@@ -233,16 +233,16 @@ inherited ViewTabCadEstado: TViewTabCadEstado
             Width = 75
             Height = 25
             CustomHint = BalloonHint
-            Caption = '&2.Alterar'
+            Caption = 'A&lterar'
             TabOrder = 1
           end
-          object buttonICMSCancelar: TBitBtn
+          object buttonICMSDesfazer: TBitBtn
             Left = 158
             Top = 0
             Width = 75
             Height = 25
             CustomHint = BalloonHint
-            Caption = '&3.Cancelar'
+            Caption = 'Des&fazer'
             TabOrder = 2
           end
           object dbeditID_DESTINO: TDBEdit
@@ -282,9 +282,9 @@ inherited ViewTabCadEstado: TViewTabCadEstado
           end
         end
         object dbgridICMS: TDBGrid
-          Left = 319
+          Left = 329
           Top = 17
-          Width = 443
+          Width = 433
           Height = 125
           CustomHint = BalloonHint
           Align = alClient
@@ -296,6 +296,12 @@ inherited ViewTabCadEstado: TViewTabCadEstado
           TitleFont.Style = []
         end
       end
+    end
+  end
+  inherited menuRecursos: TPopupMenu
+    object menuRecIncluirICMSLote: TMenuItem
+      Caption = 'Incluir Estados ICMS'
+      OnClick = menuRecIncluirICMSLoteClick
     end
   end
 end

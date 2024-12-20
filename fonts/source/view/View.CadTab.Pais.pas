@@ -3,39 +3,94 @@ unit View.CadTab.Pais;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, System.Actions,
-  Vcl.ActnList, Vcl.Menus, Data.DB, System.ImageList, Vcl.ImgList, Vcl.ComCtrls,
-  Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls, Vcl.Mask, Vcl.DBCtrls;
+  // Winapi
+  Winapi.Messages,
+  Winapi.Windows,
+  //
+  Data.DB,
+  System.Actions,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.ActnList,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBCtrls,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.ImgList,
+  Vcl.Mask,
+  Vcl.Menus,
+  Vcl.StdCtrls,
+  View.Base.DB.Cad;
 
 type
-  TViewTabCadPais = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
-    groupCadastro: TGroupBox;
-    labelNOME: TLabel;
-    labelABREVIACAO: TLabel;
-    labelSIGLA: TLabel;
-    labelCOD_SISCOMEX: TLabel;
-    dbeditNOME: TDBEdit;
-    dbeditSIGLA: TDBEdit;
+  TViewCadTabPais = class(TViewBaseDBCad)
     dbeditABREVIACAO: TDBEdit;
     dbeditCOD_SISCOMEX: TDBEdit;
+    dbeditNOME: TDBEdit;
+    dbeditSIGLA: TDBEdit;
+    groupCadastro: TGroupBox;
+    labelABREVIACAO: TLabel;
+    labelCOD_SISCOMEX: TLabel;
+    labelNOME: TLabel;
+    labelSIGLA: TLabel;
+    tabCadastro: TTabSheet;
   private
     { Private declarations }
   public
     { Public declarations }
+  protected
+    { Protected declarations }
+    procedure OnFormCreate; override;
+    procedure ConfigFields; override;
+    procedure DoSetFocus; override;
   end;
 
 var
-  ViewTabCadPais: TViewTabCadPais;
+  ViewCadTabPais: TViewCadTabPais;
 
 implementation
 
+uses
+  Controller.Cad.Pais,
+  Model.Entidade.Pais,
+  Tools4D.Router,
+  Tools4D.Types;
+
 {$R *.dfm}
+{ TViewTabCadPais }
+
+procedure TViewCadTabPais.ConfigFields;
+begin
+  Database.Config(datasourceDB)
+    .Field(dbeditABREVIACAO,[flRequired])
+    .Field(dbeditCOD_SISCOMEX)
+    .Field(dbeditNOME,[flRequired])
+    .Field(dbeditSIGLA,[flRequired]);
+end;
+
+procedure TViewCadTabPais.DoSetFocus;
+begin
+  inherited;
+  Component.SetFocus(dbeditNOME);
+end;
+
+procedure TViewCadTabPais.OnFormCreate;
+begin
+  FModelEntidade := TModelPais.New(FConnection);
+  FControllerCad := TControllerCadPais.New(FModelEntidade.DataSet);
+  inherited;
+end;
+
 initialization
-  RegisterClass(TViewTabCadPais);
+  RegisterClass(TViewCadTabPais);
 
 finalization
-  UnRegisterClass(TViewTabCadPais);
+  UnRegisterClass(TViewCadTabPais);
 
 end.

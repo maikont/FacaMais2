@@ -106,7 +106,7 @@ begin
   FTableREGIAO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
   FREGIAO := TConexaoORMBrContainer<TREGIAO>.Create(FConnection,FTableREGIAO);
   FTableREGIAO_MICRORREGIAO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FREGIAO_MICRORREGIAO := TConexaoORMBrContainer<TREGIAO_MICRORREGIAO>.Create(FConnection,FTableREGIAO, FREGIAO.This);
+  FREGIAO_MICRORREGIAO := TConexaoORMBrContainer<TREGIAO_MICRORREGIAO>.Create(FConnection,FTableREGIAO_MICRORREGIAO,FREGIAO.This);
 end;
 
 function TModelRegiao.DataSet: TDataSet;

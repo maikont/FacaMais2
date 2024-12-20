@@ -63,8 +63,8 @@ uses
   Model.Entidade.Pais in 'source\model\Model.Entidade.Pais.pas',
   Model.Entidade.RegiaoMicrorregiao in 'source\model\Model.Entidade.RegiaoMicrorregiao.pas',
   View.CadTab.Microrregiao in 'source\view\View.CadTab.Microrregiao.pas' {ViewCadTabMicrorregiao},
-  View.CadTab.Estado in 'source\view\View.CadTab.Estado.pas' {ViewTabCadEstado},
-  View.CadTab.Pais in 'source\view\View.CadTab.Pais.pas' {ViewTabCadPais};
+  View.CadTab.Estado in 'source\view\View.CadTab.Estado.pas' {ViewCadTabEstado},
+  View.CadTab.Pais in 'source\view\View.CadTab.Pais.pas' {ViewCadTabPais};
 
 {$R *.res}
 

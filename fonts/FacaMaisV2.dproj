@@ -207,11 +207,11 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\view\View.CadTab.Estado.pas">
-            <Form>ViewTabCadEstado</Form>
+            <Form>ViewCadTabEstado</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\view\View.CadTab.Pais.pas">
-            <Form>ViewTabCadPais</Form>
+            <Form>ViewCadTabPais</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

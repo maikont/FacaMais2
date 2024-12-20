@@ -70,7 +70,8 @@ end;
 
 function TControllerCadRegiao.SBrowse: TSBrowse;
 begin
-  Result := TBrowseClass.New.Cidade;
+//todo: Implementar classe TSBrowse Regiao;
+//  Result := TBrowseClass.New.Regiao;
 end;
 
 procedure TControllerCadRegiao.SetDefaultValues;

@@ -1,19 +1,12 @@
 inherited ViewCadTabRegiao: TViewCadTabRegiao
   Caption = '[1.7] Regi'#227'o'
-  ClientHeight = 261
-  ClientWidth = 784
-  ExplicitWidth = 800
-  ExplicitHeight = 300
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
-    Width = 784
-    ExplicitWidth = 824
+    ExplicitWidth = 784
     inherited panelTb: TPanel
-      Width = 782
-      ExplicitWidth = 822
+      ExplicitWidth = 782
       inherited panelTbHelp: TPanel
-        Left = 682
-        ExplicitLeft = 722
+        ExplicitLeft = 682
         inherited panelLegenda: TPanel
           inherited labelAcao: TLabel
             Width = 66
@@ -24,37 +17,27 @@ inherited ViewCadTabRegiao: TViewCadTabRegiao
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 212
-    Width = 784
-    ExplicitTop = 267
-    ExplicitWidth = 824
+    ExplicitTop = 212
+    ExplicitWidth = 784
     inherited panelCtrl: TPanel
-      Width = 782
-      ExplicitWidth = 822
+      ExplicitWidth = 782
     end
   end
   inherited panelLine02: TPanel
-    Top = 189
-    Width = 784
-    ExplicitTop = 244
-    ExplicitWidth = 824
+    ExplicitTop = 189
+    ExplicitWidth = 784
   end
   inherited panelbarCadastro: TPanel
-    Top = 193
-    Width = 784
-    ExplicitTop = 248
-    ExplicitWidth = 824
+    ExplicitTop = 193
     inherited labelStbarCadastro: TLabel
       Width = 784
       Height = 19
     end
   end
   inherited pageCadastro: TPageControl
-    Width = 778
-    Height = 140
     ActivePage = tabCadastro
-    ExplicitWidth = 818
-    ExplicitHeight = 195
+    ExplicitWidth = 778
+    ExplicitHeight = 140
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
@@ -67,10 +50,6 @@ inherited ViewCadTabRegiao: TViewCadTabRegiao
         CustomHint = BalloonHint
         Align = alClient
         TabOrder = 0
-        ExplicitLeft = 56
-        ExplicitTop = 40
-        ExplicitWidth = 185
-        ExplicitHeight = 105
         object labelNOME: TLabel
           Left = 10
           Top = 10

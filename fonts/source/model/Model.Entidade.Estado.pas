@@ -106,7 +106,7 @@ begin
   FTableESTADO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
   FESTADO := TConexaoORMBrContainer<TESTADO>.Create(FConnection,FTableESTADO);
   FTableESTADO_ICMS := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FESTADO_ICMS := TConexaoORMBrContainer<TESTADO_ICMS>.Create(FConnection,FTableESTADO, FESTADO.This);
+  FESTADO_ICMS := TConexaoORMBrContainer<TESTADO_ICMS>.Create(FConnection,FTableESTADO_ICMS,FESTADO.This);
 end;
 
 function TModelEstado.DataSet: TDataSet;

@@ -465,7 +465,7 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  if TViewBaseBrowser.Start(Application).Browse(FSBrowse) then
+  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browse(FSBrowse) then
   begin
     LEnabled := editCadCodigo.Enabled;
     editCadCodigo.Enabled := True;
@@ -674,9 +674,7 @@ begin
     FActionState := asClose;
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-
   FSBrowse := FControllerCad.SBrowse;
-
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;

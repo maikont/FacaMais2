@@ -51,12 +51,8 @@ var
 implementation
 
 uses
-  Controller.Cad.Comum,
   Controller.Cad.Regiao,
   Model.Entidade.Regiao,
-  System.MyUtils,
-  System.StrUtils,
-  Tools4D,
   Tools4D.Router,
   Tools4D.Types;
 
@@ -80,7 +76,6 @@ procedure TViewCadTabRegiao.OnFormCreate;
 begin
   FModelEntidade := TModelRegiao.New(FConnection);
   FControllerCad := TControllerCadRegiao.New(FModelEntidade.DataSet);
-
   inherited;
 end;
 

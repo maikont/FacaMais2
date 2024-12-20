@@ -1,4 +1,10 @@
 [Correção]
+- Ao consultar um cadastro, carregar os dados extrangeiros nos campos específicos.
+- No menu ao clicar para abrir a tela de cadastro não está chamando o formulário
+	* Pais
+	* Estado
+- No menu ao clicar para abrir a tela de cadastro está resultando em erro
+	* Continente
 
 [Modifição]
 - Botão da lupa na tela de cadastro.

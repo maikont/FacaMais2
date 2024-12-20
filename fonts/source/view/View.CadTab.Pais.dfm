@@ -1,4 +1,4 @@
-inherited ViewTabCadPais: TViewTabCadPais
+inherited ViewCadTabPais: TViewCadTabPais
   Caption = '[1.3] Pa'#237's'
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
@@ -52,8 +52,6 @@ inherited ViewTabCadPais: TViewTabCadPais
         CustomHint = BalloonHint
         Align = alClient
         TabOrder = 0
-        ExplicitLeft = 6
-        ExplicitTop = 6
         object labelNOME: TLabel
           Left = 10
           Top = 10

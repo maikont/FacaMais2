@@ -69,7 +69,7 @@ end;
 
 function TControllerCadEstado.SBrowse: TSBrowse;
 begin
-  Result := TBrowseClass.New.Cidade;
+  Result := TBrowseClass.New.Estado;
 end;
 
 procedure TControllerCadEstado.SetDefaultValues;

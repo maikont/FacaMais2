@@ -69,7 +69,8 @@ end;
 
 function TControllerCadEstadoIcms.SBrowse: TSBrowse;
 begin
-  Result := TBrowseClass.New.Cidade;
+//todo: Implementar classe TSBrowse EstadoIcms;
+//  Result := TBrowseClass.New.EstadoIcms;
 end;
 
 procedure TControllerCadEstadoIcms.SetDefaultValues;
