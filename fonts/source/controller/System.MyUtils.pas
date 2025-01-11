@@ -28,6 +28,7 @@ const
   _BtnSaveVisible = [asEdit,asInsert];
   _BtnSaveLeft = 326;//141;
   _BtnCancelLeft = 456;//271;
+  _EnableCadCod = [asConsult,asEdit,asDelete,asInsert];
   _EnabledControl = [asEdit,asInsert];
 
 implementation

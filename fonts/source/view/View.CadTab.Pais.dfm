@@ -5,14 +5,14 @@ inherited ViewCadTabPais: TViewCadTabPais
     inherited panelTb: TPanel
       inherited panelTbHelp: TPanel
         TabOrder = 0
-        inherited panelLegenda: TPanel
-          inherited labelAcao: TLabel
-            Width = 66
-            Height = 17
-          end
-        end
+      end
+      inherited buttonOpen: TBitBtn
+        TabOrder = 2
       end
       inherited editCadCodigo: TEdit
+        TabOrder = 1
+      end
+      inherited buttonGerarId: TBitBtn
         TabOrder = 3
       end
       inherited checkboxInativo: TCheckBox
@@ -29,17 +29,9 @@ inherited ViewCadTabPais: TViewCadTabPais
   inherited panelLine02: TPanel
     TabOrder = 2
   end
-  inherited panelbarCadastro: TPanel
-    inherited labelStbarCadastro: TLabel
-      Width = 784
-      Height = 19
-    end
-  end
   inherited pageCadastro: TPageControl
     ActivePage = tabCadastro
     TabOrder = 1
-    ExplicitWidth = 778
-    ExplicitHeight = 140
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'

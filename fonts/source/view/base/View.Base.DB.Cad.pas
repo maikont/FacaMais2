@@ -81,6 +81,7 @@ type
     procedure editOnlyNumberKeyPress(Sender: TObject; var Key: char);
     procedure editTelefoneChange(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormKeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
     FOpenCad: Boolean;
@@ -389,7 +390,7 @@ begin
   begin
     //se já existe outro cadastro com o codigo digitado
     //  prepara o formulario para digitação de novo código.
-    MyMessage.Atencao('Incluir','Já existe um cadastro com o código digitado nesta tabela.' +sLineBreak
+    MyMessage.Atencao('Incluir','O código informado já existe.' +sLineBreak
       +'Insira outro valor e tente novamente.');
     FControllerEntidade.Close;
     editCadCodigo.Clear;
@@ -441,6 +442,7 @@ begin
     Exit;
   LActionState := FActionState;
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
+  editCadCodigo.Enabled := IIf(editCadCodigo.Enabled,True,FActionState in _EnableCadCod);
   case FActionState of
     asBrowse:   OnButtonClickBrowse;
     asCancel:
@@ -449,6 +451,7 @@ begin
       DoAction;
       if FOpenCad then
         Exit;
+      Component.SetFocus(buttonInsert);
     end;
     asConsult:  OnButtonClickConsult;
     asDelete:   OnButtonClickDelete;
@@ -485,7 +488,7 @@ begin
     Self.Close;
     Exit;
   end;
-  editCadCodigo.SetFocus;
+//  Component.SetFocus(buttonInsert);
   labelAcao.Caption := '';
   panelLegenda.Color := clWhite;
   editCadCodigo.ReadOnly := True;
@@ -650,6 +653,13 @@ begin
   inherited FormClose(Sender,Action);
 end;
 
+procedure TViewBaseDBCad.FormKeyPress(Sender: TObject; var Key: Char);
+begin
+  inherited;
+  if Key = #27 then
+    buttonCrudClick(buttonCancel);
+end;
+
 procedure TViewBaseDBCad.GerarId;
 begin
   editCadCodigo.Text := FControllerEntidade.Next_ID;
@@ -689,9 +699,11 @@ begin
   FPopupRecursoDoOpen   := Component.PopupMenu(menuRecursos).IsItemVisible;
   FPopupRecursoVisible  := False;
   Component.RoundBorder(panelLegenda,5,5);
+  editCadCodigo.Enabled := False;
   if not FOpenCad then
   begin
     OnButtonClick(buttonCancel);
+    Component.SetFocus(buttonInsert);
   end
   else
   begin
