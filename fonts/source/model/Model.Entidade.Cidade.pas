@@ -137,7 +137,10 @@ end;
 
 procedure TModelCidade.Open(AValue: string);
 begin
-  FCIDADE.Open(AValue);
+  if AValue = '' then
+    FCIDADE.Open
+  else
+    FCIDADE.Open(AValue);
 end;
 
 procedure TModelCidade.OpenWhere(const AWhere, AOrderBy: string);

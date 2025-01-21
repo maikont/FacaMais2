@@ -791,7 +791,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         CustomHint = BalloonHint
         BevelOuter = bvNone
         TabOrder = 6
-        Visible = False
         object panelCtrlNavegatorLN: TPanel
           Left = 0
           Top = 0
@@ -801,7 +800,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
-          object buttonAnterior: TBitBtn
+          object buttonPrior: TBitBtn
             Left = 0
             Top = 0
             Width = 32
@@ -838,7 +837,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             TabOrder = 0
             OnClick = buttonScrollClick
           end
-          object buttonProximo: TBitBtn
+          object buttonNext: TBitBtn
             Left = 32
             Top = 0
             Width = 32
@@ -876,7 +875,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             OnClick = buttonScrollClick
           end
         end
-        object buttonPrimeiro: TBitBtn
+        object buttonFirst: TBitBtn
           Left = 0
           Top = 22
           Width = 32
@@ -913,7 +912,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           TabOrder = 1
           OnClick = buttonScrollClick
         end
-        object buttonUltimo: TBitBtn
+        object buttonLast: TBitBtn
           Left = 32
           Top = 22
           Width = 32

@@ -21,6 +21,7 @@ type
   [Entity]
   [Table('PAIS', '')]
   [PrimaryKey('ID_PAIS',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_PAIS')]
   TPAIS = class
   private
     { Private declarations }

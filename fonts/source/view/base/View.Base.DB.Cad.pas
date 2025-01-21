@@ -37,7 +37,7 @@ uses
 type
   TViewBaseDBCad = class(TViewBaseDB)
     actionCadastro: TActionList;
-    buttonAnterior: TBitBtn;
+    buttonPrior: TBitBtn;
     buttonBrowse: TBitBtn;
     buttonCancel: TBitBtn;
     buttonConsult: TBitBtn;
@@ -47,11 +47,11 @@ type
     buttonHelp: TSpeedButton;
     buttonInsert: TBitBtn;
     buttonOpen: TBitBtn;
-    buttonPrimeiro: TBitBtn;
-    buttonProximo: TBitBtn;
+    buttonFirst: TBitBtn;
+    buttonNext: TBitBtn;
     buttonRecursos: TBitBtn;
     buttonSave: TBitBtn;
-    buttonUltimo: TBitBtn;
+    buttonLast: TBitBtn;
     checkboxInativo: TCheckBox;
     editCadCodigo: TEdit;
     editCadNome: TEdit;
@@ -97,6 +97,8 @@ type
     procedure GerarId;
     procedure LoadCadValues(AClear: Boolean = False);
     procedure ScrollTable(AActionScroll: string);
+    procedure ScrollTableNext(AOldRecNo: Integer);
+    procedure ScrollTablePrior(AOldRecNo: Integer);
     //DoActions
     function DoAction: Boolean;
 //    function DoActionBrowse: Boolean;
@@ -488,7 +490,6 @@ begin
     Self.Close;
     Exit;
   end;
-//  Component.SetFocus(buttonInsert);
   labelAcao.Caption := '';
   panelLegenda.Color := clWhite;
   editCadCodigo.ReadOnly := True;
@@ -667,11 +668,19 @@ begin
 end;
 
 procedure TViewBaseDBCad.LoadCadValues(AClear: Boolean = False);
+var
+  LField: TField;
 begin
+  // campo ID
+  LField := FControllerEntidade.Field_ID;
+  if (LField <> nil) and (editCadCodigo.Visible) then
+    editCadCodigo.Text := IIf(AClear,'',LField.AsString);
+
   // campo NOME
-  var LField: TField := FModelEntidade.DataSet.FindField('NOME');
+  LField := FModelEntidade.DataSet.FindField('NOME');
   if (LField <> nil) and (editCadNome.Visible) then
     editCadNome.Text := IIf(AClear,'',LField.AsString);
+
   // campo INATIVO
   LField := FModelEntidade.DataSet.FindField('INATIVO');
   if (LField <> nil) and (checkboxInativo.Visible) then
@@ -716,36 +725,68 @@ begin
 end;
 
 procedure TViewBaseDBCad.ScrollTable(AActionScroll: string);
+var
+  LOldRecNo: Integer;
 begin
-//  Screen.Cursor := crHourGlass;
-//  FMainTable.DisableControls;
-//  try
-//    if FActionState = asNull      then
-//      DoTableOpen;
-//    if FMainTable.RecordCount = 0  then
-//      Exit;
-//    case IndexStr(AActionScroll.ToLower,['anterior','proximo','primeiro','ultimo']) of
-//      0: begin
-//           if FMainTable.RecNo = 1 then
-//             FMainTable.Last
-//           else
-//             FMainTable.Prior;
-//         end;
-//      1: begin
-//           if FMainTable.RecNo = FMainTable.RecordCount then
-//             FMainTable.First
-//           else
-//             FMainTable.Next;
-//         end;
-//      2: FMainTable.First;
-//      3: FMainTable.Last;
-//    end;
-//  finally
-//    FMainTable.EnableControls;
-//    Screen.Cursor := crDefault;
-//  end;
+  Screen.Cursor := crHourGlass;
+  FModelEntidade.DataSet.DisableControls;
+  LOldRecNo := FModelEntidade.DataSet.RecNo;
+  try
+    if FModelEntidade.DataSet.RecordCount = 0 then
+    begin
+      if not FControllerEntidade.Open then
+      begin
+        FControllerEntidade.Close;
+        Exit;
+      end;
+    end;
+    case IndexStr(AActionScroll,['First','Prior','Next','Last']) of
+      0: FModelEntidade.DataSet.First;
+      1: ScrollTablePrior(LOldRecNo);
+      2: ScrollTableNext(LOldRecNo);
+      3: FModelEntidade.DataSet.Last;
+    end;
+    if FModelEntidade.DataSet.RecordCount = 0 then
+    begin
+      FActionState := asCancel;
+      labelAcao.Caption := '';
+      panelLegenda.Color := clWhite;
+    end
+    else
+    begin
+      FActionState := asConsult;
+      labelAcao.Caption := 'Consultar';
+      panelLegenda.Color := clWhite;
+      editCadCodigo.ReadOnly := False;
+    end;
+    LoadCadValues(FModelEntidade.DataSet.RecordCount = 0);
+    ConfigBtnVisible;
+  finally
+    FModelEntidade.DataSet.EnableControls;
+    Screen.Cursor := crDefault;
+  end;
 end;
 
+procedure TViewBaseDBCad.ScrollTableNext(AOldRecNo: Integer);
+begin
+  if (FModelEntidade.DataSet.RecNo = FModelEntidade.DataSet.RecordCount) or
+     (AOldRecNo = 0)
+  then
+    FModelEntidade.DataSet.First
+  else
+    FModelEntidade.DataSet.Next;
+end;
+
+procedure TViewBaseDBCad.ScrollTablePrior(AOldRecNo: Integer);
+begin
+  if AOldRecNo = 0 then
+    FModelEntidade.DataSet.First
+  else
+  if AOldRecNo = 1 then
+    FModelEntidade.DataSet.Last
+  else
+    FModelEntidade.DataSet.Prior;
+end;
 
 //initialization
 //  RegisterClass(TViewBaseDBCad);

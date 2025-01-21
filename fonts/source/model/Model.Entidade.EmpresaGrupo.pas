@@ -137,7 +137,10 @@ end;
 
 procedure TModelEmpresaGrupo.Open(AValue: string);
 begin
-  FEMPRESA_GRUPO.Open(AValue);
+  if AValue = '' then
+    FEMPRESA_GRUPO.Open
+  else
+    FEMPRESA_GRUPO.Open(AValue);
 end;
 
 procedure TModelEmpresaGrupo.OpenWhere(const AWhere, AOrderBy: string);

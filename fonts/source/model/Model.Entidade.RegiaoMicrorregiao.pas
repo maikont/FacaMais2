@@ -137,7 +137,10 @@ end;
 
 procedure TModelRegiaoMicrorregiao.Open(AValue: string);
 begin
-  FREGIAO_MICRORREGIAO.Open(AValue);
+  if AValue = '' then
+    FREGIAO_MICRORREGIAO.Open
+  else
+    FREGIAO_MICRORREGIAO.Open(AValue);
 end;
 
 procedure TModelRegiaoMicrorregiao.OpenWhere(const AWhere, AOrderBy: string);

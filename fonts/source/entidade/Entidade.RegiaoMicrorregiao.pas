@@ -21,6 +21,7 @@ type
   [Entity]
   [Table('REGIAO_MICRORREGIAO', '')]
   [PrimaryKey('ID_MICRORREGIAO',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_MICRORREGIAO')]
   TREGIAO_MICRORREGIAO = class
   private
     { Private declarations }

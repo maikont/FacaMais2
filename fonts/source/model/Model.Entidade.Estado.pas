@@ -146,7 +146,10 @@ end;
 
 procedure TModelEstado.Open(AValue: string);
 begin
-  FESTADO.Open(AValue);
+  if AValue = '' then
+    FESTADO.Open
+  else
+    FESTADO.Open(AValue);
 end;
 
 procedure TModelEstado.OpenWhere(const AWhere, AOrderBy: string);

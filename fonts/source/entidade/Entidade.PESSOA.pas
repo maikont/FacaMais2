@@ -23,6 +23,7 @@ type
   [Entity]
   [Table('PESSOA', '')]
   [PrimaryKey('ID', NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID')]
   TPESSOA = class
   private
     { Private declarations }

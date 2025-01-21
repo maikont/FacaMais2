@@ -146,7 +146,10 @@ end;
 
 procedure TModelRegiao.Open(AValue: string);
 begin
-  FREGIAO.Open(AValue);
+  if AValue = '' then
+    FREGIAO.Open
+  else
+    FREGIAO.Open(AValue);
 end;
 
 procedure TModelRegiao.OpenWhere(const AWhere, AOrderBy: string);

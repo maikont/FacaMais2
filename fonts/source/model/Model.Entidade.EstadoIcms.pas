@@ -137,7 +137,10 @@ end;
 
 procedure TModelEstadoIcms.Open(AValue: string);
 begin
-  FESTADO_ICMS.Open(AValue);
+  if AValue = '' then
+    FESTADO_ICMS.Open
+  else
+    FESTADO_ICMS.Open(AValue);
 end;
 
 procedure TModelEstadoIcms.OpenWhere(const AWhere, AOrderBy: string);

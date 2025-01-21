@@ -33,6 +33,8 @@ type
     function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
+    function Field_ID: TField;
+    function Field_NAME: TField;
     function Gen_ID: string;
     function Next_ID: string;
     function Open(AValue: string = ''): Boolean;
@@ -282,6 +284,16 @@ begin
   end;
 end;
 
+function TControllerEntidade.Field_ID: TField;
+begin
+  Result := FModelEntidade.DataSet.FindField(Column_ID);
+end;
+
+function TControllerEntidade.Field_NAME: TField;
+begin
+  Result := FModelEntidade.DataSet.FindField(Column_NAME);
+end;
+
 function TControllerEntidade.Gen_ID: string;
 var
   LQuery: TDataSet;
@@ -320,7 +332,6 @@ end;
 function TControllerEntidade.Open(AValue: string = ''): Boolean;
 begin
   Result := False;
-  if AValue = '' then Exit;
   FModelEntidade.Open(AValue);
   Result := (FModelEntidade.DataSet.RecordCount > 0);
 end;

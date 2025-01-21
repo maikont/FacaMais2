@@ -21,6 +21,7 @@ type
   [Entity]
   [Table('EMPRESA', '')]
   [PrimaryKey('ID_EMPRESA',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_EMPRESA')]
   TEMPRESA = class
   private
     { Private declarations }

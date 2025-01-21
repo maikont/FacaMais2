@@ -21,6 +21,7 @@ type
   [Entity]
   [Table('ESTADO_ICMS', '')]
   [PrimaryKey('ID_ESTADO,ID_DESTINO',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_ESTADO,ID_DESTINO')]
   TESTADO_ICMS = class
   private
     { Private declarations }

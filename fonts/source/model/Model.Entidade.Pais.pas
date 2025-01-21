@@ -137,7 +137,10 @@ end;
 
 procedure TModelPais.Open(AValue: string);
 begin
-  FPAIS.Open(AValue);
+  if AValue = '' then
+    FPAIS.Open
+  else
+    FPAIS.Open(AValue);
 end;
 
 procedure TModelPais.OpenWhere(const AWhere, AOrderBy: string);

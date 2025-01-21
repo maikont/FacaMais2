@@ -20,6 +20,8 @@ type
     function Column_NAME: string;
     function Delete: Boolean;
     function Edit: Boolean;
+    function Field_ID: TField;
+    function Field_NAME: TField;
     function Gen_ID: string;
     function Next_ID: string;
     function Open(AValue: string = ''): Boolean;

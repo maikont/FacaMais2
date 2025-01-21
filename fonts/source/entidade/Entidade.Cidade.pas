@@ -21,6 +21,7 @@ type
   [Entity]
   [Table('CIDADE', '')]
   [PrimaryKey('ID_CIDADE',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_CIDADE')]
   TCIDADE = class
   private
     { Private declarations }
