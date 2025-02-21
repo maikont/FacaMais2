@@ -35,6 +35,9 @@ object ViewMenu: TViewMenu
             Action = act01Cadastro
           end
           item
+            Action = act02Administrativo
+          end
+          item
             Action = act06Fabrica
           end>
         VisibleGutter = False
@@ -1320,6 +1323,7 @@ object ViewMenu: TViewMenu
     object act02Administrativo: TAction
       Caption = '    2.Administrativo'
       ImageIndex = 0
+      Visible = False
       OnExecute = actMenuExecute
     end
     object act03Financeiro: TAction
@@ -2106,7 +2110,7 @@ object ViewMenu: TViewMenu
   object actionMappingForm: TActionList
     Images = imagelistMenu
     Left = 730
-    Top = 47
+    Top = 43
     object actMappingForm: TAction
       Caption = 'actMappingForm'
       OnExecute = actMappingFormExecute
