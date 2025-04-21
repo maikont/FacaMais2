@@ -11,7 +11,7 @@ inherited ViewBaseList: TViewBaseList
     Align = alTop
     BevelKind = bkFlat
     BevelOuter = bvNone
-    TabOrder = 0
+    TabOrder = 3
     object panelFiltroToolBar: TPanel
       AlignWithMargins = True
       Left = 3
@@ -314,12 +314,5 @@ inherited ViewBaseList: TViewBaseList
     Color = 9129216
     ParentBackground = False
     TabOrder = 1
-  end
-  inherited StatusBar1: TStatusBar
-    Panels = <
-      item
-        Alignment = taCenter
-        Width = 50
-      end>
   end
 end

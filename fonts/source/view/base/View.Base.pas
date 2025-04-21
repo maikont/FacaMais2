@@ -49,7 +49,7 @@ end;
 
 procedure TViewBase.FormCreate(Sender: TObject);
 begin
-//
+  //
 end;
 
 procedure TViewBase.FormKeyPress(Sender: TObject; var Key: Char);

@@ -57,7 +57,7 @@ type
     property COD_SISCOMEX: string read FCOD_SISCOMEX write FCOD_SISCOMEX;
 
     [Column('INATIVO', ftString, 1)]
-    [Dictionary('INATIVO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    [Dictionary('INATIVO', 'Mensagem de validação', 'N', '', '', taLeftJustify)]
     property INATIVO: string read FINATIVO write FINATIVO;
   end;
 
