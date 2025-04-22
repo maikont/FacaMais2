@@ -67,3 +67,4 @@ __recovery/
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
+output/bin/FacaMaisV2_MemoryManager_EventosLog.txt
