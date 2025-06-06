@@ -3,22 +3,20 @@ unit View.Base.DB.Cad;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Controller.Cad.Comum,
   Controller.Interfaces,
   Data.DB,
   Model.Entidade.Interfaces,
-  Search.Classes,
   System.Actions,
   System.Classes,
   System.ImageList,
   System.StrUtils,
   System.SysUtils,
   System.Variants,
-  Tools4D.Types,
+  Unitool.Base.Types,
+  Unitool.Search.Classes,
   Vcl.ActnList,
   Vcl.Buttons,
   Vcl.ComCtrls,
@@ -85,7 +83,6 @@ type
   private
     { Private declarations }
     FOpenCad: Boolean;
-    //
     function CanStateChange(AActName: string): Boolean;
     function FormatCodeMask(AValue: string): string;
     function SetBtnLeft(ABtn: TCustomButton; ALeft: Integer = 0): Integer;
@@ -121,7 +118,7 @@ type
     procedure OnButtonClickSave(AInActionState: TActionState);
   public
     { Public declarations }
-    FSBrowse: TSBrowse;
+    FUSBrowser: TUSBrowser;
     FControllerCad: iControllerCad;
     FControllerCadComum: iControllerCadComum;
     FControllerEntidade: iControllerEntidade;
@@ -150,13 +147,13 @@ var
 implementation
 
 uses
-  View.Base.Browser,
   Controller.Entidade,
+  Helper,
   Model.Connection,
   System.Math,
-  System.MyUtils,
-  Tools4D,
-  Tools4D.Router;
+  Unitool.Base,
+  Unitool.Base.Router,
+  View.Base.Browser;
 
 {$R *.dfm}
 
@@ -196,7 +193,7 @@ end;
 procedure TViewBaseDBCad.editIdExit(Sender: TObject);
 begin
   var LRetrunedName: string := FControllerCadComum.GetReturnedName(TComponent(Sender));
-  var LReturned: TComponent := Component.FindComponent(Self,LRetrunedName,True);
+  var LReturned: TComponent := UComponent.Helper.FindComponent(Self,LRetrunedName,True);
   FControllerCadComum.editIdExit(TComponent(Sender),LReturned,labelStbarCadastro);
 end;
 
@@ -208,12 +205,12 @@ end;
 
 procedure TViewBaseDBCad.editOnlyNumberKeyPress(Sender: TObject; var Key: char);
 begin
-  Component.OnlyNumberKeyPress(Sender,Key);
+  UComponent.Helper.OnlyNumberKeyPress(Sender,Key);
 end;
 
 procedure TViewBaseDBCad.editTelefoneChange(Sender: TObject);
 begin
-  Component.PhoneNumberChange(Sender);
+  UComponent.Helper.PhoneNumberChange(Sender);
 end;
 {$ENDREGION}
 
@@ -470,11 +467,11 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browse(FSBrowse) then
+  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browse(FUSBrowser) then
   begin
     LEnabled := editCadCodigo.Enabled;
     editCadCodigo.Enabled := True;
-    editCadCodigo.Text := FormatCodeMask(FSBrowse.OutValue_CODE);
+    editCadCodigo.Text := FormatCodeMask(FUSBrowser.OutValue_CODE);
     editCadCodigo.Enabled := LEnabled;
     OnButtonClick(buttonConsult);
     DoActionOpen;
@@ -650,7 +647,7 @@ end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  FSBrowse.Free;
+  FUSBrowser.Free;
   inherited FormClose(Sender,Action);
 end;
 
@@ -693,7 +690,7 @@ begin
     FActionState := asClose;
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-  FSBrowse := FControllerCad.SBrowse;
+  FUSBrowser := FControllerCad.SBrowse;
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;

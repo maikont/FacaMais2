@@ -23,7 +23,6 @@ uses
   Controller.Search.Pessoa in 'source\controller\Controller.Search.Pessoa.pas',
   Controller.CadTab.Pessoa in 'source\controller\Controller.CadTab.Pessoa.pas',
   Controller.Tables in 'source\controller\Controller.Tables.pas',
-  System.MyUtils in 'source\controller\System.MyUtils.pas',
   View.CadTab.EmpresaGrupo in 'source\view\View.CadTab.EmpresaGrupo.pas' {ViewCadTabEmpresaGrupo},
   Entidade.EmpresaGrupo in 'source\entidade\Entidade.EmpresaGrupo.pas',
   Model.Entidade.EmpresaGrupo in 'source\model\Model.Entidade.EmpresaGrupo.pas',
@@ -36,8 +35,6 @@ uses
   Model.Entidade.Empresa in 'source\model\Model.Entidade.Empresa.pas',
   View.CadTab.Empresa in 'source\view\View.CadTab.Empresa.pas' {ViewCadTabEmpresa},
   Controller.Cad.Empresa in 'source\controller\Controller.Cad.Empresa.pas',
-  System.MyUtils.Browse in 'source\controller\System.MyUtils.Browse.pas',
-  System.MyUtils.BrowseClass in 'source\controller\System.MyUtils.BrowseClass.pas',
   Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
   View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser},
   Controller.Base.Browser in 'source\controller\Controller.Base.Browser.pas',
@@ -64,7 +61,11 @@ uses
   Model.Entidade.RegiaoMicrorregiao in 'source\model\Model.Entidade.RegiaoMicrorregiao.pas',
   View.CadTab.Microrregiao in 'source\view\View.CadTab.Microrregiao.pas' {ViewCadTabMicrorregiao},
   View.CadTab.Estado in 'source\view\View.CadTab.Estado.pas' {ViewCadTabEstado},
-  View.CadTab.Pais in 'source\view\View.CadTab.Pais.pas' {ViewCadTabPais};
+  View.CadTab.Pais in 'source\view\View.CadTab.Pais.pas' {ViewCadTabPais},
+  Helper in 'source\helper\Helper.pas',
+  Helper.Browser in 'source\helper\Helper.Browser.pas',
+  Helper.Browser.Classes in 'source\helper\Helper.Browser.Classes.pas',
+  Helper.GetValue in 'source\helper\Helper.GetValue.pas';
 
 {$R *.res}
 

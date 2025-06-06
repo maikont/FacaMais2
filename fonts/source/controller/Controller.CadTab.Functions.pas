@@ -3,11 +3,9 @@ unit Controller.CadTab.Functions;
 interface
 
 uses
-  // OrmBr
-  ormbr.container.dataset.interfaces,
-  //
   Data.DB,
-  Tools4D.Types;
+  ormbr.container.dataset.interfaces,
+  Unitool.Base.Types;
 
 type
   iCadTabFunctions = interface
@@ -31,7 +29,6 @@ type
   public
   { Public declarations }
     constructor Create;
-    destructor Destroy; override;
     class function New : iCadTabFunctions;
   { iCadTabFunctions declarations }
     function CanSave(ADataSet:TDataSet; AActionState:TActionState): Boolean;
@@ -45,11 +42,11 @@ type
 implementation
 
 uses
+  Helper,
   Model.Connection,
-  System.MyUtils,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router;
+  Unitool.Base,
+  Unitool.Base.Router;
 
 { TCadTabFunctions }
 
@@ -58,7 +55,7 @@ var
   LDataSet: TDataSet;
 begin
   Result := False;
-  LDataSet := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
+  LDataSet := HFactoryQuery;
   ADataSet.DisableControls;
   try
     Result := RequiredFields(ADataSet);
@@ -77,7 +74,8 @@ begin
         Exit;
     end;
   finally
-    if Assigned(LDataSet) then LDataSet.Free;
+    if Assigned(LDataSet) then
+      LDataSet.Free;
     ADataSet.EnableControls;
   end;
 end;
@@ -89,19 +87,16 @@ begin
   FTableName := '';
 end;
 
-destructor TCadTabFunctions.Destroy;
-begin
-
-  inherited;
-end;
-
 function TCadTabFunctions.ExistId(ADataSet: TDataSet; AValueId: string;
   AActionState: TActionState): Boolean;
 begin
   Result := ExistValue(ADataSet,FFieldId,AValueId,AActionState);
   if Result then
-    MyMessage.Error('Salvar',Concat('O código ',AValueId,' já existe na tabela ',FTableName,sLineBreak,
-                    'Defina outro código e tente salvar novamente.'));
+  begin
+    HMessage.Warning.Warning('Salvar',
+      'O código ' +AValueId +' já existe na tabela ' +FTableName +sLineBreak +
+      'Defina outro código e tente salvar novamente!');
+  end;
 end;
 
 function TCadTabFunctions.ExistName(ADataSet: TDataSet; AValueName: string;
@@ -109,8 +104,11 @@ function TCadTabFunctions.ExistName(ADataSet: TDataSet; AValueName: string;
 begin
   Result := ExistValue(ADataSet,FFieldName,AValueName,AActionState);
   if Result then
-    Result := MyMessage.Dialog('Salvar',Concat('Já existe um registro com o mesmo nome.',sDblLineBreak,
-      'Deseja continuar?'),mdYesNo);
+  begin
+    HMessage.Dialog.Dialog('Salvar',
+      'Já existe um registro com o mesmo Nome/Descrição na tabela ' +FTableName +sLineBreak +
+      'Deseja salvar mesmo assim?',mdYesNo,mtyWarning);
+  end;
 end;
 
 function TCadTabFunctions.ExistValue(ADataSet: TDataSet; AFieldName: string; AValue: string; AActionState: TActionState): Boolean;
@@ -121,7 +119,7 @@ begin
   if (AActionState=asEdit) or (FFieldId='') then
     Exit;
   LCmdSQL := Concat('SELECT COUNT(',AFieldName,') FROM ',FTableName,' WHERE ',AFieldName,' = ',AValue.QuotedString);
-  Result := DataBase.DataSet(ADataSet).Open(LCmdSQL,AFieldName,'0');
+  Result := UNodusDB.Manager.DataSet(ADataSet).Open(LCmdSQL,AFieldName,'0');
 end;
 
 class function TCadTabFunctions.New: iCadTabFunctions;
@@ -151,8 +149,10 @@ begin
   Result := (LRequiredFields='');
   if not Result then
   begin
-    MyMessage.Show('Salvar',Concat('Campo obrigatórios devem ser preenchidos:', sDblLineBreak,
-      'O(s) campo(s) ', sLineBreak, LRequiredFields, sLineBreak,'deve(m) ser preenchido(s)'),mtAtencao);
+    HMessage.Show.Show('Salvar',
+      'Campos obrigatórios devem ser preenchidos:' +sDblLineBreak +
+      'O(s) campo(s): ' +sLineBreak +LRequiredFields +sLineBreak +
+      ' devem ser preenchido(s).', mtyWarning);
   end;
 end;
 

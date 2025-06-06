@@ -17,10 +17,9 @@ type
   { Private declarations }
   public
   { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
     class function New : iControllerViewBrowser;
   { declarations of iControllerViewBrowser }
+    //todo: Implementar este método dentro do framework Unitool
     procedure ConfigColumnsTitle(AGrid: TDBGrid; AFieldName: string);
     procedure ConfigColumnsWidth(AGrid: TDBGrid; AFormWidth: Integer);
   protected
@@ -30,8 +29,8 @@ type
 implementation
 
 uses
-  Tools4d.Router,
   System.Classes,
+  Unitool.Base.Router,
   Vcl.Graphics;
 
 { TControllerViewBrowser }
@@ -75,7 +74,7 @@ begin
     Exit;
   // calcula a largura sobrante do formulário e define a largura de cada coluna
   // que foi definida com largura zero.
-  LColWidth := Formatar.RoundValue((AFormWidth - LColWidth)/LCount);
+  LColWidth := UFormat.RoundValue((AFormWidth - LColWidth)/LCount);
   // define a largura calcula nas colunas que estão zeradas.
   for var i := 0 to Pred(AGrid.Columns.Count) do
     with AGrid.Columns.Items[i] do
@@ -83,17 +82,6 @@ begin
       if Width = 0 then
         Width := LColWidth;
     end;
-end;
-
-constructor TControllerViewBrowser.Create;
-begin
-
-end;
-
-destructor TControllerViewBrowser.Destroy;
-begin
-
-  inherited;
 end;
 
 class function TControllerViewBrowser.New: iControllerViewBrowser;

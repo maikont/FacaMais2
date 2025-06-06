@@ -358,6 +358,7 @@ inherited ViewMain: TViewMain
       Options.Behaviour.TabRightClickSelect = True
       Options.Behaviour.ActivateNewTab = True
       Options.Behaviour.DebugMode = False
+      Options.Behaviour.CloseOnWheel = True
       Options.Behaviour.IgnoreDoubleClicksWhileAnimatingMovement = True
       Options.Scrolling.Enabled = True
       Options.Scrolling.ScrollButtons = csbNone

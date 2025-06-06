@@ -5,7 +5,7 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
-  Search.Classes,
+  Unitool.Search.Classes,
   Vcl.Forms;
 
 type
@@ -20,10 +20,10 @@ type
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
-    destructor Destroy; override;
+    //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function SBrowse: TSBrowse;
+    function USBrowser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -33,10 +33,13 @@ implementation
 
 uses
   Controller.Cad.Comum,
-  System.MyUtils,
-  System.MyUtils.BrowseClass,
+  Helper,
+  Helper.Browser,
+  Helper.Browser.Classes,
+  System.StrUtils,
   System.SysUtils,
-  Tools4D, System.StrUtils;
+  Unitool.Base,
+  Unitool.Search.Types;
 
 { TControllerCadCidade }
 
@@ -45,18 +48,13 @@ begin
   FDataSet := ADataSet;
 end;
 
-destructor TControllerCadCidade.Destroy;
-begin
-  inherited;
-end;
-
 function TControllerCadCidade.GetEstadoPais: string;
 var
   LEstado, LPais: string;
 begin
   Result := '';
-  LEstado := MySelect('SIGLA','ESTADO','ID_ESTADO = '+FDataSet.FieldByName('ID_ESTADO').AsString);
-  LPais := MySelect('ABREVIACAO','PAIS','ID_PAIS = '+FDataSet.FieldByName('ID_PAIS').AsString);
+  LEstado := HSelect('ESTADO','SIGLA','ID_ESTADO = '+FDataSet.FieldByName('ID_ESTADO').AsString);
+  LPais := HSelect('PAIS','ABREVIACAO','ID_PAIS = '+FDataSet.FieldByName('ID_PAIS').AsString);
   if LEstado = '' then Exit;
   Result := LEstado +' \ ' +IfThen(LEstado<>'',' \ ' +LPais,'');
 end;
@@ -66,13 +64,9 @@ begin
   with FDataSet do
   begin
     if Sender.AsString <> '' then
-    begin
-      FieldByName('ID_PAIS').AsString := MySelect('ID_PAIS','ESTADO','ID_ESTADO = '+Sender.AsString);;
-    end
+      FieldByName('ID_PAIS').AsString := HSelect('ESTADO','ID_PAIS','ID_ESTADO = '+Sender.AsString)
     else
-    begin
       FieldByName('ID_PAIS').Clear;
-    end;
   end;
   SetNomeCompleto;
 end;
@@ -83,13 +77,11 @@ begin
   begin
     if RecordCount > 0 then
     begin
-      MyGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO')).Estado;
-//      MyGetValue(FieldByName('ID_MICRORREGIAO'),AView.FindComponent('editMICROREGIAO')).Microregiao;
+      HGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO'),rtDescription).Estado;
     end
     else
     begin
       ClearValue(FindComponent('editESTADO'));
-//      ClearValue(FindComponent('editMICROREGIAO'));
     end;
   end;
 end;
@@ -104,9 +96,9 @@ begin
   SetNomeCompleto;
 end;
 
-function TControllerCadCidade.SBrowse: TSBrowse;
+function TControllerCadCidade.USBrowser: TUSBrowser;
 begin
-  Result := TBrowseClass.New.Cidade;
+  Result := THUBrowser.New.Cidade;
 end;
 
 procedure TControllerCadCidade.SetDefaultValues;
@@ -119,7 +111,7 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do HMessage.Exception.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
@@ -133,7 +125,8 @@ begin
       FieldByName('ID_ESTADO').OnChange := IdEstadoChange;
     end;
   except
-    on e:Exception do MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do
+      HMessage.Exception.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

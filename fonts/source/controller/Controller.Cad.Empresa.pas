@@ -5,7 +5,7 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
-  Search.Classes,
+  Unitool.Search.Classes,
   Vcl.Forms;
 
 type
@@ -22,7 +22,7 @@ type
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function SBrowse: TSBrowse;
+    function SBrowse: TUSBrowse;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -35,7 +35,7 @@ uses
   System.MyUtils,
   System.MyUtils.BrowseClass,
   System.SysUtils,
-  Tools4D;
+  Unitool.Base;
 
 { TControllerCadEmpresa }
 
@@ -101,7 +101,7 @@ begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEmpresa.SBrowse: TSBrowse;
+function TControllerCadEmpresa.SBrowse: TUSBrowse;
 begin
   Result := TBrowseClass.New.Empresa;
 end;

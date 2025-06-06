@@ -7,7 +7,7 @@ uses
   Data.DB,
   Model.Entidade.Interfaces,
   System.StrUtils,
-  Tools4D.Types;
+  Unitool.Base.Types;
 
 type
   TControllerEntidade = class(TInterfacedObject, iControllerEntidade)
@@ -20,7 +20,6 @@ type
   public
   { Public declarations }
     constructor Create(AModelEntidade: iModelEntidade);
-    destructor Destroy; override;
     class function New(AModelEntidade: iModelEntidade) : iControllerEntidade;
   { declarations of iControllerEntidade }
     function Append: Boolean;
@@ -47,11 +46,13 @@ type
 implementation
 
 uses
+  Controller.Mapping.Entity,
+  Helper,
   Model.Connection,
-  System.MyUtils,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router, Controller.Mapping.Entity;
+  Unitool.Base,
+  Unitool.Base.Constants,
+  Unitool.Base.Router;
 
 { TControllerEntidade }
 
@@ -62,10 +63,11 @@ begin
   Result := False;
   try
     //verifica se existe uma transacao ativa com a tabela;
-    if Database.InEditModes(FModelEntidade.DataSet) then
+    if UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
     begin
-      MyMessage.Show('Incluir',Concat('Já existe uma operação de inclusão ou edição em andamento.',sLineBreak,
-        'Antes de prosseguir, cancele a operação atual.'),mtAtencao);
+      HMessage.Warning.Warning('Incluir',
+        'Já existe uma operação de inclusão ou edição em andamento.' +sLineBreak +
+        'Antes de prosseguir, cancele a operação atual.');
       Exit;
     end;
     //prepara o dataset para inclusão de novo registro;
@@ -81,19 +83,24 @@ begin
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'Append');
+      HMessage.Exception.Exception(e,Self.UnitName,'Append');
   end;
 end;
 
 function TControllerEntidade.ApplyUpdates(AValue_ID: string; AActionState: TActionState; AAutoGenerateID: Boolean=False): Boolean;
 begin
   Result := False;
+  if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
+  begin
+    HMessage.Warning.Warning(Self.UnitName,'ApplyUpdates','O componente DataSet não está em modo de edição.');
+  end;
+
   FModelEntidade.SetValueId(Column_ID, AValue_ID);
   if CanApplyUpdates(AActionState,AAutoGenerateID) then
   begin
     ReplaceCharacters(FModelEntidade.DataSet);
     Result := FModelEntidade.ApplyUpdates;
-    Database.RefreshConnection(modelConnection.FConnMain);
+    UNodusDB.Manager.Connection(modelConnection.FConnMain).RefreshConnection;
   end;
 end;
 
@@ -102,11 +109,11 @@ var
   LQuery: TDataSet;
 begin
   Result := False;
-  LQuery := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
+  LQuery := HFactoryQuery;
   try
     //Verifica se os campos obrigatórios estão preenchidos.
     //  se não estiverem sai do método;
-    if not Database.RequiredFields(FModelEntidade.DataSet) then
+    if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).RequiredFieldsInformed then
       Exit;
     //Se a ação for igual a asEdit permite a operação.
     if AActionState = asEdit then
@@ -149,7 +156,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'Cancel');
+      HMessage.Exception.Exception(e,Self.UnitName,'Cancel');
   end;
 end;
 
@@ -161,7 +168,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'Close');
+      HMessage.Exception.Exception(e,Self.UnitName,'Close');
   end;
 end;
 
@@ -194,23 +201,17 @@ function TControllerEntidade.Delete: Boolean;
 begin
   Result := False;
   try
-    if MyMessage.Delete then
+    if HMessage.Dialog.Delete then
     begin
       FModelEntidade.Delete;
       FModelEntidade.ApplyUpdates;
-      Database.RefreshConnection(modelConnection.FConnMain);
+      UNodusDB.Manager.Connection(modelConnection.FConnMain).RefreshConnection;
       Result := True;
     end;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'Delete');
+      HMessage.Exception.Exception(e,Self.UnitName,'Delete');
   end;
-end;
-
-destructor TControllerEntidade.Destroy;
-begin
-
-  inherited;
 end;
 
 function TControllerEntidade.Edit: Boolean;
@@ -221,66 +222,68 @@ begin
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'Edit');
+      HMessage.Exception.Exception(e,Self.UnitName,'Edit');
   end;
 end;
 
 function TControllerEntidade.ExistsId(AQuery: TDataSet; AAutoGenerateID: Boolean=False): Boolean;
+var
+  LCmdSQL, LColumn_ID, LTable_NAME, LValue_ID: string;
+  LFieldType: TFieldType;
 begin
   Result := True;
-  var LColumn_ID: string      := Column_ID;
-  var LTable_NAME: string     := Table_Name;
-  var LValueId: string        := FModelEntidade.DataSet.FieldByName(LColumn_ID).AsString;
-  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LColumn_ID).DataType;
-
-  if FModelEntidade.DataSet.State in [dsEdit] then
-  begin
-    Result := False;
-    Exit;
-  end;
+  LColumn_ID := Column_ID;
+  LTable_NAME := Table_Name;
+  LValue_ID := FModelEntidade.DataSet.FieldByName(LColumn_ID).AsString;
+  LFieldType := FModelEntidade.DataSet.FieldByName(LColumn_ID).DataType;
 
   if (LTable_NAME = '') and (LColumn_ID = '') then
   begin
-    MyMessage.Error('[Salvar] Existe código','Não foi possível obter o nome da tabela e do campo.');
+    HMessage.Error.Error('[Salvar]: Existe código','Não foi possível obter o nome da tabela e do campo.');
     Exit;
   end;
-  var LCmdSQL: string := Concat('SELECT COUNT(',LColumn_ID,') ',LColumn_ID,
-                                ' FROM ',LTable_NAME,
-                                ' WHERE ',LColumn_ID,' = ',IfThen(LFieldType in _StringField,LValueId.QuotedString,LValueId));
-  Result := Database.DataSet(AQuery).Open(LCmdSQL,LColumn_ID,'0');
+
+  LCmdSQL := 'SELECT COUNT(' +  LColumn_ID +') ' +LColumn_ID +' FROM ' +LTable_NAME +
+             ' WHERE ' +LColumn_ID +' = ' +IfThen(LFieldType in _StringField,QuotedStr(LValue_ID),LValue_ID);
+  Result := UNodusDB.Manager.DataSet(AQuery).Open(LCmdSQL,LColumn_ID,'0');
 
   if (Result) and (not AAutoGenerateID) then
   begin
     LTable_NAME := TextoModoTitulo(LTable_NAME, True);
-    MyMessage.Error('[Salvar] Existe código',Concat('O código ',LValueId,' já existe na tabela ',
-      LTable_NAME,sLineBreak,'Defina outro código e tente novamente.'));
+    HMessage.Error.Error('[Salvar]: Existe código',
+      'O código ' +LValue_ID +' já existe na tabela ' +
+      LTable_NAME +sLineBreak +'Defina outro código e tente novamente.');
   end;
 end;
 
 function TControllerEntidade.ExistsName(AQuery: TDataSet): Boolean;
+var
+  LCmdSQL, LColumn_NAME, LTable_NAME, LValue_NAME: string;
+  LFieldType: TFieldType;
 begin
   Result := True;
-  var LColumn_NAME: string    := Column_NAME;
-  var LTable_NAME: string     := Table_Name;
-  var LValueName: string      := FModelEntidade.DataSet.FieldByName(LColumn_NAME).AsString;
-  var LFieldType: TFieldType  := FModelEntidade.DataSet.FieldByName(LColumn_NAME).DataType;
+  LColumn_NAME := Column_NAME;
+  LTable_NAME := Table_Name;
+  LValue_NAME := FModelEntidade.DataSet.FieldByName(LColumn_NAME).AsString;
+  LFieldType := FModelEntidade.DataSet.FieldByName(LColumn_NAME).DataType;
+
 
   if (LTable_NAME = '') and (LColumn_NAME = '') then
   begin
-    MyMessage.Error('[Salvar] Existe nome','Não foi possível objeter o nome da tabela e do campo.');
+    HMessage.Error.Error('Salvar','Não foi possível obter o nome da tabela e do campo.');
     Exit;
   end;
 
-  var LCmdSQL: string := Concat('SELECT COUNT(',LColumn_NAME,') ',LColumn_NAME,
-                                ' FROM ',LTable_NAME,
-                                ' WHERE ',LColumn_NAME,' = ',IfThen(LFieldType in _StringField,LValueName.QuotedString,LValueName));
-  Result := Database.DataSet(AQuery).Open(LCmdSQL,LColumn_NAME,'0');
+  LCmdSQL := 'SELECT COUNT(' +  LColumn_NAME +') ' +LColumn_NAME +' FROM ' +LTable_NAME +
+             ' WHERE ' +LColumn_NAME +' = ' +IfThen(LFieldType in _StringField,QuotedStr(LValue_NAME),LValue_NAME);
+  Result := UNodusDB.Manager.DataSet(AQuery).Open(LCmdSQL,LColumn_NAME,'0');
 
-  if Result then
+  if (Result) then
   begin
-    LTable_NAME := TextoModoTitulo(LTable_NAME,True);
-    Result := MyMessage.Dialog('[Salvar] Existe nome',Concat('O nome ',LValueName,' já existe na tabela ',
-                LTable_NAME,sLineBreak,'Deseja incluir o registro mesmo assim?.'),dfYes,mdYesNo);
+    LTable_NAME := TextoModoTitulo(LTable_NAME, True);
+    HMessage.Dialog.Dialog('Salvar',
+      'O nome ' +LValue_NAME +' já existe na tabela ' +LTable_NAME +sLineBreak +
+      'Deseja salvar o registro mesmo assim?.',dfNo,mdYesNo,mtyConfirmation);
   end;
 end;
 
@@ -298,8 +301,8 @@ function TControllerEntidade.Gen_ID: string;
 var
   LQuery: TDataSet;
 begin
-  LQuery := FactoryQuery;
-  Result := Database.DataSet(LQuery)
+  LQuery := HFactoryQuery;
+  Result := UNodusDB.Manager.Helper().Select()
     .Select({Select}'RDB$GENERATOR_NAME',
               {From}'RDB$GENERATORS',
              {Where}'RDB$SYSTEM_FLAG = 0 '+

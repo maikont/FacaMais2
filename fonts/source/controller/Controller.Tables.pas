@@ -3,7 +3,7 @@ unit Controller.Tables;
 interface
 
 uses
-  Conexao.Generator;
+  Unitool.NodusDB.Generator;
 
 type
   iTableSequence = interface
@@ -19,7 +19,7 @@ type
   TTableSequence = class(TInterfacedObject, iTableSequence)
   private
   { Private declarations }
-    FGenerator: TConexaoGenerator;
+    FGenerator: TUNodusDBGenerator;
   public
   { Public declarations }
     FSequenceName: string;
@@ -51,7 +51,7 @@ end;
 
 constructor TTableSequence.Create;
 begin
-  FGenerator := TConexaoGenerator.Create(modelConnection.FConnMain,FSequenceName);
+  FGenerator := TUNodusDBGenerator.Create(modelConnection.FConnMain,FSequenceName);
 end;
 
 destructor TTableSequence.Destroy;

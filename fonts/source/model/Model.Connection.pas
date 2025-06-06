@@ -39,9 +39,9 @@ var
 implementation
 
 uses
-  System.MyUtils,
-  Tools4D,
-  Tools4D.Router,
+  Helper,
+  Unitool.Base,
+  Unitool.Base.Router,
   Vcl.Controls,
   Vcl.Forms,
   View.Login;
@@ -62,15 +62,13 @@ end;
 
 function TmodelConnection.ConnectDataBase: Boolean;
 begin
-  Result := Conexao.Param.Connection(FConnMain,IniFilePath,FDataBaseName).SetParam;
+  Result := UNodusDB.Param.Connection(FConnMain,IniFilePath,FDataBaseName).SetParam;
   if not Result then
   begin
-    MyMessage.Error('Conecatar com o banco de dados.',
-      Concat('Não foi possível estabelecer uma conexão com o banco de dados.',sLineBreak,
-             'Verifique se os parâmetros de conexão estão corretos.'));
+    HMessage.Error.Connection(Self.UnitName,'ConnectDataBase');
     Exit;
   end;
-  Conexao.Param.Connection(FConnQuery,IniFilePath,FDataBaseName).SetParam;
+  UNodusDB.Param.Connection(FConnQuery,IniFilePath,FDataBaseName).SetParam;
   FConnected := Result;
 end;
 
@@ -91,8 +89,8 @@ end;
 
 procedure TmodelConnection.CreateConnectionComponent;
 begin
-  FConnMain   := Conexao.Factory.Connection.Component;
-  FConnQuery  := Conexao.Factory.Connection.Component;
+  FConnMain := UNodusDB.Factory.Connection.Component;
+  FConnQuery := UNodusDB.Factory.Connection.Component;
 end;
 
 procedure TmodelConnection.CreateViewLogin;
@@ -127,7 +125,7 @@ begin
   ///  se não existir interrompe o procedimento de login.
   if not FileExists(IniFilePath) then
   begin
-    MyMessage.Error('Login',Concat('O arquivo de conexão não foi encontrado: ',sLineBreak,IniFilePath));
+    HMessage.Error.Error('Login',Concat('O arquivo de conexão não foi encontrado: ',sLineBreak,IniFilePath));
     Exit;
   end;
   ///  Cria o formulario e executa o procedimento de login do sistema.
@@ -152,7 +150,8 @@ begin
     else
       LResultLogin := True;
   end;
-  if Result then DeleteFile(ExtractFileDir(ParamStr(0)) +'\FacaMaisV2_MemoryManager_EventosLog.txt');
+  if Result then
+    DeleteFile(ExtractFileDir(ParamStr(0)) +'\FacaMaisV2_MemoryManager_EventosLog.txt');
 end;
 
 end.

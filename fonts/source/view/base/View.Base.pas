@@ -23,7 +23,6 @@ type
     ImageHint: TImageList;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
-    procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
     { Private declarations }
@@ -37,7 +36,7 @@ var
 implementation
 
 uses
-  Tools4D.Router,
+  Unitool.Base.Router,
   View.Base.DB.Cad;
 
 {$R *.dfm}
@@ -45,11 +44,6 @@ uses
 procedure TViewBase.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
   Self.Release;
-end;
-
-procedure TViewBase.FormCreate(Sender: TObject);
-begin
-  //
 end;
 
 procedure TViewBase.FormKeyPress(Sender: TObject; var Key: Char);
@@ -65,7 +59,7 @@ end;
 procedure TViewBase.FormShow(Sender: TObject);
 begin
   // não remover esta instrução:
-  // formulário principal utiliza este evento para inicializar a aplicação
+  // formulário principal utiliza este evento para inicializar a aplicação;
 end;
 
 end.

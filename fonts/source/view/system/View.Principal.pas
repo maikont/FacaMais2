@@ -18,10 +18,8 @@ unit View.Principal;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   ChromeTabs,
   ChromeTabsClasses,
   System.Classes,
@@ -89,10 +87,9 @@ implementation
 
 uses
   Model.Connection,
-  System.MyUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Types,
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.Base.Types,
   View.Fundo,
   View.Menu;
 
@@ -120,7 +117,7 @@ end;
 
 procedure TViewMain.buttonSettingClick(Sender: TObject);
 begin
-  Component.PopupMenu(menuConfig).Open(buttonSetting, ppDownLeft);
+  UComponent.PopupMenu(menuConfig).Open(buttonSetting, ppDownLeft);
 end;
 
 procedure TViewMain.ConfigViewMain;
@@ -159,7 +156,7 @@ end;
 
 procedure TViewMain.CreateViewMenu;
 begin
-  Forms.FormDock(TViewMenu, tabPrincipal, cardpanelPrincipal, True);
+  UComponent.Form.FormDock(TViewMenu, tabPrincipal, cardpanelPrincipal, True);
 end;
 
 function TViewMain.ExitSistem: Boolean;
@@ -208,7 +205,7 @@ end;
 
 procedure TViewMain.tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
 begin
-  Component.Event.OnActiveTabChanged(cardpanelPrincipal, ATab);
+  UComponent.Event.OnActiveTabChanged(cardpanelPrincipal, ATab);
 end;
 
 procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
@@ -216,7 +213,7 @@ begin
   Close := CanCloseForm(ATab.Caption, ATab.Tag);
   if Close then
   begin
-    Component.Event.OnButtonCloseTabClick(cardpanelPrincipal, ATab);
+    UComponent.Event.OnButtonCloseTabClick(cardpanelPrincipal, ATab);
   end;
 end;
 

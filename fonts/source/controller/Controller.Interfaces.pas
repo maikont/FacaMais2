@@ -4,8 +4,9 @@ interface
 
 uses
   Data.DB,
-  Tools4D.Types,
-  Vcl.Forms, Search.Classes;
+  Unitool.Base.Types,
+  Unitool.Search.Classes,
+  Vcl.Forms;
 
 type
   iControllerEntidade = interface
@@ -31,7 +32,7 @@ type
 
   iControllerCad = interface
   ['{651773CF-DF86-4E6D-9785-4CF4F03048C5}']
-    function SBrowse: TSBrowse;
+    function USBrowser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;

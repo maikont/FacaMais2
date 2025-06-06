@@ -4,7 +4,7 @@ interface
 
 uses
   System.Classes,
-  Tools4D.Types;
+  Unitool.Base.Types;
 
 type
   iControllerCadKeyDown = interface
@@ -27,7 +27,6 @@ type
   public
   { Public declarations }
     constructor Create(ASender, AReturned: TObject; var AKey: Word; AShift: TShiftState);
-    destructor Destroy; override;
     class function New(ASender: TObject; var AKey: Word; AShift: TShiftState): iControllerCadKeyDown; overload;
     class function New(ASender, AReturned: TObject; var AKey: Word; AShift: TShiftState): iControllerCadKeyDown; overload;
   { declarations of iControllerCadKeyDown }
@@ -45,22 +44,20 @@ const _ComponentName: array[0..3] of string = (
 implementation
 
 uses
-  // Winapi
   Winapi.Windows,
-  //
-  System.MyUtils,
+  Helper,
   System.StrUtils,
-  Tools4D,
+  Unitool.Base,
+  Vcl.Forms,
   View.Base.DB.Cad,
-  View.CadTab.EmpresaGrupo,
-  Vcl.Forms;
+  View.CadTab.EmpresaGrupo;
 
 { TControllerCadComumKeyDown }
 
 function TControllerCadComumKeyDown.Browse: Boolean;
 begin
   case IndexStr(ExtractName(FSender),_ComponentName) of
-    0: Result := MyDialog(FSender,FReturned,FKey).EmpresaGrupo;
+    0: Result := HBrowser(FSender,FReturned,FKey).EmpresaGrupo;
 //    1: Result := Cidade;
 //    2: Result := Estado;
 //    3: Result := Pais;
@@ -93,12 +90,6 @@ begin
   FReturned := TComponent(AReturned);
   FKey := AKey;
   FShift := AShift;
-end;
-
-destructor TControllerCadComumKeyDown.Destroy;
-begin
-
-  inherited;
 end;
 
 function TControllerCadComumKeyDown.OnKeyDown: Boolean;

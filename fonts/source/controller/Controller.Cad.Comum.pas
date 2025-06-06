@@ -29,8 +29,6 @@ type
     function ValueNullOrDifferent(AFieldName, AValueOld, AValueNew: string): Boolean;
   public
   { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
     class function New : iControllerCadComum;
   { declarations of iControllerCadComum }
     function DoGetValue(ASender, AReturner: TComponent): Boolean;
@@ -53,11 +51,11 @@ uses
   System.MyUtils,
   System.StrUtils,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Vcl.StdCtrls,
+  Unitool.Base,
+  Unitool.Base.Router,
   Vcl.Controls,
-  Vcl.Forms;
+  Vcl.Forms,
+  Vcl.StdCtrls;
 
 { TControllerCadComum }
 
@@ -113,17 +111,6 @@ begin
     FCNPJCadastro.Free;
     Screen.Cursor := crDefault;
   end;
-end;
-
-constructor TControllerCadComum.Create;
-begin
-
-end;
-
-destructor TControllerCadComum.Destroy;
-begin
-
-  inherited;
 end;
 
 function TControllerCadComum.DoGetValue(ASender, AReturner: TComponent): Boolean;

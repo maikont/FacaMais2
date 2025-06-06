@@ -3,21 +3,17 @@ unit View.Base.DB;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  // OrmBr
-  dbebr.factory.interfaces,
-  //
   Controller.Interfaces,
   Data.DB,
+  dbebr.factory.interfaces,
   Model.Entidade.Interfaces,
   System.Classes,
   System.ImageList,
   System.SysUtils,
   System.Variants,
-  Tools4D.Router.Conexao,
-  Tools4D.Types,
+  Unitool.Base.Types,
   Vcl.ComCtrls,
   Vcl.Controls,
   Vcl.Dialogs,
@@ -51,13 +47,13 @@ type
   protected
     { Protected declarations }
     // <View.Base.DB> inheritance methods (usar override)
-    procedure ConfigDefaultValues; virtual;
-    procedure ConfigEvents; virtual;
-    procedure ConfigFields; virtual;
-    procedure ConfigLoadValues; virtual;
-    procedure DoSetFocus; virtual;
+    procedure ConfigDefaultValues; virtual; abstract;
+    procedure ConfigEvents; virtual; abstract;
+    procedure ConfigFields; virtual; abstract;
+    procedure ConfigLoadValues; virtual; abstract;
+    procedure DoSetFocus; virtual; abstract;
     procedure OnFormCreate; virtual;
-    procedure OnFormShow; virtual;
+    procedure OnFormShow; virtual; abstract;
   end;
 
 var
@@ -66,16 +62,14 @@ var
 implementation
 
 uses
-  // OrmBr
-  ormbr.form.monitor,
-  //
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
+  Helper,
   Model.Connection,
-  System.MyUtils,
+  ormbr.form.monitor,
   System.StrUtils,
-  Tools4D,
-  Tools4D.Router;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Connection,
+  Unitool.NodusDB.ORMBr.Container;
 
 {$R *.dfm}
 
@@ -84,12 +78,12 @@ uses
 procedure TViewBaseDB.Connect;
 begin
   try
-    FConnection := TConexaoORMBrConnection.New(modelConnection.FConnMain).DBConnection;
+    FConnection := TUNodusDBORMBrConnection.New(modelConnection.FConnMain).DBConnection;
     CreateSQLMonitor;
   except
     on e:Exception do
     begin
-      MyMessage.Exception(e,Self.Name,'Connect');
+      HMessage.Exception.Exception(e,Self.Name,'Connect');
       Self.Close;
     end;
   end;
@@ -161,39 +155,7 @@ begin
     if (Self.Components[i].InheritsFrom(TComponent)) and
        (flRequired in FieldFlag(Self.Components[i].Tag))
     then
-      Component.Custom.SetColor(Self.Components[i],clInfoBk);
+      UComponent.Custom.SetColor(Self.Components[i],clInfoBk);
 end;
-
-{$REGION 'inheritance methods'}
-procedure TViewBaseDB.OnFormShow;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.ConfigDefaultValues;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.ConfigEvents;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.ConfigFields;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.ConfigLoadValues;
-begin
-  //Implementar nas classes herdadas;
-end;
-
-procedure TViewBaseDB.DoSetFocus;
-begin
-  //Implementar nas classes herdadas;
-end;
-{$ENDREGION}
 
 end.
