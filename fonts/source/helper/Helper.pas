@@ -13,7 +13,8 @@ uses
   function HBrowser(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AKey: Word): iHBrowser;
   function HCanCloseForm(ACaption: string; ATag: Integer=0): Boolean;
   function HFactoryQuery: TDataSet;
-  function HGetValue(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AResultType: TResultType): iHGetValue;
+  function HGetConnectionQuery: TComponent;
+  function HGetValue(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AResultType: TResultType=rtDescription): iHGetValue;
   function HMappingName(ACaption: string): string;
   function HMessage: iUMessage;
   function HSelect(ATableName,AFieldName,AFilterText: string): string;
@@ -55,7 +56,7 @@ begin
   begin
     if UNodusDB.Manager.DataSet(TViewBaseDBCad(LForm).FModelEntidade.DataSet).InEditModes then
     begin
-      Result := UMessage.Dialog.Dialog(ACaption,
+      Result := UMessage.Dialog(ACaption,
                   'O formulário está em modo de edição.' +sLineBreak +
                   'Fechá-lo neste momento fará com que as informações que ' +
                   'não foram salvas sejam perdidas.' +sDblLineBreak +
@@ -69,7 +70,12 @@ begin
   Result := UNodusDB.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
 end;
 
-function HGetValue(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AResultType: TResultType): iHGetValue;
+function HGetConnectionQuery: TComponent;
+begin
+  Result := modelConnection.FConnQuery;
+end;
+
+function HGetValue(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AResultType: TResultType=rtDescription): iHGetValue;
 begin
   Result := THGetValue.New(AComponent_CODE,AComponent_DESCRIPTION,AResultType);
 end;

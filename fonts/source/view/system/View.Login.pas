@@ -86,10 +86,10 @@ implementation
 
 uses
   System.IniFiles,
-  System.MyUtils,
+  Helper,
   System.StrUtils,
-  Tools4D,
-  Tools4D.Router,
+  Unitool.Base,
+  Unitool.Base.Router,
   View.Fundo;
 
 {$R *.dfm}
@@ -108,7 +108,7 @@ end;
 
 procedure TViewLogin.LoginCancel;
 begin
-  if MyMessage.Dialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
+  if HMessage.Dialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
     Self.ModalResult := mrAbort;
 end;
 
@@ -118,7 +118,7 @@ begin
 //     or (editUsuario.Text = '')
 //     or (editSenha.Text = '')
   then
-    MyMessage.Error('Login','Os campos Banco de Dados, Usuário e Senha devem ser preenchidos.')
+    HMessage.Error('Login','Os campos Banco de Dados, Usuário e Senha devem ser preenchidos.')
   else
     Self.ModalResult := mrOk;
 end;
@@ -130,7 +130,7 @@ end;
 
 procedure TViewLogin.ConfigForm;
 begin
-  Component.RoundBorder(panelAcessar,5,5);
+  UComponent.Helper.RoundBorder(panelAcessar,5,5);
   labelVersao.Caption := SystemVersion;
   labelUsuario.Caption := '';
   labelSenha.Caption := '';

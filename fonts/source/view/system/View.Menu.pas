@@ -115,8 +115,8 @@ var
 implementation
 
 uses
-  System.MyUtils,
-  Tools4D.Router,
+  Helper,
+  Unitool.Base.Router,
   View.Principal;
 
 {$R *.dfm}
@@ -125,8 +125,8 @@ procedure TViewMenu.actMenuExecute(Sender: TObject);
 var
   LCaption: string;
 begin
-  LCaption := MappingName(TAction(Sender).Name);
-  Component.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
+  LCaption := HMappingName(TAction(Sender).Name);
+  UComponent.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
 end;
 
 procedure TViewMenu.actMappingFormExecute(Sender: TObject);
@@ -146,9 +146,9 @@ var
   LCardName: string;
   LCardPanel: TCardPanel;
 begin
-  LCardName := MappingName(TCategoryButtons(Sender).Name);
+  LCardName := HMappingName(TCategoryButtons(Sender).Name);
   LCardPanel := TCardPanel(FindComponent(Concat('cardpanel',LCardName)));
-  Component.CardPanel(LCardPanel).CardChange(Button.Index);
+  UComponent.CardPanel(LCardPanel).CardChange(Button.Index);
 end;
 
 procedure TViewMenu.ConfigMenu;
@@ -182,7 +182,7 @@ end;
 
 procedure TViewMenu.MappingForm(AFormName: string);
 begin
-  Forms.FormDock(AFormName,ViewMain.tabPrincipal,ViewMain.cardpanelPrincipal,Self);
+  UComponent.Form.FormDock(AFormName,ViewMain.tabPrincipal,ViewMain.cardpanelPrincipal,Self);
 end;
 
 procedure TViewMenu.OnChangeMenu(AMenu: string);

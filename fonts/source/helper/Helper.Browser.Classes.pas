@@ -114,7 +114,7 @@ end;
 
 function THUBrowser.Empresa: TUSBrowser;
 begin
-  Result := FUSBrowse;
+  Result := FUSBrowser;
   with Result do
   begin
     Caption := 'Empresas';
@@ -149,7 +149,7 @@ end;
 
 function THUBrowser.EmpresaGrupo: TUSBrowser;
 begin
-  Result := FUSBrowse;
+  Result := FUSBrowser;
   with Result do
   begin
     Caption := 'Grupos Empresariais';
@@ -180,7 +180,7 @@ end;
 
 function THUBrowser.Estado: TUSBrowser;
 begin
-  Result := FUSBrowse;
+  Result := FUSBrowser;
   with Result do
   begin
     Caption := 'Estados';
@@ -216,7 +216,7 @@ end;
 
 function THUBrowser.Pais: TUSBrowser;
 begin
-  Result := FUSBrowse;
+  Result := FUSBrowser;
   with Result do
   begin
     Caption := 'Países';

@@ -50,8 +50,8 @@ implementation
 uses
   Controller.Cad.EmpresaGrupo,
   Model.Entidade.EmpresaGrupo,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -60,7 +60,7 @@ uses
 procedure TViewCadTabEmpresaGrupo.ConfigFields;
 begin
   inherited;
-  DataBase.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditNOME,[flRequired]);
 end;
 

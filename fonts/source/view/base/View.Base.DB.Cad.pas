@@ -260,7 +260,7 @@ begin
   buttonDelete.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonRecursos.Visible  := (FActionState in _BtnActionsVisible) and (FPopupRecursoDoOpen) and (not FOpenCad);
   buttonBrowse.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonSave.Visible      := (FActionState in _BtnSaveVisible) and (Database.InEditModes(FModelEntidade.DataSet));
+  buttonSave.Visible      := (FActionState in _BtnSaveVisible) and (UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes);
   buttonCancel.Visible    := (FActionState in _BtnCancelVisible);
   ConfigBtnLeft;
 end;
@@ -321,7 +321,7 @@ begin
   Result := FControllerEntidade.Open(editCadCodigo.Text);
   if not Result then
   begin
-    MyMessage.Error(GetActionName(FActionState),'O código informado não está cadastrado!');
+    HMessage.Error(GetActionName(FActionState),'O código informado não está cadastrado!');
     if FActionState = asCancel then
       OnButtonClick(buttonCancel);
   end
@@ -347,7 +347,7 @@ begin
     begin
       editCadCodigo.Clear;
       FControllerEntidade.Close;
-      MyMessage.Atencao('Excluir',Concat('O registro foi excluído!'));
+      HMessage.Confirmation('Excluir',Concat('O registro foi excluído!'));
     end;
   end;
 end;
@@ -389,12 +389,12 @@ begin
   begin
     //se já existe outro cadastro com o codigo digitado
     //  prepara o formulario para digitação de novo código.
-    MyMessage.Atencao('Incluir','O código informado já existe.' +sLineBreak
+    HMessage.Warning('Incluir','O código informado já existe.' +sLineBreak
       +'Insira outro valor e tente novamente.');
     FControllerEntidade.Close;
     editCadCodigo.Clear;
     editCadCodigo.ReadOnly := False;
-    Component.SetFocus(editCadCodigo);
+    UComponent.Helper.SetFocus(editCadCodigo);
   end;
 end;
 
@@ -405,7 +405,7 @@ begin
   LFocusedControl := GetFocusedControl(Self);
   try
     Screen.Cursor := crHourGlass;
-    Component.SetFocus(editCadCodigo);
+    UComponent.Helper.SetFocus(editCadCodigo);
     if FControllerEntidade.ApplyUpdates(editCadCodigo.Text,FActionState) then
     begin
       if FOpenCad then
@@ -450,7 +450,7 @@ begin
       DoAction;
       if FOpenCad then
         Exit;
-      Component.SetFocus(buttonInsert);
+      UComponent.Helper.SetFocus(buttonInsert);
     end;
     asConsult:  OnButtonClickConsult;
     asDelete:   OnButtonClickDelete;
@@ -467,7 +467,7 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browse(FUSBrowser) then
+  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browser(FUSBrowser) then
   begin
     LEnabled := editCadCodigo.Enabled;
     editCadCodigo.Enabled := True;
@@ -498,7 +498,7 @@ begin
   labelAcao.Caption := 'Consultar';
   panelLegenda.Color := clWhite;
   editCadCodigo.ReadOnly := False;
-  Component.SetFocus(editCadCodigo);
+  UComponent.Helper.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickCopy;
@@ -511,21 +511,21 @@ begin
   labelAcao.Caption := 'Excluir';
   panelLegenda.Color := $00B0B0FF;
   editCadCodigo.ReadOnly := False;
-  Component.SetFocus(editCadCodigo);
+  UComponent.Helper.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickEdit;
 begin
   labelAcao.Caption := 'Alterar';
   editCadCodigo.ReadOnly := False;
-  Component.SetFocus(editCadCodigo);
+  UComponent.Helper.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickInsert;
 begin
   labelAcao.Caption := 'Incluir';
   editCadCodigo.ReadOnly := False;
-  Component.SetFocus(editCadCodigo);
+  UComponent.Helper.SetFocus(editCadCodigo);
 end;
 
 procedure TViewBaseDBCad.OnButtonClickSave(AInActionState: TActionState);
@@ -539,12 +539,12 @@ begin
   inherited;
   if FPopupRecursoVisible then
   begin
-    Component.PopupMenu(menuRecursos).Close;
+    UComponent.PopupMenu(menuRecursos).Close;
     FPopupRecursoVisible := False;
   end
   else
   begin
-    Component.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
+    UComponent.PopupMenu(menuRecursos).Open(buttonRecursos,ppTopLeft);
     FPopupRecursoVisible := True;
   end;
 end;
@@ -586,10 +586,10 @@ begin
   Result := True;
   if (AActName.ToLower = 'save') then
     Exit;
-  if Database.InEditModes(FModelEntidade.DataSet) then
+  if UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
   begin
-    Result := MyMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
-      sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo);
+    Result := HMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
+      sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo,mtyWarning);
   end;
 end;
 
@@ -600,7 +600,7 @@ begin
   else
   begin
     editCadCodigo.ReadOnly := False;
-    Component.SetFocus(editCadCodigo);
+    UComponent.Helper.SetFocus(editCadCodigo);
   end;
   if FActionState = asCancel then
   begin
@@ -642,7 +642,7 @@ function TViewBaseDBCad.FormatCodeMask(AValue: string): string;
 begin
   Result := AValue;
   var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
-  if (LFormat <> '') and (AValue <> '') then Result := Formatar.Custom(AValue,LFormat);
+  if (LFormat <> '') and (AValue <> '') then Result := UFormat.Custom(AValue,LFormat);
 end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -690,7 +690,7 @@ begin
     FActionState := asClose;
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-  FUSBrowser := FControllerCad.SBrowse;
+  FUSBrowser := FControllerCad.USBrowser;
   datasourceDB.DataSet := FModelEntidade.DataSet;
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;
@@ -702,14 +702,14 @@ end;
 procedure TViewBaseDBCad.OnFormShow;
 begin
   inherited;
-  FPopupRecursoDoOpen   := Component.PopupMenu(menuRecursos).IsItemVisible;
+  FPopupRecursoDoOpen   := UComponent.PopupMenu(menuRecursos).IsItemVisible;
   FPopupRecursoVisible  := False;
-  Component.RoundBorder(panelLegenda,5,5);
+  UComponent.Helper.RoundBorder(panelLegenda,5,5);
   editCadCodigo.Enabled := False;
   if not FOpenCad then
   begin
     OnButtonClick(buttonCancel);
-    Component.SetFocus(buttonInsert);
+    UComponent.Helper.SetFocus(buttonInsert);
   end
   else
   begin

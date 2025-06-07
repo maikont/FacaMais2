@@ -9,14 +9,14 @@ uses
   //
   Data.DB,
   Model.Entidade.Interfaces,
-  Search.Classes,
-  Search.Interfaces,
+  Unitool.Search.Classes,
+  Unitool.Search.Interfaces,
   System.Classes,
   System.Generics.Collections,
   System.ImageList,
   System.SysUtils,
   System.Variants,
-  Tools4D.Component.Column,
+  Unitool.Component.Column,
   Vcl.Buttons,
   Vcl.ComCtrls,
   Vcl.Controls,
@@ -33,7 +33,7 @@ uses
 type
   iViewBaseBrowser = interface
   ['{974C2A17-D471-477F-869A-C54CE47F902D}']
-    function Browse(ASBrowse: TSBrowse): Boolean;
+    function Browser(AUSBrowse: TUSBrowser): Boolean;
   end;
 
   TViewBaseBrowser = class(TViewBase, iViewBaseBrowser)
@@ -66,15 +66,15 @@ type
     { Private declarations }
     FDesc: Boolean;
     FIndexFieldNames: string;
-    FMappingTable: iSMappingTable;
+    FMappingTable: iUSearchMappingTable;
     FQuery: TDataSet;
-    FSBrowse: TSBrowse;
+    FUSBrowser: TUSBrowser;
     FSQLMonitor: Boolean;
     FTextFixedWhere: string;
     FTextSelecter: string;
     function CmdSelecter: string;
     function CmdWhere: string;
-    function ConfigConnection(ASBrowse: TSBrowse): Boolean;
+    function ConfigConnection(AUSBrowse: TUSBrowser): Boolean;
     function GetFilterColumn(AColumnCaption: string): string;
     procedure ConfigColumns;
     procedure ConfigForm;
@@ -84,7 +84,7 @@ type
     { Public declarations }
     constructor Create(AOwner: TComponent; ASQLMonitor: Boolean=False); overload;
     class function Start(AOwner: TComponent; ASQLMonitor: Boolean=False): iViewBaseBrowser;
-    function Browse(ASBrowse: TSBrowse): Boolean;
+    function Browser(AUSBrowse: TUSBrowser): Boolean;
   end;
 
 var
@@ -93,27 +93,25 @@ var
 implementation
 
 uses
-  Conexao.Factory,
   Controller.Base.Browser,
-  Search.Mapping,
-  Search.Types,
-  System.MyUtils,
+  Unitool.Search.Mapping,
+  Unitool.Search.Types,
   System.StrUtils,
-  Tools4D,
-  Tools4D.Router;
+  Helper,
+  Unitool.Base,
+  Unitool.Base.Router;
 
 {$R *.dfm}
 
 { TViewBaseBrowser }
 
-function TViewBaseBrowser.Browse(ASBrowse: TSBrowse): Boolean;
+function TViewBaseBrowser.Browser(AUSBrowse: TUSBrowser): Boolean;
 begin
   Result := False;
-  FSBrowse := ASBrowse;
-  if (not Assigned(ASBrowse)) or (not ConfigConnection(ASBrowse)) then
+  FUSBrowser := AUSBrowse;
+  if (not Assigned(AUSBrowse)) or (not ConfigConnection(AUSBrowse)) then
   begin
-    MessageBox.Error('[Procurar]',
-      'A classe de pesquisa não foi instanciada ou a conexão com o banco de dados falhou!');
+    HMessage.Error('Procurar','A classe de pesquisa não foi instanciada ou a conexão com o banco de dados falhou!');
     Exit;
   end;
   try
@@ -121,7 +119,7 @@ begin
     Result := (Self.ModalResult = mrOk);
     try
       if Result then
-        ASBrowse.OutValue_CODE := FQuery.FieldByName(FMappingTable.ColumnCode).AsString;
+        AUSBrowse.OutValue_CODE := FQuery.FieldByName(FMappingTable.ColumnCode).AsString;
     except
       Result := False;
     end;
@@ -150,8 +148,7 @@ begin
   Result := FTextSelecter;
   if Result = '' then
   begin
-    MyMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela, '
-      +'o script de consulta está em branco.');
+    HMessage.Error('CmdSelecter','Não foi possível carregar os dados da tabela, o script de consulta está em branco.');
     Exit;
   end;
   Result := Result +sLineBreak +'     ' +CmdWhere;
@@ -178,22 +175,21 @@ end;
 
 procedure TViewBaseBrowser.ConfigColumns;
 begin
-  Component.DBGrid(dbgridBrowser).CreateColumns(FMappingTable.Columns);
+  UComponent.DBGrid(dbgridBrowser).CreateColumns(FMappingTable.Columns);
 end;
 
-function TViewBaseBrowser.ConfigConnection(ASBrowse: TSBrowse): Boolean;
+function TViewBaseBrowser.ConfigConnection(AUSBrowse: TUSBrowser): Boolean;
 begin
   Result := False;
-  if not Assigned(ASBrowse.Connection) then
+  if not Assigned(AUSBrowse.Connection) then
     Abort;
   try
-    FQuery := TConexaoFactory.New.DataSet.Query(ASBrowse.Connection).AsDataSet;
+    FQuery := UNodusDB.Factory.DataSet.Query(AUSBrowse.Connection).AsDataSet;
     datasourceBrowser.DataSet := FQuery;
     dbgridBrowser.DataSource := datasourceBrowser;
     Result := True;
   except
-    on e:Exception do
-      MessageBox(ASBrowse.Background).Exception(e,Self.Name,'ConfigConnection');
+    on e:Exception do UMessage(AUSBrowse.Background).Exception(e,Self.Name,'ConfigConnection');
   end;
 end;
 
@@ -201,10 +197,10 @@ procedure TViewBaseBrowser.ConfigForm;
 begin
   //-------------------------------------------------------------------
   // Configura formulario
-  Self.Caption := '[Procurar] ' +FSBrowse.Caption;
+  Self.Caption := '[Procurar] ' +FUSBrowser.Caption;
   //-------------------------------------------------------------------
   // Cria os objetos da tabela
-  FMappingTable := TSMappingTable.New(FSBrowse.Table);
+  FMappingTable := TUSearchMappingTable.New(FUSBrowser.Table);
 //  FColumns := FMappingTable.Columns(False);
   FIndexFieldNames := FMappingTable.IndexFieldNames;
   //-------------------------------------------------------------------
@@ -242,9 +238,9 @@ begin
   try
     Screen.Cursor := crHourGlass;
     FQuery.DisableControls;
-    Component.DBGrid(dbgridBrowser).OnTitleClick(Column,FIndexFieldNames,FDesc);
+    UComponent.DBGrid(dbgridBrowser).OnTitleClick(Column,FIndexFieldNames,FDesc);
     //executa a ordenacao do dataset de acordo com os parametros definos
-    DataBase.DataSet(FQuery).IndexFiledName(FIndexFieldNames,FDesc);
+    UNodusDB.Manager.DataSet(FQuery).IndexFieldName(FIndexFieldNames,FDesc);
   finally
     FQuery.EnableControls;
     Screen.Cursor := crDefault;
@@ -286,24 +282,24 @@ begin
   Result := '';
   if AColumnCaption = '' then
     Exit;
-  for var i := 0 to Pred(FSBrowse.Table.Columns.Count) do
-    if FSBrowse.Table.Columns[i].TitleCaption = AColumnCaption then
+  for var i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
+    if FUSBrowser.Table.Columns[i].TitleCaption = AColumnCaption then
     begin
-      Result := FSBrowse.Table.Columns[i].FieldName;
+      Result := FUSBrowser.Table.Columns[i].FieldName;
       Break;
     end;
 end;
 
 procedure TViewBaseBrowser.LoadFilterColumns;
 begin
-  if FSBrowse.Table.Columns.Count = 0 then
+  if FUSBrowser.Table.Columns.Count = 0 then
     Exit;
   with comboboxColunas do
   begin
     Items.Clear;
     Items.Add('Qualquer parte');
-    for var i := 0 to Pred(FSBrowse.Table.Columns.Count) do
-      Items.Add(FSBrowse.Table.Columns.Items[i].TitleCaption);
+    for var i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
+      Items.Add(FUSBrowser.Table.Columns.Items[i].TitleCaption);
     ItemIndex := 0;
   end;
 end;
@@ -312,18 +308,18 @@ procedure TViewBaseBrowser.Search;
 begin
   if not Assigned(FQuery) then
   begin
-    MyMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela, '
+    UMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela, '
       +'o componente DataSet não foi instanciado.');
     Exit;
   end;
   try
     Screen.Cursor := crHourGlass;
     FQuery.DisableControls;
-    if not Database.DataSet(FQuery).Open(CmdSelecter,FSQLMonitor) then
+    if not UNodusDB.Manager.DataSet(FQuery).Open(CmdSelecter,FSQLMonitor) then
       labelRecordCount.Caption := ''
     else
     begin
-      Database.DataSet(FQuery).IndexFiledName(FMappingTable.IndexFieldNames);
+      UNodusDB.Manager.DataSet(FQuery).IndexFieldName(FMappingTable.IndexFieldNames);
       labelRecordCount.Caption := FQuery.RecordCount.ToString;
       TControllerViewBrowser.New.ConfigColumnsWidth(dbgridBrowser,Self.Width);
       dbgridBrowser.SetFocus;

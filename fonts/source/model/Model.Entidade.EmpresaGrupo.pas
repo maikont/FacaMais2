@@ -45,13 +45,12 @@ type
 implementation
 
 uses
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
-  System.MyUtils,
+//  Conexao.ORMBr.Connection,
+  Unitool.NodusDB.ORMBr.Container,
+  Helper,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Router.Conexao;
+  Unitool.Base,
+  Unitool.Base.Router;
 
 { TModelEmpresaGrupo }
 
@@ -70,7 +69,7 @@ function TModelEmpresaGrupo.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate:
 begin
   Result := False;
   try
-    if Database.DataSet(DataSet).InEditModes then
+    if UNodusDB.Manager.DataSet(DataSet).InEditModes then
       FEMPRESA_GRUPO.Post;
     FEMPRESA_GRUPO.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
@@ -80,7 +79,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -98,8 +97,8 @@ end;
 constructor TModelEmpresaGrupo.Create(AConnection: IDBConnection);
 begin
   FConnection := AConnection;
-  FTableEMPRESA_GRUPO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FEMPRESA_GRUPO := TConexaoORMBrContainer<TEMPRESA_GRUPO>.Create(FConnection,FTableEMPRESA_GRUPO);
+  FTableEMPRESA_GRUPO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FEMPRESA_GRUPO := TUNodusDBORMBrContainer<TEMPRESA_GRUPO>.Create(FConnection,FTableEMPRESA_GRUPO);
 end;
 
 function TModelEmpresaGrupo.DataSet: TDataSet;
@@ -154,14 +153,14 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableEMPRESA_GRUPO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId');
+      HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

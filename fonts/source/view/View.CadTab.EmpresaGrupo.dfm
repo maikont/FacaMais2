@@ -1,56 +1,40 @@
 inherited ViewCadTabEmpresaGrupo: TViewCadTabEmpresaGrupo
   Caption = '[1.2.1] Grupo Empresarial'
   ClientHeight = 226
-  ClientWidth = 784
   Position = poDesigned
-  ExplicitWidth = 800
   ExplicitHeight = 265
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
-    Width = 784
-    ExplicitWidth = 784
     inherited panelTb: TPanel
-      Width = 782
-      ExplicitWidth = 782
       inherited panelTbHelp: TPanel
-        Left = 682
-        ExplicitLeft = 682
-      end
-      inherited editCadNome: TEdit
-        Visible = False
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
       end
     end
   end
   inherited panelControleFundo: TPanel
     Top = 177
-    Width = 784
     ExplicitTop = 177
-    ExplicitWidth = 784
-    inherited panelCtrl: TPanel
-      Width = 782
-      ExplicitWidth = 782
-    end
   end
   inherited panelLine02: TPanel
     Top = 173
-    Width = 784
     ExplicitTop = 173
-    ExplicitWidth = 784
   end
   inherited panelbarCadastro: TPanel
     Top = 151
-    Width = 784
     ExplicitTop = 151
-    ExplicitWidth = 784
     inherited labelStbarCadastro: TLabel
       Width = 784
+      Height = 19
     end
   end
   inherited pageCadastro: TPageControl
-    Width = 778
     Height = 105
     ActivePage = tabCadastro
-    ExplicitWidth = 778
     ExplicitHeight = 105
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint

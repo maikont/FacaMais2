@@ -161,7 +161,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -174,7 +174,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object catmenurelCadastroCadastros: TCategoryButtons
               Left = 0
@@ -237,7 +236,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -250,7 +249,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object catmenurelCadastroTabelas: TCategoryButtons
               Left = 0
@@ -577,7 +575,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -590,7 +588,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object catmenuRelFabricaPCP: TCategoryButtons
               Left = 0
@@ -648,8 +645,8 @@ object ViewMenu: TViewMenu
         object imageMenu: TImage
           Left = 0
           Top = 0
-          Width = 686
-          Height = 310
+          Width = 512
+          Height = 512
           CustomHint = BalloonHint
           Align = alClient
           AutoSize = True
@@ -1078,13 +1075,11 @@ object ViewMenu: TViewMenu
             400111000000141001000040011100000014D0FF03CCE9654BB12842F8000000
             0049454E44AE426082}
           Proportional = True
-          ExplicitWidth = 512
-          ExplicitHeight = 512
         end
         object labelMenu: TLabel
           Left = 0
           Top = 310
-          Width = 686
+          Width = 603
           Height = 71
           CustomHint = BalloonHint
           Align = alBottom
@@ -1097,7 +1092,6 @@ object ViewMenu: TViewMenu
           Font.Style = []
           ParentFont = False
           Visible = False
-          ExplicitWidth = 603
         end
       end
     end
@@ -1193,7 +1187,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -1206,7 +1200,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object catmenurelSubMenu: TCategoryButtons
               Left = 0

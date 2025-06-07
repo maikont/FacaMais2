@@ -65,7 +65,7 @@ begin
     //verifica se existe uma transacao ativa com a tabela;
     if UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
     begin
-      HMessage.Warning.Warning('Incluir',
+      HMessage.Warning('Incluir',
         'Já existe uma operação de inclusão ou edição em andamento.' +sLineBreak +
         'Antes de prosseguir, cancele a operação atual.');
       Exit;
@@ -83,7 +83,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'Append');
+      HMessage.Exception(e,Self.UnitName,'Append');
   end;
 end;
 
@@ -92,7 +92,7 @@ begin
   Result := False;
   if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
   begin
-    HMessage.Warning.Warning(Self.UnitName,'ApplyUpdates','O componente DataSet não está em modo de edição.');
+    HMessage.Warning(Self.UnitName,'ApplyUpdates','O componente DataSet não está em modo de edição.');
   end;
 
   FModelEntidade.SetValueId(Column_ID, AValue_ID);
@@ -156,7 +156,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'Cancel');
+      HMessage.Exception(e,Self.UnitName,'Cancel');
   end;
 end;
 
@@ -168,7 +168,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'Close');
+      HMessage.Exception(e,Self.UnitName,'Close');
   end;
 end;
 
@@ -210,7 +210,7 @@ begin
     end;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'Delete');
+      HMessage.Exception(e,Self.UnitName,'Delete');
   end;
 end;
 
@@ -222,7 +222,7 @@ begin
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'Edit');
+      HMessage.Exception(e,Self.UnitName,'Edit');
   end;
 end;
 
@@ -298,16 +298,12 @@ begin
 end;
 
 function TControllerEntidade.Gen_ID: string;
-var
-  LQuery: TDataSet;
 begin
-  LQuery := HFactoryQuery;
-  Result := UNodusDB.Manager.Helper().Select()
-    .Select({Select}'RDB$GENERATOR_NAME',
+  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select(
+            {Select}'RDB$GENERATOR_NAME',
               {From}'RDB$GENERATORS',
              {Where}'RDB$SYSTEM_FLAG = 0 '+
                 'AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
-  LQuery.Free;
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;
@@ -326,8 +322,8 @@ begin
     Result := '';
     Exit;
   end;
-  LQuery := FactoryQuery;
-  if Database.DataSet(LQuery).Open('SELECT GEN_ID(' +LGen_ID +',0)+1 GEN_ID FROM RDB$DATABASE') then
+  LQuery := HFactoryQuery;
+  if UNodusDB.Manager.DataSet(LQuery).Open('SELECT GEN_ID(' +LGen_ID +',0)+1 GEN_ID FROM RDB$DATABASE') then
     Result := LQuery.FieldByName('GEN_ID').AsString;
   LQuery.Free;
 end;
@@ -344,8 +340,8 @@ begin
   Result := False;
   if AWhere = '' then
   begin
-    MyMessage.Error('Pesquisar',Concat('Os parâmetros de pesquisa não foram definidos.',sLineBreak,
-      'Verifique os parâmetros de filtros e tente novamente.'));
+    HMessage.Error('Pesquisar','Os parâmetros de pesquisa não foram definidos.' +sLineBreak +
+      'Verifique os valores dos filtros de pesquisa e tente novamente.');
     Exit;
   end;
   FModelEntidade.OpenWhere(AWhere,AOrderBy);

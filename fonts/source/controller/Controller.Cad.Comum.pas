@@ -48,7 +48,7 @@ uses
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
   Controller.Cad.Comum.KeyDown,
-  System.MyUtils,
+  Helper,
   System.StrUtils,
   System.SysUtils,
   Unitool.Base,
@@ -66,7 +66,7 @@ begin
   Screen.Cursor := crHourGlass;
   if (not InEditMode(ADataSet)) or (ACNPJ = '') then
   begin
-    MyMessage.Error('Consulta CNPJ','O componente DataSet não está em modo de editção ou o CNPJ não foi informado.');
+    HMessage.Error('Consulta CNPJ','O componente DataSet não está em modo de editção ou o CNPJ não foi informado.');
     Exit;
   end;
   try
@@ -115,7 +115,7 @@ end;
 
 function TControllerCadComum.DoGetValue(ASender, AReturner: TComponent): Boolean;
 begin
-  with MyGetValue(ASender,AReturner) do
+  with HGetValue(ASender,AReturner) do
     case IndexStr(ExtractName(ASender),_ComponentName) of
       0: Result := EmpresaGrupo;
       1: Result := Cidade;
@@ -174,34 +174,18 @@ end;
 
 function TControllerCadComum.IdEstado(ACodIbge: string): string;
 begin
-  Result := '';
-  if ACodIbge='' then
-    Exit;
-  var LQuery: TDataSet := FactoryQuery;
-  try
-    Result := Database.DataSet(LQuery).Select('ID_ESTADO','ESTADO','COD_IBGE = ' +QuotedStr(ACodIbge));
-  finally
-    FreeObject(LQuery);
-  end;
+  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select('ID_ESTADO','ESTADO','COD_IBGE = ' +QuotedStr(ACodIbge));
 end;
 
 function TControllerCadComum.IdPais(ACodSped: string): string;
 begin
-  Result := '';
-  if ACodSped='' then
-    Exit;
-  var LQuery: TDataSet := FactoryQuery;
-  try
-    Result := Database.DataSet(LQuery).Select('ID_PAIS','PAIS','COD_SPED = ' +QuotedStr(ACodSped));
-  finally
-    FreeObject(LQuery);
-  end;
+  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select('ID_PAIS','PAIS','COD_SPED = ' +QuotedStr(ACodSped));
 end;
 
 function TControllerCadComum.InEditMode(ADataSet: TDataSet): Boolean;
 begin
   if Assigned(ADataSet) then
-    Result := Database.InEditModes(ADataSet)
+    Result := UNodusDB.Manager.DataSet(ADataSet).InEditModes
   else
     Result := False;
 end;
@@ -234,7 +218,7 @@ begin
     Exit;
   if AValueOld <> AValueNew then
   begin
-    Result := MyMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +
+    Result := HMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +
       ' é diferente do obtido na pesquisa.' +sLineBreak +' Deseja atualizar?');
   end;
 end;

@@ -54,8 +54,8 @@ inherited ViewLogin: TViewLogin
           AlignWithMargins = True
           Left = 3
           Top = 15
-          Width = 388
-          Height = 62
+          Width = 90
+          Height = 21
           Margins.Top = 15
           CustomHint = BalloonHint
           Align = alClient
@@ -68,8 +68,6 @@ inherited ViewLogin: TViewLogin
           Font.Style = []
           ParentFont = False
           Layout = tlCenter
-          ExplicitWidth = 90
-          ExplicitHeight = 21
         end
       end
       object panelImage: TPanel
@@ -89,7 +87,7 @@ inherited ViewLogin: TViewLogin
           AlignWithMargins = True
           Left = 3
           Top = 3
-          Width = 388
+          Width = 128
           Height = 128
           CustomHint = BalloonHint
           Align = alTop
@@ -184,13 +182,12 @@ inherited ViewLogin: TViewLogin
             E2FCF16866D860010C8705301C16C0705800C361010C8705301C16C0705800C3
             61010C8705301C16C0705800C361010C8705301C16C0705800C361010CE7FF5A
             360FCC113EB78B0000000049454E44AE426082}
-          ExplicitWidth = 128
         end
         object labelFacaMais: TLabel
           AlignWithMargins = True
           Left = 3
           Top = 134
-          Width = 388
+          Width = 240
           Height = 30
           Margins.Top = 0
           Margins.Bottom = 0
@@ -204,12 +201,11 @@ inherited ViewLogin: TViewLogin
           Font.Name = 'Segoe UI Semibold'
           Font.Style = []
           ParentFont = False
-          ExplicitWidth = 240
         end
         object labelVersao: TLabel
           Left = 0
           Top = 164
-          Width = 394
+          Width = 44
           Height = 17
           Margins.Top = 0
           Margins.Bottom = 0
@@ -223,7 +219,6 @@ inherited ViewLogin: TViewLogin
           Font.Name = 'Segoe UI Semibold'
           Font.Style = []
           ParentFont = False
-          ExplicitWidth = 44
         end
       end
       object panelLegenda: TPanel
@@ -240,8 +235,8 @@ inherited ViewLogin: TViewLogin
           AlignWithMargins = True
           Left = 3
           Top = 5
-          Width = 394
-          Height = 65
+          Width = 292
+          Height = 17
           Margins.Top = 5
           Margins.Bottom = 30
           CustomHint = BalloonHint
@@ -255,8 +250,6 @@ inherited ViewLogin: TViewLogin
           Font.Style = []
           ParentFont = False
           Layout = tlBottom
-          ExplicitWidth = 292
-          ExplicitHeight = 17
         end
       end
     end
@@ -307,7 +300,7 @@ inherited ViewLogin: TViewLogin
           object labelUsuario: TLabel
             Left = 0
             Top = 0
-            Width = 294
+            Width = 47
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -318,7 +311,6 @@ inherited ViewLogin: TViewLogin
             Font.Name = 'Segoe UI Semibold'
             Font.Style = []
             ParentFont = False
-            ExplicitWidth = 47
           end
           object panelUsuarioLine: TPanel
             Left = 0
@@ -371,7 +363,7 @@ inherited ViewLogin: TViewLogin
           object labelSenha: TLabel
             Left = 0
             Top = 0
-            Width = 294
+            Width = 35
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -382,7 +374,6 @@ inherited ViewLogin: TViewLogin
             Font.Name = 'Segoe UI Semibold'
             Font.Style = []
             ParentFont = False
-            ExplicitWidth = 35
           end
           object panelSenhaLine: TPanel
             Left = 0
@@ -436,7 +427,7 @@ inherited ViewLogin: TViewLogin
           object labelNomeBanco: TLabel
             Left = 0
             Top = 0
-            Width = 294
+            Width = 94
             Height = 13
             CustomHint = BalloonHint
             Align = alTop
@@ -447,7 +438,6 @@ inherited ViewLogin: TViewLogin
             Font.Name = 'Segoe UI Semibold'
             Font.Style = []
             ParentFont = False
-            ExplicitWidth = 94
           end
           object comboboxBancoDados: TComboBox
             Left = 0
@@ -464,7 +454,6 @@ inherited ViewLogin: TViewLogin
             ParentFont = False
             TabOrder = 0
             TextHint = 'Selecione o banco de dados'
-            ExplicitWidth = 304
           end
         end
       end
@@ -524,8 +513,8 @@ inherited ViewLogin: TViewLogin
           AlignWithMargins = True
           Left = 3
           Top = 35
-          Width = 328
-          Height = 62
+          Width = 288
+          Height = 21
           CustomHint = BalloonHint
           Align = alClient
           Alignment = taCenter
@@ -537,8 +526,6 @@ inherited ViewLogin: TViewLogin
           Font.Style = []
           ParentFont = False
           Layout = tlCenter
-          ExplicitWidth = 288
-          ExplicitHeight = 21
         end
         object panelFechar: TPanel
           Left = 0

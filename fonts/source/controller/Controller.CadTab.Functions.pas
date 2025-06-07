@@ -93,7 +93,7 @@ begin
   Result := ExistValue(ADataSet,FFieldId,AValueId,AActionState);
   if Result then
   begin
-    HMessage.Warning.Warning('Salvar',
+    HMessage.Warning('Salvar',
       'O código ' +AValueId +' já existe na tabela ' +FTableName +sLineBreak +
       'Defina outro código e tente salvar novamente!');
   end;
@@ -105,7 +105,7 @@ begin
   Result := ExistValue(ADataSet,FFieldName,AValueName,AActionState);
   if Result then
   begin
-    HMessage.Dialog.Dialog('Salvar',
+    HMessage.Dialog('Salvar',
       'Já existe um registro com o mesmo Nome/Descrição na tabela ' +FTableName +sLineBreak +
       'Deseja salvar mesmo assim?',mdYesNo,mtyWarning);
   end;
@@ -149,7 +149,7 @@ begin
   Result := (LRequiredFields='');
   if not Result then
   begin
-    HMessage.Show.Show('Salvar',
+    HMessage.Show('Salvar',
       'Campos obrigatórios devem ser preenchidos:' +sDblLineBreak +
       'O(s) campo(s): ' +sLineBreak +LRequiredFields +sLineBreak +
       ' devem ser preenchido(s).', mtyWarning);

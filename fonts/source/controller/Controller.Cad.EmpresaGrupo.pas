@@ -5,7 +5,7 @@ interface
 uses
   Controller.Interfaces,
   Data.DB,
-  Search.Classes,
+  Unitool.Search.Classes,
   Vcl.Forms;
 
 type
@@ -13,14 +13,13 @@ type
   private
   { Private declarations }
     FDataSet: TDataSet;
-
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
     destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function SBrowse: TSBrowse;
+    function USBrowser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -32,8 +31,8 @@ implementation
 
 uses
   Controller.Cad.Comum,
-  System.MyUtils,
-  System.MyUtils.BrowseClass,
+  Helper,
+  Helper.Browser.Classes,
   System.SysUtils;
 
 { TControllerCadEmpresaGrupo }
@@ -59,9 +58,9 @@ begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEmpresaGrupo.SBrowse: TSBrowse;
+function TControllerCadEmpresaGrupo.USBrowser: TUSBrowser;
 begin
-  Result := TBrowseClass.New.EmpresaGrupo;
+  Result := THUBrowser.New.EmpresaGrupo;
 end;
 
 procedure TControllerCadEmpresaGrupo.SetDefaultValues;
@@ -75,7 +74,7 @@ begin
     end;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+      HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
@@ -90,7 +89,7 @@ begin
     end;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+      HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

@@ -83,7 +83,7 @@ begin
   except
     on e:Exception do
     begin
-      HMessage.Exception.Exception(e,Self.Name,'Connect');
+      HMessage.Exception(e,Self.Name,'Connect');
       Self.Close;
     end;
   end;

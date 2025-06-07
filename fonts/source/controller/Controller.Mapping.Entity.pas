@@ -40,7 +40,7 @@ uses
   //
   System.Classes,
   System.StrUtils,
-  Tools4D;
+  Unitool.Base, Unitool.Base.Constants;
 
 { TMappingEntity }
 

@@ -9,7 +9,7 @@ uses
   CadastroCNPJ.Classes.Dados,
   Controller.CadTab.Functions,
   Data.DB,
-  Tools4D.Types,
+  Unitool.Base.Types,
   Entidade.Pessoa;
 
 type
@@ -71,10 +71,9 @@ implementation
 uses
   CadastroCNPJ,
   Controller.Tables,
-  Tools4D.Router,
-//  DelphiTools,
+  Unitool.Base.Router,
   Model.Connection,
-  System.MyUtils,
+  Helper,
   System.StrUtils,
   System.SysUtils;
 
@@ -98,7 +97,7 @@ begin
       TTableSequence.New.PessoaId.AlterSequence(LSequence);
   except
     on e:Exception do
-      MyMessage.Exception(e.Message,e.ClassName);
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
   end;
 end;
 
@@ -113,9 +112,9 @@ var
   LQuery  : TDataSet;
   LCmdSQL : string;
 begin
-  if (not DataBase.InEditModes(ADataSet)) or (not ADataSet.FieldByName('ID_CIDADE').AsInteger > 1) then
+  if (not UNodusDB.Manager.DataSet(ADataSet).InEditModes) or (not ADataSet.FieldByName('ID_CIDADE').AsInteger > 1) then
     Exit;
-  LQuery := Conexao.Factory.DataSet.Query(modelConnection.FConnQuery).AsDataSet;
+  LQuery := HFactoryQuery;
   try
     LCmdSQL   := Concat('   SELECT e.ID_ESTADO ESTADO_ID,',                sLineBreak,
                         '          e.SIGLA     ESTADO_SIGLA,',             sLineBreak,
@@ -127,7 +126,7 @@ begin
                         'LEFT JOIN ESTADO e ON e.ID_ESTADO = c.ID_ESTADO', sLineBreak,
                         'LEFT JOIN PAIS   p ON p.ID_PAIS   = c.ID_PAIS',   sLineBreak,
                         '    WHERE c.ID_CIDADE = ', ADataSet.FieldByName('ID_CIDADE').AsString);
-    if not DataBase.DataSet(LQuery).Open(LCmdSQL) then
+    if not UNodusDB.Manager.DataSet(LQuery).Open(LCmdSQL) then
       Exit;
     ADataSet.FieldByName('ID_ESTADO').AsInteger   := LQuery.FieldByName('ESTADO_ID').AsInteger;
     ADataSet.FieldByName('ESTADO_SIGLA').AsString := LQuery.FieldByName('ESTADO_SIGLA').AsString;
@@ -147,15 +146,15 @@ var
 begin
   ADataSet.DisableControls;
   try
-    if DataBase.InEditModes(ADataSet) then
+    if UNodusDB.Manager.DataSet(ADataSet).InEditModes then
     begin
-      MyMessage.Error('Consultar CNPJ','O componente DataSet não está em modo de edição.');
+      HMessage.Error('Consultar CNPJ','O componente DataSet não está em modo de edição.');
       Exit;
     end;
     LDadosCNPJ := TCadastroCNPJ.New(ADataSet.FieldByName('CNPJ_CPF').AsString).CNPJws.CNPJDados;
     if not Assigned(LDadosCNPJ) then
     begin
-      MyMessage.Error('Consultar CNPJ',Concat('A pesquisa não retornou nenhum dado.',sLineBreak,'Verifique os dados informados.'));
+      HMessage.Error('Consultar CNPJ',Concat('A pesquisa não retornou nenhum dado.',sLineBreak,'Verifique os dados informados.'));
       Exit;
     end;
   finally
@@ -173,9 +172,9 @@ end;
 
 procedure TCadTabPessoa.DadosCNPJPessoa(ADataSet:TDataSet; ADadosCNPJ:TCNPJDados);
 begin
-  if (not Assigned(ADataSet)) or (not DataBase.InEditModes(ADataSet)) or (not Assigned(ADadosCNPJ)) then
+  if (not Assigned(ADataSet)) or (not UNodusDB.Manager.DataSet(ADataSet).InEditModes) or (not Assigned(ADadosCNPJ)) then
   begin
-    MyMessage.Error('Dados CNPJ Pessoa','Os componentes não estão instanciados, ou não estão em mode de edição');
+    HMessage.Error('Dados CNPJ Pessoa','Os componentes não estão instanciados, ou não estão em mode de edição');
     Exit;
   end;
 end;

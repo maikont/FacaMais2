@@ -3,8 +3,8 @@ unit Controller.Search.Pessoa;
 interface
 
 uses
-  Search.Attributes,
-  Search.Utils;
+  Unitool.Search.Attributes,
+  Unitool.Search.Utils;
 
 type
   TRelacionamento = (
@@ -18,13 +18,13 @@ type
 
   iSearchPessoa = interface
   ['{898BBB71-2CE8-4BD5-9FB2-AE52DD166285}']
-    function Table: TSTable;
+    function Table: TUSTable;
   end;
 
   TSearchPessoa = class(TInterfacedObject, iSearchPessoa)
   private
   { Private declarations }
-    FTable: TSTable;
+    FUSTable: TUSTable;
     FRelacionamento: TRelacionamento;
     function ColumnRelacionamento: string;
     procedure CreateTable;
@@ -34,7 +34,7 @@ type
     destructor Destroy; override;
     class function New(ARelacionamento:TRelacionamento): iSearchPessoa;
   { declarations of iSearchPessoa }
-    function Table: TSTable;
+    function Table: TUSTable;
   protected
   { Protected declarations }
   end;
@@ -42,7 +42,7 @@ type
 implementation
 
 uses
-  Search.Types;
+  Unitool.Search.Types;
 
 { iSearchPessoa }
 
@@ -60,60 +60,60 @@ var
   WhereColumn: string;
   WhereValue: string;
 begin
-  FTable := TSTable.Create;
-  FTable.Name := 'PESSOA';
-  FTable.KeyField := '';
+  FUSTable := TUSTable.Create;
+  FUSTable.Name := 'PESSOA';
+  FUSTable.KeyField := '';
   {Columns}
-  if AddSrField(FTable,c) then
+  if AddSrField(FUSTable,c) then
   begin
-    FTable.Columns[c].DisplayName := 'Código';
-    FTable.Columns[c].Name := 'ID';
-    FTable.Columns[c].ResultType := rtCode;
-    FTable.Columns[c].Width := 50;
+    FUSTable.Columns[c].DisplayName := 'Código';
+    FUSTable.Columns[c].Name := 'ID';
+    FUSTable.Columns[c].ResultType := rtCode;
+    FUSTable.Columns[c].Width := 50;
   end;
-  if AddSrField(FTable,c) then
+  if AddSrField(FUSTable,c) then
   begin
-    FTable.Columns[c].DisplayName := 'Nome';
-    FTable.Columns[c].Name := 'RAZAO_SOCIAL';
-    FTable.Columns[c].OrderBy := True;
-    FTable.Columns[c].SearchBy := True;
-    FTable.Columns[c].Width := 0;
+    FUSTable.Columns[c].DisplayName := 'Nome';
+    FUSTable.Columns[c].Name := 'RAZAO_SOCIAL';
+    FUSTable.Columns[c].OrderBy := True;
+    FUSTable.Columns[c].SearchBy := True;
+    FUSTable.Columns[c].Width := 0;
   end;
-  if AddSrField(FTable,c) then
+  if AddSrField(FUSTable,c) then
   begin
-    FTable.Columns[c].DisplayName := 'Fantasia';
-    FTable.Columns[c].Name := 'FANTASIA';
-    FTable.Columns[c].OrderBy := True;
-    FTable.Columns[c].ResultType := rtDescription;
-    FTable.Columns[c].SearchBy := True;
-    FTable.Columns[c].Width := 250;
+    FUSTable.Columns[c].DisplayName := 'Fantasia';
+    FUSTable.Columns[c].Name := 'FANTASIA';
+    FUSTable.Columns[c].OrderBy := True;
+    FUSTable.Columns[c].ResultType := rtDescription;
+    FUSTable.Columns[c].SearchBy := True;
+    FUSTable.Columns[c].Width := 250;
   end;
   {JoinColumns}
-  if AddSrJoin(FTable,j) then
+  if AddSrJoin(FUSTable,j) then
   begin
-    FTable.JoinColumns[j].JoinType := jtLeft;
-    FTable.JoinColumns[j].JoinTable := 'CIDADE';
-    FTable.JoinColumns[j].JoinColumn := 'ID_CIDADE';
-    FTable.JoinColumns[j].RefColumn := 'ID_CIDADE';
-    if AddSrJoinField(FTable.JoinColumns[j],c) then
+    FUSTable.JoinColumns[j].JoinType := jtLeft;
+    FUSTable.JoinColumns[j].JoinTable := 'CIDADE';
+    FUSTable.JoinColumns[j].JoinColumn := 'ID_CIDADE';
+    FUSTable.JoinColumns[j].RefColumn := 'ID_CIDADE';
+    if AddSrJoinField(FUSTable.JoinColumns[j],c) then
     begin
-      FTable.JoinColumns[j].SelectColumns[c].DisplayName := 'Cidade';
-      FTable.JoinColumns[j].SelectColumns[c].Name := 'NOME';
-      FTable.JoinColumns[j].SelectColumns[c].NameAlias := 'CIDADE';
-      FTable.JoinColumns[j].SelectColumns[c].SearchBy := True;
-      FTable.JoinColumns[j].SelectColumns[c].Visible := True;
-      FTable.JoinColumns[j].SelectColumns[c].Width := 200;
+      FUSTable.JoinColumns[j].SelectColumns[c].DisplayName := 'Cidade';
+      FUSTable.JoinColumns[j].SelectColumns[c].Name := 'NOME';
+      FUSTable.JoinColumns[j].SelectColumns[c].NameAlias := 'CIDADE';
+      FUSTable.JoinColumns[j].SelectColumns[c].SearchBy := True;
+      FUSTable.JoinColumns[j].SelectColumns[c].Visible := True;
+      FUSTable.JoinColumns[j].SelectColumns[c].Width := 200;
     end;
   end;
   {Where}
-  if AddSrWhereFilter(FTable,w) then
+  if AddSrWhereFilter(FUSTable,w) then
   begin
-    FTable.Where[w].Aggregate := waAnd;
-    FTable.Where[w].Condiction := wcEqual;
-    FTable.Where[w].FromTableName := FTable.Name;
-    FTable.Where[w].FromColumnName := ColumnRelacionamento;;
-    FTable.Where[w].FromValue := 'S';
-    FTable.Where[w].ValueAs := asString;
+    FUSTable.Where[w].Aggregate := waAnd;
+    FUSTable.Where[w].Condiction := wcEqual;
+    FUSTable.Where[w].FromTableName := FUSTable.Name;
+    FUSTable.Where[w].FromColumnName := ColumnRelacionamento;;
+    FUSTable.Where[w].FromValue := 'S';
+    FUSTable.Where[w].ValueAs := asString;
   end;
 end;
 
@@ -142,9 +142,9 @@ begin
   end;
 end;
 
-function TSearchPessoa.Table: TSTable;
+function TSearchPessoa.Table: TUSTable;
 begin
-  Result := FTable;
+  Result := FUSTable;
 end;
 
 end.
