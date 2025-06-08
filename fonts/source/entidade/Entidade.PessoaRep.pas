@@ -3,19 +3,18 @@ unit Entidade.PessoaRep;
 interface
 
 uses
-  DB, 
-  Classes, 
-  SysUtils, 
-  Generics.Collections, 
-  Entidade.PessoaRepComissao,
-  /// orm 
-  ormbr.types.blob,
-  ormbr.types.lazy,
-  dbcbr.types.mapping,
-  ormbr.types.nullable,
+  Data.DB,
+  dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
-  dbcbr.mapping.attributes;
+  dbcbr.types.mapping,
+  Entidade.PessoaRepComissao,
+  Generics.Collections,
+  ormbr.types.blob,
+  ormbr.types.lazy,
+  ormbr.types.nullable,
+  System.Classes,
+  System.SysUtils;
 
 type
   [Entity]
@@ -35,7 +34,6 @@ type
     { Public declarations }
     constructor Create;
     destructor Destroy; override;
-
     [Restrictions([NotNull])]
     [Column('ID', ftInteger)]
     [Dictionary('ID', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -80,6 +78,7 @@ destructor TPESSOA_REP.Destroy;
 begin
   if Assigned(FPESSOA_REP_COMISSAO) then
     FPESSOA_REP_COMISSAO.Free;
+
   inherited;
 end;
 

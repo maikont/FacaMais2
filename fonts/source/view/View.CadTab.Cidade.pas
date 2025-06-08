@@ -62,11 +62,11 @@ uses
   Controller.Cad.Comum,
   Controller.Cad.Cidade,
   Model.Entidade.Cidade,
-  System.MyUtils,
+  Helper,
   System.StrUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -74,7 +74,7 @@ uses
 
 procedure TViewCadTabCidade.ConfigFields;
 begin
-  Database.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_ESTADO,[flRequired])
     .Field(dbeditID_MICRORREGIAO)
     .Field(dbeditNOME,[flRequired])
@@ -84,7 +84,7 @@ end;
 procedure TViewCadTabCidade.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditNOME);
+  UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabCidade.OnFormCreate;

@@ -3,16 +3,12 @@ unit Model.Entidade.Estado;
 interface
 
 uses
-  // OrmBr
-  dbebr.factory.interfaces,
-  ormbr.container.dataset.interfaces,
-  // Entities
-  Entidade.Estado,
-  // Relations
-  Entidade.EstadoIcms,
-  //
   Data.DB,
-  Model.Entidade.Interfaces;
+  dbebr.factory.interfaces,
+  Entidade.Estado,
+  Entidade.EstadoIcms,
+  Model.Entidade.Interfaces,
+  ormbr.container.dataset.interfaces;
 
 type
   TModelEstado = class(TInterfacedObject, iModelEntidade)
@@ -50,13 +46,11 @@ type
 implementation
 
 uses
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
-  System.MyUtils,
+  Helper,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Router.Conexao;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Container;
 
 { TModelEstado }
 
@@ -75,7 +69,7 @@ function TModelEstado.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boole
 begin
   Result := False;
   try
-    if Database.DataSet(DataSet).InEditModes then
+    if UNodusDB.Manager.DataSet(DataSet).InEditModes then
       FESTADO.Post;
     FESTADO.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
@@ -85,7 +79,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -103,10 +97,10 @@ end;
 constructor TModelEstado.Create(AConnection: IDBConnection);
 begin
   FConnection := AConnection;
-  FTableESTADO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FESTADO := TConexaoORMBrContainer<TESTADO>.Create(FConnection,FTableESTADO);
-  FTableESTADO_ICMS := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FESTADO_ICMS := TConexaoORMBrContainer<TESTADO_ICMS>.Create(FConnection,FTableESTADO_ICMS,FESTADO.This);
+  FTableESTADO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FESTADO := TUNodusDBORMBrContainer<TESTADO>.Create(FConnection,FTableESTADO);
+  FTableESTADO_ICMS := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FESTADO_ICMS := TUNodusDBORMBrContainer<TESTADO_ICMS>.Create(FConnection,FTableESTADO_ICMS,FESTADO.This);
 end;
 
 function TModelEstado.DataSet: TDataSet;
@@ -163,14 +157,13 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableESTADO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
-    on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId');
+    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

@@ -3,17 +3,15 @@ unit Entidade.Cidade;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -34,8 +32,8 @@ type
     FNOME_COMPLETO: String;
   public
     { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_CIDADE', ftInteger)]
     [Dictionary('ID_CIDADE', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -67,17 +65,6 @@ type
   end;
 
 implementation
-
-constructor TCIDADE.Create;
-begin
-
-end;
-
-destructor TCIDADE.Destroy;
-begin
-
-  inherited
-end;
 
 initialization
   TRegisterClass.RegisterEntity(TCIDADE)

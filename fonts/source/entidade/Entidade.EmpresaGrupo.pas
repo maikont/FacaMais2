@@ -3,19 +3,17 @@ unit Entidade.EmpresaGrupo;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Classes,
-  DB,
-  Generics.Collections,
-  SysUtils;
+  System.Classes,
+  System.SysUtils;
 
 type
   [Entity]
@@ -29,7 +27,9 @@ type
     FNOME: Nullable<String>;
     FINATIVO: Nullable<String>;
   public 
-    { Public declarations } 
+    { Public declarations }
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_GRUPO_EMPRESA', ftInteger)]
     [Dictionary('ID_GRUPO_EMPRESA', 'Mensagem de validação', '', '0000', '', taCenter)]

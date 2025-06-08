@@ -4,18 +4,9 @@ inherited ViewCadTabEstado: TViewCadTabEstado
   ExplicitHeight = 340
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
-    ExplicitWidth = 784
     inherited panelTb: TPanel
-      ExplicitWidth = 782
       inherited panelTbHelp: TPanel
         TabOrder = 0
-        ExplicitLeft = 682
-        inherited panelLegenda: TPanel
-          inherited labelAcao: TLabel
-            Width = 66
-            Height = 17
-          end
-        end
       end
       inherited editCadCodigo: TEdit
         TabOrder = 3
@@ -32,30 +23,20 @@ inherited ViewCadTabEstado: TViewCadTabEstado
     Top = 252
     TabOrder = 4
     ExplicitTop = 252
-    ExplicitWidth = 784
-    inherited panelCtrl: TPanel
-      ExplicitWidth = 782
-    end
   end
   inherited panelLine02: TPanel
     Top = 229
     TabOrder = 2
     ExplicitTop = 229
-    ExplicitWidth = 784
   end
   inherited panelbarCadastro: TPanel
     Top = 233
     ExplicitTop = 233
-    inherited labelStbarCadastro: TLabel
-      Width = 784
-      Height = 19
-    end
   end
   inherited pageCadastro: TPageControl
     Height = 180
     ActivePage = tabICMS
     TabOrder = 1
-    ExplicitWidth = 778
     ExplicitHeight = 180
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint

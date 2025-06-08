@@ -3,19 +3,16 @@ unit Entidade.Regiao;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Entidade.RegiaoMicrorregiao,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  // Relations
-  Entidade.RegiaoMicrorregiao,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -56,7 +53,6 @@ implementation
 constructor TREGIAO.Create;
 begin
   FREGIAO_MICRORREGIAO := TObjectList<TREGIAO_MICRORREGIAO>.Create;
-
 end;
 
 destructor TREGIAO.Destroy;

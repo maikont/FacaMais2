@@ -111,7 +111,7 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception.Exception(e,'SetDefaultValues',Self.UnitName);
+    on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
@@ -125,8 +125,7 @@ begin
       FieldByName('ID_ESTADO').OnChange := IdEstadoChange;
     end;
   except
-    on e:Exception do
-      HMessage.Exception.Exception(e,'SetFieldEvents',Self.UnitName);
+    on e:Exception do HMessage.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

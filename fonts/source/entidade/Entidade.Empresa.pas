@@ -3,17 +3,15 @@ unit Entidade.Empresa;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -64,8 +62,8 @@ type
     FCTO_OPER: Double;
   public
     { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_EMPRESA', ftInteger)]
     //[Dictionary(DisplayLabel,ConstraintErrorMessage,DefaultExpression,DisplayFormat,EditMask,Alignment)]
@@ -218,17 +216,6 @@ type
   end;
 
 implementation
-
-constructor TEMPRESA.Create;
-begin
-
-end;
-
-destructor TEMPRESA.Destroy;
-begin
-
-  inherited
-end;
 
 initialization
   TRegisterClass.RegisterEntity(TEMPRESA)

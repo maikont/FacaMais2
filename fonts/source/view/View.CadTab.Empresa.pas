@@ -143,11 +143,11 @@ uses
   Controller.Cad.Comum,
   Controller.Cad.Empresa,
   Model.Entidade.Empresa,
-  System.MyUtils,
+  Helper,
   System.StrUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -166,24 +166,28 @@ end;
 
 procedure TViewCadTabEmpresa.buttonLOGOTIPOClearClick(Sender: TObject);
 begin
-  if not Database.InEditModes(FModelEntidade.DataSet) then
+  if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
     Exit;
   FModelEntidade.DataSet.FieldByName('LOGOTIPO').Clear;
 end;
 
 procedure TViewCadTabEmpresa.buttonLOOGOTIPOSelectClick(Sender: TObject);
+var
+  LFileName: string;
 begin
-  if not Database.InEditModes(FModelEntidade.DataSet) then
+  if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
     Exit;
-  var LFileName: string := OpenDialog('Escolher imagem do logotipo').SelectPicture('bmp,jpg,jpeg');
+  LFileName := UOpenDialog('Escolher imagem do logotipo').SelectPicture('bmp,jpg,jpeg');
   if LFileName <> '' then TBlobField(FModelEntidade.DataSet.FieldByName('LOGOTIPO')).LoadFromFile(LFileName);
 end;
 
 procedure TViewCadTabEmpresa.buttonOpenFolderClick(Sender: TObject);
+var
+  LDirName: string;
 begin
-  if not Database.InEditModes(FModelEntidade.DataSet) then
+  if not UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
     Exit;
-  var LDirName: string := OpenDialog('Escolher local para salvar orçamentos').SelectPath;
+  LDirName := UOpenDialog('Escolher local para salvar orçamentos').SelectPath;
   if LDirName <> '' then
     FModelEntidade.DataSet.FieldByName('ORCAMENTO_PASTA').AsString := LDirName;
 end;
@@ -191,7 +195,7 @@ end;
 procedure TViewCadTabEmpresa.ConfigFields;
 begin
   inherited;
-  DataBase.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbcomboboxID_ENQUADRAMENTO,[flRequired])
     .Field(dbeditBAIRRO)
     .Field(dbeditCEP)
@@ -230,7 +234,7 @@ end;
 procedure TViewCadTabEmpresa.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditID_EMPRESA_GRUPO);
+  UComponent.Helper.SetFocus(dbeditID_EMPRESA_GRUPO);
 end;
 
 procedure TViewCadTabEmpresa.OnFormCreate;

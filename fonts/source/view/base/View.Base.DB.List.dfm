@@ -315,4 +315,10 @@ inherited ViewBaseList: TViewBaseList
     ParentBackground = False
     TabOrder = 1
   end
+  inherited panelbarCadastro: TPanel
+    inherited labelStbarCadastro: TLabel
+      Width = 984
+      Height = 19
+    end
+  end
 end

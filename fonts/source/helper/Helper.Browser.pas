@@ -8,10 +8,10 @@ interface
 
 uses
   Helper.Browser.Classes,
+  System.Classes,
   Unitool.Search.Classes,
   Unitool.Search.Interfaces,
-  Unitool.Search.Types, System.Classes;
-
+  Unitool.Search.Types;
 
 type
   iHBrowser = interface
@@ -55,6 +55,7 @@ end;
 destructor THBrowser.Destroy;
 begin
   FreeObject(FHUBrowser);
+
   inherited;
 end;
 

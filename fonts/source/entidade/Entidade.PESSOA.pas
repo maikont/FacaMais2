@@ -3,21 +3,20 @@ unit Entidade.Pessoa;
 interface
 
 uses
-  DB,
-  Classes,
-  SysUtils,
-  Generics.Collections,
+  Data.DB,
+  dbcbr.mapping.attributes,
+  dbcbr.mapping.classes,
+  dbcbr.mapping.register,
+  dbcbr.types.mapping,
   Entidade.PessoaContato,
   Entidade.PessoaRep,
   Entidade.PessoaRepComissao,
-  /// orm
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
-  dbcbr.types.mapping,
   ormbr.types.nullable,
-  dbcbr.mapping.classes,
-  dbcbr.mapping.register,
-  dbcbr.mapping.attributes;
+  System.Classes,
+  System.SysUtils;
 
 type
   [Entity]
@@ -446,6 +445,7 @@ begin
     FPessoaContato.Free;
   if Assigned(FPessoaRep) then
     FPessoaRep.Free;
+
   inherited;
 end;
 

@@ -19,10 +19,10 @@ type
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
-    destructor Destroy; override;
+    //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function SBrowse: TUSBrowse;
+    function USBrowser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -32,8 +32,8 @@ implementation
 
 uses
   Controller.Cad.Comum,
-  System.MyUtils,
-  System.MyUtils.BrowseClass,
+  Helper,
+  Helper.Browser.Classes,
   System.SysUtils,
   Unitool.Base;
 
@@ -42,12 +42,6 @@ uses
 constructor TControllerCadEmpresa.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
-end;
-
-destructor TControllerCadEmpresa.Destroy;
-begin
-
-  inherited;
 end;
 
 procedure TControllerCadEmpresa.EnquadramentoGetText(Sender: TField;
@@ -68,8 +62,8 @@ begin
   begin
     if Sender.AsString <> '' then
     begin
-      FieldByName('ID_ESTADO').AsString := MySelect('ID_ESTADO','CIDADE','ID_CIDADE = '+Sender.AsString);
-      FieldByName('ID_PAIS').AsString := MySelect('ID_PAIS','CIDADE','ID_CIDADE = '+Sender.AsString);;
+      FieldByName('ID_ESTADO').AsString := HSelect('ID_ESTADO','CIDADE','ID_CIDADE = '+Sender.AsString);
+      FieldByName('ID_PAIS').AsString := HSelect('ID_PAIS','CIDADE','ID_CIDADE = '+Sender.AsString);;
     end
     else
     begin
@@ -85,8 +79,8 @@ begin
   begin
     if RecordCount > 0 then
     begin
-      MyGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
-      MyGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
+      HGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
+      HGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
     end
     else
     begin
@@ -101,9 +95,9 @@ begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEmpresa.SBrowse: TUSBrowse;
+function TControllerCadEmpresa.USBrowser: TUSBrowser;
 begin
-  Result := TBrowseClass.New.Empresa;
+  Result := THUBrowser.New.Empresa;
 end;
 
 procedure TControllerCadEmpresa.SetDefaultValues;
@@ -120,7 +114,7 @@ begin
       FieldByName('TEL3_ROT').AsString := 'Telefone.3';
     end;
   except
-    on e:Exception do MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
@@ -136,7 +130,7 @@ begin
       FieldByName('ID_CIDADE').OnChange := IdCidadeChange;
     end;
   except
-    on e:Exception do MyMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

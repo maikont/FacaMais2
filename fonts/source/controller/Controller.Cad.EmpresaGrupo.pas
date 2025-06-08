@@ -16,7 +16,7 @@ type
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
-    destructor Destroy; override;
+    //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
     function USBrowser: TUSBrowser;
@@ -40,12 +40,6 @@ uses
 constructor TControllerCadEmpresaGrupo.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
-end;
-
-destructor TControllerCadEmpresaGrupo.Destroy;
-begin
-
-  inherited;
 end;
 
 procedure TControllerCadEmpresaGrupo.LoadValues(AView: TForm);

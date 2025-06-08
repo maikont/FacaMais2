@@ -47,9 +47,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     Width = 1005
     ExplicitTop = 397
     ExplicitWidth = 1005
-    inherited labelStbarCadastro: TLabel
-      Width = 1005
-    end
   end
   inherited pageCadastro: TPageControl
     Width = 999

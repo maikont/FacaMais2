@@ -59,15 +59,15 @@ implementation
 uses
   Controller.Cad.Pais,
   Model.Entidade.Pais,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 { TViewTabCadPais }
 
 procedure TViewCadTabPais.ConfigFields;
 begin
-  Database.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditABREVIACAO,[flRequired])
     .Field(dbeditCOD_SISCOMEX)
     .Field(dbeditNOME,[flRequired])
@@ -77,7 +77,7 @@ end;
 procedure TViewCadTabPais.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditNOME);
+  UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabPais.OnFormCreate;

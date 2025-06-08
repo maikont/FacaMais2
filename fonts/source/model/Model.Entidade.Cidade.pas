@@ -3,12 +3,10 @@ unit Model.Entidade.Cidade;
 interface
 
 uses
-  // Relations
-  Entidade.Cidade,
-  // EndRelations
   Data.DB,
-  Model.Entidade.Interfaces,
   dbebr.factory.interfaces,
+  Entidade.Cidade,
+  Model.Entidade.Interfaces,
   ormbr.container.dataset.interfaces;
 
 type
@@ -77,7 +75,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      HMessage.Exception.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -151,14 +149,14 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      HMessage.Warning.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableCIDADE.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception.Exception(e,Self.UnitName,'SetValueId');
+      HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

@@ -3,10 +3,8 @@ unit View.Base;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   System.Classes,
   System.ImageList,
   System.SysUtils,

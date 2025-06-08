@@ -3,20 +3,18 @@ unit View.Base.Browser;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Data.DB,
   Model.Entidade.Interfaces,
-  Unitool.Search.Classes,
-  Unitool.Search.Interfaces,
   System.Classes,
   System.Generics.Collections,
   System.ImageList,
   System.SysUtils,
   System.Variants,
   Unitool.Component.Column,
+  Unitool.Search.Classes,
+  Unitool.Search.Interfaces,
   Vcl.Buttons,
   Vcl.ComCtrls,
   Vcl.Controls,
@@ -94,12 +92,12 @@ implementation
 
 uses
   Controller.Base.Browser,
-  Unitool.Search.Mapping,
-  Unitool.Search.Types,
-  System.StrUtils,
   Helper,
+  System.StrUtils,
   Unitool.Base,
-  Unitool.Base.Router;
+  Unitool.Base.Router,
+  Unitool.Search.Mapping,
+  Unitool.Search.Types;
 
 {$R *.dfm}
 

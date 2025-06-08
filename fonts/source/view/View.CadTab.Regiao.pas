@@ -53,8 +53,8 @@ implementation
 uses
   Controller.Cad.Regiao,
   Model.Entidade.Regiao,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -62,14 +62,14 @@ uses
 
 procedure TViewCadTabRegiao.ConfigFields;
 begin
-  Database.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditNOME,[flRequired]);
 end;
 
 procedure TViewCadTabRegiao.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditNOME);
+  UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabRegiao.OnFormCreate;

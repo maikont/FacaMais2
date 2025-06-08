@@ -3,17 +3,15 @@ unit Entidade.RegiaoMicrorregiao;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -30,8 +28,8 @@ type
     FNOME: string;
   public
     { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_MICRORREGIAO', ftInteger)]
     [Dictionary('ID_MICRORREGIAO', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -47,17 +45,6 @@ type
   end;
 
 implementation
-
-constructor TREGIAO_MICRORREGIAO.Create;
-begin
-
-end;
-
-destructor TREGIAO_MICRORREGIAO.Destroy;
-begin
-
-  inherited
-end;
 
 initialization
   TRegisterClass.RegisterEntity(TREGIAO_MICRORREGIAO)

@@ -56,8 +56,8 @@ implementation
 uses
   Controller.Cad.RegiaoMicrorregiao,
   Model.Entidade.RegiaoMicrorregiao,
-  Tools4D.Router,
-  Tools4D.Types;
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -65,7 +65,7 @@ uses
 
 procedure TViewCadTabMicrorregiao.ConfigFields;
 begin
-  Database.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_REGIAO)
     .Field(dbeditNOME,[flRequired]);
 end;
@@ -73,7 +73,7 @@ end;
 procedure TViewCadTabMicrorregiao.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditNOME);
+  UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabMicrorregiao.OnFormCreate;

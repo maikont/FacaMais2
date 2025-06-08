@@ -3,10 +3,26 @@ unit View.Base.DB.List;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB, Vcl.StdCtrls,
-  Vcl.Imaging.pngimage, Vcl.ExtCtrls, Vcl.Buttons, Data.DB, Vcl.Grids,
-  Vcl.DBGrids, Vcl.ComCtrls, System.ImageList, Vcl.ImgList;
+  Winapi.Messages,
+  Winapi.Windows,
+  Data.DB,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBGrids,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.Grids,
+  Vcl.Imaging.pngimage,
+  Vcl.ImgList,
+  Vcl.StdCtrls,
+  View.Base.DB;
 
 type
   TViewBaseList = class(TViewBaseDB)

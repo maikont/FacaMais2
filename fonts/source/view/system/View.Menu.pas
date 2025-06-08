@@ -3,10 +3,8 @@ unit View.Menu;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   System.Actions,
   System.Classes,
   System.ImageList,

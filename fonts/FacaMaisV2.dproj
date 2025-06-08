@@ -111,7 +111,7 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="source\controller\Controller.CadTab.Functions.pas"/>
-        <DCCReference Include="source\entidade\Entidade.PESSOA.pas"/>
+        <DCCReference Include="source\entidade\Entidade.Pessoa.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaContato.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRep.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRepComissao.pas"/>

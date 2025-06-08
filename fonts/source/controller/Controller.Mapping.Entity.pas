@@ -19,7 +19,7 @@ type
   public
   { Public declarations }
     constructor Create(AClass: TClass);
-    destructor Destroy; override;
+    //destructor Destroy; override;
     class function New(AClass: TClass) : iMappingEntity;
   { declarations of iMappingEntity }
     function Column_ID: string;
@@ -34,13 +34,12 @@ type
 implementation
 
 uses
-  // OrmBr
   dbcbr.mapping.classes,
   dbcbr.mapping.explorer,
-  //
   System.Classes,
   System.StrUtils,
-  Unitool.Base, Unitool.Base.Constants;
+  Unitool.Base,
+  Unitool.Base.Constants;
 
 { TMappingEntity }
 
@@ -87,12 +86,6 @@ end;
 constructor TMappingEntity.Create(AClass: TClass);
 begin
   FClass := AClass;
-end;
-
-destructor TMappingEntity.Destroy;
-begin
-
-  inherited;
 end;
 
 function TMappingEntity.DisplayFormat(AColumnName: string): string;

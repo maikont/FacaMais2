@@ -80,9 +80,9 @@ implementation
 uses
   Controller.Cad.Estado,
   Model.Entidade.Estado,
-  System.MyUtils,
-  Tools4D.Router,
-  Tools4D.Types;
+  Helper,
+  Unitool.Base.Router,
+  Unitool.Base.Types;
 
 {$R *.dfm}
 
@@ -90,7 +90,7 @@ uses
 
 procedure TViewCadTabEstado.ConfigFields;
 begin
-  Database.Config(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_PAIS,[flRequired])
     .Field(dbeditID_REGIAO)
     .Field(dbeditNOME,[flRequired])
@@ -103,7 +103,7 @@ end;
 procedure TViewCadTabEstado.DoSetFocus;
 begin
   inherited;
-  Component.SetFocus(dbeditNOME);
+  UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
 procedure TViewCadTabEstado.menuRecIncluirICMSLoteClick(Sender: TObject);

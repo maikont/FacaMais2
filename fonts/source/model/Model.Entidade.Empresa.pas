@@ -3,14 +3,11 @@ unit Model.Entidade.Empresa;
 interface
 
 uses
-  // OrmBr
-  dbebr.factory.interfaces,
-  ormbr.container.dataset.interfaces,
-  // Entities
-  Entidade.Empresa,
-  //
   Data.DB,
-  Model.Entidade.Interfaces;
+  dbebr.factory.interfaces,
+  Entidade.Empresa,
+  Model.Entidade.Interfaces,
+  ormbr.container.dataset.interfaces;
 
 type
   TModelEmpresa = class(TInterfacedObject, iModelEntidade)
@@ -46,13 +43,11 @@ type
 implementation
 
 uses
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
-  System.MyUtils,
+  Helper,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Router.Conexao;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Container;
 
 { TModelEmpresa }
 
@@ -71,7 +66,7 @@ function TModelEmpresa.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Bool
 begin
   Result := False;
   try
-    if Database.DataSet(DataSet).InEditModes then
+    if UNodusDB.Manager.DataSet(DataSet).InEditModes then
     begin
       OnBeforePost;
       FEMPRESA.Post;
@@ -84,7 +79,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -102,8 +97,8 @@ end;
 constructor TModelEmpresa.Create(AConnection: IDBConnection);
 begin
   FConnection := AConnection;
-  FTableEMPRESA := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FEMPRESA := TConexaoORMBrContainer<TEMPRESA>.Create(FConnection,FTableEMPRESA);
+  FTableEMPRESA := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FEMPRESA := TUNodusDBORMBrContainer<TEMPRESA>.Create(FConnection,FTableEMPRESA);
 end;
 
 function TModelEmpresa.DataSet: TDataSet;
@@ -166,16 +161,16 @@ function TModelEmpresa.SetValueId(AColumnName, AValue: string): Boolean;
 begin
   Result := False;
   try
-    if (AColumnName = ') or (AValue = ') then
+    if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableEMPRESA.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
     on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId');
+      HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

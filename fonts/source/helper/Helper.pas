@@ -3,12 +3,13 @@ unit Helper;
 interface
 
 uses
-  Unitool.Message,
+  Data.DB,
   Helper.Browser,
   Helper.GetValue,
+  System.Classes,
   Unitool.Base.Types,
-  Data.DB,
-  System.Classes, Unitool.Search.Types;
+  Unitool.Message,
+  Unitool.Search.Types;
 
   function HBrowser(AComponent_CODE,AComponent_DESCRIPTION: TComponent; AKey: Word): iHBrowser;
   function HCanCloseForm(ACaption: string; ATag: Integer=0): Boolean;
@@ -34,8 +35,13 @@ const
 implementation
 
 uses
-  System.SysUtils, Vcl.Forms, Unitool.Base, View.Base.DB.Cad, Unitool.Base.Router,
-  View.Fundo, Model.Connection;
+  Model.Connection,
+  System.SysUtils,
+  Unitool.Base,
+  Unitool.Base.Router,
+  Vcl.Forms,
+  View.Base.DB.Cad,
+  View.Fundo;
 
 { Helper }
 

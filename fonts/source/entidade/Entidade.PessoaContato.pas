@@ -3,18 +3,17 @@ unit Entidade.PessoaContato;
 interface
 
 uses
-  DB,
-  Classes,
-  SysUtils,
-  Generics.Collections,
-  /// orm
-  ormbr.types.blob,
-  ormbr.types.lazy,
-  dbcbr.types.mapping,
-  ormbr.types.nullable,
+  Data.DB,
+  dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
-  dbcbr.mapping.attributes;
+  dbcbr.types.mapping,
+  Generics.Collections,
+  ormbr.types.blob,
+  ormbr.types.lazy,
+  ormbr.types.nullable,
+  System.Classes,
+  System.SysUtils;
 
 type
   [Entity]

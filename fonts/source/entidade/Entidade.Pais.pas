@@ -3,17 +3,15 @@ unit Entidade.Pais;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -33,8 +31,8 @@ type
     FINATIVO: string;
   public
     { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_PAIS', ftInteger)]
     [Dictionary('ID_PAIS', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -62,17 +60,6 @@ type
   end;
 
 implementation
-
-constructor TPAIS.Create;
-begin
-
-end;
-
-destructor TPAIS.Destroy;
-begin
-
-  inherited
-end;
 
 initialization
   TRegisterClass.RegisterEntity(TPAIS)

@@ -3,14 +3,11 @@ unit Model.Entidade.EmpresaGrupo;
 interface
 
 uses
-  // OrmBr
-  dbebr.factory.interfaces,
-  ormbr.container.dataset.interfaces,
-  // Entidades
-  Entidade.EmpresaGrupo,
-  //
   Data.DB,
-  Model.Entidade.Interfaces;
+  dbebr.factory.interfaces,
+  Entidade.EmpresaGrupo,
+  Model.Entidade.Interfaces,
+  ormbr.container.dataset.interfaces;
 
 type
   TModelEmpresaGrupo = class(TInterfacedObject, iModelEntidade)
@@ -45,12 +42,11 @@ type
 implementation
 
 uses
-//  Conexao.ORMBr.Connection,
-  Unitool.NodusDB.ORMBr.Container,
   Helper,
   System.SysUtils,
   Unitool.Base,
-  Unitool.Base.Router;
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Container;
 
 { TModelEmpresaGrupo }
 

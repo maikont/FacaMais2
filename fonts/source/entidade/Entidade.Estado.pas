@@ -3,19 +3,16 @@ unit Entidade.Estado;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Entidade.EstadoIcms,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  // Relations
-  Entidade.EstadoIcms,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -77,7 +74,6 @@ implementation
 constructor TESTADO.Create;
 begin
   FESTADO_ICMS := TObjectList<TESTADO_ICMS>.Create;
-
 end;
 
 destructor TESTADO.Destroy;

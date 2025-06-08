@@ -31,8 +31,8 @@ type
   public
   { Public declarations }
     constructor Create(ARelacionamento:TRelacionamento);
-    destructor Destroy; override;
     class function New(ARelacionamento:TRelacionamento): iSearchPessoa;
+    //destructor Destroy; override;
   { declarations of iSearchPessoa }
     function Table: TUSTable;
   protected
@@ -115,12 +115,6 @@ begin
     FUSTable.Where[w].FromValue := 'S';
     FUSTable.Where[w].ValueAs := asString;
   end;
-end;
-
-destructor TSearchPessoa.Destroy;
-begin
-
-  inherited;
 end;
 
 class function TSearchPessoa.New(ARelacionamento:TRelacionamento): iSearchPessoa;

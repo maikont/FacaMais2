@@ -3,17 +3,15 @@ unit Entidade.EstadoIcms;
 interface
 
 uses
-  // OrmBr
+  Data.DB,
   dbcbr.mapping.attributes,
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
+  Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
   ormbr.types.nullable,
-  //
-  Data.DB,
-  Generics.Collections,
   System.Classes,
   System.SysUtils;
 
@@ -31,8 +29,8 @@ type
     FALIQUOTA_ISENTO: Double;
   public
     { Public declarations }
-    constructor Create;
-    destructor Destroy; override;
+    //constructor Create;
+    //destructor Destroy; override;
     [Restrictions([NotNull])]
     [Column('ID_ESTADO', ftInteger)]
     [Dictionary('ID_ESTADO', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -53,17 +51,6 @@ type
   end;
 
 implementation
-
-constructor TESTADO_ICMS.Create;
-begin
-
-end;
-
-destructor TESTADO_ICMS.Destroy;
-begin
-
-  inherited
-end;
 
 initialization
   TRegisterClass.RegisterEntity(TESTADO_ICMS)

@@ -6,7 +6,7 @@ uses
   Vcl.Styles,
   Vcl.Themes,
   Controller.CadTab.Functions in 'source\controller\Controller.CadTab.Functions.pas',
-  Entidade.PESSOA in 'source\entidade\Entidade.PESSOA.pas',
+  Entidade.Pessoa in 'source\entidade\Entidade.Pessoa.pas',
   Entidade.PessoaContato in 'source\entidade\Entidade.PessoaContato.pas',
   Entidade.PessoaRep in 'source\entidade\Entidade.PessoaRep.pas',
   Entidade.PessoaRepComissao in 'source\entidade\Entidade.PessoaRepComissao.pas',

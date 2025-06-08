@@ -3,14 +3,11 @@ unit Model.Entidade.Pais;
 interface
 
 uses
-  // OrmBr
-  dbebr.factory.interfaces,
-  ormbr.container.dataset.interfaces,
-  // Entities
-  Entidade.Pais,
-  //
   Data.DB,
-  Model.Entidade.Interfaces;
+  dbebr.factory.interfaces,
+  Entidade.Pais,
+  Model.Entidade.Interfaces,
+  ormbr.container.dataset.interfaces;
 
 type
   TModelPais = class(TInterfacedObject, iModelEntidade)
@@ -45,13 +42,11 @@ type
 implementation
 
 uses
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
-  System.MyUtils,
+  Helper,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Router.Conexao;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Container;
 
 { TModelPais }
 
@@ -70,7 +65,7 @@ function TModelPais.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean
 begin
   Result := False;
   try
-    if Database.DataSet(DataSet).InEditModes then
+    if UNodusDB.Manager.DataSet(DataSet).InEditModes then
       FPAIS.Post;
     FPAIS.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
@@ -80,7 +75,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -98,8 +93,8 @@ end;
 constructor TModelPais.Create(AConnection: IDBConnection);
 begin
   FConnection := AConnection;
-  FTablePAIS := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FPAIS := TConexaoORMBrContainer<TPAIS>.Create(FConnection,FTablePAIS);
+  FTablePAIS := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FPAIS := TUNodusDBORMBrContainer<TPAIS>.Create(FConnection,FTablePAIS);
 end;
 
 function TModelPais.DataSet: TDataSet;
@@ -154,14 +149,13 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTablePAIS.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
-    on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId');
+    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

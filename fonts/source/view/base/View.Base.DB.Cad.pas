@@ -96,7 +96,7 @@ type
     procedure ScrollTable(AActionScroll: string);
     procedure ScrollTableNext(AOldRecNo: Integer);
     procedure ScrollTablePrior(AOldRecNo: Integer);
-    //DoActions
+    //  DoActions
     function DoAction: Boolean;
 //    function DoActionBrowse: Boolean;
     function DoActionCancel: Boolean;
@@ -107,7 +107,7 @@ type
     function DoActionInsert: Boolean;
     function DoActionOpen: Boolean;
     function DoActionSave: Boolean;
-    //OnButtonClick
+    //  OnButtonClick
     procedure OnButtonClick(ASender:TComponent);
     procedure OnButtonClickBrowse;
     procedure OnButtonClickCancel;

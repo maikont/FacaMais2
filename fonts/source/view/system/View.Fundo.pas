@@ -3,15 +3,15 @@ unit View.Fundo;
 interface
 
 uses
+  Winapi.Messages,
+  Winapi.Windows,
   System.Classes,
   System.SysUtils,
   System.Variants,
   Vcl.Controls,
   Vcl.Dialogs,
   Vcl.Forms,
-  Vcl.Graphics,
-  Winapi.Messages,
-  Winapi.Windows;
+  Vcl.Graphics;
 
 type
   TViewFundo = class(TForm)
@@ -21,11 +21,11 @@ type
     { Private declarations }
   public
     { Public declarations }
-    FWindowState : TWindowState;
-    FLeft   : Integer;
-    FTop    : Integer;
-    FHeight : Integer;
-    FWidth  : Integer;
+    FWindowState: TWindowState;
+    FLeft: Integer;
+    FTop: Integer;
+    FHeight: Integer;
+    FWidth: Integer;
     procedure AlignWithMainForm;
     procedure SetValueAligment;
   end;

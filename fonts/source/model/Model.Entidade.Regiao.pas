@@ -3,16 +3,12 @@ unit Model.Entidade.Regiao;
 interface
 
 uses
-  // OrmBr
-  dbebr.factory.interfaces,
-  ormbr.container.dataset.interfaces,
-  // Entities
-  Entidade.Regiao,
-  // Relations
-  Entidade.RegiaoMicrorregiao,
-  //
   Data.DB,
-  Model.Entidade.Interfaces;
+  dbebr.factory.interfaces,
+  Entidade.Regiao,
+  Entidade.RegiaoMicrorregiao,
+  Model.Entidade.Interfaces,
+  ormbr.container.dataset.interfaces;
 
 type
   TModelRegiao = class(TInterfacedObject, iModelEntidade)
@@ -50,13 +46,11 @@ type
 implementation
 
 uses
-  Conexao.ORMBr.Connection,
-  Conexao.ORMBr.Container,
-  System.MyUtils,
+  Helper,
   System.SysUtils,
-  Tools4D,
-  Tools4D.Router,
-  Tools4D.Router.Conexao;
+  Unitool.Base,
+  Unitool.Base.Router,
+  Unitool.NodusDB.ORMBr.Container;
 
 { TModelRegiao }
 
@@ -75,7 +69,7 @@ function TModelRegiao.ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boole
 begin
   Result := False;
   try
-    if Database.DataSet(DataSet).InEditModes then
+    if UNodusDB.Manager.DataSet(DataSet).InEditModes then
       FREGIAO.Post;
     FREGIAO.ApplyUpdates(MaxErros);
     if CommitAfterUpdate then
@@ -85,7 +79,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      MyMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -103,10 +97,10 @@ end;
 constructor TModelRegiao.Create(AConnection: IDBConnection);
 begin
   FConnection := AConnection;
-  FTableREGIAO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FREGIAO := TConexaoORMBrContainer<TREGIAO>.Create(FConnection,FTableREGIAO);
-  FTableREGIAO_MICRORREGIAO := TRouterConexao.New.Factory.DataSet.MemTable.AsDataSet;
-  FREGIAO_MICRORREGIAO := TConexaoORMBrContainer<TREGIAO_MICRORREGIAO>.Create(FConnection,FTableREGIAO_MICRORREGIAO,FREGIAO.This);
+  FTableREGIAO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FREGIAO := TUNodusDBORMBrContainer<TREGIAO>.Create(FConnection,FTableREGIAO);
+  FTableREGIAO_MICRORREGIAO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FREGIAO_MICRORREGIAO := TUNodusDBORMBrContainer<TREGIAO_MICRORREGIAO>.Create(FConnection,FTableREGIAO_MICRORREGIAO,FREGIAO.This);
 end;
 
 function TModelRegiao.DataSet: TDataSet;
@@ -163,14 +157,13 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      MyMessage.Atencao('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableREGIAO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
-    on e:Exception do
-      MyMessage.Exception(e,Self.UnitName,'SetValueId');
+    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

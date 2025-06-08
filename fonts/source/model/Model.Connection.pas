@@ -102,6 +102,7 @@ destructor TmodelConnection.Destroy;
 begin
   FreeObject(FConnMain);
   FreeObject(FConnQuery);
+
   inherited;
 end;
 

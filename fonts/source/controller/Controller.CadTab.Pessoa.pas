@@ -3,21 +3,18 @@ unit Controller.CadTab.Pessoa;
 interface
 
 uses
-  // OrmBr
-  ormbr.container.dataset.interfaces,
-  //
   CadastroCNPJ.Classes.Dados,
   Controller.CadTab.Functions,
   Data.DB,
-  Unitool.Base.Types,
-  Entidade.Pessoa;
+  Entidade.Pessoa,
+  ormbr.container.dataset.interfaces,
+  Unitool.Base.Types;
 
 type
   iCadTabPessoa = interface
   ['{7D358A3A-4CE3-46B3-88FB-E31C63A93601}']
     function ApplyUpdates(ATable:IContainerDataSet<TPESSOA>;AActionState:TActionState): Boolean;
     function CanSave(ADataSet:TDataSet;AActionState:TActionState): Boolean;
-
     function EnquadramentoGetText(const ASender: TField) : string;
     function EnquadramentoSetText(const AText: string) : string;
     function RelacionamentoGetText(const ASender: TField) : string;
@@ -42,12 +39,11 @@ type
   public
   { Public declarations }
     constructor Create;
-    destructor Destroy; override;
+    //destructor Destroy; override;
     class function New : iCadTabPessoa;
   { declarations of iCadTabPessoa }
     function ApplyUpdates(ATable:IContainerDataSet<TPESSOA>;AActionState:TActionState): Boolean;
     function CanSave(ADataSet:TDataSet;AActionState:TActionState): Boolean;
-
     function EnquadramentoGetText(const ASender: TField) : string;
     function EnquadramentoSetText(const AText: string) : string;
     function RelacionamentoGetText(const ASender: TField) : string;
@@ -71,11 +67,11 @@ implementation
 uses
   CadastroCNPJ,
   Controller.Tables,
-  Unitool.Base.Router,
-  Model.Connection,
   Helper,
+  Model.Connection,
   System.StrUtils,
-  System.SysUtils;
+  System.SysUtils,
+  Unitool.Base.Router;
 
 { TCadTabPessoa }
 
@@ -182,12 +178,6 @@ end;
 procedure TCadTabPessoa.DefaultValue(ADataSet: TDataSet);
 begin
 
-end;
-
-destructor TCadTabPessoa.Destroy;
-begin
-
-  inherited;
 end;
 
 function TCadTabPessoa.EnquadramentoGetText(const ASender: TField): string;
