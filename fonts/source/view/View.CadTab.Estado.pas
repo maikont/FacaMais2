@@ -3,10 +3,8 @@ unit View.CadTab.Estado;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Data.DB,
   System.Actions,
   System.Classes,
@@ -56,10 +54,10 @@ type
     labelPAIS: TLabel;
     labelRegiao: TLabel;
     labelSIGLA: TLabel;
+    menuRecIncluirICMSLote: TMenuItem;
     panelICMSControles: TPanel;
     tabCadastro: TTabSheet;
     tabICMS: TTabSheet;
-    menuRecIncluirICMSLote: TMenuItem;
     procedure menuRecIncluirICMSLoteClick(Sender: TObject);
   private
     { Private declarations }
@@ -108,6 +106,7 @@ end;
 
 procedure TViewCadTabEstado.menuRecIncluirICMSLoteClick(Sender: TObject);
 begin
+  //todo:TViewCadTabEstado>IncluirICMSLote
   // inlcuir todos os estados na lista de aliquota de ICMS:
 
 end;

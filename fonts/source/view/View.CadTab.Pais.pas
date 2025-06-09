@@ -3,10 +3,8 @@ unit View.CadTab.Pais;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Data.DB,
   System.Actions,
   System.Classes,

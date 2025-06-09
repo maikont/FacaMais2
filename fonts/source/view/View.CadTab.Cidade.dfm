@@ -3,6 +3,18 @@ inherited ViewCadTabCidade: TViewCadTabCidade
   ClientHeight = 341
   ExplicitHeight = 380
   TextHeight = 15
+  inherited panelToolBarFundo: TPanel
+    inherited panelTb: TPanel
+      inherited panelTbHelp: TPanel
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
+      end
+    end
+  end
   inherited panelControleFundo: TPanel
     Top = 292
     ExplicitTop = 292
@@ -14,6 +26,10 @@ inherited ViewCadTabCidade: TViewCadTabCidade
   inherited panelbarCadastro: TPanel
     Top = 273
     ExplicitTop = 273
+    inherited labelStbarCadastro: TLabel
+      Width = 784
+      Height = 19
+    end
   end
   inherited pageCadastro: TPageControl
     Height = 220

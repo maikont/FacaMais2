@@ -1,6 +1,24 @@
 inherited ViewCadTabRegiao: TViewCadTabRegiao
   Caption = '[1.7] Regi'#227'o'
   TextHeight = 15
+  inherited panelToolBarFundo: TPanel
+    inherited panelTb: TPanel
+      inherited panelTbHelp: TPanel
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
+      end
+    end
+  end
+  inherited panelbarCadastro: TPanel
+    inherited labelStbarCadastro: TLabel
+      Width = 784
+      Height = 19
+    end
+  end
   inherited pageCadastro: TPageControl
     ActivePage = tabCadastro
     object tabCadastro: TTabSheet

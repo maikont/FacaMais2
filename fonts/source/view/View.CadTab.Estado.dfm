@@ -7,6 +7,12 @@ inherited ViewCadTabEstado: TViewCadTabEstado
     inherited panelTb: TPanel
       inherited panelTbHelp: TPanel
         TabOrder = 0
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
       end
       inherited editCadCodigo: TEdit
         TabOrder = 3
@@ -32,6 +38,10 @@ inherited ViewCadTabEstado: TViewCadTabEstado
   inherited panelbarCadastro: TPanel
     Top = 233
     ExplicitTop = 233
+    inherited labelStbarCadastro: TLabel
+      Width = 784
+      Height = 19
+    end
   end
   inherited pageCadastro: TPageControl
     Height = 180

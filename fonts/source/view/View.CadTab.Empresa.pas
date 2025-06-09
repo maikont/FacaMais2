@@ -3,10 +3,8 @@ unit View.CadTab.Empresa;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Data.DB,
   JvDBControls,
   JvExMask,

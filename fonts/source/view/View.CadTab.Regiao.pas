@@ -3,10 +3,8 @@ unit View.CadTab.Regiao;
 interface
 
 uses
-  // Winapi
   Winapi.Messages,
   Winapi.Windows,
-  //
   Data.DB,
   System.Actions,
   System.Classes,
@@ -30,10 +28,10 @@ uses
 
 type
   TViewCadTabRegiao = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
+    dbeditNOME: TDBEdit;
     groupboxCadastro: TGroupBox;
     labelNOME: TLabel;
-    dbeditNOME: TDBEdit;
+    tabCadastro: TTabSheet;
   private
     { Private declarations }
   public
