@@ -216,6 +216,10 @@
         <DCCReference Include="source\helper\Helper.Browser.pas"/>
         <DCCReference Include="source\helper\Helper.Browser.Classes.pas"/>
         <DCCReference Include="source\helper\Helper.GetValue.pas"/>
+        <DCCReference Include="source\view\View.CadCad.Pessoa.pas">
+            <Form>ViewCadCadPessoa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

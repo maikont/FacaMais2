@@ -92,6 +92,7 @@ begin
   Result := StringReplace(Result,' ','',[rfReplaceAll]);
   Result := StringReplace(Result,'act','',[rfReplaceAll]);
   Result := StringReplace(Result,'catmenu','',[rfReplaceAll]);
+  Result := StringReplace(Result,'menu','',[rfReplaceAll]);
   Result := NumerRemove(Result);
 end;
 

@@ -139,7 +139,6 @@ constructor TViewLogin.Create(AOwner: TComponent; const AIniFilePath: string);
 begin
   FIniFilePath := AIniFilePath;
   inherited Create(AOwner);
-
 end;
 
 function TViewLogin.DoLogin(out ADataBase,AUserName,APassword: string): Boolean;

@@ -96,9 +96,9 @@ type
     procedure ScrollTable(AActionScroll: string);
     procedure ScrollTableNext(AOldRecNo: Integer);
     procedure ScrollTablePrior(AOldRecNo: Integer);
-    //  DoActions
+    //    DoActions
     function DoAction: Boolean;
-//    function DoActionBrowse: Boolean;
+    //function DoActionBrowse: Boolean;
     function DoActionCancel: Boolean;
     function DoActionClose: Boolean;
     function DoActionCopy: Boolean;
@@ -124,8 +124,8 @@ type
     FControllerEntidade: iControllerEntidade;
     FModelEntidade: iModelEntidade;
     //OnOpenCad
-    constructor Create(AOwner: TComponent; const AActionState: TActionState; AOpenCad: Boolean = True); overload;
-    class function New(AOwner: TComponent; const AActionState: TActionState; AOpenCad: Boolean = True): TViewBaseDBCad; overload;
+    constructor Create(AOwner: TComponent; const AActionState: TActionState; AOpenCad: Boolean=True); overload;
+    class function New(AOwner: TComponent; const AActionState: TActionState; AOpenCad: Boolean=True): TViewBaseDBCad; overload;
     function OpenCad(ASender: TComponent): Boolean;
   protected
     { Protected declarations }

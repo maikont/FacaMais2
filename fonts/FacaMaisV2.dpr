@@ -65,7 +65,8 @@ uses
   Helper in 'source\helper\Helper.pas',
   Helper.Browser in 'source\helper\Helper.Browser.pas',
   Helper.Browser.Classes in 'source\helper\Helper.Browser.Classes.pas',
-  Helper.GetValue in 'source\helper\Helper.GetValue.pas';
+  Helper.GetValue in 'source\helper\Helper.GetValue.pas',
+  View.CadCad.Pessoa in 'source\view\View.CadCad.Pessoa.pas' {ViewCadCadPessoa};
 
 {$R *.res}
 

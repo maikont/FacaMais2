@@ -6,6 +6,7 @@ inherited ViewLogin: TViewLogin
   ClientWidth = 760
   Color = clBlack
   Position = poScreenCenter
+  OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   ExplicitWidth = 760
   ExplicitHeight = 460
