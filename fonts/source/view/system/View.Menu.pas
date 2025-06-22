@@ -187,7 +187,7 @@ procedure TViewMenu.OnChangeMenu(AMenu: string);
 var
   LCatMenu: TCategoryButtons;
 begin
-  LCatMenu := TCategoryButtons(FindComponent(Concat('catmenu',AMenu)));
+  LCatMenu := TCategoryButtons(FindComponent(Concat('menu',AMenu)));
   if LCatMenu = nil then
     Exit;
   if LCatMenu.SelectedItem = nil then
