@@ -47,13 +47,13 @@ type
   protected
     { Protected declarations }
     // <View.Base.DB> inheritance methods (usar override)
-    procedure ConfigDefaultValues; virtual; abstract;
-    procedure ConfigEvents; virtual; abstract;
-    procedure ConfigFields; virtual; abstract;
-    procedure ConfigLoadValues; virtual; abstract;
-    procedure DoSetFocus; virtual; abstract;
+    procedure ConfigDefaultValues; virtual;
+    procedure ConfigEvents; virtual;
+    procedure ConfigFields; virtual;
+    procedure ConfigLoadValues; virtual;
+    procedure DoSetFocus; virtual;
     procedure OnFormCreate; virtual;
-    procedure OnFormShow; virtual; abstract;
+    procedure OnFormShow; virtual;
   end;
 
 var
@@ -95,6 +95,11 @@ begin
   ConfigDBCtrls;
 end;
 
+procedure TViewBaseDB.OnFormShow;
+begin
+  //    Método implementado na classe herdada;
+end;
+
 procedure TViewBaseDB.ConfigDBCtrls;
 begin
   ConfigFields;
@@ -116,6 +121,11 @@ begin
     Self.Constraints.MaxWidth := Self.Width;
 end;
 
+procedure TViewBaseDB.ConfigLoadValues;
+begin
+  //    Método implementado na classe herdada;
+end;
+
 procedure TViewBaseDB.CreateSQLMonitor;
 begin
   if modelConnection.FSQLMonitor then
@@ -125,6 +135,11 @@ begin
   end;
 end;
 
+procedure TViewBaseDB.DoSetFocus;
+begin
+  //    Método implementado na classe herdada;
+end;
+
 procedure TViewBaseDB.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
   inherited FormClose(Sender,Action);
@@ -132,7 +147,6 @@ end;
 
 procedure TViewBaseDB.FormCreate(Sender: TObject);
 begin
-  inherited;
   Connect;
   OnFormCreate;
 end;
@@ -149,6 +163,16 @@ begin
   OnFormShow;
 end;
 
+procedure TViewBaseDB.ConfigDefaultValues;
+begin
+  //    Método implementado na classe herdada;
+end;
+
+procedure TViewBaseDB.ConfigEvents;
+begin
+  //    Método implementado na classe herdada;
+end;
+
 procedure TViewBaseDB.ConfigFieldRequired;
 begin
   for var i := 0 to Pred(Self.ComponentCount) do
@@ -156,6 +180,11 @@ begin
        (flRequired in FieldFlag(Self.Components[i].Tag))
     then
       UComponent.Custom.SetColor(Self.Components[i],clInfoBk);
+end;
+
+procedure TViewBaseDB.ConfigFields;
+begin
+  //    Método implementado na classe herdada;
 end;
 
 end.

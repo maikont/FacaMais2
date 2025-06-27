@@ -12,18 +12,17 @@ inherited ViewBaseDB: TViewBaseDB
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitLeft = -2
-    ExplicitTop = 324
-    ExplicitWidth = 986
     object labelStbarCadastro: TLabel
       Left = 0
       Top = 0
-      Width = 3
-      Height = 15
+      Width = 984
+      Height = 19
       CustomHint = BalloonHint
       Align = alClient
       Alignment = taCenter
       Layout = tlCenter
+      ExplicitWidth = 3
+      ExplicitHeight = 15
     end
   end
   object datasourceDB: TDataSource

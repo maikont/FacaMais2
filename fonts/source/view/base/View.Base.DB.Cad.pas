@@ -153,6 +153,8 @@ uses
   System.Math,
   Unitool.Base,
   Unitool.Base.Router,
+  Unitool.NodusDB.Manager,
+  Unitool.NodusDB.Manager.DataSet,
   View.Base.Browser;
 
 {$R *.dfm}
@@ -221,7 +223,7 @@ begin
   if ABtn.Visible then
   begin
     ABtn.Left := ALeft;
-    Result := Result + ABtn.Width;
+    Result := Result +ABtn.Width;
   end;
 end;
 
@@ -231,7 +233,7 @@ begin
   if APnl.Visible then
   begin
     APnl.Left := ALeft;
-    Result := Result + APnl.Width;
+    Result := Result +APnl.Width;
   end;
 end;
 
@@ -239,29 +241,30 @@ procedure TViewBaseDBCad.ConfigBtnLeft;
 var
   Left: Integer;
 begin
-  Left := SetBtnLeft(buttonInsert,      1);
-  Left := SetBtnLeft(buttonEdit,        Left);
-  Left := SetBtnLeft(buttonConsult,     Left);
-  Left := SetBtnLeft(buttonDelete,      Left);
-  Left := SetBtnLeft(buttonRecursos,    Left);
-  Left := SetBtnLeft(buttonBrowse,      Left);
-  Left := SetPnlLeft(panelCtrlNavgator, Left);
-  Left := SetBtnLeft(buttonSave,        IfThen(Left<_BtnSaveLeft,_BtnSaveLeft,Left));
-  Left := SetBtnLeft(buttonCancel,      IfThen(Left<_BtnCancelLeft,_BtnCancelLeft,Left));
+  Left := SetBtnLeft(buttonInsert,1);
+  Left := SetBtnLeft(buttonEdit,Left);
+  Left := SetBtnLeft(buttonConsult,Left);
+  Left := SetBtnLeft(buttonDelete,Left);
+  Left := SetBtnLeft(buttonRecursos,Left);
+  Left := SetBtnLeft(buttonBrowse,Left);
+  Left := SetPnlLeft(panelCtrlNavgator,Left);
+  Left := SetBtnLeft(buttonSave,IfThen(Left<_BtnSaveLeft,_BtnSaveLeft,Left));
+  Left := SetBtnLeft(buttonCancel,IfThen(Left<_BtnCancelLeft,_BtnCancelLeft,Left));
 end;
 
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
-  buttonOpen.Visible      := not (FActionState in [asCancel,asBrowse]);
-  buttonGerarId.Visible   := (FActionState in [asInsert]);
-  buttonInsert.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonEdit.Visible      := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonConsult.Visible   := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonDelete.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonRecursos.Visible  := (FActionState in _BtnActionsVisible) and (FPopupRecursoDoOpen) and (not FOpenCad);
-  buttonBrowse.Visible    := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  buttonSave.Visible      := (FActionState in _BtnSaveVisible) and (UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes);
-  buttonCancel.Visible    := (FActionState in _BtnCancelVisible);
+  buttonOpen.Visible := not (FActionState in [asCancel,asBrowse]);
+  buttonGerarId.Visible := (FActionState in [asInsert]);
+  buttonInsert.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
+  buttonEdit.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
+  buttonConsult.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
+  buttonDelete.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
+  buttonRecursos.Visible := (FActionState in _BtnActionsVisible) and (FPopupRecursoDoOpen) and (not FOpenCad);
+  buttonBrowse.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
+  panelCtrlNavgator.Visible := False;
+  buttonSave.Visible := (FActionState in _BtnSaveVisible) and (UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes);
+  buttonCancel.Visible := (FActionState in _BtnCancelVisible);
   ConfigBtnLeft;
 end;
 {$ENDREGION}
@@ -668,17 +671,15 @@ procedure TViewBaseDBCad.LoadCadValues(AClear: Boolean = False);
 var
   LField: TField;
 begin
-  // campo ID
+  //  campo ID
   LField := FControllerEntidade.Field_ID;
   if (LField <> nil) and (editCadCodigo.Visible) then
     editCadCodigo.Text := IIf(AClear,'',LField.AsString);
-
-  // campo NOME
+  //  campo NOME
   LField := FModelEntidade.DataSet.FindField('NOME');
   if (LField <> nil) and (editCadNome.Visible) then
     editCadNome.Text := IIf(AClear,'',LField.AsString);
-
-  // campo INATIVO
+  //  campo INATIVO
   LField := FModelEntidade.DataSet.FindField('INATIVO');
   if (LField <> nil) and (checkboxInativo.Visible) then
     checkboxInativo.Checked := (LField.AsString = 'S');

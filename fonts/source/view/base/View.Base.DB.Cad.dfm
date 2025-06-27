@@ -5,6 +5,7 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   PopupMenu = menuRecursos
   StyleName = 'Windows'
   OnClick = buttonActionClick
+  OnCreate = FormCreate
   ExplicitWidth = 800
   ExplicitHeight = 300
   TextHeight = 15
@@ -1045,7 +1046,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Top = 193
     Width = 784
     TabOrder = 3
-    ExplicitLeft = 0
     ExplicitTop = 193
     ExplicitWidth = 784
     inherited labelStbarCadastro: TLabel

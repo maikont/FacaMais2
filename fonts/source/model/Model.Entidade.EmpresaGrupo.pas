@@ -22,7 +22,7 @@ type
     //
     constructor Create(AConnection: IDBConnection);
     destructor Destroy; override;
-    class function New(AConnection: IDBConnection) : iModelEntidade;
+    class function New(AConnection: IDBConnection): iModelEntidade;
   { declarations of iModelEntidade }
     function ApplyUpdates(MaxErros: Integer=0; CommitAfterUpdate: Boolean=True): Boolean;
     function DataSet: TDataSet;

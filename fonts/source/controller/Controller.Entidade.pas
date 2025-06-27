@@ -300,10 +300,8 @@ end;
 function TControllerEntidade.Gen_ID: string;
 begin
   Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select(
-            {Select}'RDB$GENERATOR_NAME',
-              {From}'RDB$GENERATORS',
-             {Where}'RDB$SYSTEM_FLAG = 0 '+
-                'AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
+              'RDB$GENERATORS','RDB$GENERATOR_NAME',
+              'RDB$SYSTEM_FLAG = 0 AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;
@@ -316,12 +314,10 @@ var
   LGen_ID: string;
   LQuery: TDataSet;
 begin
+  Result := '';
   LGen_ID := Gen_ID;
   if LGen_ID = '' then
-  begin
-    Result := '';
     Exit;
-  end;
   LQuery := HFactoryQuery;
   if UNodusDB.Manager.DataSet(LQuery).Open('SELECT GEN_ID(' +LGen_ID +',0)+1 GEN_ID FROM RDB$DATABASE') then
     Result := LQuery.FieldByName('GEN_ID').AsString;
