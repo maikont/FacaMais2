@@ -56,7 +56,7 @@ begin
   LEstado := HSelect('ESTADO','SIGLA','ID_ESTADO = '+FDataSet.FieldByName('ID_ESTADO').AsString);
   LPais := HSelect('PAIS','ABREVIACAO','ID_PAIS = '+FDataSet.FieldByName('ID_PAIS').AsString);
   if LEstado = '' then Exit;
-  Result := LEstado +' \ ' +IfThen(LEstado<>'',' \ ' +LPais,'');
+  Result := LEstado +IfThen(LPais<>'',' \ ' +LPais,'');
 end;
 
 procedure TControllerCadCidade.IdEstadoChange(Sender: TField);
@@ -78,10 +78,12 @@ begin
     if RecordCount > 0 then
     begin
       HGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO'),rtDescription).Estado;
+//      HGetValue(FieldByName('ID_MICROREGIAO'),AView.FindComponent('editMICROREGIAO'),rtDescription).Estado;
     end
     else
     begin
       ClearValue(FindComponent('editESTADO'));
+      ClearValue(FindComponent('editMICROREGIAO'));
     end;
   end;
 end;

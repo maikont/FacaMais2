@@ -62,8 +62,8 @@ begin
   begin
     if Sender.AsString <> '' then
     begin
-      FieldByName('ID_ESTADO').AsString := HSelect('ID_ESTADO','CIDADE','ID_CIDADE = '+Sender.AsString);
-      FieldByName('ID_PAIS').AsString := HSelect('ID_PAIS','CIDADE','ID_CIDADE = '+Sender.AsString);;
+      FieldByName('ID_ESTADO').AsString := HSelect('CIDADE','ID_ESTADO','ID_CIDADE = '+Sender.AsString);
+      FieldByName('ID_PAIS').AsString := HSelect('CIDADE','ID_PAIS','ID_CIDADE = '+Sender.AsString);
     end
     else
     begin

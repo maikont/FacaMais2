@@ -63,8 +63,9 @@ end;
 
 function TControllerCadEstadoIcms.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowser EstadoIcms;
-//  Result := TBrowseClass.New.EstadoIcms;
+  //    Esta tabela não precisa ser implementada neste ponto pois não há
+  //  previsão de que seja utiliza em consultas através do formulário Browser;
+  Result := nil;
 end;
 
 procedure TControllerCadEstadoIcms.SetDefaultValues;

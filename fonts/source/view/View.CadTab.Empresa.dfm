@@ -1,5 +1,5 @@
 inherited ViewCadTabEmpresa: TViewCadTabEmpresa
-  Caption = '[1.2.2] Empresa'
+  Caption = '[1.2.2] Cadastro de Empresa'
   ClientHeight = 472
   ClientWidth = 1005
   ExplicitWidth = 1021
@@ -17,12 +17,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
       inherited panelTbHelp: TPanel
         Left = 903
         ExplicitLeft = 903
-        inherited panelLegenda: TPanel
-          inherited labelAcao: TLabel
-            Width = 66
-            Height = 17
-          end
-        end
       end
       inherited buttonGerarId: TBitBtn
         Visible = False
@@ -55,7 +49,6 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
     ExplicitWidth = 1005
     inherited labelStbarCadastro: TLabel
       Width = 1005
-      Height = 19
     end
   end
   inherited pageCadastro: TPageControl
@@ -793,25 +786,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_OPER: TLabel
               Left = 0
               Top = 0
-              Width = 64
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Operacional'
+              ExplicitWidth = 64
             end
             object labelCTO_OPER_V: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 6
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '$'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_OPER: TDBEdit
               AlignWithMargins = True
@@ -838,25 +833,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_COM: TLabel
               Left = 0
               Top = 0
-              Width = 52
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Comiss'#227'o'
+              ExplicitWidth = 52
             end
             object labelCTO_COM_P: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 10
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '%'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_COM: TDBEdit
               AlignWithMargins = True
@@ -883,25 +880,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_FRETE: TLabel
               Left = 0
               Top = 0
-              Width = 26
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Frete'
+              ExplicitWidth = 26
             end
             object labelCTO_FRETE_P: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 10
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '%'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_FRETE: TDBEdit
               AlignWithMargins = True
@@ -928,25 +927,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_FIN: TLabel
               Left = 0
               Top = 0
-              Width = 55
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Financeiro'
+              ExplicitWidth = 55
             end
             object labelCTO_FIN_P: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 10
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '%'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_FIN: TDBEdit
               AlignWithMargins = True
@@ -973,25 +974,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_LUCRO: TLabel
               Left = 0
               Top = 0
-              Width = 30
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Lucro'
+              ExplicitWidth = 30
             end
             object labelCTO_LUCRO_P: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 10
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '%'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_LUCRO: TDBEdit
               AlignWithMargins = True
@@ -1018,25 +1021,27 @@ inherited ViewCadTabEmpresa: TViewCadTabEmpresa
             object labelCTO_MAR_NEG: TLabel
               Left = 0
               Top = 0
-              Width = 59
+              Width = 69
               Height = 15
               Margins.Bottom = 0
               CustomHint = BalloonHint
               Align = alTop
               Caption = 'Marg. Neg.'
+              ExplicitWidth = 59
             end
             object labelCTO_MAR_NEG_P: TLabel
               AlignWithMargins = True
               Left = 3
               Top = 15
               Width = 10
-              Height = 15
+              Height = 23
               Margins.Top = 0
               Margins.Right = 0
               CustomHint = BalloonHint
               Align = alLeft
               Caption = '%'
               Layout = tlCenter
+              ExplicitHeight = 15
             end
             object dbeditCTO_MAR_NEG: TDBEdit
               AlignWithMargins = True

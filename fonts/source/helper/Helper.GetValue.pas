@@ -23,7 +23,7 @@ type
   THGetValue = class(TInterfacedObject, iHGetValue)
   private
   { Private declarations }
-    FHUBrowser: THUBrowser;
+    FHUBrowser: iHUBrowser;
     FResultType: TResultType;
   public
   { Public declarations }
@@ -43,7 +43,7 @@ implementation
 
 uses
   Unitool.Base,
-  Unitool.Base.Router;
+  Unitool.Base.Router, System.SysUtils;
 
 { THGetValue }
 
@@ -55,13 +55,13 @@ end;
 constructor THGetValue.Create(AComponent_CODE,
   AComponent_DESCRIPTION: TComponent; AResultType: TResultType);
 begin
-  FHUBrowser := THUBrowser.Create(AComponent_CODE,AComponent_DESCRIPTION);
+  FHUBrowser := THUBrowser.New(AComponent_CODE,AComponent_DESCRIPTION);
   FResultType := AResultType;
 end;
 
 destructor THGetValue.Destroy;
 begin
-  FreeObject(FHUBrowser);
+
   inherited;
 end;
 

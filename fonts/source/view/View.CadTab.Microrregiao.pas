@@ -27,7 +27,7 @@ uses
   View.Base.DB.Cad;
 
 type
-  TViewCadTabMicrorregiao = class(TViewBaseDBCad)
+  TViewCadTabMicroregiao = class(TViewBaseDBCad)
     dbeditID_REGIAO: TDBEdit;
     dbeditNOME: TDBEdit;
     editREGIAO: TEdit;
@@ -47,13 +47,13 @@ type
   end;
 
 var
-  ViewCadTabMicrorregiao: TViewCadTabMicrorregiao;
+  ViewCadTabMicroregiao: TViewCadTabMicroregiao;
 
 implementation
 
 uses
-  Controller.Cad.RegiaoMicrorregiao,
-  Model.Entidade.RegiaoMicrorregiao,
+  Controller.Cad.RegiaoMicroregiao,
+  Model.Entidade.RegiaoMicroregiao,
   Unitool.Base.Router,
   Unitool.Base.Types;
 
@@ -61,30 +61,30 @@ uses
 
 { TViewCadTabMicrorregiao }
 
-procedure TViewCadTabMicrorregiao.ConfigFields;
+procedure TViewCadTabMicroregiao.ConfigFields;
 begin
   UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_REGIAO)
     .Field(dbeditNOME,[flRequired]);
 end;
 
-procedure TViewCadTabMicrorregiao.DoSetFocus;
+procedure TViewCadTabMicroregiao.DoSetFocus;
 begin
   inherited;
   UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
-procedure TViewCadTabMicrorregiao.OnFormCreate;
+procedure TViewCadTabMicroregiao.OnFormCreate;
 begin
-  FModelEntidade := TModelRegiaoMicrorregiao.New(FConnection);
-  FControllerCad := TControllerCadRegiaoMicrorregiao.New(FModelEntidade.DataSet);
+  FModelEntidade := TModelRegiaoMicroregiao.New(FConnection);
+  FControllerCad := TControllerCadRegiaoMicroregiao.New(FModelEntidade.DataSet);
   inherited;
 end;
 
 initialization
-  RegisterClass(TViewCadTabMicrorregiao);
+  RegisterClass(TViewCadTabMicroregiao);
 
 finalization
-  UnRegisterClass(TViewCadTabMicrorregiao);
+  UnRegisterClass(TViewCadTabMicroregiao);
 
 end.

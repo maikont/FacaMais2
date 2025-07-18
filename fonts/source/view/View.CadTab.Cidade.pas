@@ -29,16 +29,14 @@ uses
 type
   TViewCadTabCidade = class(TViewBaseDBCad)
     dbeditID_ESTADO: TDBEdit;
-    dbeditID_MICRORREGIAO: TDBEdit;
+    dbeditID_MICROREGIAO: TDBEdit;
     dbeditNOME: TDBEdit;
-    dbeditNOME_COMPLETO: TDBEdit;
     editESTADO: TEdit;
     editMICROREGIAO: TEdit;
     groupCadastro: TGroupBox;
     labelID_ESTADO: TLabel;
     labelID_MICROREGIAO: TLabel;
     labelNOME: TLabel;
-    labelNOME_COMPLETO: TLabel;
     tabCadastro: TTabSheet;
   private
     { Private declarations }
@@ -74,9 +72,9 @@ procedure TViewCadTabCidade.ConfigFields;
 begin
   UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_ESTADO,[flRequired])
-    .Field(dbeditID_MICRORREGIAO)
-    .Field(dbeditNOME,[flRequired])
-    .Field(dbeditNOME_COMPLETO,[flReadOnly]);
+//    .Field(dbeditID_MICROREGIAO)
+    .Field(dbeditNOME,[flRequired]);
+//    .Field(dbeditNOME_COMPLETO,[flReadOnly]);
 end;
 
 procedure TViewCadTabCidade.DoSetFocus;

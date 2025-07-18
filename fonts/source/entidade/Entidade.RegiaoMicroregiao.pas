@@ -1,4 +1,4 @@
-unit Entidade.RegiaoMicrorregiao;
+unit Entidade.RegiaoMicroregiao;
 
 interface
 
@@ -17,13 +17,13 @@ uses
 
 type
   [Entity]
-  [Table('REGIAO_MICRORREGIAO', '')]
-  [PrimaryKey('ID_MICRORREGIAO',NotInc, NoSort, False, 'Chave primária')]
-  [OrderBy('ID_MICRORREGIAO')]
-  TREGIAO_MICRORREGIAO = class
+  [Table('REGIAO_MICROREGIAO', '')]
+  [PrimaryKey('ID_MICROREGIAO',NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_MICROREGIAO')]
+  TREGIAO_MICROREGIAO = class
   private
     { Private declarations }
-    FID_MICRORREGIAO: Integer;
+    FID_MICROREGIAO: Integer;
     FID_REGIAO: Integer;
     FNOME: string;
   public
@@ -31,9 +31,9 @@ type
     //constructor Create;
     //destructor Destroy; override;
     [Restrictions([NotNull])]
-    [Column('ID_MICRORREGIAO', ftInteger)]
-    [Dictionary('ID_MICRORREGIAO', 'Mensagem de validação', '', '', '', taLeftJustify)]
-    property ID_MICRORREGIAO: Integer read FID_MICRORREGIAO write FID_MICRORREGIAO;
+    [Column('ID_MICROREGIAO', ftInteger)]
+    [Dictionary('ID_MICROREGIAO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    property ID_MICROREGIAO: Integer read FID_MICROREGIAO write FID_MICROREGIAO;
 
     [Column('ID_REGIAO', ftInteger)]
     [Dictionary('ID_REGIAO', 'Mensagem de validação', '', '', '', taLeftJustify)]
@@ -47,6 +47,6 @@ type
 implementation
 
 initialization
-  TRegisterClass.RegisterEntity(TREGIAO_MICRORREGIAO)
+  TRegisterClass.RegisterEntity(TREGIAO_MICROREGIAO)
 
 end.

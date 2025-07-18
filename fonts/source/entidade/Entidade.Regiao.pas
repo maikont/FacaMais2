@@ -8,7 +8,7 @@ uses
   dbcbr.mapping.classes,
   dbcbr.mapping.register,
   dbcbr.types.mapping,
-  Entidade.RegiaoMicrorregiao,
+  Entidade.RegiaoMicroregiao,
   Generics.Collections,
   ormbr.types.blob,
   ormbr.types.lazy,
@@ -28,7 +28,7 @@ type
     FNOME: string;
 
     //Relation Tables
-    FREGIAO_MICRORREGIAO: TObjectList<TREGIAO_MICRORREGIAO>;
+    FREGIAO_MICROREGIAO: TObjectList<TREGIAO_MICROREGIAO>;
   public
     { Public declarations }
     constructor Create;
@@ -43,22 +43,22 @@ type
     property NOME: string read FNOME write FNOME;
 
     //Relation Tables
-    [Association(OneToMany,'ID_REGIAO','REGIAO_MICRORREGIAO','ID_REGIAO')]
+    [Association(OneToMany,'ID_REGIAO','REGIAO_MICROREGIAO','ID_REGIAO')]
     [CascadeActions([CascadeNone,CascadeInsert, CascadeUpdate, CascadeDelete])]
-    property REGIAO_MICRORREGIAO: TObjectList<TREGIAO_MICRORREGIAO> read FREGIAO_MICRORREGIAO write FREGIAO_MICRORREGIAO;
+    property REGIAO_MICROREGIAO: TObjectList<TREGIAO_MICROREGIAO> read FREGIAO_MICROREGIAO write FREGIAO_MICROREGIAO;
   end;
 
 implementation
 
 constructor TREGIAO.Create;
 begin
-  FREGIAO_MICRORREGIAO := TObjectList<TREGIAO_MICRORREGIAO>.Create;
+  FREGIAO_MICROREGIAO := TObjectList<TREGIAO_MICROREGIAO>.Create;
 end;
 
 destructor TREGIAO.Destroy;
 begin
-  if Assigned(FREGIAO_MICRORREGIAO) then
-    FREGIAO_MICRORREGIAO.Free;
+  if Assigned(FREGIAO_MICROREGIAO) then
+    FREGIAO_MICROREGIAO.Free;
 
   inherited
 end;

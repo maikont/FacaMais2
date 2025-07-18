@@ -18,12 +18,12 @@ uses
 type
   [Entity]
   [Table('EMPRESA_GRUPO', '')]
-  [PrimaryKey('ID_GRUPO_EMPRESA', NotInc, NoSort, False, 'Chave primária')]
-  [OrderBy('ID_GRUPO_EMPRESA')]
+  [PrimaryKey('ID_EMPRESA_GRUPO', NotInc, NoSort, False, 'Chave primária')]
+  [OrderBy('ID_EMPRESA_GRUPO')]
   TEMPRESA_GRUPO = class
   private
     { Private declarations } 
-    FID_GRUPO_EMPRESA: Integer;
+    FID_EMPRESA_GRUPO: Integer;
     FNOME: Nullable<String>;
     FINATIVO: Nullable<String>;
   public 
@@ -31,9 +31,9 @@ type
     //constructor Create;
     //destructor Destroy; override;
     [Restrictions([NotNull])]
-    [Column('ID_GRUPO_EMPRESA', ftInteger)]
-    [Dictionary('ID_GRUPO_EMPRESA', 'Mensagem de validação', '', '0000', '', taCenter)]
-    property ID_GRUPO_EMPRESA: Integer read FID_GRUPO_EMPRESA write FID_GRUPO_EMPRESA;
+    [Column('ID_EMPRESA_GRUPO', ftInteger)]
+    [Dictionary('ID_EMPRESA_GRUPO', 'Mensagem de validação', '', '', '', taLeftJustify)]
+    property ID_EMPRESA_GRUPO: Integer read FID_EMPRESA_GRUPO write FID_EMPRESA_GRUPO;
 
     [Column('NOME', ftString, 100)]
     [Dictionary('NOME', 'Mensagem de validação', '', '', '', taLeftJustify)]

@@ -172,7 +172,6 @@
             <Form>ViewBaseBrowser</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\controller\Controller.Base.Browser.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Comum.KeyDown.pas"/>
         <DCCReference Include="source\entidade\Entidade.Cidade.pas"/>
         <DCCReference Include="source\model\Model.Entidade.Cidade.pas"/>
@@ -191,17 +190,17 @@
         <DCCReference Include="source\controller\Controller.Cad.Estado.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.EstadoIcms.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Pais.pas"/>
-        <DCCReference Include="source\controller\Controller.Cad.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.RegiaoMicroregiao.pas"/>
         <DCCReference Include="source\entidade\Entidade.Estado.pas"/>
         <DCCReference Include="source\entidade\Entidade.EstadoIcms.pas"/>
         <DCCReference Include="source\entidade\Entidade.Pais.pas"/>
-        <DCCReference Include="source\entidade\Entidade.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\entidade\Entidade.RegiaoMicroregiao.pas"/>
         <DCCReference Include="source\model\Model.Entidade.Estado.pas"/>
         <DCCReference Include="source\model\Model.Entidade.EstadoIcms.pas"/>
         <DCCReference Include="source\model\Model.Entidade.Pais.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.RegiaoMicrorregiao.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.RegiaoMicroregiao.pas"/>
         <DCCReference Include="source\view\View.CadTab.Microrregiao.pas">
-            <Form>ViewCadTabMicrorregiao</Form>
+            <Form>ViewCadTabMicroregiao</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\view\View.CadTab.Estado.pas">

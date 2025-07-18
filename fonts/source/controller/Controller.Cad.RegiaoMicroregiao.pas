@@ -1,4 +1,4 @@
-unit Controller.Cad.RegiaoMicrorregiao;
+unit Controller.Cad.RegiaoMicroregiao;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadRegiaoMicrorregiao= class(TInterfacedObject, iControllerCad)
+  TControllerCadRegiaoMicroregiao= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -36,12 +36,12 @@ uses
 
 { TControllerCadCidade }
 
-constructor TControllerCadRegiaoMicrorregiao.Create(ADataSet: TDataSet);
+constructor TControllerCadRegiaoMicroregiao.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadRegiaoMicrorregiao.LoadValues(AView: TForm);
+procedure TControllerCadRegiaoMicroregiao.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
@@ -56,18 +56,18 @@ begin
   end;
 end;
 
-class function TControllerCadRegiaoMicrorregiao.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadRegiaoMicroregiao.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadRegiaoMicrorregiao.USBrowser: TUSBrowser;
+function TControllerCadRegiaoMicroregiao.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowser RegiaoMicrorregiao;
-//  Result := TBrowseClass.New.RegiaoMicrorregiao;
+//todo: Implementar classe TUSBrowser RegiaoMicroregiao;
+//  Result := TBrowseClass.New.RegiaoMicroregiao;
 end;
 
-procedure TControllerCadRegiaoMicrorregiao.SetDefaultValues;
+procedure TControllerCadRegiaoMicroregiao.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -81,7 +81,7 @@ begin
   end;
 end;
 
-procedure TControllerCadRegiaoMicrorregiao.SetFieldEvents;
+procedure TControllerCadRegiaoMicroregiao.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then

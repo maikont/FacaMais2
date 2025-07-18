@@ -1,5 +1,5 @@
-inherited ViewCadTabMicrorregiao: TViewCadTabMicrorregiao
-  Caption = '[1.7.1] Microrregi'#227'o'
+inherited ViewCadTabMicroregiao: TViewCadTabMicroregiao
+  Caption = '[1.7.1] Microregi'#227'o'
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
     inherited panelTb: TPanel

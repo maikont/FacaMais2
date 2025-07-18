@@ -4,9 +4,12 @@ inherited ViewCadTabEstado: TViewCadTabEstado
   ExplicitHeight = 340
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
+    ExplicitWidth = 1344
     inherited panelTb: TPanel
+      ExplicitWidth = 1342
       inherited panelTbHelp: TPanel
         TabOrder = 0
+        ExplicitLeft = 1242
         inherited panelLegenda: TPanel
           inherited labelAcao: TLabel
             Width = 66
@@ -29,24 +32,31 @@ inherited ViewCadTabEstado: TViewCadTabEstado
     Top = 252
     TabOrder = 4
     ExplicitTop = 252
+    ExplicitWidth = 1344
+    inherited panelCtrl: TPanel
+      ExplicitWidth = 1342
+    end
   end
   inherited panelLine02: TPanel
     Top = 229
     TabOrder = 2
     ExplicitTop = 229
+    ExplicitWidth = 1344
   end
   inherited panelbarCadastro: TPanel
     Top = 233
     ExplicitTop = 233
+    ExplicitWidth = 1344
     inherited labelStbarCadastro: TLabel
-      Width = 784
+      Width = 1344
       Height = 19
     end
   end
   inherited pageCadastro: TPageControl
     Height = 180
-    ActivePage = tabICMS
+    ActivePage = tabCadastro
     TabOrder = 1
+    ExplicitWidth = 1338
     ExplicitHeight = 180
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
@@ -55,7 +65,7 @@ inherited ViewCadTabEstado: TViewCadTabEstado
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 764
+        Width = 1324
         Height = 144
         CustomHint = BalloonHint
         Align = alClient
@@ -162,7 +172,7 @@ inherited ViewCadTabEstado: TViewCadTabEstado
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 764
+        Width = 1324
         Height = 144
         CustomHint = BalloonHint
         Align = alClient
@@ -275,7 +285,7 @@ inherited ViewCadTabEstado: TViewCadTabEstado
         object dbgridICMS: TDBGrid
           Left = 329
           Top = 17
-          Width = 433
+          Width = 993
           Height = 125
           CustomHint = BalloonHint
           Align = alClient

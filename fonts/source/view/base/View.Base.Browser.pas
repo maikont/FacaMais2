@@ -91,7 +91,6 @@ var
 implementation
 
 uses
-  Controller.Base.Browser,
   Helper,
   System.StrUtils,
   Unitool.Base,
@@ -187,7 +186,7 @@ begin
     dbgridBrowser.DataSource := datasourceBrowser;
     Result := True;
   except
-    on e:Exception do UMessage(AUSBrowse.Background).Exception(e,Self.Name,'ConfigConnection');
+    on e:Exception do UMessage(FUSBrowser.Background).Exception(e,Self.Name,'ConfigConnection');
   end;
 end;
 
@@ -237,8 +236,6 @@ begin
     Screen.Cursor := crHourGlass;
     FQuery.DisableControls;
     UComponent.DBGrid(dbgridBrowser).OnTitleClick(Column,FIndexFieldNames,FDesc);
-    //executa a ordenacao do dataset de acordo com os parametros definos
-    UNodusDB.Manager.DataSet(FQuery).IndexFieldName(FIndexFieldNames,FDesc);
   finally
     FQuery.EnableControls;
     Screen.Cursor := crDefault;
@@ -264,23 +261,26 @@ end;
 
 procedure TViewBaseBrowser.FormKeyPress(Sender: TObject; var Key: Char);
 begin
-  // este método foi implementado para que o mesmo método da classe pai
-  // não seja invocado;
+  //    NAO APAGAR:
+  //  Este método não precisa executar nenhuma função. Ele está aqui para que o
+  //  método da classe pai não seja invocado;
 end;
 
 procedure TViewBaseBrowser.FormShow(Sender: TObject);
 begin
   inherited;
-  TControllerViewBrowser.New.ConfigColumnsWidth(dbgridBrowser,Self.Width);
+  UComponent.DBGrid(dbgridBrowser).ResizeColumns(Self.Width);
   editConteudo.SetFocus;
 end;
 
 function TViewBaseBrowser.GetFilterColumn(AColumnCaption: string): string;
+var
+  i: Integer;
 begin
   Result := '';
   if AColumnCaption = '' then
     Exit;
-  for var i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
+  for i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
     if FUSBrowser.Table.Columns[i].TitleCaption = AColumnCaption then
     begin
       Result := FUSBrowser.Table.Columns[i].FieldName;
@@ -289,6 +289,8 @@ begin
 end;
 
 procedure TViewBaseBrowser.LoadFilterColumns;
+var
+  i: Integer;
 begin
   if FUSBrowser.Table.Columns.Count = 0 then
     Exit;
@@ -296,7 +298,7 @@ begin
   begin
     Items.Clear;
     Items.Add('Qualquer parte');
-    for var i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
+    for i := 0 to Pred(FUSBrowser.Table.Columns.Count) do
       Items.Add(FUSBrowser.Table.Columns.Items[i].TitleCaption);
     ItemIndex := 0;
   end;
@@ -319,7 +321,7 @@ begin
     begin
       UNodusDB.Manager.DataSet(FQuery).IndexFieldName(FMappingTable.IndexFieldNames);
       labelRecordCount.Caption := FQuery.RecordCount.ToString;
-      TControllerViewBrowser.New.ConfigColumnsWidth(dbgridBrowser,Self.Width);
+      UComponent.DBGrid(dbgridBrowser).ResizeColumns(Self.Width);
       dbgridBrowser.SetFocus;
     end;
   finally

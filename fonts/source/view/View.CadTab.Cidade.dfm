@@ -1,11 +1,19 @@
 inherited ViewCadTabCidade: TViewCadTabCidade
   Caption = '[1.2.5] Cidade'
-  ClientHeight = 341
-  ExplicitHeight = 380
+  ClientHeight = 303
+  ClientWidth = 884
+  ExplicitWidth = 900
+  ExplicitHeight = 342
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
+    Width = 884
+    ExplicitWidth = 1344
     inherited panelTb: TPanel
+      Width = 882
+      ExplicitWidth = 1342
       inherited panelTbHelp: TPanel
+        Left = 782
+        ExplicitLeft = 1242
         inherited panelLegenda: TPanel
           inherited labelAcao: TLabel
             Width = 66
@@ -16,25 +24,37 @@ inherited ViewCadTabCidade: TViewCadTabCidade
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 292
-    ExplicitTop = 292
+    Top = 254
+    Width = 884
+    ExplicitTop = 254
+    ExplicitWidth = 1344
+    inherited panelCtrl: TPanel
+      Width = 882
+      ExplicitWidth = 1342
+    end
   end
   inherited panelLine02: TPanel
-    Top = 269
-    ExplicitTop = 269
+    Top = 231
+    Width = 884
+    ExplicitTop = 231
+    ExplicitWidth = 1344
   end
   inherited panelbarCadastro: TPanel
-    Top = 273
-    ExplicitTop = 273
+    Top = 235
+    Width = 884
+    ExplicitTop = 235
+    ExplicitWidth = 1344
     inherited labelStbarCadastro: TLabel
-      Width = 784
+      Width = 884
       Height = 19
     end
   end
   inherited pageCadastro: TPageControl
-    Height = 220
+    Width = 878
+    Height = 182
     ActivePage = tabCadastro
-    ExplicitHeight = 220
+    ExplicitWidth = 1338
+    ExplicitHeight = 182
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
@@ -42,11 +62,12 @@ inherited ViewCadTabCidade: TViewCadTabCidade
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 764
-        Height = 184
+        Width = 864
+        Height = 146
         CustomHint = BalloonHint
         Align = alClient
         TabOrder = 0
+        ExplicitWidth = 1324
         object labelNOME: TLabel
           Left = 10
           Top = 10
@@ -71,18 +92,10 @@ inherited ViewCadTabCidade: TViewCadTabCidade
           CustomHint = BalloonHint
           Caption = 'Microregi'#227'o'
         end
-        object labelNOME_COMPLETO: TLabel
-          Left = 10
-          Top = 130
-          Width = 89
-          Height = 15
-          CustomHint = BalloonHint
-          Caption = 'Nome Completo'
-        end
         object dbeditNOME: TDBEdit
           Left = 10
           Top = 25
-          Width = 300
+          Width = 500
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 0
@@ -98,7 +111,7 @@ inherited ViewCadTabCidade: TViewCadTabCidade
           OnExit = editIdExit
           OnKeyDown = editIdKeyDown
         end
-        object dbeditID_MICRORREGIAO: TDBEdit
+        object dbeditID_MICROREGIAO: TDBEdit
           Left = 10
           Top = 105
           Width = 50
@@ -109,15 +122,6 @@ inherited ViewCadTabCidade: TViewCadTabCidade
           OnExit = editIdExit
           OnKeyDown = editIdKeyDown
         end
-        object dbeditNOME_COMPLETO: TDBEdit
-          Left = 10
-          Top = 145
-          Width = 300
-          Height = 23
-          CustomHint = BalloonHint
-          Color = 16765610
-          TabOrder = 3
-        end
         object editESTADO: TEdit
           Left = 60
           Top = 65
@@ -127,7 +131,7 @@ inherited ViewCadTabCidade: TViewCadTabCidade
           TabStop = False
           Color = 16766122
           ReadOnly = True
-          TabOrder = 4
+          TabOrder = 3
         end
         object editMICROREGIAO: TEdit
           Left = 60
@@ -138,7 +142,7 @@ inherited ViewCadTabCidade: TViewCadTabCidade
           TabStop = False
           Color = 16766378
           ReadOnly = True
-          TabOrder = 5
+          TabOrder = 4
         end
       end
     end

@@ -83,13 +83,14 @@ type
   private
     { Private declarations }
     FOpenCad: Boolean;
+    FNextIdAvailable: Boolean;
     function CanStateChange(AActName: string): Boolean;
     function FormatCodeMask(AValue: string): string;
     function SetBtnLeft(ABtn: TCustomButton; ALeft: Integer = 0): Integer;
     function SetPnlLeft(APnl: TPanel; ALeft: Integer = 0): Integer;
     procedure ConfigBtnLeft;
     procedure ConfigBtnVisible;
-    procedure ConfigEditCad(const ASetFocusCodigo:Boolean=True);
+    procedure ConfigEditCad(const ASetFocusCodigo: Boolean=True);
     procedure EnableComponents(AEnable: Boolean);
     procedure GerarId;
     procedure LoadCadValues(AClear: Boolean = False);
@@ -249,20 +250,20 @@ begin
   Left := SetBtnLeft(buttonBrowse,Left);
   Left := SetPnlLeft(panelCtrlNavgator,Left);
   Left := SetBtnLeft(buttonSave,IfThen(Left<_BtnSaveLeft,_BtnSaveLeft,Left));
-  Left := SetBtnLeft(buttonCancel,IfThen(Left<_BtnCancelLeft,_BtnCancelLeft,Left));
+  SetBtnLeft(buttonCancel,IfThen(Left<_BtnCancelLeft,_BtnCancelLeft,Left));
 end;
 
 procedure TViewBaseDBCad.ConfigBtnVisible;
 begin
   buttonOpen.Visible := not (FActionState in [asCancel,asBrowse]);
-  buttonGerarId.Visible := (FActionState in [asInsert]);
+  buttonGerarId.Visible := (FActionState in [asInsert]) and FNextIdAvailable;
   buttonInsert.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonEdit.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonConsult.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonDelete.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonRecursos.Visible := (FActionState in _BtnActionsVisible) and (FPopupRecursoDoOpen) and (not FOpenCad);
   buttonBrowse.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
-  panelCtrlNavgator.Visible := False;
+  panelCtrlNavgator.Visible := (FActionState in _BtnActionsVisible) and (not FOpenCad);
   buttonSave.Visible := (FActionState in _BtnSaveVisible) and (UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes);
   buttonCancel.Visible := (FActionState in _BtnCancelVisible);
   ConfigBtnLeft;
@@ -276,16 +277,16 @@ begin
   try
     Screen.Cursor := crHourGlass;
     case FActionState of
-      asBrowse:   Result := DoActionOpen;
-      asCancel:   Result := DoActionCancel;
-      asClose:    Result := DoActionClose;
-      asConsult:  Result := DoActionOpen;
-      asCopy:     Result := DoActionCopy;
-      asDelete:   Result := DoActionDelete;
-      asEdit:     Result := DoActionEdit;
-      asInsert:   Result := DoActionInsert;
-      asNull:     Result := DoActionCancel;
-      asSave:     Result := DoActionSave;
+      asBrowse: Result := DoActionOpen;
+      asCancel: Result := DoActionCancel;
+      asClose: Result := DoActionClose;
+      asConsult: Result := DoActionOpen;
+      asCopy: Result := DoActionCopy;
+      asDelete: Result := DoActionDelete;
+      asEdit: Result := DoActionEdit;
+      asInsert: Result := DoActionInsert;
+      asNull: Result := DoActionCancel;
+      asSave: Result := DoActionSave;
     end;
   finally
     Screen.Cursor := crDefault;
@@ -299,6 +300,7 @@ end;
 
 function TViewBaseDBCad.DoActionCancel: Boolean;
 begin
+  Result := False;
   if FOpenCad then
     Exit;
   if FControllerEntidade.Cancel then
@@ -310,6 +312,7 @@ begin
       if Self.Components[i].ClassType = TEdit then
         TEdit(Self.Components[i]).Clear;
     end;
+    Result := True;
   end;
 end;
 
@@ -331,12 +334,14 @@ begin
   else
   begin
     LoadCadValues;
+    FControllerCad.LoadValues(Self);
     ConfigBtnVisible;
   end;
 end;
 
 function TViewBaseDBCad.DoActionCopy: Boolean;
 begin
+  Result := False;
   // Implementar no formulário herdado;
 end;
 
@@ -357,9 +362,11 @@ end;
 
 function TViewBaseDBCad.DoActionEdit: Boolean;
 begin
+  Result := False;
   editCadCodigo.ReadOnly := True;
   if DoActionOpen then
   begin
+    Result := True;
     FControllerEntidade.Edit;
     FControllerCad.LoadValues(Self);
     panelLegenda.Color := $00B0FFB0;
@@ -373,11 +380,13 @@ end;
 
 function TViewBaseDBCad.DoActionInsert: Boolean;
 begin
+  Result := False;
   editCadCodigo.ReadOnly := True;
+  //    verifica se já existe um cadastro com o código digitado:
   if not FControllerEntidade.Open(editCadCodigo.Text) then
   begin
-    //se não existe outro cadastro com o codigo digitado
-    //  prepara o formulario para inserir novo registro.
+    //    se não existe prepara o formulario para inserir novo registro:
+    Result := True;
     FControllerEntidade.Close;
     FControllerEntidade.Append;
     panelLegenda.Color := $00FFC082;
@@ -390,8 +399,7 @@ begin
   end
   else
   begin
-    //se já existe outro cadastro com o codigo digitado
-    //  prepara o formulario para digitação de novo código.
+    //    se já existe prepara o formulario para digitação de novo código:
     HMessage.Warning('Incluir','O código informado já existe.' +sLineBreak
       +'Insira outro valor e tente novamente.');
     FControllerEntidade.Close;
@@ -405,12 +413,14 @@ function TViewBaseDBCad.DoActionSave: Boolean;
 var
   LFocusedControl: TWinControl;
 begin
+  Result := False;
   LFocusedControl := GetFocusedControl(Self);
   try
     Screen.Cursor := crHourGlass;
     UComponent.Helper.SetFocus(editCadCodigo);
     if FControllerEntidade.ApplyUpdates(editCadCodigo.Text,FActionState) then
     begin
+      Result := True;
       if FOpenCad then
         Self.ModalResult := mrOk
       else
@@ -446,7 +456,7 @@ begin
   FActionState := GetActionState(Copy(ASender.Name,7,Length(ASender.Name)));
   editCadCodigo.Enabled := IIf(editCadCodigo.Enabled,True,FActionState in _EnableCadCod);
   case FActionState of
-    asBrowse:   OnButtonClickBrowse;
+    asBrowse: OnButtonClickBrowse;
     asCancel:
     begin
       OnButtonClickCancel;
@@ -455,12 +465,12 @@ begin
         Exit;
       UComponent.Helper.SetFocus(buttonInsert);
     end;
-    asConsult:  OnButtonClickConsult;
-    asDelete:   OnButtonClickDelete;
-    asEdit:     OnButtonClickEdit;
-    asInsert:   OnButtonClickInsert;
-    asNull:     OnButtonClickCancel;
-    asSave:     OnButtonClickSave(LActionState);
+    asConsult: OnButtonClickConsult;
+    asDelete: OnButtonClickDelete;
+    asEdit: OnButtonClickEdit;
+    asInsert: OnButtonClickInsert;
+    asNull: OnButtonClickCancel;
+    asSave: OnButtonClickSave(LActionState);
   end;
   ConfigBtnVisible;
   EnableComponents(FActionState in _EnabledControl);
@@ -650,7 +660,8 @@ end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  FUSBrowser.Free;
+  FreeAndNil(FUSBrowser);
+
   inherited FormClose(Sender,Action);
 end;
 
@@ -663,7 +674,7 @@ end;
 
 procedure TViewBaseDBCad.GerarId;
 begin
-  editCadCodigo.Text := FControllerEntidade.Next_ID;
+  editCadCodigo.Text := FormatCodeMask(FControllerEntidade.Next_ID);
   editCadCodigo.SetFocus;
 end;
 
@@ -674,7 +685,7 @@ begin
   //  campo ID
   LField := FControllerEntidade.Field_ID;
   if (LField <> nil) and (editCadCodigo.Visible) then
-    editCadCodigo.Text := IIf(AClear,'',LField.AsString);
+    editCadCodigo.Text := IIf(AClear,'',FormatCodeMask(LField.AsString));
   //  campo NOME
   LField := FModelEntidade.DataSet.FindField('NOME');
   if (LField <> nil) and (editCadNome.Visible) then
@@ -692,7 +703,9 @@ begin
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
   FUSBrowser := FControllerCad.USBrowser;
+  FNextIdAvailable := (FControllerEntidade.Gen_ID <> '');
   datasourceDB.DataSet := FModelEntidade.DataSet;
+
   //configura posicionamento do checkbox Inativo;
   labelCadNome.Visible := editCadNome.Visible;
   if (checkboxINATIVO.Visible) and (not editCadNome.Visible) then
@@ -703,8 +716,9 @@ end;
 procedure TViewBaseDBCad.OnFormShow;
 begin
   inherited;
-  FPopupRecursoDoOpen   := UComponent.PopupMenu(menuRecursos).IsItemVisible;
-  FPopupRecursoVisible  := False;
+  pageCadastro.ActivePageIndex := 0;
+  FPopupRecursoDoOpen := UComponent.PopupMenu(menuRecursos).IsItemVisible;
+  FPopupRecursoVisible := False;
   UComponent.Helper.RoundBorder(panelLegenda,5,5);
   editCadCodigo.Enabled := False;
   if not FOpenCad then
@@ -767,6 +781,11 @@ end;
 
 procedure TViewBaseDBCad.ScrollTableNext(AOldRecNo: Integer);
 begin
+  // todo: Alterar método:
+  //  Quanto já existe um registro em memória na tabela, a condição if sempre vai dar verdadeiro.
+  //  O método deve ser alterado para que haja uma verificação de quantos registros existem na tabela
+  //  para então definir qual evento deve ser invocado;
+
   if (FModelEntidade.DataSet.RecNo = FModelEntidade.DataSet.RecordCount) or
      (AOldRecNo = 0)
   then
@@ -791,5 +810,12 @@ end;
 //
 //finalization
 //  UnRegisterClass(TViewBaseDBCad);
+
+{<summary>
+  Dimensoes do cadastro exibido dentro do container
+  no contexto de menu:
+      Heigth:  621
+      Width:  1360
+</summary>}
 
 end.

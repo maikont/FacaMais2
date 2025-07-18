@@ -14,6 +14,8 @@ type
     function EmpresaGrupo: TUSBrowser;
     function Estado: TUSBrowser;
     function Pais: TUSBrowser;
+    function Regiao: TUSBrowser;
+    function RegiaoMicroregiao(AIdRegiao: string=''): TUSBrowser;
   end;
 
   THUBrowser = class(TInterfacedObject, iHUBrowser)
@@ -24,8 +26,8 @@ type
     procedure CreateBrowser(AComponent_CODE,AComponent_DESCRIPTION: TComponent);
   public
   { Public declarations }
-    constructor Create(AComponent_CODE,AComponent_DESCRIPTION: TComponent);
-    //destructor Destroy; override;
+    constructor Create(AComponent_CODE,AComponent_DESCRIPTION: TComponent; ADestroyBrowse: Boolean);
+    destructor Destroy; override;
     class function New: iHUBrowser; overload;
     class function New(AComponent_CODE,AComponent_DESCRIPTION: TComponent): iHUBrowser; overload;
   { declarations of iHUBrowser }
@@ -34,6 +36,8 @@ type
     function EmpresaGrupo: TUSBrowser;
     function Estado: TUSBrowser;
     function Pais: TUSBrowser;
+    function Regiao: TUSBrowser;
+    function RegiaoMicroregiao(AIdRegiao: string=''): TUSBrowser;
   protected
   { Protected declarations }
   end;
@@ -56,19 +60,19 @@ uses
 
 class function THUBrowser.New: iHUBrowser;
 begin
-  Result := Self.Create(nil,nil);
+  Result := Self.Create(nil,nil,False);
 end;
 
 class function THUBrowser.New(AComponent_CODE,
   AComponent_DESCRIPTION: TComponent): iHUBrowser;
 begin
-  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION);
+  Result := Self.Create(AComponent_CODE,AComponent_DESCRIPTION,True);
 end;
 
-constructor THUBrowser.Create(AComponent_CODE,
-  AComponent_DESCRIPTION: TComponent);
+constructor THUBrowser.Create(AComponent_CODE,AComponent_DESCRIPTION: TComponent;
+  ADestroyBrowse: Boolean);
 begin
-  FDestroyBrowse := ((AComponent_CODE<>nil) and (AComponent_DESCRIPTION <> nil));
+  FDestroyBrowse := ADestroyBrowse;
   CreateBrowser(AComponent_CODE,AComponent_DESCRIPTION);
 end;
 
@@ -83,6 +87,15 @@ begin
   FUSBrowser.Connection := modelConnection.FConnQuery;
   FUSBrowser.Table.FieldActive := 'INATIVO';
   FUSBrowser.Table.ValueActive := 'N';
+end;
+
+destructor THUBrowser.Destroy;
+begin
+  //    Se a classe foi invocada por pela tela de pesquisa, deve destruir o objeto FUSBrowser;
+  if FDestroyBrowse then
+    FreeAndNil(FUSBrowser);
+
+  inherited;
 end;
 
 function THUBrowser.Cidade: TUSBrowser;
@@ -228,7 +241,7 @@ begin
       UComponent.ColumnAdd(Columns)
         .TableName(Name)
         .FieldName('ID_PAIS')
-        .TitleCaption('Cód. Sped')
+        .TitleCaption('Código')
         .ResultType(rtCode)
         .SelecterFlags([sfOrderBy,sfFilterBy])
         .Width(75);
@@ -238,6 +251,66 @@ begin
         .TitleCaption('Nome')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy]);
+    end;
+  end;
+end;
+
+function THUBrowser.Regiao: TUSBrowser;
+begin
+  Result := FUSBrowser;
+  with Result do
+  begin
+    Caption := 'Regiões';
+    with Table do
+    begin
+      Name := 'REGIAO';
+      //--------------------------------------
+      //Columns
+      UComponent.ColumnAdd(Columns)
+        .TableName(Name)
+        .FieldName('ID_REGIAO')
+        .TitleCaption('Código')
+        .DisplayFormat('0000')
+        .ResultType(rtCode)
+        .SelecterFlags([sfOrderBy,sfFilterBy])
+        .Width(75);
+      UComponent.ColumnAdd(Columns)
+        .TableName(Name)
+        .FieldName('NOME')
+        .TitleCaption('Nome')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy]);
+    end;
+  end;
+end;
+
+function THUBrowser.RegiaoMicroregiao(AIdRegiao: string=''): TUSBrowser;
+begin
+  Result := FUSBrowser;
+  with Result do
+  begin
+    Caption := 'Microregiões';
+    with Table do
+    begin
+      Name := 'REGIAO_MICROREGIAO';
+      //--------------------------------------
+      //Columns
+      UComponent.ColumnAdd(Columns)
+        .TableName(Name)
+        .FieldName('ID_MICROREGIAO')
+        .TitleCaption('Código')
+        .DisplayFormat('0000')
+        .ResultType(rtCode)
+        .SelecterFlags([sfOrderBy,sfFilterBy])
+        .Width(75);
+      UComponent.ColumnAdd(Columns)
+        .TableName(Name)
+        .FieldName('NOME')
+        .TitleCaption('Nome')
+        .ResultType(rtDescription)
+        .SelecterFlags([sfFilterBy]);
+      if AIdRegiao<>'' then
+        FixedFilters.Add('ID_REGIAO = ' +AIdRegiao);
     end;
   end;
 end;

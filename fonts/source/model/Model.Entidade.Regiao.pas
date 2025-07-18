@@ -6,7 +6,7 @@ uses
   Data.DB,
   dbebr.factory.interfaces,
   Entidade.Regiao,
-  Entidade.RegiaoMicrorregiao,
+  Entidade.RegiaoMicroregiao,
   Model.Entidade.Interfaces,
   ormbr.container.dataset.interfaces;
 
@@ -17,12 +17,12 @@ type
     FConnection: IDBConnection;
     FTableREGIAO: TDataSet;
   // Relations
-    FTableREGIAO_MICRORREGIAO: TDataSet;
+    FTableREGIAO_MICROREGIAO: TDataSet;
   public
   { Public declarations }
     // Entities
     FREGIAO: IContainerDataSet<TREGIAO>;
-    FREGIAO_MICRORREGIAO: IContainerDataSet<TREGIAO_MICRORREGIAO>;
+    FREGIAO_MICROREGIAO: IContainerDataSet<TREGIAO_MICROREGIAO>;
     //
     constructor Create(AConnection: IDBConnection);
     destructor Destroy; override;
@@ -99,8 +99,8 @@ begin
   FConnection := AConnection;
   FTableREGIAO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
   FREGIAO := TUNodusDBORMBrContainer<TREGIAO>.Create(FConnection,FTableREGIAO);
-  FTableREGIAO_MICRORREGIAO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
-  FREGIAO_MICRORREGIAO := TUNodusDBORMBrContainer<TREGIAO_MICRORREGIAO>.Create(FConnection,FTableREGIAO_MICRORREGIAO,FREGIAO.This);
+  FTableREGIAO_MICROREGIAO := UNodusDB.Factory.DataSet.MemTable.AsDataSet;
+  FREGIAO_MICROREGIAO := TUNodusDBORMBrContainer<TREGIAO_MICROREGIAO>.Create(FConnection,FTableREGIAO_MICROREGIAO,FREGIAO.This);
 end;
 
 function TModelRegiao.DataSet: TDataSet;
@@ -117,8 +117,8 @@ destructor TModelRegiao.Destroy;
 begin
   if Assigned(FTableREGIAO) then
     FTableREGIAO.Free;
-  if Assigned(FTableREGIAO_MICRORREGIAO) then
-    FTableREGIAO_MICRORREGIAO.Free;
+  if Assigned(FTableREGIAO_MICROREGIAO) then
+    FTableREGIAO_MICROREGIAO.Free;
 
   inherited;
 end;

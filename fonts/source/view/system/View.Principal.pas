@@ -1,16 +1,15 @@
 {<summary>
   Resoluções para tamanhos de monitores:
-  <15'6 polegadas> PADRÃO DO SISTEMA
+  PADRÃO DO SISTEMA
     Formulário principal.
-      Width:  1382
       Heigth:  736
+      Width:  1382
     Formulário de menu (exibido no container menu).
-      Width:  1360
       Heigth:  621
+      Width:  1360
     Formulário de lista e cadastro (exibido no container principal).
-      Width:  1360
       Heigth:  621
-  </15'6 polegadas>
+      Width:  1360
 </summary>}
 
 unit View.Principal;

@@ -17,7 +17,7 @@ type
   { Private declarations }
   public
   { Public declarations }
-    class function New : iControllerViewBrowser;
+    class function New: iControllerViewBrowser;
   { declarations of iControllerViewBrowser }
     //todo: Implementar este método dentro do framework Unitool
     procedure ConfigColumnsTitle(AGrid: TDBGrid; AFieldName: string);

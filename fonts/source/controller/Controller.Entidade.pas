@@ -299,9 +299,11 @@ end;
 
 function TControllerEntidade.Gen_ID: string;
 begin
-  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select(
-              'RDB$GENERATORS','RDB$GENERATOR_NAME',
-              'RDB$SYSTEM_FLAG = 0 AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
+  Result := UNodusDB.Manager
+              .Helper(HGetConnectionQuery)
+                .Select('RDB$GENERATORS',
+                        'RDB$GENERATOR_NAME',
+                        'RDB$SYSTEM_FLAG = 0 AND RDB$GENERATOR_NAME = ' +QuotedStr('GEN_' +Table_NAME +'_ID'));
 end;
 
 class function TControllerEntidade.New(AModelEntidade: iModelEntidade) : iControllerEntidade;

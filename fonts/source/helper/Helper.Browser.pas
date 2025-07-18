@@ -22,7 +22,7 @@ type
   THBrowser = class(TInterfacedObject, iHBrowser)
   private
   { Private declarations }
-    FHUBrowser: THUBrowser;
+    FHUBrowser: iHUBrowser;
     FKey: Word;
   public
   { Public declarations }
@@ -48,13 +48,12 @@ uses
 constructor THBrowser.Create(AComponent_CODE,
   AComponent_DESCRIPTION: TComponent; AKey: Word);
 begin
-  FHUBrowser := THUBrowser.Create(AComponent_CODE,AComponent_DESCRIPTION);
+  FHUBrowser := THUBrowser.New(AComponent_CODE,AComponent_DESCRIPTION);
   FKey := AKey;
 end;
 
 destructor THBrowser.Destroy;
 begin
-  FreeObject(FHUBrowser);
 
   inherited;
 end;
