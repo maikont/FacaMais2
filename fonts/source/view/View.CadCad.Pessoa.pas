@@ -12,6 +12,18 @@ uses
 type
   TViewCadCadPessoa = class(TViewBaseDBCad)
     tabCadastro: TTabSheet;
+    panelCadRelacionamento: TPanel;
+    groupboxRelacionamento: TGroupBox;
+    dbcomboboxRelacionamento: TDBComboBox;
+    dbcheckboxEmpresaGrupo: TDBCheckBox;
+    dbcheckboxCliente: TDBCheckBox;
+    dbcheckboxFornecedor: TDBCheckBox;
+    dbcheckboxTransportadora: TDBCheckBox;
+    dbcheckboxRepresentante: TDBCheckBox;
+    dbcheckboxColaborador: TDBCheckBox;
+    panelCadDados01: TPanel;
+    panelCadDados03: TPanel;
+    panelCadDados02: TPanel;
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
     labelFANTASIA: TLabel;
@@ -50,8 +62,54 @@ type
     dbeditTEL1_ROT: TDBEdit;
     dbeditTEL2_ROT: TDBEdit;
     dbeditTEL3_ROT: TDBEdit;
-    panelCadastro1: TPanel;
-    groupboxRelacionamento: TGroupBox;
+    TabSheet1: TTabSheet;
+    panelCadDadosEnd: TPanel;
+    groupDadosEntrega: TGroupBox;
+    labelENT_ID_PESSOA: TLabel;
+    labelENT_CIDADE: TLabel;
+    labelENT_ENDERECO: TLabel;
+    labelENT_NUMERO: TLabel;
+    labelENT_BAIRRO: TLabel;
+    labelENT_COMPLEMENTO: TLabel;
+    labelENT_CEP: TLabel;
+    dbeditENT_ID_PESSOA: TDBEdit;
+    editENT_PESSOA: TEdit;
+    dbeditENT_ID_CIDADE: TDBEdit;
+    editENT_CIDADE: TEdit;
+    checkboxENT_FAT_CONTA_ORDEM: TDBCheckBox;
+    dbeditENT_ENDERECO: TDBEdit;
+    dbeditENT_NUMERO: TDBEdit;
+    dbeditENT_BAIRRO: TDBEdit;
+    dbeditENT_COMPLEMENTO: TDBEdit;
+    dbeditENT_CEP: TDBEdit;
+    groupDadosCobranca: TGroupBox;
+    Label8: TLabel;
+    Label14: TLabel;
+    Label15: TLabel;
+    Label16: TLabel;
+    Label17: TLabel;
+    Label18: TLabel;
+    Label19: TLabel;
+    DBEdit8: TDBEdit;
+    Edit5: TEdit;
+    DBEdit14: TDBEdit;
+    Edit6: TEdit;
+    DBEdit15: TDBEdit;
+    DBEdit16: TDBEdit;
+    DBEdit17: TDBEdit;
+    DBEdit18: TDBEdit;
+    DBEdit19: TDBEdit;
+    groupDadosCobEnt: TGroupBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    DBComboBox1: TDBComboBox;
+    DBEdit1: TDBEdit;
+    Edit1: TEdit;
+    DBEdit2: TDBEdit;
+    Edit2: TEdit;
+    DBComboBox2: TDBComboBox;
   private
     { Private declarations }
   public

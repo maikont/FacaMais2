@@ -269,7 +269,7 @@ end;
 procedure TViewBaseBrowser.FormShow(Sender: TObject);
 begin
   inherited;
-  UComponent.DBGrid(dbgridBrowser).ResizeColumns(Self.Width);
+  UComponent.DBGrid(dbgridBrowser).ResizeColumns;
   editConteudo.SetFocus;
 end;
 
@@ -308,8 +308,8 @@ procedure TViewBaseBrowser.Search;
 begin
   if not Assigned(FQuery) then
   begin
-    UMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela, '
-      +'o componente DataSet não foi instanciado.');
+    UMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela '
+      +'pois o componente DataSet não foi instanciado.');
     Exit;
   end;
   try
@@ -321,7 +321,7 @@ begin
     begin
       UNodusDB.Manager.DataSet(FQuery).IndexFieldName(FMappingTable.IndexFieldNames);
       labelRecordCount.Caption := FQuery.RecordCount.ToString;
-      UComponent.DBGrid(dbgridBrowser).ResizeColumns(Self.Width);
+      UComponent.DBGrid(dbgridBrowser).ResizeColumns;
       dbgridBrowser.SetFocus;
     end;
   finally
