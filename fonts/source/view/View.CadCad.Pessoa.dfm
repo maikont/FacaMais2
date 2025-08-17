@@ -282,19 +282,17 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             HeaderFont.Name = 'Segoe UI'
             HeaderFont.Style = [fsBold]
             TabOrder = 0
-            ExplicitLeft = 6
-            ExplicitTop = 6
             object Label1: TLabel
-              Left = 130
-              Top = 264
-              Width = 66
+              Left = 10
+              Top = 140
+              Width = 91
               Height = 15
               CustomHint = BalloonHint
-              Caption = 'Tipo de frete'
+              Caption = 'Tipo de cobran'#231'a'
             end
             object Label2: TLabel
               Left = 10
-              Top = 28
+              Top = 20
               Width = 79
               Height = 15
               CustomHint = BalloonHint
@@ -302,23 +300,23 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             end
             object Label3: TLabel
               Left = 10
-              Top = 68
+              Top = 100
               Width = 51
               Height = 15
               CustomHint = BalloonHint
               Caption = 'Cobran'#231'a'
             end
             object Label4: TLabel
-              Left = 138
-              Top = 229
+              Left = 10
+              Top = 60
               Width = 66
               Height = 15
               CustomHint = BalloonHint
               Caption = 'Tipo de frete'
             end
             object DBComboBox1: TDBComboBox
-              Left = 130
-              Top = 115
+              Left = 10
+              Top = 75
               Width = 145
               Height = 23
               CustomHint = BalloonHint
@@ -332,7 +330,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             end
             object DBEdit1: TDBEdit
               Left = 10
-              Top = 43
+              Top = 36
               Width = 50
               Height = 23
               CustomHint = BalloonHint
@@ -340,8 +338,8 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             end
             object Edit1: TEdit
               Left = 60
-              Top = 43
-              Width = 200
+              Top = 36
+              Width = 293
               Height = 23
               Cursor = crHandPoint
               CustomHint = BalloonHint
@@ -352,7 +350,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             end
             object DBEdit2: TDBEdit
               Left = 10
-              Top = 83
+              Top = 115
               Width = 50
               Height = 23
               CustomHint = BalloonHint
@@ -360,8 +358,8 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             end
             object Edit2: TEdit
               Left = 60
-              Top = 83
-              Width = 200
+              Top = 115
+              Width = 293
               Height = 23
               Cursor = crHandPoint
               CustomHint = BalloonHint
@@ -371,7 +369,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 4
             end
             object DBComboBox2: TDBComboBox
-              Left = 130
+              Left = 10
               Top = 155
               Width = 145
               Height = 23
@@ -815,10 +813,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             Align = alClient
             BevelOuter = bvNone
             TabOrder = 1
-            ExplicitLeft = 80
-            ExplicitTop = 272
-            ExplicitWidth = 185
-            ExplicitHeight = 41
             object groupDadosEntrega: TGroupBox
               AlignWithMargins = True
               Left = 3
@@ -1001,9 +995,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               HeaderFont.Name = 'Segoe UI'
               HeaderFont.Style = [fsBold]
               TabOrder = 1
-              ExplicitLeft = 3
-              ExplicitTop = 247
-              ExplicitWidth = 364
               object Label8: TLabel
                 Left = 10
                 Top = 20
