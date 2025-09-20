@@ -113,7 +113,9 @@ end;
 
 function TmodelConnection.IniFilePath: string;
 begin
-  Result := Concat(ExtractFileDir(ParamStr(0)),'\lib\conexao.ini');
+  Result := ExtractPath(ExtractExePath,1) +'lib\conexao.ini';
+
+//  Result := Concat(ExtractFileDir(ParamStr(0)),'\lib\conexao.ini');
 end;
 
 function TmodelConnection.LoginSystem: Boolean;

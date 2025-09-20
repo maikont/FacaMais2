@@ -58,6 +58,7 @@ uses
 
 { THUBrowser }
 
+{$REGION 'Class methods'}
 class function THUBrowser.New: iHUBrowser;
 begin
   Result := Self.Create(nil,nil,False);
@@ -72,6 +73,8 @@ end;
 constructor THUBrowser.Create(AComponent_CODE,AComponent_DESCRIPTION: TComponent;
   ADestroyBrowse: Boolean);
 begin
+  // se a classe foi criada por formulario de pesquisa e selecao, define a variavel
+  // FDestroyBrowse para true, e ao final da utilizacao destroi esta instancia.
   FDestroyBrowse := ADestroyBrowse;
   CreateBrowser(AComponent_CODE,AComponent_DESCRIPTION);
 end;
@@ -91,12 +94,13 @@ end;
 
 destructor THUBrowser.Destroy;
 begin
-  //    Se a classe foi invocada por pela tela de pesquisa, deve destruir o objeto FUSBrowser;
+  // se o valor da variavel FDestroyBrowse for true, destroi a classe criada.
   if FDestroyBrowse then
     FreeAndNil(FUSBrowser);
 
   inherited;
 end;
+{$ENDREGION}
 
 function THUBrowser.Cidade: TUSBrowser;
 begin
@@ -173,7 +177,7 @@ begin
       //Columns
       UComponent.ColumnAdd(Columns)
         .TableName(Name)
-        .FieldName('ID_GRUPO_EMPRESA')
+        .FieldName('ID_EMPRESA_GRUPO')
         .TitleCaption('Código')
         .DisplayFormat('0000')
         .ResultType(rtCode)

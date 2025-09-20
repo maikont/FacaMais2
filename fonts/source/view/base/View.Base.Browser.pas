@@ -148,26 +148,26 @@ begin
     HMessage.Error('CmdSelecter','Não foi possível carregar os dados da tabela, o script de consulta está em branco.');
     Exit;
   end;
-  Result := Result +sLineBreak +'     ' +CmdWhere;
+  Result := Result +sLineBreak +CmdWhere;
 end;
 
 function TViewBaseBrowser.CmdWhere: string;
 begin
-  Result := Result +IfThen(FTextFixedWhere<>'',FTextFixedWhere,'');
+  // FTextFixedWhere é a condicao que nunca muda, independente dos valores que
+  // o usuário irá digitar em tela.
+  Result := FTextFixedWhere;
+  // Se o campo de filtro estiver vazio, sai do método e a consulta vai trazer todos
+  // os registros da tabela, a não ser que a variavel FTextFixedWhere tenha algum valor.
   if editConteudo.Text = '' then
     Exit;
+  // Monta o restante da instrução de acordo com as configurações do usuáiro.
   if comboboxColunas.Text <> 'Qualquer parte' then
-    Result := Result +sLineBreak +GetFilterColumn(comboboxColunas.Text) +' CONTAINING '
-      +QuotedStr(UpperCase(editConteudo.Text))
+    Result := IfThen(Result='','',sLineBreak) +GetFilterColumn(comboboxColunas.Text)
+              +' CONTAINING ' +QuotedStr(UpperCase(editConteudo.Text))
   else
-  begin
-    if FTextFixedWhere = '' then
-      Result := Result +FMappingTable.WhereDinamic(editConteudo.Text,waWhere)
-    else
-      Result := Result +sLineBreak +FMappingTable.WhereDinamic(editConteudo.Text,waAnd);
-  end;
-  if Result <> '' then
-    Result := sLineBreak +Result;
+    Result := IfThen(Result='','',sLineBreak) +FMappingTable.WhereDinamic(editConteudo.Text,waWhere);
+  // insere a instrução no inicio da condição
+  Result := IfThen(Result='','','     WHERE ' +Result);
 end;
 
 procedure TViewBaseBrowser.ConfigColumns;

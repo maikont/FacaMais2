@@ -87,10 +87,10 @@
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1046</VerInfo_Locale>
-        <DCC_ExeOutput>..\output\bin</DCC_ExeOutput>
+        <DCC_ExeOutput>..\output\system</DCC_ExeOutput>
         <DCC_UnitSearchPath>D:\Delphi11\Componentes\FastMM4-master;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
-        <DCC_DcuOutput>..\output\bin\dcu</DCC_DcuOutput>
-        <DCC_DcpOutput>..\output\bin\dcp\</DCC_DcpOutput>
+        <DCC_DcuOutput>..\output\system\dcu</DCC_DcuOutput>
+        <DCC_DcpOutput>..\output\system\dcp\</DCC_DcpOutput>
         <VerInfo_MajorVer>2</VerInfo_MajorVer>
         <Icon_MainIcon>lib\icons\fm_blue_64.ico</Icon_MainIcon>
         <VerInfo_Keys>CompanyName=Faça Mais Sistemas de Gestão;FileDescription=$(MSBuildProjectName);FileVersion=2.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=2.0.0.0;Comments=</VerInfo_Keys>
