@@ -6,10 +6,11 @@
 	<!-- observações sobre o bug, alteração ou implementação -->
  
 `FILA DE ALTERAÇÕES´
-**SISTEMA**
-- Alterar estrutura de pastas.
+
 
 `FILA DE IMPLEMENTAÇÕES´
+1. [View.CadCad.Pessoa.pas]
+	> 
 
 `VERSAO´
 *2.0.0.1*

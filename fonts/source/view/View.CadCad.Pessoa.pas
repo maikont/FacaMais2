@@ -12,17 +12,7 @@ uses
 type
   TViewCadCadPessoa = class(TViewBaseDBCad)
     tabCadastro: TTabSheet;
-    panelCadRelacionamento: TPanel;
-    groupboxRelacionamento: TGroupBox;
-    dbcomboboxRelacionamento: TDBComboBox;
-    dbcheckboxEmpresaGrupo: TDBCheckBox;
-    dbcheckboxCliente: TDBCheckBox;
-    dbcheckboxFornecedor: TDBCheckBox;
-    dbcheckboxTransportadora: TDBCheckBox;
-    dbcheckboxRepresentante: TDBCheckBox;
-    dbcheckboxColaborador: TDBCheckBox;
     panelCadDados01: TPanel;
-    panelCadDados03: TPanel;
     panelCadDados02: TPanel;
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
@@ -99,6 +89,7 @@ type
     DBEdit17: TDBEdit;
     DBEdit18: TDBEdit;
     DBEdit19: TDBEdit;
+    panelCadDados03: TPanel;
     groupDadosCobEnt: TGroupBox;
     Label1: TLabel;
     Label2: TLabel;
@@ -110,6 +101,14 @@ type
     DBEdit2: TDBEdit;
     Edit2: TEdit;
     DBComboBox2: TDBComboBox;
+    panelCadRelacionamento: TPanel;
+    groupboxRelacionamento: TGroupBox;
+    dbcheckboxEmpresaGrupo: TDBCheckBox;
+    dbcheckboxCliente: TDBCheckBox;
+    dbcheckboxFornecedor: TDBCheckBox;
+    dbcheckboxTransportadora: TDBCheckBox;
+    dbcheckboxRepresentante: TDBCheckBox;
+    dbcheckboxColaborador: TDBCheckBox;
   private
     { Private declarations }
   public

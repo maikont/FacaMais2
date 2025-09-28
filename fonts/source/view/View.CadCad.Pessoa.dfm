@@ -48,359 +48,34 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
-      object panelCadRelacionamento: TPanel
+      object panelCadDados01: TPanel
         Left = 0
         Top = 0
-        Width = 149
-        Height = 480
-        CustomHint = BalloonHint
-        Align = alLeft
-        BevelOuter = bvNone
-        TabOrder = 0
-        object groupboxRelacionamento: TGroupBox
-          AlignWithMargins = True
-          Left = 3
-          Top = 3
-          Width = 143
-          Height = 178
-          CustomHint = BalloonHint
-          Align = alTop
-          Caption = '  Relacionamento  '
-          DefaultHeaderFont = False
-          HeaderFont.Charset = DEFAULT_CHARSET
-          HeaderFont.Color = 4143160
-          HeaderFont.Height = -12
-          HeaderFont.Name = 'Segoe UI'
-          HeaderFont.Style = [fsBold]
-          TabOrder = 0
-          object dbcomboboxRelacionamento: TDBComboBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 36
-            Width = 127
-            Height = 21
-            Margins.Left = 6
-            Margins.Top = 19
-            Margins.Right = 6
-            CustomHint = BalloonHint
-            Style = csDropDownList
-            Align = alTop
-            Color = 16763539
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            Items.Strings = (
-              '0.Empresa do Grupo'
-              '1.Cliente'
-              '2.Fornecedor'
-              '3.Transportadora'
-              '4.Representante'
-              '5.Colaborador')
-            ParentFont = False
-            TabOrder = 0
-            TabStop = False
-          end
-          object dbcheckboxEmpresaGrupo: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 60
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '0.Empresa do Grupo'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 1
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-          object dbcheckboxCliente: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 77
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '1.Cliente'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 2
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-          object dbcheckboxFornecedor: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 94
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '2.Fornecedor'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 3
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-          object dbcheckboxTransportadora: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 111
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '3.Transportadora'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 4
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-          object dbcheckboxRepresentante: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 128
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '4.Representante'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 5
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-          object dbcheckboxColaborador: TDBCheckBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 145
-            Width = 127
-            Height = 17
-            Margins.Left = 6
-            Margins.Top = 0
-            Margins.Right = 6
-            Margins.Bottom = 0
-            CustomHint = BalloonHint
-            TabStop = False
-            Align = alTop
-            Caption = '5.Colaborador'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 4144959
-            Font.Height = -12
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 6
-            ValueChecked = 'S'
-            ValueUnchecked = 'N'
-          end
-        end
-      end
-      object panelCadDados01: TPanel
-        Left = 149
-        Top = 0
-        Width = 1181
+        Width = 1330
         Height = 480
         CustomHint = BalloonHint
         Align = alClient
         BevelOuter = bvNone
-        TabOrder = 1
-        object panelCadDados03: TPanel
-          Left = 811
-          Top = 0
-          Width = 370
-          Height = 480
-          CustomHint = BalloonHint
-          Align = alRight
-          BevelOuter = bvNone
-          TabOrder = 0
-          object groupDadosCobEnt: TGroupBox
-            AlignWithMargins = True
-            Left = 3
-            Top = 3
-            Width = 364
-            Height = 474
-            CustomHint = BalloonHint
-            Align = alClient
-            Caption = '  Outras informa'#231#245'es    '
-            DefaultHeaderFont = False
-            HeaderFont.Charset = DEFAULT_CHARSET
-            HeaderFont.Color = 4143160
-            HeaderFont.Height = -12
-            HeaderFont.Name = 'Segoe UI'
-            HeaderFont.Style = [fsBold]
-            TabOrder = 0
-            object Label1: TLabel
-              Left = 10
-              Top = 140
-              Width = 91
-              Height = 15
-              CustomHint = BalloonHint
-              Caption = 'Tipo de cobran'#231'a'
-            end
-            object Label2: TLabel
-              Left = 10
-              Top = 20
-              Width = 79
-              Height = 15
-              CustomHint = BalloonHint
-              Caption = 'Transportadora'
-            end
-            object Label3: TLabel
-              Left = 10
-              Top = 100
-              Width = 51
-              Height = 15
-              CustomHint = BalloonHint
-              Caption = 'Cobran'#231'a'
-            end
-            object Label4: TLabel
-              Left = 10
-              Top = 60
-              Width = 66
-              Height = 15
-              CustomHint = BalloonHint
-              Caption = 'Tipo de frete'
-            end
-            object DBComboBox1: TDBComboBox
-              Left = 10
-              Top = 75
-              Width = 145
-              Height = 23
-              CustomHint = BalloonHint
-              Style = csDropDownList
-              Items.Strings = (
-                '0.N'#227'o informado'
-                '1.Geral'
-                '2.Simples Nacional'
-                '3.N'#227'o se aplica')
-              TabOrder = 0
-            end
-            object DBEdit1: TDBEdit
-              Left = 10
-              Top = 36
-              Width = 50
-              Height = 23
-              CustomHint = BalloonHint
-              TabOrder = 1
-            end
-            object Edit1: TEdit
-              Left = 60
-              Top = 36
-              Width = 293
-              Height = 23
-              Cursor = crHandPoint
-              CustomHint = BalloonHint
-              TabStop = False
-              CharCase = ecUpperCase
-              Color = 16766378
-              TabOrder = 2
-            end
-            object DBEdit2: TDBEdit
-              Left = 10
-              Top = 115
-              Width = 50
-              Height = 23
-              CustomHint = BalloonHint
-              TabOrder = 3
-            end
-            object Edit2: TEdit
-              Left = 60
-              Top = 115
-              Width = 293
-              Height = 23
-              Cursor = crHandPoint
-              CustomHint = BalloonHint
-              TabStop = False
-              CharCase = ecUpperCase
-              Color = 16766378
-              TabOrder = 4
-            end
-            object DBComboBox2: TDBComboBox
-              Left = 10
-              Top = 155
-              Width = 145
-              Height = 23
-              CustomHint = BalloonHint
-              Style = csDropDownList
-              Items.Strings = (
-                '0.N'#227'o informado'
-                '1.Geral'
-                '2.Simples Nacional'
-                '3.N'#227'o se aplica')
-              TabOrder = 5
-            end
-          end
-        end
+        TabOrder = 0
+        ExplicitLeft = 149
+        ExplicitWidth = 1181
         object panelCadDados02: TPanel
           Left = 0
           Top = 0
-          Width = 811
+          Width = 1330
           Height = 480
           CustomHint = BalloonHint
           Align = alClient
           BevelOuter = bvNone
-          TabOrder = 1
+          TabOrder = 0
           object groupDadosPrincipais: TGroupBox
             AlignWithMargins = True
             Left = 3
-            Top = 3
-            Width = 805
-            Height = 238
+            Top = 53
+            Width = 1302
+            Height = 424
             CustomHint = BalloonHint
-            Align = alTop
+            Align = alLeft
             Caption = '  Dados principais  '
             Color = 16382457
             DefaultHeaderFont = False
@@ -412,6 +87,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             ParentBackground = False
             ParentColor = False
             TabOrder = 0
+            ExplicitLeft = 4
+            ExplicitTop = 66
+            ExplicitHeight = 414
             object labelNOME: TLabel
               Left = 10
               Top = 60
@@ -804,24 +482,24 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 19
             end
           end
-          object panelCadDadosEnd: TPanel
+          object panelCadRelacionamento: TPanel
             Left = 0
-            Top = 244
-            Width = 811
-            Height = 236
+            Top = 0
+            Width = 1330
+            Height = 50
             CustomHint = BalloonHint
-            Align = alClient
+            Align = alTop
             BevelOuter = bvNone
             TabOrder = 1
-            object groupDadosEntrega: TGroupBox
+            object groupboxRelacionamento: TGroupBox
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 399
-              Height = 230
+              Width = 1324
+              Height = 44
               CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '  Dados de Entrega  '
+              Align = alClient
+              Caption = '  Relacionamento  '
               DefaultHeaderFont = False
               HeaderFont.Charset = DEFAULT_CHARSET
               HeaderFont.Color = 4143160
@@ -829,311 +507,134 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               HeaderFont.Name = 'Segoe UI'
               HeaderFont.Style = [fsBold]
               TabOrder = 0
-              object labelENT_ID_PESSOA: TLabel
+              ExplicitHeight = 54
+              object dbcheckboxEmpresaGrupo: TDBCheckBox
+                AlignWithMargins = True
                 Left = 10
                 Top = 20
-                Width = 39
-                Height = 15
+                Width = 135
+                Height = 19
+                Margins.Left = 8
                 CustomHint = BalloonHint
-                Caption = 'C'#243'digo'
-              end
-              object labelENT_CIDADE: TLabel
-                Left = 10
-                Top = 140
-                Width = 37
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Cidade'
-              end
-              object labelENT_ENDERECO: TLabel
-                Left = 10
-                Top = 60
-                Width = 49
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Endere'#231'o'
-              end
-              object labelENT_NUMERO: TLabel
-                Left = 339
-                Top = 60
-                Width = 44
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'N'#250'mero'
-              end
-              object labelENT_BAIRRO: TLabel
-                Left = 201
-                Top = 100
-                Width = 31
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Bairro'
-              end
-              object labelENT_COMPLEMENTO: TLabel
-                Left = 10
-                Top = 100
-                Width = 77
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Complemento'
-              end
-              object labelENT_CEP: TLabel
-                Left = 10
-                Top = 180
-                Width = 21
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Cep'
-              end
-              object dbeditENT_ID_PESSOA: TDBEdit
-                Left = 10
-                Top = 35
-                Width = 75
-                Height = 23
-                CustomHint = BalloonHint
+                TabStop = False
+                Align = alLeft
+                Caption = '0.Empresa do Grupo'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
                 TabOrder = 0
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitHeight = 29
               end
-              object editENT_PESSOA: TEdit
-                Left = 85
-                Top = 35
-                Width = 304
-                Height = 23
-                Cursor = crHandPoint
-                CustomHint = BalloonHint
-                TabStop = False
-                CharCase = ecUpperCase
-                Color = 16766378
-                TabOrder = 1
-              end
-              object dbeditENT_ID_CIDADE: TDBEdit
-                Left = 10
-                Top = 155
-                Width = 100
-                Height = 23
-                CustomHint = BalloonHint
-                TabOrder = 2
-              end
-              object editENT_CIDADE: TEdit
-                Left = 110
-                Top = 155
-                Width = 279
-                Height = 23
-                Cursor = crHandPoint
-                CustomHint = BalloonHint
-                TabStop = False
-                CharCase = ecUpperCase
-                Color = 16766378
-                TabOrder = 3
-              end
-              object checkboxENT_FAT_CONTA_ORDEM: TDBCheckBox
-                Left = 85
+              object dbcheckboxCliente: TDBCheckBox
+                AlignWithMargins = True
+                Left = 151
                 Top = 20
-                Width = 210
-                Height = 17
-                CustomHint = BalloonHint
-                Caption = 'Fat. c/ Remessa p/ Conta e Ordem'
-                TabOrder = 4
-              end
-              object dbeditENT_ENDERECO: TDBEdit
-                Left = 10
-                Top = 75
-                Width = 323
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 5
-              end
-              object dbeditENT_NUMERO: TDBEdit
-                Left = 339
-                Top = 75
-                Width = 50
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 6
-              end
-              object dbeditENT_BAIRRO: TDBEdit
-                Left = 201
-                Top = 115
-                Width = 188
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 7
-              end
-              object dbeditENT_COMPLEMENTO: TDBEdit
-                Left = 10
-                Top = 115
-                Width = 185
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 8
-              end
-              object dbeditENT_CEP: TDBEdit
-                Left = 10
-                Top = 195
-                Width = 100
-                Height = 23
-                CustomHint = BalloonHint
-                TabOrder = 9
-              end
-            end
-            object groupDadosCobranca: TGroupBox
-              AlignWithMargins = True
-              Left = 408
-              Top = 3
-              Width = 400
-              Height = 230
-              CustomHint = BalloonHint
-              Align = alClient
-              Caption = '  Dados de Cobran'#231'a  '
-              DefaultHeaderFont = False
-              HeaderFont.Charset = DEFAULT_CHARSET
-              HeaderFont.Color = 4143160
-              HeaderFont.Height = -12
-              HeaderFont.Name = 'Segoe UI'
-              HeaderFont.Style = [fsBold]
-              TabOrder = 1
-              object Label8: TLabel
-                Left = 10
-                Top = 20
-                Width = 39
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'C'#243'digo'
-              end
-              object Label14: TLabel
-                Left = 10
-                Top = 140
-                Width = 37
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Cidade'
-              end
-              object Label15: TLabel
-                Left = 10
-                Top = 60
-                Width = 49
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Endere'#231'o'
-              end
-              object Label16: TLabel
-                Left = 339
-                Top = 60
-                Width = 44
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'N'#250'mero'
-              end
-              object Label17: TLabel
-                Left = 201
-                Top = 100
-                Width = 31
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Bairro'
-              end
-              object Label18: TLabel
-                Left = 10
-                Top = 100
-                Width = 31
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Bairro'
-              end
-              object Label19: TLabel
-                Left = 10
-                Top = 180
-                Width = 21
-                Height = 15
-                CustomHint = BalloonHint
-                Caption = 'Cep'
-              end
-              object DBEdit8: TDBEdit
-                Left = 10
-                Top = 35
-                Width = 75
-                Height = 23
-                CustomHint = BalloonHint
-                TabOrder = 0
-              end
-              object Edit5: TEdit
-                Left = 85
-                Top = 35
-                Width = 304
-                Height = 23
-                Cursor = crHandPoint
+                Width = 70
+                Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
-                CharCase = ecUpperCase
-                Color = 16766378
+                Align = alLeft
+                Caption = '1.Cliente'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
                 TabOrder = 1
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitHeight = 29
               end
-              object DBEdit14: TDBEdit
-                Left = 10
-                Top = 155
-                Width = 100
-                Height = 23
-                CustomHint = BalloonHint
-                TabOrder = 2
-              end
-              object Edit6: TEdit
-                Left = 110
-                Top = 155
-                Width = 279
-                Height = 23
-                Cursor = crHandPoint
+              object dbcheckboxFornecedor: TDBCheckBox
+                AlignWithMargins = True
+                Left = 227
+                Top = 20
+                Width = 95
+                Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
-                CharCase = ecUpperCase
-                Color = 16766378
+                Align = alLeft
+                Caption = '2.Fornecedor'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 2
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitHeight = 29
+              end
+              object dbcheckboxTransportadora: TDBCheckBox
+                AlignWithMargins = True
+                Left = 328
+                Top = 20
+                Width = 115
+                Height = 19
+                CustomHint = BalloonHint
+                TabStop = False
+                Align = alLeft
+                Caption = '3.Transportadora'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
                 TabOrder = 3
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitHeight = 29
               end
-              object DBEdit15: TDBEdit
-                Left = 10
-                Top = 75
-                Width = 323
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 4
-              end
-              object DBEdit16: TDBEdit
-                Left = 339
-                Top = 75
-                Width = 50
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 5
-              end
-              object DBEdit17: TDBEdit
-                Left = 201
-                Top = 115
-                Width = 188
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 6
-              end
-              object DBEdit18: TDBEdit
-                Left = 10
-                Top = 115
-                Width = 185
-                Height = 23
-                CustomHint = BalloonHint
-                CharCase = ecUpperCase
-                TabOrder = 7
-              end
-              object DBEdit19: TDBEdit
-                Left = 10
-                Top = 195
+              object dbcheckboxRepresentante: TDBCheckBox
+                AlignWithMargins = True
+                Left = 449
+                Top = 20
                 Width = 100
-                Height = 23
+                Height = 19
                 CustomHint = BalloonHint
-                TabOrder = 8
+                TabStop = False
+                Align = alLeft
+                Caption = '4.Representante'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 4
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitHeight = 29
+              end
+              object dbcheckboxColaborador: TDBCheckBox
+                AlignWithMargins = True
+                Left = 555
+                Top = 20
+                Width = 135
+                Height = 19
+                CustomHint = BalloonHint
+                TabStop = False
+                Align = alLeft
+                Caption = '5.Colaborador'
+                Font.Charset = ANSI_CHARSET
+                Font.Color = 4144959
+                Font.Height = -12
+                Font.Name = 'Segoe UI Semibold'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 5
+                ValueChecked = 'S'
+                ValueUnchecked = 'N'
+                ExplicitLeft = 715
+                ExplicitHeight = 29
               end
             end
           end
@@ -1144,6 +645,471 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
       CustomHint = BalloonHint
       Caption = 'TabSheet1'
       ImageIndex = 1
+      object panelCadDadosEnd: TPanel
+        Left = 0
+        Top = 0
+        Width = 960
+        Height = 480
+        CustomHint = BalloonHint
+        Align = alClient
+        BevelOuter = bvNone
+        TabOrder = 0
+        ExplicitTop = 244
+        ExplicitWidth = 811
+        ExplicitHeight = 236
+        object groupDadosEntrega: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 3
+          Width = 399
+          Height = 474
+          CustomHint = BalloonHint
+          Align = alLeft
+          Caption = '  Dados de entrega  '
+          DefaultHeaderFont = False
+          HeaderFont.Charset = DEFAULT_CHARSET
+          HeaderFont.Color = 4143160
+          HeaderFont.Height = -12
+          HeaderFont.Name = 'Segoe UI'
+          HeaderFont.Style = [fsBold]
+          TabOrder = 0
+          object labelENT_ID_PESSOA: TLabel
+            Left = 10
+            Top = 20
+            Width = 39
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'C'#243'digo'
+          end
+          object labelENT_CIDADE: TLabel
+            Left = 10
+            Top = 140
+            Width = 37
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cidade'
+          end
+          object labelENT_ENDERECO: TLabel
+            Left = 10
+            Top = 60
+            Width = 49
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Endere'#231'o'
+          end
+          object labelENT_NUMERO: TLabel
+            Left = 339
+            Top = 60
+            Width = 44
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'N'#250'mero'
+          end
+          object labelENT_BAIRRO: TLabel
+            Left = 201
+            Top = 100
+            Width = 31
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Bairro'
+          end
+          object labelENT_COMPLEMENTO: TLabel
+            Left = 10
+            Top = 100
+            Width = 77
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Complemento'
+          end
+          object labelENT_CEP: TLabel
+            Left = 10
+            Top = 180
+            Width = 21
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cep'
+          end
+          object dbeditENT_ID_PESSOA: TDBEdit
+            Left = 10
+            Top = 35
+            Width = 75
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 0
+          end
+          object editENT_PESSOA: TEdit
+            Left = 85
+            Top = 35
+            Width = 304
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 1
+          end
+          object dbeditENT_ID_CIDADE: TDBEdit
+            Left = 10
+            Top = 155
+            Width = 100
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 2
+          end
+          object editENT_CIDADE: TEdit
+            Left = 110
+            Top = 155
+            Width = 279
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 3
+          end
+          object checkboxENT_FAT_CONTA_ORDEM: TDBCheckBox
+            Left = 85
+            Top = 20
+            Width = 210
+            Height = 17
+            CustomHint = BalloonHint
+            Caption = 'Fat. c/ Remessa p/ Conta e Ordem'
+            TabOrder = 4
+          end
+          object dbeditENT_ENDERECO: TDBEdit
+            Left = 10
+            Top = 75
+            Width = 323
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 5
+          end
+          object dbeditENT_NUMERO: TDBEdit
+            Left = 339
+            Top = 75
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 6
+          end
+          object dbeditENT_BAIRRO: TDBEdit
+            Left = 201
+            Top = 115
+            Width = 188
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 7
+          end
+          object dbeditENT_COMPLEMENTO: TDBEdit
+            Left = 10
+            Top = 115
+            Width = 185
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 8
+          end
+          object dbeditENT_CEP: TDBEdit
+            Left = 10
+            Top = 195
+            Width = 100
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 9
+          end
+        end
+        object groupDadosCobranca: TGroupBox
+          AlignWithMargins = True
+          Left = 408
+          Top = 3
+          Width = 549
+          Height = 474
+          CustomHint = BalloonHint
+          Align = alClient
+          Caption = '  Dados de Cobran'#231'a  '
+          DefaultHeaderFont = False
+          HeaderFont.Charset = DEFAULT_CHARSET
+          HeaderFont.Color = 4143160
+          HeaderFont.Height = -12
+          HeaderFont.Name = 'Segoe UI'
+          HeaderFont.Style = [fsBold]
+          TabOrder = 1
+          ExplicitWidth = 919
+          object Label8: TLabel
+            Left = 10
+            Top = 20
+            Width = 39
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'C'#243'digo'
+          end
+          object Label14: TLabel
+            Left = 10
+            Top = 140
+            Width = 37
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cidade'
+          end
+          object Label15: TLabel
+            Left = 10
+            Top = 60
+            Width = 49
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Endere'#231'o'
+          end
+          object Label16: TLabel
+            Left = 339
+            Top = 60
+            Width = 44
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'N'#250'mero'
+          end
+          object Label17: TLabel
+            Left = 201
+            Top = 100
+            Width = 31
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Bairro'
+          end
+          object Label18: TLabel
+            Left = 10
+            Top = 100
+            Width = 31
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Bairro'
+          end
+          object Label19: TLabel
+            Left = 10
+            Top = 180
+            Width = 21
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cep'
+          end
+          object DBEdit8: TDBEdit
+            Left = 10
+            Top = 35
+            Width = 75
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 0
+          end
+          object Edit5: TEdit
+            Left = 85
+            Top = 35
+            Width = 304
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 1
+          end
+          object DBEdit14: TDBEdit
+            Left = 10
+            Top = 155
+            Width = 100
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 2
+          end
+          object Edit6: TEdit
+            Left = 110
+            Top = 155
+            Width = 279
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 3
+          end
+          object DBEdit15: TDBEdit
+            Left = 10
+            Top = 75
+            Width = 323
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 4
+          end
+          object DBEdit16: TDBEdit
+            Left = 339
+            Top = 75
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 5
+          end
+          object DBEdit17: TDBEdit
+            Left = 201
+            Top = 115
+            Width = 188
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 6
+          end
+          object DBEdit18: TDBEdit
+            Left = 10
+            Top = 115
+            Width = 185
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 7
+          end
+          object DBEdit19: TDBEdit
+            Left = 10
+            Top = 195
+            Width = 100
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 8
+          end
+        end
+      end
+      object panelCadDados03: TPanel
+        Left = 960
+        Top = 0
+        Width = 370
+        Height = 480
+        CustomHint = BalloonHint
+        Align = alRight
+        BevelOuter = bvNone
+        TabOrder = 1
+        ExplicitLeft = 811
+        object groupDadosCobEnt: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 3
+          Width = 364
+          Height = 474
+          CustomHint = BalloonHint
+          Align = alClient
+          Caption = '  Outras informa'#231#245'es    '
+          DefaultHeaderFont = False
+          HeaderFont.Charset = DEFAULT_CHARSET
+          HeaderFont.Color = 4143160
+          HeaderFont.Height = -12
+          HeaderFont.Name = 'Segoe UI'
+          HeaderFont.Style = [fsBold]
+          TabOrder = 0
+          object Label1: TLabel
+            Left = 10
+            Top = 140
+            Width = 91
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Tipo de cobran'#231'a'
+          end
+          object Label2: TLabel
+            Left = 10
+            Top = 20
+            Width = 79
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Transportadora'
+          end
+          object Label3: TLabel
+            Left = 10
+            Top = 100
+            Width = 51
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Cobran'#231'a'
+          end
+          object Label4: TLabel
+            Left = 10
+            Top = 60
+            Width = 66
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Tipo de frete'
+          end
+          object DBComboBox1: TDBComboBox
+            Left = 10
+            Top = 75
+            Width = 145
+            Height = 23
+            CustomHint = BalloonHint
+            Style = csDropDownList
+            Items.Strings = (
+              '0.N'#227'o informado'
+              '1.Geral'
+              '2.Simples Nacional'
+              '3.N'#227'o se aplica')
+            TabOrder = 0
+          end
+          object DBEdit1: TDBEdit
+            Left = 10
+            Top = 36
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 1
+          end
+          object Edit1: TEdit
+            Left = 60
+            Top = 36
+            Width = 293
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 2
+          end
+          object DBEdit2: TDBEdit
+            Left = 10
+            Top = 115
+            Width = 50
+            Height = 23
+            CustomHint = BalloonHint
+            TabOrder = 3
+          end
+          object Edit2: TEdit
+            Left = 60
+            Top = 115
+            Width = 293
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 4
+          end
+          object DBComboBox2: TDBComboBox
+            Left = 10
+            Top = 155
+            Width = 145
+            Height = 23
+            CustomHint = BalloonHint
+            Style = csDropDownList
+            Items.Strings = (
+              '0.N'#227'o informado'
+              '1.Geral'
+              '2.Simples Nacional'
+              '3.N'#227'o se aplica')
+            TabOrder = 5
+          end
+        end
+      end
     end
   end
 end
