@@ -57,8 +57,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 0
-        ExplicitLeft = 149
-        ExplicitWidth = 1181
         object panelCadDados02: TPanel
           Left = 0
           Top = 0
@@ -72,7 +70,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             AlignWithMargins = True
             Left = 3
             Top = 53
-            Width = 1302
+            Width = 646
             Height = 424
             CustomHint = BalloonHint
             Align = alLeft
@@ -87,9 +85,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             ParentBackground = False
             ParentColor = False
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 66
-            ExplicitHeight = 414
             object labelNOME: TLabel
               Left = 10
               Top = 60
@@ -99,7 +94,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Raz'#227'o Social'
             end
             object labelFANTASIA: TLabel
-              Left = 432
+              Left = 365
               Top = 60
               Width = 43
               Height = 15
@@ -107,8 +102,8 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Fantasia'
             end
             object labelSIGLA: TLabel
-              Left = 738
-              Top = 60
+              Left = 560
+              Top = 20
               Width = 25
               Height = 15
               CustomHint = BalloonHint
@@ -123,7 +118,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'CNPJ'
             end
             object labelIE: TLabel
-              Left = 175
+              Left = 170
               Top = 20
               Width = 71
               Height = 15
@@ -131,7 +126,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Insc. Estadual'
             end
             object labelID_ENQUADRAMENTO: TLabel
-              Left = 644
+              Left = 410
               Top = 20
               Width = 85
               Height = 15
@@ -139,7 +134,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Enquadramento'
             end
             object labelDATA_FUNDACAO: TLabel
-              Left = 558
+              Left = 300
               Top = 20
               Width = 79
               Height = 15
@@ -147,7 +142,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Data Funda'#231#227'o'
             end
             object labelLOOGRADOURO: TLabel
-              Left = 116
+              Left = 95
               Top = 100
               Width = 49
               Height = 15
@@ -155,7 +150,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Endere'#231'o'
             end
             object labelNUMERO: TLabel
-              Left = 513
+              Left = 400
               Top = 100
               Width = 44
               Height = 15
@@ -163,7 +158,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'N'#250'mero'
             end
             object labelCOMPLEMENTO: TLabel
-              Left = 589
+              Left = 460
               Top = 100
               Width = 77
               Height = 15
@@ -187,7 +182,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Cep'
             end
             object labelID_CIDADE: TLabel
-              Left = 389
+              Left = 265
               Top = 140
               Width = 37
               Height = 15
@@ -195,7 +190,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               Caption = 'Cidade'
             end
             object labelEMAIL: TLabel
-              Left = 433
+              Left = 385
               Top = 180
               Width = 34
               Height = 15
@@ -267,7 +262,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             object dbeditNOME: TDBEdit
               Left = 10
               Top = 75
-              Width = 417
+              Width = 350
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
@@ -288,7 +283,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 0
             end
             object dbeditIE: TDBEdit
-              Left = 175
+              Left = 170
               Top = 35
               Width = 120
               Height = 23
@@ -296,9 +291,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 2
             end
             object dbdateDATA_FUNDACAO: TJvDBDateEdit
-              Left = 558
+              Left = 300
               Top = 35
-              Width = 80
+              Width = 100
               Height = 23
               CustomHint = BalloonHint
               ShowButton = False
@@ -308,7 +303,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 3
             end
             object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
-              Left = 644
+              Left = 410
               Top = 35
               Width = 145
               Height = 23
@@ -322,45 +317,45 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 4
             end
             object dbeditFANTASIA: TDBEdit
-              Left = 432
+              Left = 365
               Top = 75
-              Width = 300
+              Width = 250
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
               TabOrder = 6
             end
             object dbeditSIGLA: TDBEdit
-              Left = 738
-              Top = 75
-              Width = 51
+              Left = 560
+              Top = 35
+              Width = 55
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
               TabOrder = 7
             end
             object dbeditLOGRADOURO: TDBEdit
-              Left = 116
+              Left = 95
               Top = 115
-              Width = 391
+              Width = 300
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
               TabOrder = 9
             end
             object dbeditNUMERO: TDBEdit
-              Left = 513
+              Left = 400
               Top = 115
-              Width = 70
+              Width = 55
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
               TabOrder = 10
             end
             object dbeditCOMPLEMENTO: TDBEdit
-              Left = 589
+              Left = 460
               Top = 115
-              Width = 200
+              Width = 155
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
@@ -369,7 +364,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             object dbeditBAIRRO: TDBEdit
               Left = 10
               Top = 155
-              Width = 374
+              Width = 250
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecUpperCase
@@ -378,13 +373,13 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             object dbeditCEP: TDBEdit
               Left = 10
               Top = 115
-              Width = 100
+              Width = 80
               Height = 23
               CustomHint = BalloonHint
               TabOrder = 8
             end
             object dbeditID_CIDADE: TDBEdit
-              Left = 389
+              Left = 265
               Top = 155
               Width = 100
               Height = 23
@@ -392,9 +387,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 13
             end
             object editCIDADE: TEdit
-              Left = 489
+              Left = 365
               Top = 155
-              Width = 300
+              Width = 250
               Height = 23
               Cursor = crHandPoint
               CustomHint = BalloonHint
@@ -406,31 +401,31 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
             object dbeditTEL1_NUM: TDBEdit
               Left = 10
               Top = 195
-              Width = 135
+              Width = 120
               Height = 23
               CustomHint = BalloonHint
               TabOrder = 16
             end
             object dbeditTEL2_NUM: TDBEdit
-              Left = 151
+              Left = 135
               Top = 195
-              Width = 135
+              Width = 120
               Height = 23
               CustomHint = BalloonHint
               TabOrder = 18
             end
             object dbeditTEL3_NUM: TDBEdit
-              Left = 292
+              Left = 260
               Top = 195
-              Width = 135
+              Width = 120
               Height = 23
               CustomHint = BalloonHint
               TabOrder = 20
             end
             object dbeditEMAIL: TDBEdit
-              Left = 433
+              Left = 385
               Top = 195
-              Width = 356
+              Width = 230
               Height = 23
               CustomHint = BalloonHint
               CharCase = ecLowerCase
@@ -452,9 +447,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 15
             end
             object dbeditTEL2_ROT: TDBEdit
-              Left = 151
+              Left = 135
               Top = 180
-              Width = 121
+              Width = 120
               Height = 13
               Cursor = crArrow
               CustomHint = BalloonHint
@@ -467,7 +462,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               TabOrder = 17
             end
             object dbeditTEL3_ROT: TDBEdit
-              Left = 292
+              Left = 260
               Top = 180
               Width = 121
               Height = 13
@@ -507,7 +502,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               HeaderFont.Name = 'Segoe UI'
               HeaderFont.Style = [fsBold]
               TabOrder = 0
-              ExplicitHeight = 54
               object dbcheckboxEmpresaGrupo: TDBCheckBox
                 AlignWithMargins = True
                 Left = 10
@@ -528,7 +522,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 0
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitHeight = 29
               end
               object dbcheckboxCliente: TDBCheckBox
                 AlignWithMargins = True
@@ -549,7 +542,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 1
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitHeight = 29
               end
               object dbcheckboxFornecedor: TDBCheckBox
                 AlignWithMargins = True
@@ -570,7 +562,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 2
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitHeight = 29
               end
               object dbcheckboxTransportadora: TDBCheckBox
                 AlignWithMargins = True
@@ -591,7 +582,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 3
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitHeight = 29
               end
               object dbcheckboxRepresentante: TDBCheckBox
                 AlignWithMargins = True
@@ -612,7 +602,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 4
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitHeight = 29
               end
               object dbcheckboxColaborador: TDBCheckBox
                 AlignWithMargins = True
@@ -633,8 +622,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 5
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
-                ExplicitLeft = 715
-                ExplicitHeight = 29
               end
             end
           end
@@ -654,9 +641,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 0
-        ExplicitTop = 244
-        ExplicitWidth = 811
-        ExplicitHeight = 236
         object groupDadosEntrega: TGroupBox
           AlignWithMargins = True
           Left = 3
@@ -839,7 +823,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
           HeaderFont.Name = 'Segoe UI'
           HeaderFont.Style = [fsBold]
           TabOrder = 1
-          ExplicitWidth = 919
           object Label8: TLabel
             Left = 10
             Top = 20
@@ -991,7 +974,6 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
         Align = alRight
         BevelOuter = bvNone
         TabOrder = 1
-        ExplicitLeft = 811
         object groupDadosCobEnt: TGroupBox
           AlignWithMargins = True
           Left = 3
