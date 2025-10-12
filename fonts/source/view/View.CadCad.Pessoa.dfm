@@ -1,7 +1,6 @@
 inherited ViewCadCadPessoa: TViewCadCadPessoa
   Caption = '[1.1.1] Cadastro de Pessoa'
   ClientHeight = 631
-  ExplicitTop = -254
   ExplicitHeight = 670
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
@@ -96,7 +95,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 AlignWithMargins = True
                 Left = 10
                 Top = 20
-                Width = 135
+                Width = 130
                 Height = 19
                 Margins.Left = 8
                 CustomHint = BalloonHint
@@ -115,9 +114,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               end
               object dbcheckboxCliente: TDBCheckBox
                 AlignWithMargins = True
-                Left = 151
+                Left = 146
                 Top = 20
-                Width = 70
+                Width = 65
                 Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
@@ -135,9 +134,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               end
               object dbcheckboxFornecedor: TDBCheckBox
                 AlignWithMargins = True
-                Left = 227
+                Left = 217
                 Top = 20
-                Width = 95
+                Width = 90
                 Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
@@ -155,9 +154,9 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               end
               object dbcheckboxTransportadora: TDBCheckBox
                 AlignWithMargins = True
-                Left = 328
+                Left = 313
                 Top = 20
-                Width = 115
+                Width = 110
                 Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
@@ -175,7 +174,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               end
               object dbcheckboxRepresentante: TDBCheckBox
                 AlignWithMargins = True
-                Left = 449
+                Left = 429
                 Top = 20
                 Width = 100
                 Height = 19
@@ -192,12 +191,13 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 4
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
+                ExplicitLeft = 449
               end
               object dbcheckboxColaborador: TDBCheckBox
                 AlignWithMargins = True
-                Left = 555
+                Left = 535
                 Top = 20
-                Width = 135
+                Width = 100
                 Height = 19
                 CustomHint = BalloonHint
                 TabStop = False
@@ -212,13 +212,14 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 TabOrder = 5
                 ValueChecked = 'S'
                 ValueUnchecked = 'N'
+                ExplicitLeft = 555
               end
             end
           end
           object panelDadosPrincipais: TPanel
             Left = 0
             Top = 50
-            Width = 635
+            Width = 630
             Height = 430
             CustomHint = BalloonHint
             Align = alLeft
@@ -228,7 +229,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 629
+              Width = 624
               Height = 235
               CustomHint = BalloonHint
               Align = alTop
@@ -243,7 +244,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               ParentBackground = False
               ParentColor = False
               TabOrder = 0
-              ExplicitWidth = 643
+              ExplicitWidth = 629
               object labelNOME: TLabel
                 Left = 10
                 Top = 60
@@ -540,15 +541,15 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               object dbeditID_CIDADE: TDBEdit
                 Left = 265
                 Top = 155
-                Width = 100
+                Width = 60
                 Height = 23
                 CustomHint = BalloonHint
                 TabOrder = 13
               end
               object editCIDADE: TEdit
-                Left = 365
+                Left = 325
                 Top = 155
-                Width = 250
+                Width = 290
                 Height = 23
                 Cursor = crHandPoint
                 CustomHint = BalloonHint
@@ -640,7 +641,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               AlignWithMargins = True
               Left = 3
               Top = 244
-              Width = 629
+              Width = 624
               Height = 183
               CustomHint = BalloonHint
               Align = alClient
@@ -652,9 +653,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               HeaderFont.Name = 'Segoe UI'
               HeaderFont.Style = [fsBold]
               TabOrder = 1
-              ExplicitTop = 3
-              ExplicitWidth = 364
-              ExplicitHeight = 474
+              ExplicitWidth = 629
               object labelTRANSPORTADORA: TLabel
                 Left = 10
                 Top = 20
@@ -672,7 +671,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 Caption = 'Cond. de pagamento'
               end
               object Label4: TLabel
-                Left = 350
+                Left = 317
                 Top = 20
                 Width = 66
                 Height = 15
@@ -704,7 +703,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
                 Caption = 'Centro de custo'
               end
               object dbcomboboxTIPO_FRETE: TDBComboBox
-                Left = 350
+                Left = 317
                 Top = 35
                 Width = 145
                 Height = 23
@@ -728,7 +727,7 @@ inherited ViewCadCadPessoa: TViewCadCadPessoa
               object editTRANSPORTADORA: TEdit
                 Left = 60
                 Top = 35
-                Width = 280
+                Width = 248
                 Height = 23
                 Cursor = crHandPoint
                 CustomHint = BalloonHint
