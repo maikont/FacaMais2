@@ -14,7 +14,7 @@ type
     tabCadastro: TTabSheet;
     panelCadDados01: TPanel;
     panelCadDados02: TPanel;
-    TabSheet1: TTabSheet;
+    tabComplemento: TTabSheet;
     panelCadDadosEnd: TPanel;
     groupDadosEntrega: TGroupBox;
     labelENT_ID_PESSOA: TLabel;
@@ -52,14 +52,6 @@ type
     DBEdit18: TDBEdit;
     DBEdit19: TDBEdit;
     panelCadDados03: TPanel;
-    panelCadRelacionamento: TPanel;
-    groupboxRelacionamento: TGroupBox;
-    dbcheckboxEmpresaGrupo: TDBCheckBox;
-    dbcheckboxCliente: TDBCheckBox;
-    dbcheckboxFornecedor: TDBCheckBox;
-    dbcheckboxTransportadora: TDBCheckBox;
-    dbcheckboxRepresentante: TDBCheckBox;
-    dbcheckboxColaborador: TDBCheckBox;
     panelDadosPrincipais: TPanel;
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
@@ -96,9 +88,6 @@ type
     dbeditTEL2_NUM: TDBEdit;
     dbeditTEL3_NUM: TDBEdit;
     dbeditEMAIL: TDBEdit;
-    dbeditTEL1_ROT: TDBEdit;
-    dbeditTEL2_ROT: TDBEdit;
-    dbeditTEL3_ROT: TDBEdit;
     groupDadosCobEnt: TGroupBox;
     labelTRANSPORTADORA: TLabel;
     labelCOND_PAGTO: TLabel;
@@ -117,6 +106,14 @@ type
     Edit2: TEdit;
     DBEdit2: TDBEdit;
     Label2: TLabel;
+    groupboxRelacionamento: TGroupBox;
+    dbcheckboxEmpresaGrupo: TDBCheckBox;
+    dbcheckboxCliente: TDBCheckBox;
+    dbcheckboxFornecedor: TDBCheckBox;
+    dbcheckboxTransportadora: TDBCheckBox;
+    dbcheckboxRepresentante: TDBCheckBox;
+    dbcheckboxColaborador: TDBCheckBox;
+    labelTelefone: TLabel;
   private
     { Private declarations }
   public

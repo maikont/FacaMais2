@@ -37,10 +37,12 @@ FORMULARIO MENU:
 		Color:					$00C08000 #0080C0
 		
 TELA DE PESQUISA: 24px
-	Botão pesquisar	: https://www.flaticon.com/free-icon/search_3249897
-	Botão gerar id	: https://www.flaticon.com/free-icon/next_3018958
+	Botão pesquisar	: https://www.flaticon.com/free-icon/search_3249897	
 	Botão minimizar	: https://www.flaticon.com/free-icon/minimize-sign_7312661
 	Botão expandir	: https://www.flaticon.com/free-icon/expand-arrows_7312658	
+TELA DE CADASTRO: 16px
+	Botão pesquisar : https://www.flaticon.com/free-icon/search_3249897
+	Botão gerar id	: https://www.flaticon.com/free-icon/next_3018958
 TELA DE CADASTRO: 24px
 	Botão incluir 	: https://www.flaticon.com/free-icon/add-file_7753394
 	Botão alterar 	: https://www.flaticon.com/free-icon/edit_7753427
@@ -55,3 +57,7 @@ TELA DE CADASTRO: 24px
 	Botão ultimo  
 		  primeiro	: https://www.flaticon.com/free-icon/right-arrow_724955
 	Botão buscar	: https://www.flaticon.com/free-icon/binocular_4599331?term=binocular&page=1&position=48&origin=search&related_id=4599331
+LISTAS DE TELAS DE CADASTRO: 16px
+	Botão add		: https://www.flaticon.com/free-icon/plus-positive-add-mathematical-symbol_43869
+	Botão del		: https://www.flaticon.com/free-icon/minus-sign_43625
+	

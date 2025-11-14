@@ -9,8 +9,6 @@
 
 
 `FILA DE IMPLEMENTAÇÕES´
-1. [View.CadCad.Pessoa.pas]
-	> 
 
 `VERSAO´
 *2.0.0.1*

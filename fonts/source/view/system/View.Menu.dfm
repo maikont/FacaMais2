@@ -61,7 +61,7 @@ object ViewMenu: TViewMenu
     Height = 441
     CustomHint = BalloonHint
     Align = alClient
-    ActiveCard = cardBase
+    ActiveCard = cardCadastro
     BevelOuter = bvNone
     ParentBackground = False
     ParentColor = True
@@ -84,7 +84,7 @@ object ViewMenu: TViewMenu
         Height = 408
         CustomHint = BalloonHint
         Align = alClient
-        ActiveCard = cardCadastros
+        ActiveCard = cardTabelas
         BevelOuter = bvNone
         Padding.Top = 5
         ParentColor = True
@@ -326,6 +326,9 @@ object ViewMenu: TViewMenu
                   end
                   item
                     Action = actCadTabMicrorregiao
+                  end
+                  item
+                    Caption = '8.Condi'#231#227'o de Pagamento'
                   end>
                 VisibleGutter = False
               end>

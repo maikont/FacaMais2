@@ -153,9 +153,9 @@ uses
 
 procedure TViewCadTabEmpresa.buttonConsultaCNPJClick(Sender: TObject);
 begin
-  TControllerCadComum.New.ConsultaCNPJ(FModelEntidade.DataSet,dbeditCNPJ.Field.AsString);
   try
     Screen.Cursor := crHourGlass;
+    TControllerCadComum.New.ConsultaCNPJ(FModelEntidade.DataSet,dbeditCNPJ.Field.AsString);
     FControllerCadComum.DoGetValue(dbeditID_CIDADE,editCIDADE);
   finally
     Screen.Cursor := crDefault;

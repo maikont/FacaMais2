@@ -219,6 +219,16 @@
             <Form>ViewCadCadPessoa</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="source\view\View.CadTab.CondPagamento.pas">
+            <Form>ViewCondPagamento</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="source\controller\Controller.Cad.CondPagto.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.CondPagtoDia.pas"/>
+        <DCCReference Include="source\entidade\Entidade.CondPagto.pas"/>
+        <DCCReference Include="source\entidade\Entidade.CondPagtoDia.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.CondPagtoDia.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.CondPagto.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -245,7 +255,7 @@
                 </Excluded_Packages>
             </Delphi.Personality>
             <Deployment Version="4">
-                <DeployFile LocalName="..\output\bin\FacaMaisV2.exe" Configuration="Debug" Class="ProjectOutput">
+                <DeployFile LocalName="..\output\system\FacaMaisV2.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>FacaMaisV2.exe</RemoteName>
                         <Overwrite>true</Overwrite>
