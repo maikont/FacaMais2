@@ -10,6 +10,7 @@ type
   iHUBrowser = interface
   ['{4DE019CA-5DC0-44A3-B1D9-018B31A149A8}']
     function Cidade: TUSBrowser;
+    function CondPagamento: TUSBrowser;
     function Empresa: TUSBrowser;
     function EmpresaGrupo: TUSBrowser;
     function Estado: TUSBrowser;
@@ -32,6 +33,7 @@ type
     class function New(AComponent_CODE,AComponent_DESCRIPTION: TComponent): iHUBrowser; overload;
   { declarations of iHUBrowser }
     function Cidade: TUSBrowser;
+    function CondPagamento: TUSBrowser;
     function Empresa: TUSBrowser;
     function EmpresaGrupo: TUSBrowser;
     function Estado: TUSBrowser;
@@ -125,6 +127,33 @@ begin
         .TitleCaption('Nome Completo')
         .ResultType(rtDescription)
         .SelecterFlags([sfFilterBy]);
+    end;
+  end;
+end;
+
+function THUBrowser.CondPagamento: TUSBrowser;
+begin
+  Result := FUSBrowser;
+  with Result do
+  begin
+    Caption := 'Condições de Pagamento';
+    with Table do
+    begin
+//      Name := 'CIDADE';
+//      //--------------------------------------
+//      //Columns
+//      UComponent.ColumnAdd(Columns)
+//        .FieldName('ID_CIDADE')
+//        .TitleCaption('Código')
+//        .DisplayFormat('0000000')
+//        .ResultType(rtCode)
+//        .SelecterFlags([sfOrderBy,sfFilterBy])
+//        .Width(75);
+//      UComponent.ColumnAdd(Columns)
+//        .FieldName('NOME_COMPLETO')
+//        .TitleCaption('Nome Completo')
+//        .ResultType(rtDescription)
+//        .SelecterFlags([sfFilterBy]);
     end;
   end;
 end;

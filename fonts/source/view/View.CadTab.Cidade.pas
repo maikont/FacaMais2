@@ -72,9 +72,7 @@ procedure TViewCadTabCidade.ConfigFields;
 begin
   UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditID_ESTADO,[flRequired])
-//    .Field(dbeditID_MICROREGIAO)
     .Field(dbeditNOME,[flRequired]);
-//    .Field(dbeditNOME_COMPLETO,[flReadOnly]);
 end;
 
 procedure TViewCadTabCidade.DoSetFocus;

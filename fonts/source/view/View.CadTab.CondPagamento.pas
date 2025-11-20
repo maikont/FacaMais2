@@ -10,7 +10,7 @@ uses
   Vcl.DBGrids;
 
 type
-  TViewCondPagamento = class(TViewBaseDBCad)
+  TViewCadTabCondPagamento = class(TViewBaseDBCad)
     tabCadastro: TTabSheet;
     groupCadastro: TGroupBox;
     panelCadastroA: TPanel;
@@ -24,12 +24,11 @@ type
     dbeditDIAS: TDBEdit;
     dbeditPERCENTUAL: TDBEdit;
     dbeditNOME: TDBEdit;
-    BitBtn1: TBitBtn;
-    BitBtn2: TBitBtn;
+    buttonDiasAdd: TBitBtn;
+    buttonDiasDel: TBitBtn;
     dbcheckboxCOMPRA: TDBCheckBox;
     dbcheckboxVENDA: TDBCheckBox;
-    datasourceDIA: TDataSource;
-    procedure BitBtn1Click(Sender: TObject);
+    datasourceDBdias: TDataSource;
   private
     { Private declarations }
   public
@@ -42,7 +41,7 @@ type
   end;
 
 var
-  ViewCondPagamento: TViewCondPagamento;
+  ViewCadTabCondPagamento: TViewCadTabCondPagamento;
 
 implementation
 
@@ -60,34 +59,34 @@ uses
 
 { TViewCondPagamento }
 
-procedure TViewCondPagamento.BitBtn1Click(Sender: TObject);
-begin
-//
-end;
-
-procedure TViewCondPagamento.ConfigFields;
+procedure TViewCadTabCondPagamento.ConfigFields;
 begin
   UNodusDB.Manager.DataSource(datasourceDB)
     .Field(dbeditNOME,[flRequired])
     .Field(dbcheckboxVENDA)
     .Field(dbcheckboxCOMPRA);
-  UNodusDB.Manager.DataSource(datasourceDB)
+  UNodusDB.Manager.DataSource(datasourceDBDias)
     .Field(dbeditDIAS)
     .Field(dbeditPERCENTUAL);
 end;
 
-procedure TViewCondPagamento.DoSetFocus;
+procedure TViewCadTabCondPagamento.DoSetFocus;
 begin
   inherited;
   UComponent.Helper.SetFocus(dbeditNOME);
 end;
 
-procedure TViewCondPagamento.OnFormCreate;
+procedure TViewCadTabCondPagamento.OnFormCreate;
 begin
   FModelEntidade := TModelCondPagto.New(FConnection);
   FControllerCad := TControllerCadCondPagto.New(FModelEntidade.DataSet);
-
   inherited;
 end;
+
+initialization
+  RegisterClass(TViewCadTabCondPagamento);
+
+finalization
+  UnRegisterClass(TViewCadTabCondPagamento);
 
 end.

@@ -138,6 +138,7 @@ end;
 procedure TViewBaseDB.DoSetFocus;
 begin
   //    Método implementado na classe herdada;
+  //todo: Implementar método que verifica se um componente com determinado nome existe e executa o setfocus nele.
 end;
 
 procedure TViewBaseDB.FormClose(Sender: TObject; var Action: TCloseAction);

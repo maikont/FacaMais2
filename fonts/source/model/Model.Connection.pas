@@ -3,8 +3,7 @@ unit Model.Connection;
 interface
 
 uses
-  System.Classes,
-  System.SysUtils;
+  System.Classes;
 
 type
   TCompConnection = (ccNull,ccMain,ccQuery);
@@ -44,7 +43,8 @@ uses
   Unitool.Base.Router,
   Vcl.Controls,
   Vcl.Forms,
-  View.Login;
+  View.Login,
+  System.SysUtils;
 
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
@@ -114,8 +114,6 @@ end;
 function TmodelConnection.IniFilePath: string;
 begin
   Result := ExtractPath(ExtractExePath,1) +'lib\conexao.ini';
-
-//  Result := Concat(ExtractFileDir(ParamStr(0)),'\lib\conexao.ini');
 end;
 
 function TmodelConnection.LoginSystem: Boolean;

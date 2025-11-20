@@ -6,7 +6,7 @@ uses
   Vcl.Styles,
   Vcl.Themes,
   Controller.CadTab.Functions in 'source\controller\Controller.CadTab.Functions.pas',
-  Entidade.Pessoa in 'source\entidade\Entidade.Pessoa.pas',
+  Entidade.PESSOA in 'source\entidade\Entidade.PESSOA.pas',
   Entidade.PessoaContato in 'source\entidade\Entidade.PessoaContato.pas',
   Entidade.PessoaRep in 'source\entidade\Entidade.PessoaRep.pas',
   Entidade.PessoaRepComissao in 'source\entidade\Entidade.PessoaRepComissao.pas',
@@ -66,13 +66,14 @@ uses
   Helper.Browser.Classes in 'source\helper\Helper.Browser.Classes.pas',
   Helper.GetValue in 'source\helper\Helper.GetValue.pas',
   View.CadCad.Pessoa in 'source\view\View.CadCad.Pessoa.pas' {ViewCadCadPessoa},
-  View.CadTab.CondPagamento in 'source\view\View.CadTab.CondPagamento.pas' {ViewCondPagamento},
+  View.CadTab.CondPagamento in 'source\view\View.CadTab.CondPagamento.pas' {ViewCadTabCondPagamento},
   Controller.Cad.CondPagto in 'source\controller\Controller.Cad.CondPagto.pas',
   Controller.Cad.CondPagtoDia in 'source\controller\Controller.Cad.CondPagtoDia.pas',
   Entidade.CondPagto in 'source\entidade\Entidade.CondPagto.pas',
   Entidade.CondPagtoDia in 'source\entidade\Entidade.CondPagtoDia.pas',
   Model.Entidade.CondPagtoDia in 'source\model\Model.Entidade.CondPagtoDia.pas',
-  Model.Entidade.CondPagto in 'source\model\Model.Entidade.CondPagto.pas';
+  Model.Entidade.CondPagto in 'source\model\Model.Entidade.CondPagto.pas',
+  View.CadCad.Pessoa.Cliente in 'source\view\View.CadCad.Pessoa.Cliente.pas' {ViewCadPessoaCliente};
 
 {$R *.res}
 
@@ -80,7 +81,7 @@ begin
   Application.Initialize;
   Application.MainFormOnTaskbar := False;
   Application.CreateForm(TViewMain, ViewMain);
-  Application.CreateForm(TViewCondPagamento, ViewCondPagamento);
+  Application.CreateForm(TViewCadPessoaCliente, ViewCadPessoaCliente);
   Application.Run;
   {<summary> Report Memory Leak: em mode de debug }
   ReportMemoryLeaksOnShutdown := (DebugHook <> 0);

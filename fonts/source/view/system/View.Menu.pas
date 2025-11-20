@@ -93,6 +93,7 @@ type
     panelmenuCadastro: TPanel;
     panelmenuFabrica: TPanel;
     panelmenuSubMenu: TPanel;
+    actCadTabCondPagamento: TAction;
     procedure actMappingFormExecute(Sender: TObject);
     procedure actMenuExecute(Sender: TObject);
     procedure cardpanelMenuCardChange(Sender: TObject; PrevCard, NextCard: TCard);

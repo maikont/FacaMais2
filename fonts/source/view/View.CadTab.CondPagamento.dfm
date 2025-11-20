@@ -1,4 +1,4 @@
-inherited ViewCondPagamento: TViewCondPagamento
+inherited ViewCadTabCondPagamento: TViewCadTabCondPagamento
   Caption = '[1.2.8].Condi'#231#227'o de pagamento'
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
@@ -65,6 +65,7 @@ inherited ViewCondPagamento: TViewCondPagamento
           CustomHint = BalloonHint
           Align = alLeft
           BevelOuter = bvNone
+          Constraints.MaxHeight = 406
           TabOrder = 0
           object panelCadastroA1: TPanel
             Left = 0
@@ -158,7 +159,7 @@ inherited ViewCondPagamento: TViewCondPagamento
                 CustomHint = BalloonHint
                 TabOrder = 1
               end
-              object BitBtn1: TBitBtn
+              object buttonDiasAdd: TBitBtn
                 Left = 165
                 Top = 14
                 Width = 25
@@ -193,9 +194,8 @@ inherited ViewCondPagamento: TViewCondPagamento
                   FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFDFBCB
                   972ED9B265FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
                 TabOrder = 2
-                OnClick = BitBtn1Click
               end
-              object BitBtn2: TBitBtn
+              object buttonDiasDel: TBitBtn
                 Left = 190
                 Top = 14
                 Width = 25
@@ -240,6 +240,7 @@ inherited ViewCondPagamento: TViewCondPagamento
               Height = 279
               CustomHint = BalloonHint
               Align = alClient
+              DataSource = datasourceDBdias
               TabOrder = 1
               TitleFont.Charset = DEFAULT_CHARSET
               TitleFont.Color = 4143160
@@ -261,7 +262,7 @@ inherited ViewCondPagamento: TViewCondPagamento
       end
     end
   end
-  object datasourceDIA: TDataSource
+  object datasourceDBdias: TDataSource
     Left = 321
     Top = 157
   end

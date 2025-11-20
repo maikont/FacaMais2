@@ -65,8 +65,7 @@ end;
 
 function TControllerCadCondPagto.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowse CondPagto;
-//  Result := THUBrowser.New.CondPagto;
+  Result := THUBrowser.New.CondPagamento;
 end;
 
 procedure TControllerCadCondPagto.SetDefaultValues;
@@ -77,6 +76,8 @@ begin
     with FDataSet do
     begin
       FieldByName('INATIVO').AsString := 'N';
+      FieldByName('COMPRA').AsString := 'N';
+      FieldByName('VENDA').AsString := 'N';
     end;
   except
     on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);

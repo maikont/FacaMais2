@@ -210,7 +210,7 @@ end;
 
 procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
 begin
-  Close := HCanCloseForm(ATab.Caption, ATab.Tag);
+  Close := HCanCloseForm(ATab.Caption,ATab.Tag);
   if Close then
   begin
     UComponent.Event.OnButtonCloseTabClick(cardpanelPrincipal, ATab);

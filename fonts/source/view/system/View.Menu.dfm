@@ -328,7 +328,7 @@ object ViewMenu: TViewMenu
                     Action = actCadTabMicrorregiao
                   end
                   item
-                    Caption = '8.Condi'#231#227'o de Pagamento'
+                    Action = actCadTabCondPagamento
                   end>
                 VisibleGutter = False
               end>
@@ -2161,6 +2161,10 @@ object ViewMenu: TViewMenu
     end
     object actCadTabMicrorregiao: TAction
       Caption = '7.1.Microrregi'#227'o'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadTabCondPagamento: TAction
+      Caption = '8.Condi'#231#227'o de Pagamento'
       OnExecute = actMappingFormExecute
     end
   end

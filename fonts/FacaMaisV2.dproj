@@ -111,7 +111,7 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="source\controller\Controller.CadTab.Functions.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Pessoa.pas"/>
+        <DCCReference Include="source\entidade\Entidade.PESSOA.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaContato.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRep.pas"/>
         <DCCReference Include="source\entidade\Entidade.PessoaRepComissao.pas"/>
@@ -220,7 +220,7 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\view\View.CadTab.CondPagamento.pas">
-            <Form>ViewCondPagamento</Form>
+            <Form>ViewCadTabCondPagamento</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.CondPagto.pas"/>
@@ -229,6 +229,10 @@
         <DCCReference Include="source\entidade\Entidade.CondPagtoDia.pas"/>
         <DCCReference Include="source\model\Model.Entidade.CondPagtoDia.pas"/>
         <DCCReference Include="source\model\Model.Entidade.CondPagto.pas"/>
+        <DCCReference Include="source\view\View.CadCad.Pessoa.Cliente.pas">
+            <Form>ViewCadPessoaCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

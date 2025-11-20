@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadCondPagtoDia= class(TInterfacedObject, iControllerCad)
+  TControllerCadCondPagtoDia = class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -19,7 +19,7 @@ type
     //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function USBrowse: TUSBrowse;
+    function USBrowser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -63,9 +63,9 @@ begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadCondPagtoDia.USBrowse: TUSBrowse;
+function TControllerCadCondPagtoDia.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowse CondPagtoDia;
+//todo: Implementar classe TUSBrowser CondPagtoDia;
 //  Result := THUBrowser.New.CondPagtoDia;
 end;
 
@@ -79,7 +79,7 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception.Exception(e,'SetDefaultValues',Self.UnitName);
+    on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
@@ -93,7 +93,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception.Exception(e,'SetFieldEvents',Self.UnitName);
+    on e:Exception do HMessage.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

@@ -7,50 +7,14 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, System.Actions,
   Vcl.ActnList, Vcl.Menus, Data.DB, System.ImageList, Vcl.ImgList, Vcl.ComCtrls,
   Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls, Vcl.DBCtrls, JvExMask, JvToolEdit,
-  JvDBControls, Vcl.Mask, Vcl.Imaging.pngimage;
+  JvDBControls, Vcl.Mask, Vcl.Imaging.pngimage, Vcl.WinXPanels;
 
 type
   TViewCadCadPessoa = class(TViewBaseDBCad)
     tabCadastro: TTabSheet;
     panelCadDados01: TPanel;
     panelCadDados02: TPanel;
-    tabComplemento: TTabSheet;
-    panelCadDadosEnd: TPanel;
-    groupDadosEntrega: TGroupBox;
-    labelENT_ID_PESSOA: TLabel;
-    labelENT_CIDADE: TLabel;
-    labelENT_ENDERECO: TLabel;
-    labelENT_NUMERO: TLabel;
-    labelENT_BAIRRO: TLabel;
-    labelENT_COMPLEMENTO: TLabel;
-    labelENT_CEP: TLabel;
-    dbeditENT_ID_PESSOA: TDBEdit;
-    editENT_PESSOA: TEdit;
-    dbeditENT_ID_CIDADE: TDBEdit;
-    editENT_CIDADE: TEdit;
-    checkboxENT_FAT_CONTA_ORDEM: TDBCheckBox;
-    dbeditENT_ENDERECO: TDBEdit;
-    dbeditENT_NUMERO: TDBEdit;
-    dbeditENT_BAIRRO: TDBEdit;
-    dbeditENT_COMPLEMENTO: TDBEdit;
-    dbeditENT_CEP: TDBEdit;
-    groupDadosCobranca: TGroupBox;
-    Label8: TLabel;
-    Label14: TLabel;
-    Label15: TLabel;
-    Label16: TLabel;
-    Label17: TLabel;
-    Label18: TLabel;
-    Label19: TLabel;
-    DBEdit8: TDBEdit;
-    Edit5: TEdit;
-    DBEdit14: TDBEdit;
-    Edit6: TEdit;
-    DBEdit15: TDBEdit;
-    DBEdit16: TDBEdit;
-    DBEdit17: TDBEdit;
-    DBEdit18: TDBEdit;
-    DBEdit19: TDBEdit;
+    tabContatos: TTabSheet;
     panelCadDados03: TPanel;
     panelDadosPrincipais: TPanel;
     groupDadosPrincipais: TGroupBox;
@@ -88,24 +52,6 @@ type
     dbeditTEL2_NUM: TDBEdit;
     dbeditTEL3_NUM: TDBEdit;
     dbeditEMAIL: TDBEdit;
-    groupDadosCobEnt: TGroupBox;
-    labelTRANSPORTADORA: TLabel;
-    labelCOND_PAGTO: TLabel;
-    Label4: TLabel;
-    dbcomboboxTIPO_FRETE: TDBComboBox;
-    dbeditID_TRANSPORTADORA: TDBEdit;
-    editTRANSPORTADORA: TEdit;
-    dbeditID_COND_PAGTO: TDBEdit;
-    editCOND_PAGTO: TEdit;
-    editCENTRO_CUSTO: TEdit;
-    labelCENTRO_CUSTO: TLabel;
-    dbeditID_CENTRO_CUSTO: TDBEdit;
-    Edit1: TEdit;
-    DBEdit1: TDBEdit;
-    Label1: TLabel;
-    Edit2: TEdit;
-    DBEdit2: TDBEdit;
-    Label2: TLabel;
     groupboxRelacionamento: TGroupBox;
     dbcheckboxEmpresaGrupo: TDBCheckBox;
     dbcheckboxCliente: TDBCheckBox;
@@ -114,6 +60,8 @@ type
     dbcheckboxRepresentante: TDBCheckBox;
     dbcheckboxColaborador: TDBCheckBox;
     labelTelefone: TLabel;
+    cardCliente: TCardPanel;
+    Card1: TCard;
   private
     { Private declarations }
   public

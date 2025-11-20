@@ -7,13 +7,13 @@ inherited ViewCadTabCidade: TViewCadTabCidade
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
     Width = 884
-    ExplicitWidth = 1344
+    ExplicitWidth = 884
     inherited panelTb: TPanel
       Width = 882
-      ExplicitWidth = 1342
+      ExplicitWidth = 882
       inherited panelTbHelp: TPanel
         Left = 782
-        ExplicitLeft = 1242
+        ExplicitLeft = 782
         inherited panelLegenda: TPanel
           inherited labelAcao: TLabel
             Width = 66
@@ -27,23 +27,23 @@ inherited ViewCadTabCidade: TViewCadTabCidade
     Top = 254
     Width = 884
     ExplicitTop = 254
-    ExplicitWidth = 1344
+    ExplicitWidth = 884
     inherited panelCtrl: TPanel
       Width = 882
-      ExplicitWidth = 1342
+      ExplicitWidth = 882
     end
   end
   inherited panelLine02: TPanel
     Top = 231
     Width = 884
     ExplicitTop = 231
-    ExplicitWidth = 1344
+    ExplicitWidth = 884
   end
   inherited panelbarCadastro: TPanel
     Top = 235
     Width = 884
     ExplicitTop = 235
-    ExplicitWidth = 1344
+    ExplicitWidth = 884
     inherited labelStbarCadastro: TLabel
       Width = 884
       Height = 19
@@ -53,7 +53,7 @@ inherited ViewCadTabCidade: TViewCadTabCidade
     Width = 878
     Height = 182
     ActivePage = tabCadastro
-    ExplicitWidth = 1338
+    ExplicitWidth = 878
     ExplicitHeight = 182
     object tabCadastro: TTabSheet
       CustomHint = BalloonHint
@@ -67,7 +67,6 @@ inherited ViewCadTabCidade: TViewCadTabCidade
         CustomHint = BalloonHint
         Align = alClient
         TabOrder = 0
-        ExplicitWidth = 1324
         object labelNOME: TLabel
           Left = 10
           Top = 10

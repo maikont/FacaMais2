@@ -655,13 +655,12 @@ function TViewBaseDBCad.FormatCodeMask(AValue: string): string;
 begin
   Result := AValue;
   var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
-  if (LFormat <> '') and (AValue <> '') then Result := UFormat.Custom(AValue,LFormat);
+  if (LFormat<>'') and (AValue<>'') then Result := UFormat.Custom(AValue,LFormat);
 end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  FreeAndNil(FUSBrowser);
-
+  if Assigned(FUSBrowser) then FreeAndNil(FUSBrowser);
   inherited FormClose(Sender,Action);
 end;
 
