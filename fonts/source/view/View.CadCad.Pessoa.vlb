@@ -160,9 +160,6 @@ Coordinates=969,146,76,58
 [buttonBrowse]
 Coordinates=648,146,93,58
 
-[dbeditSIGLA]
-Coordinates=10,668,87,36
-
 [buttonGerarId]
 Coordinates=1053,78,94,58
 
@@ -174,9 +171,6 @@ Coordinates=241,10,118,58
 
 [datasourceDB]
 Coordinates=1307,155,96,36
-
-[labelSIGLA]
-Coordinates=627,350,80,58
 
 [editCadCodigo]
 Coordinates=80,418,100,58
@@ -260,7 +254,7 @@ Coordinates=180,554,127,58
 Coordinates=1067,214,80,58
 
 []
-Coordinates=462,214,127,58
+Coordinates=627,350,80,58
 
 [cardCliente]
 Coordinates=10,10,82,58

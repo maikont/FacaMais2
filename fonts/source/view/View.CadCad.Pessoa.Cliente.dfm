@@ -20,7 +20,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
   end
   inherited panelControleFundo: TPanel
     Top = 582
-    ExplicitTop = 533
+    ExplicitTop = 582
     ExplicitWidth = 1344
     inherited panelCtrl: TPanel
       ExplicitWidth = 1342
@@ -28,12 +28,12 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
   end
   inherited panelLine02: TPanel
     Top = 559
-    ExplicitTop = 510
+    ExplicitTop = 559
     ExplicitWidth = 1344
   end
   inherited panelbarCadastro: TPanel
     Top = 563
-    ExplicitTop = 514
+    ExplicitTop = 563
     ExplicitWidth = 1344
     inherited labelStbarCadastro: TLabel
       Width = 1344
@@ -76,8 +76,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           ParentBackground = False
           ParentColor = False
           TabOrder = 0
-          ExplicitTop = 53
-          ExplicitWidth = 634
           object labelNOME: TLabel
             Left = 10
             Top = 60
@@ -93,14 +91,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 15
             CustomHint = BalloonHint
             Caption = 'Fantasia'
-          end
-          object labelSIGLA: TLabel
-            Left = 560
-            Top = 20
-            Width = 25
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Sigla'
           end
           object labelCNPJ: TLabel
             Left = 10
@@ -119,7 +109,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Caption = 'Insc. Estadual'
           end
           object labelID_ENQUADRAMENTO: TLabel
-            Left = 410
+            Left = 470
             Top = 20
             Width = 85
             Height = 15
@@ -127,7 +117,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Caption = 'Enquadramento'
           end
           object labelDATA_FUNDACAO: TLabel
-            Left = 300
+            Left = 360
             Top = 20
             Width = 79
             Height = 15
@@ -273,7 +263,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Font.Name = 'Segoe UI Semibold'
             Font.Style = []
             ParentFont = False
-            TabOrder = 6
+            TabOrder = 5
           end
           object dbeditCNPJ: TDBEdit
             Left = 10
@@ -286,13 +276,13 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           object dbeditIE: TDBEdit
             Left = 170
             Top = 35
-            Width = 120
+            Width = 180
             Height = 23
             CustomHint = BalloonHint
             TabOrder = 2
           end
           object dbdateDATA_FUNDACAO: TJvDBDateEdit
-            Left = 300
+            Left = 360
             Top = 35
             Width = 100
             Height = 23
@@ -304,7 +294,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             TabOrder = 3
           end
           object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
-            Left = 410
+            Left = 470
             Top = 35
             Width = 145
             Height = 23
@@ -324,16 +314,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecUpperCase
-            TabOrder = 7
-          end
-          object dbeditSIGLA: TDBEdit
-            Left = 560
-            Top = 35
-            Width = 55
-            Height = 23
-            CustomHint = BalloonHint
-            CharCase = ecUpperCase
-            TabOrder = 5
+            TabOrder = 6
           end
           object dbeditLOGRADOURO: TDBEdit
             Left = 95
@@ -342,7 +323,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecUpperCase
-            TabOrder = 9
+            TabOrder = 8
           end
           object dbeditNUMERO: TDBEdit
             Left = 400
@@ -351,7 +332,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecUpperCase
-            TabOrder = 10
+            TabOrder = 9
           end
           object dbeditCOMPLEMENTO: TDBEdit
             Left = 460
@@ -360,7 +341,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecUpperCase
-            TabOrder = 11
+            TabOrder = 10
           end
           object dbeditBAIRRO: TDBEdit
             Left = 10
@@ -369,7 +350,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecUpperCase
-            TabOrder = 12
+            TabOrder = 11
           end
           object dbeditCEP: TDBEdit
             Left = 10
@@ -377,7 +358,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Width = 80
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 8
+            TabOrder = 7
           end
           object dbeditID_CIDADE: TDBEdit
             Left = 265
@@ -385,7 +366,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Width = 60
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 13
+            TabOrder = 12
           end
           object editCIDADE: TEdit
             Left = 325
@@ -397,7 +378,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             TabStop = False
             CharCase = ecUpperCase
             Color = 16766378
-            TabOrder = 14
+            TabOrder = 13
           end
           object dbeditTEL1_NUM: TDBEdit
             Left = 10
@@ -405,7 +386,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Width = 120
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 15
+            TabOrder = 14
           end
           object dbeditTEL2_NUM: TDBEdit
             Left = 130
@@ -413,7 +394,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Width = 120
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 16
+            TabOrder = 15
           end
           object dbeditTEL3_NUM: TDBEdit
             Left = 250
@@ -421,7 +402,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Width = 120
             Height = 23
             CustomHint = BalloonHint
-            TabOrder = 17
+            TabOrder = 16
           end
           object dbeditEMAIL: TDBEdit
             Left = 375
@@ -430,10 +411,10 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecLowerCase
-            TabOrder = 18
+            TabOrder = 17
           end
         end
-        object groupDadosCobEnt: TGroupBox
+        object groupDadosComp: TGroupBox
           AlignWithMargins = True
           Left = 3
           Top = 237
@@ -441,7 +422,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           Height = 148
           CustomHint = BalloonHint
           Align = alTop
-          Caption = '  Outras informa'#231#245'es    '
+          Caption = '  Transporte \ Fianceiro  '
           DefaultHeaderFont = False
           HeaderFont.Charset = DEFAULT_CHARSET
           HeaderFont.Color = 4143160
@@ -449,8 +430,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           HeaderFont.Name = 'Segoe UI'
           HeaderFont.Style = [fsBold]
           TabOrder = 1
-          ExplicitTop = 294
-          ExplicitWidth = 634
           object labelTRANSPORTADORA: TLabel
             Left = 10
             Top = 20
@@ -624,8 +603,116 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
         end
       end
+    end
+    object tabContatos: TTabSheet
+      CustomHint = BalloonHint
+      Caption = '2.Contatos \ Endere'#231'os'
+      ImageIndex = 1
+      object panelContatos: TPanel
+        Left = 405
+        Top = 0
+        Width = 665
+        Height = 480
+        CustomHint = BalloonHint
+        Align = alLeft
+        BevelOuter = bvNone
+        TabOrder = 0
+        object groupContatos: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 3
+          Width = 659
+          Height = 474
+          CustomHint = BalloonHint
+          Align = alClient
+          Caption = '  Contatos  '
+          DefaultHeaderFont = False
+          HeaderFont.Charset = DEFAULT_CHARSET
+          HeaderFont.Color = 4143160
+          HeaderFont.Height = -12
+          HeaderFont.Name = 'Segoe UI'
+          HeaderFont.Style = [fsBold]
+          TabOrder = 0
+          object labelCON_NOME: TLabel
+            Left = 10
+            Top = 250
+            Width = 33
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Nome'
+          end
+          object labelCONT_EMAIL: TLabel
+            Left = 10
+            Top = 290
+            Width = 34
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'E-mail'
+          end
+          object DBGrid1: TDBGrid
+            AlignWithMargins = True
+            Left = 5
+            Top = 20
+            Width = 649
+            Height = 220
+            CustomHint = BalloonHint
+            Align = alTop
+            TabOrder = 0
+            TitleFont.Charset = DEFAULT_CHARSET
+            TitleFont.Color = 4143160
+            TitleFont.Height = -12
+            TitleFont.Name = 'Segoe UI'
+            TitleFont.Style = []
+          end
+          object dbeditCONT_NOME: TDBEdit
+            Left = 10
+            Top = 265
+            Width = 250
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecUpperCase
+            TabOrder = 1
+          end
+          object dbeditCONT_EMAIL: TDBEdit
+            Left = 10
+            Top = 305
+            Width = 250
+            Height = 23
+            CustomHint = BalloonHint
+            CharCase = ecLowerCase
+            TabOrder = 2
+          end
+          object dbcheckboxCONT_RECEBE_NF: TDBCheckBox
+            Left = 10
+            Top = 334
+            Width = 250
+            Height = 17
+            CustomHint = BalloonHint
+            Caption = 'Recebe Nota Fiscal'
+            TabOrder = 3
+          end
+          object dbcheckboxCONT_RECEBE_COBRANCA: TDBCheckBox
+            Left = 10
+            Top = 350
+            Width = 250
+            Height = 17
+            CustomHint = BalloonHint
+            Caption = 'Recebe Cobran'#231'a'
+            TabOrder = 4
+          end
+          object dbcheckboxCONT_RECEBE_OC: TDBCheckBox
+            Left = 10
+            Top = 366
+            Width = 250
+            Height = 17
+            CustomHint = BalloonHint
+            Caption = 'Recebe Ordem Compra'
+            TabOrder = 5
+          end
+        end
+      end
       object panelCadDados2: TPanel
-        Left = 631
+        Left = 0
         Top = 0
         Width = 405
         Height = 480
@@ -633,7 +720,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
         Align = alLeft
         BevelOuter = bvNone
         TabOrder = 1
-        ExplicitLeft = 640
         object groupDadosEntrega: TGroupBox
           AlignWithMargins = True
           Left = 3
@@ -816,7 +902,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           HeaderFont.Name = 'Segoe UI'
           HeaderFont.Style = [fsBold]
           TabOrder = 1
-          ExplicitWidth = 435
           object Label8: TLabel
             Left = 10
             Top = 20
@@ -960,64 +1045,10 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
         end
       end
     end
-    object tabContatos: TTabSheet
+    object tabEndereco: TTabSheet
       CustomHint = BalloonHint
-      Caption = '2.Contatos'
-      ImageIndex = 1
-      object panelContatos: TPanel
-        Left = 0
-        Top = 0
-        Width = 665
-        Height = 480
-        CustomHint = BalloonHint
-        Align = alLeft
-        BevelOuter = bvNone
-        TabOrder = 0
-        object groupContatos: TGroupBox
-          AlignWithMargins = True
-          Left = 3
-          Top = 3
-          Width = 659
-          Height = 474
-          CustomHint = BalloonHint
-          Align = alClient
-          Caption = '  Contatos  '
-          DefaultHeaderFont = False
-          HeaderFont.Charset = DEFAULT_CHARSET
-          HeaderFont.Color = 4143160
-          HeaderFont.Height = -12
-          HeaderFont.Name = 'Segoe UI'
-          HeaderFont.Style = [fsBold]
-          TabOrder = 0
-          ExplicitLeft = 72
-          ExplicitTop = 40
-          ExplicitWidth = 185
-          ExplicitHeight = 105
-          object Label3: TLabel
-            Left = 8
-            Top = 272
-            Width = 34
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Label3'
-          end
-          object DBGrid1: TDBGrid
-            AlignWithMargins = True
-            Left = 5
-            Top = 20
-            Width = 649
-            Height = 235
-            CustomHint = BalloonHint
-            Align = alTop
-            TabOrder = 0
-            TitleFont.Charset = DEFAULT_CHARSET
-            TitleFont.Color = 4143160
-            TitleFont.Height = -12
-            TitleFont.Name = 'Segoe UI'
-            TitleFont.Style = []
-          end
-        end
-      end
+      Caption = '3.Endere'#231'os'
+      ImageIndex = 2
     end
   end
 end

@@ -2,39 +2,39 @@ inherited ViewMain: TViewMain
   BorderIcons = [biSystemMenu, biMinimize, biMaximize]
   Caption = 'Fa'#231'a+ Sistema de Gest'#227'o'
   ClientHeight = 461
-  ClientWidth = 734
   Color = clWhite
   Position = poScreenCenter
   WindowState = wsMaximized
   OnCloseQuery = FormCloseQuery
-  ExplicitWidth = 750
   ExplicitHeight = 500
   TextHeight = 15
   object cardpanelPrincipal: TCardPanel [0]
     Left = 0
     Top = 70
-    Width = 734
+    Width = 984
     Height = 391
     CustomHint = BalloonHint
     Align = alClient
     ActiveCard = cardSistema
     BevelOuter = bvNone
     TabOrder = 2
+    ExplicitWidth = 734
     object cardSistema: TCard
       Left = 0
       Top = 0
-      Width = 734
+      Width = 984
       Height = 391
       CustomHint = BalloonHint
       Caption = 'Sistema'
       CardIndex = 0
       TabOrder = 0
+      ExplicitWidth = 734
     end
   end
   object panelToolbar: TPanel [1]
     Left = 0
     Top = 0
-    Width = 734
+    Width = 984
     Height = 40
     CustomHint = BalloonHint
     Align = alTop
@@ -46,6 +46,7 @@ inherited ViewMain: TViewMain
     Padding.Bottom = 3
     ParentBackground = False
     TabOrder = 0
+    ExplicitWidth = 734
     object imageMenu: TImage
       AlignWithMargins = True
       Left = 6
@@ -83,7 +84,7 @@ inherited ViewMain: TViewMain
     end
     object buttonSetting: TSpeedButton
       AlignWithMargins = True
-      Left = 704
+      Left = 954
       Top = 8
       Width = 24
       Height = 24
@@ -223,7 +224,7 @@ inherited ViewMain: TViewMain
   object panelToolBarTab: TPanel [2]
     Left = 0
     Top = 40
-    Width = 734
+    Width = 984
     Height = 30
     CustomHint = BalloonHint
     Align = alTop
@@ -237,10 +238,11 @@ inherited ViewMain: TViewMain
     ParentBackground = False
     ParentFont = False
     TabOrder = 1
+    ExplicitWidth = 734
     object tabPrincipal: TChromeTabs
       Left = 0
       Top = 0
-      Width = 734
+      Width = 984
       Height = 30
       CustomHint = BalloonHint
       OnActiveTabChanged = tabPrincipalActiveTabChanged
@@ -572,6 +574,7 @@ inherited ViewMain: TViewMain
       Font.Name = 'Segoe UI Semibold'
       Font.Style = []
       TabOrder = 0
+      ExplicitWidth = 734
     end
   end
   object ApplicationEvents: TApplicationEvents [3]

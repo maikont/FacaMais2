@@ -16,7 +16,6 @@ type
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
     labelFANTASIA: TLabel;
-    labelSIGLA: TLabel;
     labelCNPJ: TLabel;
     labelIE: TLabel;
     labelID_ENQUADRAMENTO: TLabel;
@@ -37,7 +36,6 @@ type
     dbdateDATA_FUNDACAO: TJvDBDateEdit;
     dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
     dbeditFANTASIA: TDBEdit;
-    dbeditSIGLA: TDBEdit;
     dbeditLOGRADOURO: TDBEdit;
     dbeditNUMERO: TDBEdit;
     dbeditCOMPLEMENTO: TDBEdit;
@@ -49,7 +47,7 @@ type
     dbeditTEL2_NUM: TDBEdit;
     dbeditTEL3_NUM: TDBEdit;
     dbeditEMAIL: TDBEdit;
-    groupDadosCobEnt: TGroupBox;
+    groupDadosComp: TGroupBox;
     labelTRANSPORTADORA: TLabel;
     labelCOND_PAGTO: TLabel;
     Label4: TLabel;
@@ -67,6 +65,18 @@ type
     DBEdit1: TDBEdit;
     Edit2: TEdit;
     DBEdit2: TDBEdit;
+    tabContatos: TTabSheet;
+    panelContatos: TPanel;
+    groupContatos: TGroupBox;
+    DBGrid1: TDBGrid;
+    labelCON_NOME: TLabel;
+    labelCONT_EMAIL: TLabel;
+    dbeditCONT_NOME: TDBEdit;
+    dbeditCONT_EMAIL: TDBEdit;
+    dbcheckboxCONT_RECEBE_NF: TDBCheckBox;
+    dbcheckboxCONT_RECEBE_COBRANCA: TDBCheckBox;
+    dbcheckboxCONT_RECEBE_OC: TDBCheckBox;
+    tabEndereco: TTabSheet;
     panelCadDados2: TPanel;
     groupDadosEntrega: TGroupBox;
     labelENT_ID_PESSOA: TLabel;
@@ -103,11 +113,6 @@ type
     DBEdit17: TDBEdit;
     DBEdit18: TDBEdit;
     DBEdit19: TDBEdit;
-    tabContatos: TTabSheet;
-    panelContatos: TPanel;
-    groupContatos: TGroupBox;
-    DBGrid1: TDBGrid;
-    Label3: TLabel;
   private
     { Private declarations }
   public

@@ -87,15 +87,15 @@ inherited ViewCadTabCondPagamento: TViewCadTabCondPagamento
             object dbeditNOME: TDBEdit
               Left = 10
               Top = 16
-              Width = 300
+              Width = 325
               Height = 23
               CustomHint = BalloonHint
               TabOrder = 0
             end
             object dbcheckboxCOMPRA: TDBCheckBox
-              Left = 317
+              Left = 345
               Top = 8
-              Width = 180
+              Width = 154
               Height = 17
               CustomHint = BalloonHint
               Caption = 'Habilitado para compras'
@@ -251,9 +251,9 @@ inherited ViewCadTabCondPagamento: TViewCadTabCondPagamento
           end
         end
         object dbcheckboxVENDA: TDBCheckBox
-          Left = 319
+          Left = 347
           Top = 41
-          Width = 180
+          Width = 154
           Height = 17
           CustomHint = BalloonHint
           Caption = 'Habilidato para vendas'

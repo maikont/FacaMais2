@@ -20,7 +20,6 @@ type
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
     labelFANTASIA: TLabel;
-    labelSIGLA: TLabel;
     labelCNPJ: TLabel;
     labelIE: TLabel;
     labelID_ENQUADRAMENTO: TLabel;
@@ -40,7 +39,6 @@ type
     dbdateDATA_FUNDACAO: TJvDBDateEdit;
     dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
     dbeditFANTASIA: TDBEdit;
-    dbeditSIGLA: TDBEdit;
     dbeditLOGRADOURO: TDBEdit;
     dbeditNUMERO: TDBEdit;
     dbeditCOMPLEMENTO: TDBEdit;

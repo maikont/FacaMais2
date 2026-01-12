@@ -3,32 +3,51 @@ unit View.CadTab.CondPagamento;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, View.Base.DB.Cad, System.Actions,
-  Vcl.ActnList, Vcl.Menus, Data.DB, System.ImageList, Vcl.ImgList, Vcl.ComCtrls,
-  Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls, Vcl.Mask, Vcl.DBCtrls, Vcl.Grids,
-  Vcl.DBGrids;
+  Winapi.Messages,
+  Winapi.Windows,
+  Data.DB,
+  System.Actions,
+  System.Classes,
+  System.ImageList,
+  System.SysUtils,
+  System.Variants,
+  Vcl.ActnList,
+  Vcl.Buttons,
+  Vcl.ComCtrls,
+  Vcl.Controls,
+  Vcl.DBCtrls,
+  Vcl.DBGrids,
+  Vcl.Dialogs,
+  Vcl.ExtCtrls,
+  Vcl.Forms,
+  Vcl.Graphics,
+  Vcl.Grids,
+  Vcl.ImgList,
+  Vcl.Mask,
+  Vcl.Menus,
+  Vcl.StdCtrls,
+  View.Base.DB.Cad;
 
 type
   TViewCadTabCondPagamento = class(TViewBaseDBCad)
-    tabCadastro: TTabSheet;
-    groupCadastro: TGroupBox;
-    panelCadastroA: TPanel;
-    panelCadastroA1: TPanel;
-    labelDescricao: TLabel;
-    groupParcelas: TGroupBox;
-    panelParcelasA: TPanel;
-    labelDias: TLabel;
-    labelPercentual: TLabel;
-    dbgridParcelas: TDBGrid;
-    dbeditDIAS: TDBEdit;
-    dbeditPERCENTUAL: TDBEdit;
-    dbeditNOME: TDBEdit;
     buttonDiasAdd: TBitBtn;
     buttonDiasDel: TBitBtn;
+    datasourceDBdias: TDataSource;
     dbcheckboxCOMPRA: TDBCheckBox;
     dbcheckboxVENDA: TDBCheckBox;
-    datasourceDBdias: TDataSource;
+    dbeditDIAS: TDBEdit;
+    dbeditNOME: TDBEdit;
+    dbeditPERCENTUAL: TDBEdit;
+    dbgridParcelas: TDBGrid;
+    groupCadastro: TGroupBox;
+    groupParcelas: TGroupBox;
+    labelDescricao: TLabel;
+    labelDias: TLabel;
+    labelPercentual: TLabel;
+    panelCadastroA: TPanel;
+    panelCadastroA1: TPanel;
+    panelParcelasA: TPanel;
+    tabCadastro: TTabSheet;
   private
     { Private declarations }
   public
