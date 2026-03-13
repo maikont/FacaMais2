@@ -36,7 +36,6 @@ implementation
 
 uses
   Firedac.Comp.Client,
-
   Model.Connection,
   System.SysUtils,
   Unitool.Base,

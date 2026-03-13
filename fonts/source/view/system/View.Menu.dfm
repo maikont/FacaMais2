@@ -84,7 +84,7 @@ object ViewMenu: TViewMenu
         Height = 408
         CustomHint = BalloonHint
         Align = alClient
-        ActiveCard = cardTabelas
+        ActiveCard = cardCadastros
         BevelOuter = bvNone
         Padding.Top = 5
         ParentColor = True
@@ -123,6 +123,9 @@ object ViewMenu: TViewMenu
                 Items = <
                   item
                     Action = actCadCadPessoa
+                  end
+                  item
+                    Action = actCadCadPessoaCliente
                   end>
                 VisibleGutter = False
               end>
@@ -2165,6 +2168,10 @@ object ViewMenu: TViewMenu
     end
     object actCadTabCondPagamento: TAction
       Caption = '8.Condi'#231#227'o de Pagamento'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadCadPessoaCliente: TAction
+      Caption = '1.1.Clientes'
       OnExecute = actMappingFormExecute
     end
   end

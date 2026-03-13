@@ -47,7 +47,7 @@ implementation
 uses
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
-  Controller.Cad.Comum.KeyDown,
+  Controller.Cad.ComumKeyDown,
   Helper,
   System.StrUtils,
   System.SysUtils,

@@ -94,6 +94,7 @@ type
     panelmenuFabrica: TPanel;
     panelmenuSubMenu: TPanel;
     actCadTabCondPagamento: TAction;
+    actCadCadPessoaCliente: TAction;
     procedure actMappingFormExecute(Sender: TObject);
     procedure actMenuExecute(Sender: TObject);
     procedure cardpanelMenuCardChange(Sender: TObject; PrevCard, NextCard: TCard);
