@@ -84,7 +84,7 @@ object ViewMenu: TViewMenu
         Height = 408
         CustomHint = BalloonHint
         Align = alClient
-        ActiveCard = cardCadastros
+        ActiveCard = cardTabelas
         BevelOuter = bvNone
         Padding.Top = 5
         ParentColor = True
@@ -118,16 +118,30 @@ object ViewMenu: TViewMenu
             ButtonOptions = [boFullSize, boShowCaptions]
             Categories = <
               item
+                Caption = 'Empresa'
                 Color = clNone
                 Collapsed = False
                 Items = <
                   item
-                    Action = actCadCadPessoa
+                    Action = actCadEmpresaGrupo
                   end
                   item
-                    Action = actCadCadPessoaCliente
+                    Action = actCadEmpresa
                   end>
-                VisibleGutter = False
+                TextColor = clSlategray
+              end
+              item
+                Caption = 'Comercial'
+                Color = clNone
+                Collapsed = False
+                Items = <
+                  item
+                    Action = actCadPessoaCliente
+                  end
+                  item
+                    Action = actCadPessoaFornecedor
+                  end>
+                TextColor = clSlategray
               end>
             DoubleBuffered = False
             Font.Charset = DEFAULT_CHARSET
@@ -164,7 +178,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -177,7 +191,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object menuCadastroCadRelat: TCategoryButtons
               Left = 0
@@ -300,40 +313,34 @@ object ViewMenu: TViewMenu
             ButtonOptions = [boFullSize, boShowCaptions]
             Categories = <
               item
+                Caption = '1.Localidades'
                 Color = clNone
                 Collapsed = False
                 Items = <
                   item
-                    Action = actCadTabEmpresaGrupo
+                    Action = actTabContinente
                   end
                   item
-                    Action = actCadTabEmpresa
+                    Action = actTabPais
                   end
                   item
-                    Action = actCadTabPais
+                    Action = actTabEstado
                   end
                   item
-                    Action = actCadTabEstado
+                    Action = actTabRegiao
                   end
                   item
-                    Action = actCadTabCidade
-                  end
-                  item
-                    Action = actCadTabContinente
-                  end
-                  item
-                    Action = actCadTabSubContinente
-                  end
-                  item
-                    Action = actCadTabRegiao
-                  end
-                  item
-                    Action = actCadTabMicrorregiao
-                  end
-                  item
-                    Action = actCadTabCondPagamento
+                    Action = actTabCidade
                   end>
-                VisibleGutter = False
+              end
+              item
+                Caption = '2.Auxiliares'
+                Color = clNone
+                Collapsed = False
+                Items = <
+                  item
+                    Action = actTabCondPag
+                  end>
               end>
             DoubleBuffered = False
             Font.Charset = DEFAULT_CHARSET
@@ -583,7 +590,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -596,7 +603,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object menuFabricaPcpRelat: TCategoryButtons
               Left = 0
@@ -654,8 +660,8 @@ object ViewMenu: TViewMenu
         object imageMenu: TImage
           Left = 0
           Top = 0
-          Width = 686
-          Height = 310
+          Width = 512
+          Height = 512
           CustomHint = BalloonHint
           Align = alClient
           AutoSize = True
@@ -1084,13 +1090,11 @@ object ViewMenu: TViewMenu
             400111000000141001000040011100000014D0FF03CCE9654BB12842F8000000
             0049454E44AE426082}
           Proportional = True
-          ExplicitWidth = 512
-          ExplicitHeight = 512
         end
         object labelMenu: TLabel
           Left = 0
           Top = 310
-          Width = 686
+          Width = 603
           Height = 71
           CustomHint = BalloonHint
           Align = alBottom
@@ -1103,7 +1107,6 @@ object ViewMenu: TViewMenu
           Font.Style = []
           ParentFont = False
           Visible = False
-          ExplicitWidth = 603
         end
       end
     end
@@ -1199,7 +1202,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -1212,7 +1215,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object menuSubMenuRelat: TCategoryButtons
               Left = 0
@@ -2121,57 +2123,73 @@ object ViewMenu: TViewMenu
       Caption = 'actMappingForm'
       OnExecute = actMappingFormExecute
     end
-    object actCadCadPessoa: TAction
-      Caption = '1.Pessoas'
-      OnExecute = actMappingFormExecute
-    end
-    object actFabPCPGeraLote: TAction
-      Caption = '1.Gerar lote de produ'#231#227'o'
-      Visible = False
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabEmpresa: TAction
+    object actCadEmpresa: TAction
       Caption = '2.Empresa'
       OnExecute = actMappingFormExecute
     end
-    object actCadTabEmpresaGrupo: TAction
-      Caption = '1.Grupo Empresarial'
+    object actCadEmpresaGrupo: TAction
+      Caption = '1.Grupo de Empresa'
       OnExecute = actMappingFormExecute
     end
-    object actCadTabPais: TAction
-      Caption = '3.Pa'#237's'
+    object actCadPessoa: TAction
+      Caption = '1.Pessoas'
       OnExecute = actMappingFormExecute
     end
-    object actCadTabEstado: TAction
-      Caption = '4.Estado'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabCidade: TAction
-      Caption = '5.Cidade'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabContinente: TAction
-      Caption = '6.Continente'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabSubContinente: TAction
-      Caption = '6.1.Sub-Continente'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabRegiao: TAction
-      Caption = '7.Regi'#227'o'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabMicrorregiao: TAction
-      Caption = '7.1.Microrregi'#227'o'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadTabCondPagamento: TAction
-      Caption = '8.Condi'#231#227'o de Pagamento'
-      OnExecute = actMappingFormExecute
-    end
-    object actCadCadPessoaCliente: TAction
+    object actCadPessoaCliente: TAction
       Caption = '1.1.Clientes'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadPessoaFornecedor: TAction
+      Caption = '1.2.Fornecedor'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadPessoaTransportadora: TAction
+      Caption = '1.3.Transportadora'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadPessoaRepresentante: TAction
+      Caption = '1.4.Representante'
+      OnExecute = actMappingFormExecute
+    end
+    object actCadPessoaColaborador: TAction
+      Caption = '1.5.Colaborador'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabContinente: TAction
+      Caption = '1.Continente'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabSubContinente: TAction
+      Caption = '1.1.Sub-Continente'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabPais: TAction
+      Caption = '2.Pa'#237's'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabEstado: TAction
+      Caption = '3.Estado'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabCidade: TAction
+      Caption = '4.Cidade'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabRegiao: TAction
+      Caption = '5.Regi'#227'o'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabMicrorregiao: TAction
+      Caption = '5.1.Microrregi'#227'o'
+      OnExecute = actMappingFormExecute
+    end
+    object actTabCondPag: TAction
+      Caption = '6.Condi'#231#227'o de Pagamento'
+      OnExecute = actMappingFormExecute
+    end
+    object actPcpGeraLote: TAction
+      Caption = '1.Gerar lote de produ'#231#227'o'
+      Visible = False
       OnExecute = actMappingFormExecute
     end
   end
