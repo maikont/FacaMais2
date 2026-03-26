@@ -17,12 +17,6 @@ inherited ViewCadEmpresa: TViewCadEmpresa
       inherited panelTbHelp: TPanel
         Left = 903
         ExplicitLeft = 903
-        inherited panelLegenda: TPanel
-          inherited labelAcao: TLabel
-            Width = 66
-            Height = 17
-          end
-        end
       end
       inherited buttonGerarId: TBitBtn
         Visible = False
@@ -55,7 +49,6 @@ inherited ViewCadEmpresa: TViewCadEmpresa
     ExplicitWidth = 1005
     inherited labelStbarCadastro: TLabel
       Width = 1005
-      Height = 19
     end
   end
   inherited pageCadastro: TPageControl

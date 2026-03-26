@@ -1,4 +1,4 @@
-unit Controller.Tab.RegiaoMicroregiao;
+unit Controller.Tab.EstadoIcms;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadRegiaoMicroregiao= class(TInterfacedObject, iControllerCad)
+  TControllerCadEstadoIcms= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -28,20 +28,19 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils,
   Unitool.Base;
 
 { TControllerCadCidade }
 
-constructor TControllerCadRegiaoMicroregiao.Create(ADataSet: TDataSet);
+constructor TControllerCadEstadoIcms.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadRegiaoMicroregiao.LoadValues(AView: TForm);
+procedure TControllerCadEstadoIcms.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
@@ -56,18 +55,19 @@ begin
   end;
 end;
 
-class function TControllerCadRegiaoMicroregiao.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadEstadoIcms.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadRegiaoMicroregiao.USBrowser: TUSBrowser;
+function TControllerCadEstadoIcms.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowser RegiaoMicroregiao;
-//  Result := TBrowseClass.New.RegiaoMicroregiao;
+  //    Esta tabela não precisa ser implementada neste ponto pois não há
+  //  previsão de que seja utiliza em consultas através do formulário Browser;
+  Result := nil;
 end;
 
-procedure TControllerCadRegiaoMicroregiao.SetDefaultValues;
+procedure TControllerCadEstadoIcms.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -77,11 +77,11 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
-procedure TControllerCadRegiaoMicroregiao.SetFieldEvents;
+procedure TControllerCadEstadoIcms.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -91,7 +91,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

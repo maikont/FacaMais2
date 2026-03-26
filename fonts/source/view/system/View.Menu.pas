@@ -119,7 +119,7 @@ var
 implementation
 
 uses
-  Helper,
+  App.Manager,
   Unitool.Base.Router,
   View.Principal;
 
@@ -129,7 +129,7 @@ procedure TViewMenu.actMenuExecute(Sender: TObject);
 var
   LCaption: string;
 begin
-  LCaption := HMappingName(TAction(Sender).Name);
+  LCaption := Manager.MappingName(TAction(Sender).Name);
   UComponent.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
 end;
 
@@ -150,7 +150,7 @@ var
   LCardName: string;
   LCardPanel: TCardPanel;
 begin
-  LCardName := HMappingName(TCategoryButtons(Sender).Name);
+  LCardName := Manager.MappingName(TCategoryButtons(Sender).Name);
   LCardPanel := TCardPanel(FindComponent(Concat('cardpanel',LCardName)));
   UComponent.CardPanel(LCardPanel).CardChange(Button.Index);
 end;

@@ -1,4 +1,4 @@
-unit Controller.Tab.Regiao;
+unit Controller.Tab.Estado;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadRegiao= class(TInterfacedObject, iControllerCad)
+  TControllerCadEstado= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -28,20 +28,19 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils,
   Unitool.Base;
 
-{ TControllerCadRegiao }
+{ TControllerCadCidade }
 
-constructor TControllerCadRegiao.Create(ADataSet: TDataSet);
+constructor TControllerCadEstado.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadRegiao.LoadValues(AView: TForm);
+procedure TControllerCadEstado.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
@@ -56,18 +55,17 @@ begin
   end;
 end;
 
-class function TControllerCadRegiao.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadEstado.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadRegiao.USBrowser: TUSBrowser;
+function TControllerCadEstado.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowser Regiao;
-//  Result := TBrowseClass.New.Regiao;
+  Result := Manager.NewBrowserTable.Estado;
 end;
 
-procedure TControllerCadRegiao.SetDefaultValues;
+procedure TControllerCadEstado.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -77,11 +75,11 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
-procedure TControllerCadRegiao.SetFieldEvents;
+procedure TControllerCadEstado.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -91,7 +89,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

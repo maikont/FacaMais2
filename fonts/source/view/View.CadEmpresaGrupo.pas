@@ -1,4 +1,4 @@
-unit View.Cad.EmpresaGrupo;
+unit View.CadEmpresaGrupo;
 
 interface
 
@@ -46,8 +46,8 @@ var
 implementation
 
 uses
-  Controller.Cad.EmpresaGrupo,
-  Model.Entidade.EmpresaGrupo,
+  Controller.CadEmpresaGrupo,
+  Model.Entidade.CadEmpresaGrupo,
   Unitool.Base.Router,
   Unitool.Base.Types;
 
@@ -70,7 +70,7 @@ end;
 
 procedure TViewCadEmpresaGrupo.OnFormCreate;
 begin
-  FModelEntidade := TModelEmpresaGrupo.New(FConnection);
+  FModelEntidade := TModelCadEmpresaGrupo.New(FConnection);
   FControllerCad := TControllerCadEmpresaGrupo.New(FModelEntidade.DataSet);
   inherited;
 end;

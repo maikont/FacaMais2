@@ -1,4 +1,4 @@
-unit Controller.Tab.CondPag;
+unit Controller.CadEmpresaGrupo;
 
 interface
 
@@ -9,17 +9,17 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadCondPagto = class(TInterfacedObject, iControllerCad)
+  TControllerCadEmpresaGrupo= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
-    //destructor Destroy; override;
+    destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function USBrowser: TUSBrowser;
+    function Browser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -28,26 +28,31 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser,
-  Helper.Browser.Classes,
+  System.StrUtils,
   System.SysUtils,
   Unitool.Base,
   Unitool.Search.Types;
 
-{ TControllerCadCondPagto }
+{ TControllerCadCidade }
 
-constructor TControllerCadCondPagto.Create(ADataSet: TDataSet);
+constructor TControllerCadEmpresaGrupo.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadCondPagto.LoadValues(AView: TForm);
+destructor TControllerCadEmpresaGrupo.Destroy;
+begin
+
+  inherited;
+end;
+
+procedure TControllerCadEmpresaGrupo.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
-    if RecordCount >0 then
+    if RecordCount > 0 then
     begin
 
     end
@@ -58,17 +63,18 @@ begin
   end;
 end;
 
-class function TControllerCadCondPagto.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadEmpresaGrupo.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadCondPagto.USBrowser: TUSBrowser;
+function TControllerCadEmpresaGrupo.Browser: TUSBrowser;
 begin
-  Result := THUBrowser.New.CondPagamento;
+//todo: Implementar classe TUSBrowser CadEmpresaGrupo;
+//  Result := Manager.NewBrowser.CadEmpresaGrupo;
 end;
 
-procedure TControllerCadCondPagto.SetDefaultValues;
+procedure TControllerCadEmpresaGrupo.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -76,15 +82,13 @@ begin
     with FDataSet do
     begin
       FieldByName('INATIVO').AsString := 'N';
-      FieldByName('COMPRA').AsString := 'N';
-      FieldByName('VENDA').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
-procedure TControllerCadCondPagto.SetFieldEvents;
+procedure TControllerCadEmpresaGrupo.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -94,7 +98,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetFieldEvents',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

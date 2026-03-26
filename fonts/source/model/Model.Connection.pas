@@ -38,13 +38,13 @@ var
 implementation
 
 uses
-  Helper,
+  App.Manager,
+  System.SysUtils,
   Unitool.Base,
   Unitool.Base.Router,
   Vcl.Controls,
   Vcl.Forms,
-  View.Login,
-  System.SysUtils;
+  View.Login;
 
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
@@ -65,7 +65,7 @@ begin
   Result := UNodusDB.Param.Connection(FConnMain,IniFilePath,FDataBaseName).SetParam;
   if not Result then
   begin
-    HMessage.Error.Connection(Self.UnitName,'ConnectDataBase');
+    Manager.NewMessage.Error.Connection(Self.UnitName,'ConnectDataBase');
     Exit;
   end;
   UNodusDB.Param.Connection(FConnQuery,IniFilePath,FDataBaseName).SetParam;
@@ -126,7 +126,7 @@ begin
   ///  se não existir interrompe o procedimento de login.
   if not FileExists(IniFilePath) then
   begin
-    HMessage.Error.Error('Login',Concat('O arquivo de conexão não foi encontrado: ',sLineBreak,IniFilePath));
+    Manager.NewMessage.Error('Login',Concat('O arquivo de conexão não foi encontrado: ',sLineBreak,IniFilePath));
     Exit;
   end;
   ///  Cria o formulario e executa o procedimento de login do sistema.

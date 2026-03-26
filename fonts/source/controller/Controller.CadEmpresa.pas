@@ -1,4 +1,4 @@
-unit Controller.Cad.Empresa;
+unit Controller.CadEmpresa;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadEmpresa = class(TInterfacedObject, iControllerCad)
+  TControllerCadEmpresa= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -19,10 +19,9 @@ type
   public
   { Public declarations }
     constructor Create(ADataSet: TDataSet);
-    //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function USBrowser: TUSBrowser;
+    function Browser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -31,13 +30,14 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
+  System.StrUtils,
   System.SysUtils,
-  Unitool.Base;
+  Unitool.Base,
+  Unitool.Search.Types;
 
-{ TControllerCadEmpresa }
+{ TControllerCadCidade }
 
 constructor TControllerCadEmpresa.Create(ADataSet: TDataSet);
 begin
@@ -62,8 +62,8 @@ begin
   begin
     if Sender.AsString <> '' then
     begin
-      FieldByName('ID_ESTADO').AsString := HSelect('CIDADE','ID_ESTADO','ID_CIDADE = '+Sender.AsString);
-      FieldByName('ID_PAIS').AsString := HSelect('CIDADE','ID_PAIS','ID_CIDADE = '+Sender.AsString);
+      FieldByName('ID_ESTADO').AsString := Manager.Select('CIDADE','ID_ESTADO','ID_CIDADE = '+Sender.AsString);
+      FieldByName('ID_PAIS').AsString := Manager.Select('CIDADE','ID_PAIS','ID_CIDADE = '+Sender.AsString);
     end
     else
     begin
@@ -79,8 +79,8 @@ begin
   begin
     if RecordCount > 0 then
     begin
-      HGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
-      HGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
+      Manager.NewGetValue(FieldByName('ID_EMPRESA_GRUPO'),AView.FindComponent('editEMPRESA_GRUPO')).EmpresaGrupo;
+      Manager.NewGetValue(FieldByName('ID_CIDADE'),AView.FindComponent('editCIDADE')).Cidade;
     end
     else
     begin
@@ -95,9 +95,9 @@ begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEmpresa.USBrowser: TUSBrowser;
+function TControllerCadEmpresa.Browser: TUSBrowser;
 begin
-  Result := THUBrowser.New.Empresa;
+  Result := Manager.NewBrowserTable.Empresa;
 end;
 
 procedure TControllerCadEmpresa.SetDefaultValues;
@@ -114,7 +114,7 @@ begin
       FieldByName('TEL3_ROT').AsString := 'Telefone.3';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
@@ -130,7 +130,7 @@ begin
       FieldByName('ID_CIDADE').OnChange := IdCidadeChange;
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

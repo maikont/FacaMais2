@@ -28,9 +28,8 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils,
   Unitool.Base;
 
@@ -63,7 +62,7 @@ end;
 
 function TControllerCadPais.USBrowser: TUSBrowser;
 begin
-  Result := THUBrowser.New.Pais;
+  Result := Manager.NewBrowserTable.Pais;
 end;
 
 procedure TControllerCadPais.SetDefaultValues;
@@ -76,7 +75,7 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
@@ -90,7 +89,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

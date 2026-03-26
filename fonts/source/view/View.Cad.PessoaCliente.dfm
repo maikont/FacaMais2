@@ -48,7 +48,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
     object cadCadastro: TTabSheet
       CustomHint = BalloonHint
       Caption = '1.Cadastro'
-      object panelDadosPrincipais: TPanel
+      object panelCadPrincipal: TPanel
         Left = 0
         Top = 0
         Width = 631
@@ -62,7 +62,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           Left = 3
           Top = 3
           Width = 625
-          Height = 228
+          Height = 270
           CustomHint = BalloonHint
           Align = alTop
           Caption = '  Dados principais  '
@@ -174,7 +174,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object labelEMAIL: TLabel
             Left = 375
-            Top = 180
+            Top = 220
             Width = 34
             Height = 15
             CustomHint = BalloonHint
@@ -209,11 +209,27 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object labelTelefone: TLabel
             Left = 10
-            Top = 180
+            Top = 220
             Width = 49
             Height = 15
             CustomHint = BalloonHint
             Caption = 'Telefones'
+          end
+          object labelEstado: TLabel
+            Left = 10
+            Top = 180
+            Width = 35
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Estado'
+          end
+          object labelPais: TLabel
+            Left = 365
+            Top = 180
+            Width = 21
+            Height = 15
+            CustomHint = BalloonHint
+            Caption = 'Pa'#237's'
           end
           object buttonConsultaCNPJ: TBitBtn
             Left = 140
@@ -382,7 +398,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object dbeditTEL1_NUM: TDBEdit
             Left = 10
-            Top = 195
+            Top = 235
             Width = 120
             Height = 23
             CustomHint = BalloonHint
@@ -390,7 +406,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object dbeditTEL2_NUM: TDBEdit
             Left = 130
-            Top = 195
+            Top = 235
             Width = 120
             Height = 23
             CustomHint = BalloonHint
@@ -398,7 +414,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object dbeditTEL3_NUM: TDBEdit
             Left = 250
-            Top = 195
+            Top = 235
             Width = 120
             Height = 23
             CustomHint = BalloonHint
@@ -406,30 +422,91 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           end
           object dbeditEMAIL: TDBEdit
             Left = 375
-            Top = 195
+            Top = 235
             Width = 240
             Height = 23
             CustomHint = BalloonHint
             CharCase = ecLowerCase
             TabOrder = 17
           end
+          object editESTADO: TEdit
+            Left = 70
+            Top = 195
+            Width = 290
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 18
+          end
+          object editPAIS: TEdit
+            Left = 425
+            Top = 195
+            Width = 190
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 19
+          end
+          object editID_ESTADO: TEdit
+            Left = 10
+            Top = 195
+            Width = 60
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 20
+          end
+          object editID_PAIS: TEdit
+            Left = 365
+            Top = 195
+            Width = 60
+            Height = 23
+            Cursor = crHandPoint
+            CustomHint = BalloonHint
+            TabStop = False
+            CharCase = ecUpperCase
+            Color = 16766378
+            TabOrder = 21
+          end
         end
+      end
+      object panelCadComplemento: TPanel
+        Left = 631
+        Top = 0
+        Width = 631
+        Height = 480
+        CustomHint = BalloonHint
+        Align = alLeft
+        BevelOuter = bvNone
+        TabOrder = 1
         object groupDadosComp: TGroupBox
           AlignWithMargins = True
           Left = 3
-          Top = 237
+          Top = 3
           Width = 625
           Height = 220
           CustomHint = BalloonHint
           Align = alTop
-          Caption = '  Transporte \ Fianceiro  '
+          Caption = '  Informa'#231#245'es complementares  '
           DefaultHeaderFont = False
           HeaderFont.Charset = DEFAULT_CHARSET
           HeaderFont.Color = 4143160
           HeaderFont.Height = -12
           HeaderFont.Name = 'Segoe UI'
           HeaderFont.Style = [fsBold]
-          TabOrder = 1
+          TabOrder = 0
+          ExplicitLeft = 6
+          ExplicitTop = 11
+          ExplicitWidth = 693
           object labelTRANSPORTADORA: TLabel
             Left = 10
             Top = 20
@@ -439,51 +516,24 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             Caption = 'Transportadora'
           end
           object labelCOND_PAGTO: TLabel
-            Left = 317
-            Top = 20
+            Left = 10
+            Top = 60
             Width = 112
             Height = 15
             CustomHint = BalloonHint
             Caption = 'Cond. de pagamento'
           end
           object Label4: TLabel
-            Left = 10
-            Top = 60
+            Left = 312
+            Top = 20
             Width = 66
             Height = 15
             CustomHint = BalloonHint
             Caption = 'Tipo de frete'
           end
-          object labelCENTRO_CUSTO: TLabel
-            Left = 317
-            Top = 60
-            Width = 84
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Centro de custo'
-            Visible = False
-          end
-          object Label1: TLabel
-            Left = 317
-            Top = 144
-            Width = 84
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Centro de custo'
-            Visible = False
-          end
-          object Label2: TLabel
-            Left = 317
-            Top = 100
-            Width = 84
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Centro de custo'
-            Visible = False
-          end
           object dbcomboboxTIPO_FRETE: TDBComboBox
-            Left = 10
-            Top = 75
+            Left = 312
+            Top = 35
             Width = 145
             Height = 23
             CustomHint = BalloonHint
@@ -506,7 +556,7 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
           object editTRANSPORTADORA: TEdit
             Left = 60
             Top = 35
-            Width = 248
+            Width = 247
             Height = 23
             Cursor = crHandPoint
             CustomHint = BalloonHint
@@ -516,16 +566,16 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             TabOrder = 1
           end
           object dbeditID_COND_PAGTO: TDBEdit
-            Left = 317
-            Top = 35
+            Left = 10
+            Top = 75
             Width = 50
             Height = 23
             CustomHint = BalloonHint
             TabOrder = 3
           end
           object editCOND_PAGTO: TEdit
-            Left = 367
-            Top = 35
+            Left = 60
+            Top = 75
             Width = 248
             Height = 23
             Cursor = crHandPoint
@@ -534,72 +584,6 @@ inherited ViewCadPessoaCliente: TViewCadPessoaCliente
             CharCase = ecUpperCase
             Color = 16766378
             TabOrder = 4
-          end
-          object editCENTRO_CUSTO: TEdit
-            Left = 367
-            Top = 75
-            Width = 248
-            Height = 23
-            Cursor = crHandPoint
-            CustomHint = BalloonHint
-            TabStop = False
-            CharCase = ecUpperCase
-            Color = 16766378
-            TabOrder = 6
-            Visible = False
-          end
-          object dbeditID_CENTRO_CUSTO: TDBEdit
-            Left = 317
-            Top = 75
-            Width = 50
-            Height = 23
-            CustomHint = BalloonHint
-            TabOrder = 5
-            Visible = False
-          end
-          object Edit1: TEdit
-            Left = 367
-            Top = 159
-            Width = 248
-            Height = 23
-            Cursor = crHandPoint
-            CustomHint = BalloonHint
-            TabStop = False
-            CharCase = ecUpperCase
-            Color = 16766378
-            TabOrder = 8
-            Visible = False
-          end
-          object DBEdit1: TDBEdit
-            Left = 317
-            Top = 159
-            Width = 50
-            Height = 23
-            CustomHint = BalloonHint
-            TabOrder = 7
-            Visible = False
-          end
-          object Edit2: TEdit
-            Left = 367
-            Top = 115
-            Width = 248
-            Height = 23
-            Cursor = crHandPoint
-            CustomHint = BalloonHint
-            TabStop = False
-            CharCase = ecUpperCase
-            Color = 16766378
-            TabOrder = 10
-            Visible = False
-          end
-          object DBEdit2: TDBEdit
-            Left = 317
-            Top = 115
-            Width = 50
-            Height = 23
-            CustomHint = BalloonHint
-            TabOrder = 9
-            Visible = False
           end
         end
       end

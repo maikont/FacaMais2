@@ -32,10 +32,8 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser,
-  Helper.Browser.Classes,
   System.StrUtils,
   System.SysUtils,
   Unitool.Base,
@@ -53,8 +51,8 @@ var
   LEstado, LPais: string;
 begin
   Result := '';
-  LEstado := HSelect('ESTADO','SIGLA','ID_ESTADO = '+FDataSet.FieldByName('ID_ESTADO').AsString);
-  LPais := HSelect('PAIS','ABREVIACAO','ID_PAIS = '+FDataSet.FieldByName('ID_PAIS').AsString);
+  LEstado := Manager.NewMessage('ESTADO','SIGLA','ID_ESTADO = '+FDataSet.FieldByName('ID_ESTADO').AsString);
+  LPais := Manager.NewMessage('PAIS','ABREVIACAO','ID_PAIS = '+FDataSet.FieldByName('ID_PAIS').AsString);
   if LEstado = '' then Exit;
   Result := LEstado +IfThen(LPais<>'',' \ ' +LPais,'');
 end;
@@ -64,7 +62,7 @@ begin
   with FDataSet do
   begin
     if Sender.AsString <> '' then
-      FieldByName('ID_PAIS').AsString := HSelect('ESTADO','ID_PAIS','ID_ESTADO = '+Sender.AsString)
+      FieldByName('ID_PAIS').AsString := Manager.Select('ESTADO','ID_PAIS','ID_ESTADO = '+Sender.AsString)
     else
       FieldByName('ID_PAIS').Clear;
   end;
@@ -77,7 +75,7 @@ begin
   begin
     if RecordCount > 0 then
     begin
-      HGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO'),rtDescription).Estado;
+      Manager.NewGetValue(FieldByName('ID_ESTADO'),AView.FindComponent('editESTADO'),rtDescription).Estado;
 //      HGetValue(FieldByName('ID_MICROREGIAO'),AView.FindComponent('editMICROREGIAO'),rtDescription).Estado;
     end
     else
@@ -100,7 +98,7 @@ end;
 
 function TControllerCadCidade.USBrowser: TUSBrowser;
 begin
-  Result := THUBrowser.New.Cidade;
+  Result := Manager.NewBrowserTable.Cidade;
 end;
 
 procedure TControllerCadCidade.SetDefaultValues;
@@ -113,7 +111,7 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
@@ -127,7 +125,7 @@ begin
       FieldByName('ID_ESTADO').OnChange := IdEstadoChange;
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetFieldEvents',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

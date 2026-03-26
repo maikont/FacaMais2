@@ -85,11 +85,11 @@ var
 implementation
 
 uses
+  App.Manager,
   Model.Connection,
   Unitool.Base,
   Unitool.Base.Router,
   Unitool.Base.Types,
-  Helper,
   View.Fundo,
   View.Menu;
 
@@ -161,7 +161,7 @@ end;
 
 function TViewMain.ExitSistem: Boolean;
 begin
-  Result := HMessage.Dialog('Fechar sistema', 'Você deseja realmente fechar o sistema?');
+  Result := Manager.NewMessage.Dialog('Fechar sistema', 'Você deseja realmente fechar o sistema?');
 end;
 
 procedure TViewMain.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -210,7 +210,7 @@ end;
 
 procedure TViewMain.tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
 begin
-  Close := HCanCloseForm(ATab.Caption,ATab.Tag);
+  Close := Manager.CanCloseForm(ATab.Caption,ATab.Tag);
   if Close then
   begin
     UComponent.Event.OnButtonCloseTabClick(cardpanelPrincipal, ATab);

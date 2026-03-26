@@ -91,7 +91,7 @@ var
 implementation
 
 uses
-  Helper,
+  App.Manager,
   System.StrUtils,
   Unitool.Base,
   Unitool.Base.Router,
@@ -108,7 +108,7 @@ begin
   FUSBrowser := AUSBrowse;
   if (not Assigned(AUSBrowse)) or (not ConfigConnection(AUSBrowse)) then
   begin
-    HMessage.Error('Procurar','A classe de pesquisa não foi instanciada ou a conexão com o banco de dados falhou!');
+    Manager.NewMessage.Error('Procurar','A classe de pesquisa não foi instanciada ou a conexão com o banco de dados falhou!');
     Exit;
   end;
   try
@@ -145,7 +145,7 @@ begin
   Result := FTextSelecter;
   if Result = '' then
   begin
-    HMessage.Error('CmdSelecter','Não foi possível carregar os dados da tabela, o script de consulta está em branco.');
+    Manager.NewMessage.Error('CmdSelecter','Não foi possível carregar os dados da tabela, o script de consulta está em branco.');
     Exit;
   end;
   Result := Result +sLineBreak +CmdWhere;
@@ -308,7 +308,7 @@ procedure TViewBaseBrowser.Search;
 begin
   if not Assigned(FQuery) then
   begin
-    UMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela '
+    Manager.NewMessage.Error(Self.Caption,'Não foi possível carregar os dados da tabela '
       +'pois o componente DataSet não foi instanciado.');
     Exit;
   end;

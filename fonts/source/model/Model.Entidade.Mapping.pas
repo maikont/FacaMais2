@@ -5,8 +5,7 @@ interface
 type
   iModelEntidadeMapping = interface
   ['{0C1E36E3-632C-423A-A530-95D56F45CFAC}']
-    function Column_ID: string;
-    function Column_NAME: string;
+    function ColumnID: string;
     function ColumnName: string;
     function DisplayFormat(AColumnName: string): string;
     function MaskEdit(AColumnName: string): string;
@@ -24,6 +23,7 @@ type
     destructor Destroy; override;
     class function New(AClass: TClass) : iModelEntidadeMapping;
   { declarations of iModelEntidadeMapping }
+    function ColumnID: string;
     function ColumnName: string;
     function DisplayFormat(AColumnName: string): string;
     function MaskEdit(AColumnName: string): string;
@@ -36,12 +36,10 @@ type
 implementation
 
 uses
-  // OrmBr
   dbcbr.mapping.classes,
   dbcbr.mapping.explorer,
-  //
   System.StrUtils,
-  Tools4D;
+  Unitool.Base;
 
 { TModelEntidadeMapping }
 
@@ -98,6 +96,11 @@ begin
   end;
 end;
 
+function TModelEntidadeMapping.ColumnID: string;
+begin
+
+end;
+
 function TModelEntidadeMapping.ColumnName: string;
 var
   LColumnList: TColumnMappingList;
@@ -126,21 +129,21 @@ end;
 
 function TModelEntidadeMapping.PrimaryKey: string;
 var
-  LPK_Mapping: TPrimaryKeyMapping;
+  LPKMapping: TPrimaryKeyMapping;
   i: Integer;
 begin
   Result := '';
   if not Assigned(FClass) then
     Exit;
 
-  LPK_Mapping := TMappingExplorer.GetMappingPrimaryKey(FClass);
-  if LPK_Mapping <> nil then
+  LPKMapping := TMappingExplorer.GetMappingPrimaryKey(FClass);
+  if LPKMapping <> nil then
   begin
-    for i := 0 to Pred(LPK_Mapping.Columns.Count) do
+    for i := 0 to Pred(LPKMapping.Columns.Count) do
     begin
-      Result := LPK_Mapping.Columns[i];
+      Result := LPKMapping.Columns[i];
       Break;
-//      Result := IfThen(Result='',LPK_Mapping.Columns[i],Concat(Result,',',LPK_Mapping.Columns[i]));
+//      Result := IfThen(Result='',LPKMapping.Columns[i],Concat(Result,',',LPKMapping.Columns[i]));
     end;
 
   end;

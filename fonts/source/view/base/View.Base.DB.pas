@@ -62,7 +62,7 @@ var
 implementation
 
 uses
-  Helper,
+  App.Manager,
   Model.Connection,
   ormbr.form.monitor,
   System.StrUtils,
@@ -83,7 +83,7 @@ begin
   except
     on e:Exception do
     begin
-      HMessage.Exception(e,Self.Name,'Connect');
+      Manager.NewMessage.Exception(e,Self.Name,'Connect');
       Self.Close;
     end;
   end;

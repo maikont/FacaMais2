@@ -83,7 +83,7 @@ var
 implementation
 
 uses
-  Helper,
+  App.Manager,
   System.IniFiles,
   System.StrUtils,
   Unitool.Base,
@@ -106,7 +106,7 @@ end;
 
 procedure TViewLogin.LoginCancel;
 begin
-  if HMessage.Dialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
+  if Manager.NewMessage.Dialog('Encerrar aplicação','Deseja interrimper o processo de login?') then
     Self.ModalResult := mrAbort;
 end;
 
@@ -116,7 +116,7 @@ begin
 //     or (editUsuario.Text = '')
 //     or (editSenha.Text = '')
   then
-    HMessage.Error('Login','Os campos Banco de Dados, Usuário e Senha devem ser preenchidos.')
+    Manager.NewMessage.Error('Login','Os campos Banco de Dados, Usuário e Senha devem ser preenchidos.')
   else
     Self.ModalResult := mrOk;
 end;

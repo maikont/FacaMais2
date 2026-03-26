@@ -45,19 +45,18 @@ implementation
 
 uses
   Winapi.Windows,
-  Helper,
+  App.Manager,
   System.StrUtils,
   Unitool.Base,
   Vcl.Forms,
-  View.Base.DB.Cad,
-  View.Cad.EmpresaGrupo;
+  View.Base.DB.Cad;
 
 { TControllerCadComumKeyDown }
 
 function TControllerCadComumKeyDown.Browse: Boolean;
 begin
   case IndexStr(ExtractName(FSender),_ComponentName) of
-    0: Result := HBrowser(FSender,FReturned,FKey).EmpresaGrupo;
+    0: Result := Manager.NewBrowser(FSender,FReturned,FKey).EmpresaGrupo;
 //    1: Result := Cidade;
 //    2: Result := Estado;
 //    3: Result := Pais;
@@ -69,12 +68,12 @@ begin
   Result := False;
   if not CanOpenCad(AActionState) then
     Exit;
-  case IndexStr(ExtractName(FSender),_ComponentName) of
-    0: Result:= TViewCadEmpresaGrupo.New(Application,AActionState).OpenCad(FSender);
+//  case IndexStr(ExtractName(FSender),_ComponentName) of
+//    0: Result:= TViewCadEmpresaGrupo.New(Application,AActionState).OpenCad(FSender);
 //    1: Result := Cidade;
 //    2: Result := Estado;
 //    3: Result := Pais;
-  end;
+//  end;
 end;
 
 function TControllerCadComumKeyDown.CanOpenCad(

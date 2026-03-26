@@ -19,7 +19,7 @@ type
     //destructor Destroy; override;
     class function New(ADataSet: TDataSet) : iControllerCad;
   { declarations of iControllerCad }
-    function USBrowser: TUSBrowser;
+    function Browser: TUSBrowser;
     procedure LoadValues(AView: TForm);
     procedure SetDefaultValues;
     procedure SetFieldEvents;
@@ -30,9 +30,8 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils;
 
 { TControllerCadEmpresaGrupo }
@@ -54,7 +53,7 @@ end;
 
 function TControllerCadEmpresaGrupo.USBrowser: TUSBrowser;
 begin
-  Result := THUBrowser.New.EmpresaGrupo;
+  Result := Manager.NewBrowserTable.EmpresaGrupo;
 end;
 
 procedure TControllerCadEmpresaGrupo.SetDefaultValues;
@@ -68,7 +67,7 @@ begin
     end;
   except
     on e:Exception do
-      HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+      Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
@@ -83,7 +82,7 @@ begin
     end;
   except
     on e:Exception do
-      HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+      Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

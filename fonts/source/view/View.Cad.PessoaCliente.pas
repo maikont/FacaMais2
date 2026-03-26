@@ -12,7 +12,7 @@ uses
 type
   TViewCadPessoaCliente = class(TViewBaseDBCad)
     cadCadastro: TTabSheet;
-    panelDadosPrincipais: TPanel;
+    panelCadPrincipal: TPanel;
     groupDadosPrincipais: TGroupBox;
     labelNOME: TLabel;
     labelFANTASIA: TLabel;
@@ -47,24 +47,6 @@ type
     dbeditTEL2_NUM: TDBEdit;
     dbeditTEL3_NUM: TDBEdit;
     dbeditEMAIL: TDBEdit;
-    groupDadosComp: TGroupBox;
-    labelTRANSPORTADORA: TLabel;
-    labelCOND_PAGTO: TLabel;
-    Label4: TLabel;
-    labelCENTRO_CUSTO: TLabel;
-    Label1: TLabel;
-    Label2: TLabel;
-    dbcomboboxTIPO_FRETE: TDBComboBox;
-    dbeditID_TRANSPORTADORA: TDBEdit;
-    editTRANSPORTADORA: TEdit;
-    dbeditID_COND_PAGTO: TDBEdit;
-    editCOND_PAGTO: TEdit;
-    editCENTRO_CUSTO: TEdit;
-    dbeditID_CENTRO_CUSTO: TDBEdit;
-    Edit1: TEdit;
-    DBEdit1: TDBEdit;
-    Edit2: TEdit;
-    DBEdit2: TDBEdit;
     tabContatos: TTabSheet;
     panelContatos: TPanel;
     groupContatos: TGroupBox;
@@ -113,6 +95,22 @@ type
     DBEdit17: TDBEdit;
     DBEdit18: TDBEdit;
     DBEdit19: TDBEdit;
+    panelCadComplemento: TPanel;
+    groupDadosComp: TGroupBox;
+    labelTRANSPORTADORA: TLabel;
+    labelCOND_PAGTO: TLabel;
+    Label4: TLabel;
+    dbcomboboxTIPO_FRETE: TDBComboBox;
+    dbeditID_TRANSPORTADORA: TDBEdit;
+    editTRANSPORTADORA: TEdit;
+    dbeditID_COND_PAGTO: TDBEdit;
+    editCOND_PAGTO: TEdit;
+    labelEstado: TLabel;
+    editESTADO: TEdit;
+    editPAIS: TEdit;
+    labelPais: TLabel;
+    editID_ESTADO: TEdit;
+    editID_PAIS: TEdit;
   private
     { Private declarations }
   public

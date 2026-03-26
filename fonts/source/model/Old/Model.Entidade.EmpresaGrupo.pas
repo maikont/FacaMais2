@@ -42,7 +42,7 @@ type
 implementation
 
 uses
-  Helper,
+  App.Manager,
   System.SysUtils,
   Unitool.Base,
   Unitool.Base.Router,
@@ -75,7 +75,7 @@ begin
     on e:Exception do
     begin
       FConnection.Rollback;
-      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      Manager.NewMessage.Exception(e,Self.UnitName,'ApplyUpdates');
     end;
   end;
 end;
@@ -149,14 +149,14 @@ begin
   try
     if (AColumnName = '') or (AValue = '') then
     begin
-      HMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
+      Manager.NewMessage.Warning('Set Value','O nome da coluna ou código do cadastro não foi definido.');
       Exit;
     end;
     FTableEMPRESA_GRUPO.FieldByName(AColumnName).AsString := AValue;
     Result := True;
   except
     on e:Exception do
-      HMessage.Exception(e,Self.UnitName,'SetValueId');
+      Manager.NewMessage.Exception(e,Self.UnitName,'SetValueId');
   end;
 end;
 

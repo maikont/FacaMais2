@@ -15,20 +15,20 @@ type
   ['{7D358A3A-4CE3-46B3-88FB-E31C63A93601}']
     function ApplyUpdates(ATable:IContainerDataSet<TPESSOA>;AActionState:TActionState): Boolean;
     function CanSave(ADataSet:TDataSet;AActionState:TActionState): Boolean;
-    function EnquadramentoGetText(const ASender: TField) : string;
-    function EnquadramentoSetText(const AText: string) : string;
-    function RelacionamentoGetText(const ASender: TField) : string;
-    function RelacionamentoSetText(const AText: string) : string;
-    function TipoCobrancaGetText(const ASender: TField) : string;
-    function TipoCobrancaSetText(const AText: string) : string;
-    function TipoFreteGetText(const ASender: TField) : string;
-    function TipoFreteSetText(const AText: string) : string;
-    function TipoPessoaGetText(const ASender: TField) : string;
-    function TipoPessoaSetText(const AText: string) : string;
-    procedure ConsultarCNPJ(ADataSet : TDataSet);
-    procedure ConsultaEstadoPais(ADataSet : TDataSet);
-    procedure DefaultValue(ADataSet : TDataSet);
-    procedure SetRelacionamento(ADataSet : TDataSet);
+    function EnquadramentoGetText(const ASender: TField): string;
+    function EnquadramentoSetText(const AText: string): string;
+    function RelacionamentoGetText(const ASender: TField): string;
+    function RelacionamentoSetText(const AText: string): string;
+    function TipoCobrancaGetText(const ASender: TField): string;
+    function TipoCobrancaSetText(const AText: string): string;
+    function TipoFreteGetText(const ASender: TField): string;
+    function TipoFreteSetText(const AText: string): string;
+    function TipoPessoaGetText(const ASender: TField): string;
+    function TipoPessoaSetText(const AText: string): string;
+    procedure ConsultarCNPJ(ADataSet: TDataSet);
+    procedure ConsultaEstadoPais(ADataSet: TDataSet);
+    procedure DefaultValue(ADataSet: TDataSet);
+    procedure SetRelacionamento(ADataSet: TDataSet);
   end;
 
   TCadTabPessoa = class(TInterfacedObject, iCadTabPessoa)
@@ -44,20 +44,20 @@ type
   { declarations of iCadTabPessoa }
     function ApplyUpdates(ATable:IContainerDataSet<TPESSOA>;AActionState:TActionState): Boolean;
     function CanSave(ADataSet:TDataSet;AActionState:TActionState): Boolean;
-    function EnquadramentoGetText(const ASender: TField) : string;
-    function EnquadramentoSetText(const AText: string) : string;
-    function RelacionamentoGetText(const ASender: TField) : string;
-    function RelacionamentoSetText(const AText: string) : string;
-    function TipoCobrancaGetText(const ASender: TField) : string;
-    function TipoCobrancaSetText(const AText: string) : string;
-    function TipoFreteGetText(const ASender: TField) : string;
-    function TipoFreteSetText(const AText: string) : string;
-    function TipoPessoaGetText(const ASender: TField) : string;
-    function TipoPessoaSetText(const AText: string) : string;
-    procedure ConsultarCNPJ(ADataSet : TDataSet);
-    procedure ConsultaEstadoPais(ADataSet : TDataSet);
-    procedure DefaultValue(ADataSet : TDataSet);
-    procedure SetRelacionamento(ADataSet : TDataSet);
+    function EnquadramentoGetText(const ASender: TField): string;
+    function EnquadramentoSetText(const AText: string): string;
+    function RelacionamentoGetText(const ASender: TField): string;
+    function RelacionamentoSetText(const AText: string): string;
+    function TipoCobrancaGetText(const ASender: TField): string;
+    function TipoCobrancaSetText(const AText: string): string;
+    function TipoFreteGetText(const ASender: TField): string;
+    function TipoFreteSetText(const AText: string): string;
+    function TipoPessoaGetText(const ASender: TField): string;
+    function TipoPessoaSetText(const AText: string): string;
+    procedure ConsultarCNPJ(ADataSet: TDataSet);
+    procedure ConsultaEstadoPais(ADataSet: TDataSet);
+    procedure DefaultValue(ADataSet: TDataSet);
+    procedure SetRelacionamento(ADataSet: TDataSet);
   protected
   { Protected declarations }
   end;
@@ -65,9 +65,9 @@ type
 implementation
 
 uses
+  App.Manager,
   CadastroCNPJ,
   Controller.Tables,
-  Helper,
   Model.Connection,
   System.StrUtils,
   System.SysUtils,
@@ -93,7 +93,7 @@ begin
       TTableSequence.New.PessoaId.AlterSequence(LSequence);
   except
     on e:Exception do
-      HMessage.Exception(e,Self.UnitName,'ApplyUpdates');
+      Manager.NewMessage.Exception(e,Self.UnitName,'ApplyUpdates');
   end;
 end;
 
@@ -110,26 +110,26 @@ var
 begin
   if (not UNodusDB.Manager.DataSet(ADataSet).InEditModes) or (not ADataSet.FieldByName('ID_CIDADE').AsInteger > 1) then
     Exit;
-  LQuery := HFactoryQuery;
+  LQuery := Manager.CreateQuery;
   try
-    LCmdSQL   := Concat('   SELECT e.ID_ESTADO ESTADO_ID,',                sLineBreak,
-                        '          e.SIGLA     ESTADO_SIGLA,',             sLineBreak,
-                        '          e.NOME      ESTADO_NOME,',              sLineBreak,
-                        '          p.ID_PAIS   PAIS_ID,',                  sLineBreak,
-                        '          p.SIGLA     PAIS_SIGLA,',               sLineBreak,
-                        '          P.NOME      PAIS_NOME',                 sLineBreak,
-                        '     FROM CIDADE c',                              sLineBreak,
-                        'LEFT JOIN ESTADO e ON e.ID_ESTADO = c.ID_ESTADO', sLineBreak,
-                        'LEFT JOIN PAIS   p ON p.ID_PAIS   = c.ID_PAIS',   sLineBreak,
-                        '    WHERE c.ID_CIDADE = ', ADataSet.FieldByName('ID_CIDADE').AsString);
+    LCmdSQL := Concat('   SELECT e.ID_ESTADO ESTADO_ID,',sLineBreak,
+                      '          e.SIGLA ESTADO_SIGLA,',sLineBreak,
+                      '          e.NOME ESTADO_NOME,',sLineBreak,
+                      '          p.ID_PAIS PAIS_ID,',sLineBreak,
+                      '          p.SIGLA PAIS_SIGLA,',sLineBreak,
+                      '          P.NOME PAIS_NOME',sLineBreak,
+                      '     FROM CIDADE c',sLineBreak,
+                      'LEFT JOIN ESTADO e ON e.ID_ESTADO = c.ID_ESTADO',sLineBreak,
+                      'LEFT JOIN PAIS p ON p.ID_PAIS   = c.ID_PAIS',sLineBreak,
+                      '    WHERE c.ID_CIDADE = ',ADataSet.FieldByName('ID_CIDADE').AsString);
     if not UNodusDB.Manager.DataSet(LQuery).Open(LCmdSQL) then
       Exit;
-    ADataSet.FieldByName('ID_ESTADO').AsInteger   := LQuery.FieldByName('ESTADO_ID').AsInteger;
+    ADataSet.FieldByName('ID_ESTADO').AsInteger := LQuery.FieldByName('ESTADO_ID').AsInteger;
     ADataSet.FieldByName('ESTADO_SIGLA').AsString := LQuery.FieldByName('ESTADO_SIGLA').AsString;
-    ADataSet.FieldByName('ESTADO').AsString       := LQuery.FieldByName('ESTADO_NOME').AsString;
-    ADataSet.FieldByName('ID_PAIS').AsInteger     := LQuery.FieldByName('PAIS_ID').AsInteger;
-    ADataSet.FieldByName('PAIS_SIGLA').AsString   := LQuery.FieldByName('PAIS_SIGLA').AsString;
-    ADataSet.FieldByName('PAIS').AsString         := LQuery.FieldByName('PAIS_NOME').AsString;
+    ADataSet.FieldByName('ESTADO').AsString := LQuery.FieldByName('ESTADO_NOME').AsString;
+    ADataSet.FieldByName('ID_PAIS').AsInteger := LQuery.FieldByName('PAIS_ID').AsInteger;
+    ADataSet.FieldByName('PAIS_SIGLA').AsString := LQuery.FieldByName('PAIS_SIGLA').AsString;
+    ADataSet.FieldByName('PAIS').AsString := LQuery.FieldByName('PAIS_NOME').AsString;
   finally
     if Assigned(LQuery) then
       LQuery.Free;
@@ -144,13 +144,13 @@ begin
   try
     if UNodusDB.Manager.DataSet(ADataSet).InEditModes then
     begin
-      HMessage.Error('Consultar CNPJ','O componente DataSet não está em modo de edição.');
+      Manager.NewMessage.Error('Consultar CNPJ','O componente DataSet não está em modo de edição.');
       Exit;
     end;
     LDadosCNPJ := TCadastroCNPJ.New(ADataSet.FieldByName('CNPJ_CPF').AsString).CNPJws.CNPJDados;
     if not Assigned(LDadosCNPJ) then
     begin
-      HMessage.Error('Consultar CNPJ',Concat('A pesquisa não retornou nenhum dado.',sLineBreak,'Verifique os dados informados.'));
+      Manager.NewMessage.Error('Consultar CNPJ',Concat('A pesquisa não retornou nenhum dado.',sLineBreak,'Verifique os dados informados.'));
       Exit;
     end;
   finally
@@ -170,7 +170,7 @@ procedure TCadTabPessoa.DadosCNPJPessoa(ADataSet:TDataSet; ADadosCNPJ:TCNPJDados
 begin
   if (not Assigned(ADataSet)) or (not UNodusDB.Manager.DataSet(ADataSet).InEditModes) or (not Assigned(ADadosCNPJ)) then
   begin
-    HMessage.Error('Dados CNPJ Pessoa','Os componentes não estão instanciados, ou não estão em mode de edição');
+    Manager.NewMessage.Error('Dados CNPJ Pessoa','Os componentes não estão instanciados, ou não estão em mode de edição');
     Exit;
   end;
 end;

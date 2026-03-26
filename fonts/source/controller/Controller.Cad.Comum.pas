@@ -45,10 +45,10 @@ type
 implementation
 
 uses
+  App.Manager,
   CadastroCNPJ,
   CadastroCNPJ.Classes.Cadastro,
   Controller.Cad.ComumKeyDown,
-  Helper,
   System.StrUtils,
   System.SysUtils,
   Unitool.Base,
@@ -66,7 +66,7 @@ begin
   Screen.Cursor := crHourGlass;
   if (not InEditMode(ADataSet)) or (ACNPJ = '') then
   begin
-    HMessage.Error('Consulta CNPJ','O componente DataSet não está em modo de editção ou o CNPJ não foi informado.');
+    Manager.NewMessage.Error('Consulta CNPJ','O componente DataSet não está em modo de editção ou o CNPJ não foi informado.');
     Exit;
   end;
   try
@@ -115,7 +115,7 @@ end;
 
 function TControllerCadComum.DoGetValue(ASender, AReturner: TComponent): Boolean;
 begin
-  with HGetValue(ASender,AReturner) do
+  with Manager.NewGetValue(ASender,AReturner) do
     case IndexStr(ExtractName(ASender),_ComponentName) of
       0: Result := EmpresaGrupo;
       1: Result := Cidade;
@@ -174,12 +174,12 @@ end;
 
 function TControllerCadComum.IdEstado(ACodIbge: string): string;
 begin
-  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select('ID_ESTADO','ESTADO','COD_IBGE = ' +QuotedStr(ACodIbge));
+  Result := UNodusDB.Manager.Helper(Manager.GetConnectionQuery).Select('ID_ESTADO','ESTADO','COD_IBGE = ' +QuotedStr(ACodIbge));
 end;
 
 function TControllerCadComum.IdPais(ACodSped: string): string;
 begin
-  Result := UNodusDB.Manager.Helper(HGetConnectionQuery).Select('ID_PAIS','PAIS','COD_SPED = ' +QuotedStr(ACodSped));
+  Result := UNodusDB.Manager.Helper(Manager.GetConnectionQuery).Select('ID_PAIS','PAIS','COD_SPED = ' +QuotedStr(ACodSped));
 end;
 
 function TControllerCadComum.InEditMode(ADataSet: TDataSet): Boolean;
@@ -218,7 +218,7 @@ begin
     Exit;
   if AValueOld <> AValueNew then
   begin
-    Result := HMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +
+    Result := Manager.NewMessage.Dialog('Atualizar dados','O valor do campo ' +AFieldName +
       ' é diferente do obtido na pesquisa.' +sLineBreak +' Deseja atualizar?');
   end;
 end;

@@ -119,7 +119,7 @@ type
     procedure OnButtonClickSave(AInActionState: TActionState);
   public
     { Public declarations }
-    FUSBrowser: TUSBrowser;
+    FBrowser: TUSBrowser;
     FControllerCad: iControllerCad;
     FControllerCadComum: iControllerCadComum;
     FControllerEntidade: iControllerEntidade;
@@ -148,8 +148,8 @@ var
 implementation
 
 uses
+  App.Manager,
   Controller.Entidade,
-  Helper,
   Model.Connection,
   System.Math,
   Unitool.Base,
@@ -327,7 +327,7 @@ begin
   Result := FControllerEntidade.Open(editCadCodigo.Text);
   if not Result then
   begin
-    HMessage.Error(GetActionName(FActionState),'O código informado não está cadastrado!');
+    Manager.NewMessage.Error(GetActionName(FActionState),'O código informado não está cadastrado!');
     if FActionState = asCancel then
       OnButtonClick(buttonCancel);
   end
@@ -355,7 +355,7 @@ begin
     begin
       editCadCodigo.Clear;
       FControllerEntidade.Close;
-      HMessage.Confirmation('Excluir',Concat('O registro foi excluído!'));
+      Manager.NewMessage.Confirmation('Excluir',Concat('O registro foi excluído!'));
     end;
   end;
 end;
@@ -400,7 +400,7 @@ begin
   else
   begin
     //    se já existe prepara o formulario para digitação de novo código:
-    HMessage.Warning('Incluir','O código informado já existe.' +sLineBreak
+    Manager.NewMessage.Warning('Incluir','O código informado já existe.' +sLineBreak
       +'Insira outro valor e tente novamente.');
     FControllerEntidade.Close;
     editCadCodigo.Clear;
@@ -480,11 +480,11 @@ procedure TViewBaseDBCad.OnButtonClickBrowse;
 var
   LEnabled: Boolean;
 begin
-  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browser(FUSBrowser) then
+  if TViewBaseBrowser.Start(Application,modelConnection.FSQLMonitor).Browser(FBrowser) then
   begin
     LEnabled := editCadCodigo.Enabled;
     editCadCodigo.Enabled := True;
-    editCadCodigo.Text := FormatCodeMask(FUSBrowser.OutValue_CODE);
+    editCadCodigo.Text := FormatCodeMask(FBrowser.OutValue_CODE);
     editCadCodigo.Enabled := LEnabled;
     OnButtonClick(buttonConsult);
     DoActionOpen;
@@ -601,7 +601,7 @@ begin
     Exit;
   if UNodusDB.Manager.DataSet(FModelEntidade.DataSet).InEditModes then
   begin
-    Result := HMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
+    Result := Manager.NewMessage.Dialog(AActName,Concat('As informações que não foram salvas serão perdidas.',
       sDblLineBreak,'Deseja continuar?'),dfNo,mdYesNo,mtyWarning);
   end;
 end;
@@ -654,13 +654,13 @@ end;
 function TViewBaseDBCad.FormatCodeMask(AValue: string): string;
 begin
   Result := AValue;
-  var LFormat: string := FControllerEntidade.Column_DisplayFormat(FControllerEntidade.Column_ID);
+  var LFormat: string := FControllerEntidade.ColumnDisplayFormat(FControllerEntidade.ColumnID);
   if (LFormat<>'') and (AValue<>'') then Result := UFormat.Custom(AValue,LFormat);
 end;
 
 procedure TViewBaseDBCad.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  if Assigned(FUSBrowser) then FreeAndNil(FUSBrowser);
+  if Assigned(FBrowser) then FreeAndNil(FBrowser);
   inherited FormClose(Sender,Action);
 end;
 
@@ -673,7 +673,7 @@ end;
 
 procedure TViewBaseDBCad.GerarId;
 begin
-  editCadCodigo.Text := FormatCodeMask(FControllerEntidade.Next_ID);
+  editCadCodigo.Text := FormatCodeMask(FControllerEntidade.NextID);
   editCadCodigo.SetFocus;
 end;
 
@@ -682,7 +682,7 @@ var
   LField: TField;
 begin
   //  campo ID
-  LField := FControllerEntidade.Field_ID;
+  LField := FControllerEntidade.FieldID;
   if (LField <> nil) and (editCadCodigo.Visible) then
     editCadCodigo.Text := IIf(AClear,'',FormatCodeMask(LField.AsString));
   //  campo NOME
@@ -699,10 +699,11 @@ procedure TViewBaseDBCad.OnFormCreate;
 begin
   if not (FActionState in [asEdit,asInsert]) then
     FActionState := asClose;
+  //configura interfaces de controle do cadastro:
   FControllerCadComum := TControllerCadComum.New;
   FControllerEntidade := TControllerEntidade.New(FModelEntidade);
-  FUSBrowser := FControllerCad.USBrowser;
-  FNextIdAvailable := (FControllerEntidade.Gen_ID <> '');
+  FBrowser := FControllerCad.Browser;
+  FNextIdAvailable := (FControllerEntidade.GenID <> '');
   datasourceDB.DataSet := FModelEntidade.DataSet;
 
   //configura posicionamento do checkbox Inativo;

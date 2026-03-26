@@ -24,7 +24,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Padding.Bottom = 1
     ParentBackground = False
     TabOrder = 0
-    ExplicitWidth = 784
     object panelTb: TPanel
       Left = 1
       Top = 1
@@ -38,7 +37,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
-      ExplicitWidth = 782
       object labelCadCodigo: TLabel
         Left = 10
         Top = 13
@@ -65,7 +63,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
         Align = alRight
         BevelOuter = bvNone
         TabOrder = 3
-        ExplicitLeft = 682
         object buttonHelp: TSpeedButton
           AlignWithMargins = True
           Left = 75
@@ -122,8 +119,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
           object labelAcao: TLabel
             Left = 0
             Top = 0
-            Width = 44
-            Height = 13
+            Width = 66
+            Height = 17
             CustomHint = BalloonHint
             Align = alClient
             Alignment = taCenter
@@ -137,6 +134,8 @@ inherited ViewBaseDBCad: TViewBaseDBCad
             ParentColor = False
             ParentFont = False
             Layout = tlCenter
+            ExplicitWidth = 44
+            ExplicitHeight = 13
           end
         end
       end
@@ -263,8 +262,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Padding.Bottom = 1
     ParentBackground = False
     TabOrder = 2
-    ExplicitTop = 212
-    ExplicitWidth = 784
     object panelCtrl: TPanel
       Left = 1
       Top = 1
@@ -276,7 +273,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Color = clWindow
       ParentBackground = False
       TabOrder = 0
-      ExplicitWidth = 782
       object buttonEdit: TBitBtn
         Left = 66
         Top = 1
@@ -1057,15 +1053,17 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     Color = 12616192
     ParentBackground = False
     TabOrder = 1
-    ExplicitTop = 189
-    ExplicitWidth = 784
   end
   inherited panelbarCadastro: TPanel
     Top = 514
     Width = 1344
     TabOrder = 3
-    ExplicitTop = 193
-    ExplicitWidth = 784
+    ExplicitTop = 514
+    ExplicitWidth = 1344
+    inherited labelStbarCadastro: TLabel
+      Width = 1344
+      Height = 19
+    end
   end
   object pageCadastro: TPageControl [4]
     AlignWithMargins = True
@@ -1076,8 +1074,6 @@ inherited ViewBaseDBCad: TViewBaseDBCad
     CustomHint = BalloonHint
     Align = alClient
     TabOrder = 4
-    ExplicitWidth = 778
-    ExplicitHeight = 140
   end
   inherited ImageHint: TImageList
     Left = 125

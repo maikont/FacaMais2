@@ -1,4 +1,4 @@
-unit Controller.Tab.Estado;
+unit Controller.Tab.CondPag;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadEstado= class(TInterfacedObject, iControllerCad)
+  TControllerCadCondPagto = class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -28,24 +28,24 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils,
-  Unitool.Base;
+  Unitool.Base,
+  Unitool.Search.Types;
 
-{ TControllerCadCidade }
+{ TControllerCadCondPagto }
 
-constructor TControllerCadEstado.Create(ADataSet: TDataSet);
+constructor TControllerCadCondPagto.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadEstado.LoadValues(AView: TForm);
+procedure TControllerCadCondPagto.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
-    if RecordCount > 0 then
+    if RecordCount >0 then
     begin
 
     end
@@ -56,17 +56,17 @@ begin
   end;
 end;
 
-class function TControllerCadEstado.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadCondPagto.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEstado.USBrowser: TUSBrowser;
+function TControllerCadCondPagto.USBrowser: TUSBrowser;
 begin
-  Result := THUBrowser.New.Estado;
+  Result := Manager.NewBrowserTable.CondPagamento;
 end;
 
-procedure TControllerCadEstado.SetDefaultValues;
+procedure TControllerCadCondPagto.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -74,13 +74,15 @@ begin
     with FDataSet do
     begin
       FieldByName('INATIVO').AsString := 'N';
+      FieldByName('COMPRA').AsString := 'N';
+      FieldByName('VENDA').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
-procedure TControllerCadEstado.SetFieldEvents;
+procedure TControllerCadCondPagto.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -90,7 +92,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

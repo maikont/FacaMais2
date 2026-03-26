@@ -5,11 +5,11 @@ interface
 type
   iMappingEntity = interface
   ['{0C1E36E3-632C-423A-A530-95D56F45CFAC}']
-    function Column_ID: string;
-    function Column_NAME: string;
+    function ColumnID: string;
+    function ColumnNAME: string;
     function DisplayFormat(AColumnName: string): string;
     function MaskEdit(AColumnName: string): string;
-    function Table_NAME: string;
+    function TableNAME: string;
   end;
 
   TMappingEntity = class(TInterfacedObject, iMappingEntity)
@@ -22,11 +22,11 @@ type
     //destructor Destroy; override;
     class function New(AClass: TClass) : iMappingEntity;
   { declarations of iMappingEntity }
-    function Column_ID: string;
-    function Column_NAME: string;
+    function ColumnID: string;
+    function ColumnNAME: string;
     function DisplayFormat(AColumnName: string): string;
     function MaskEdit(AColumnName: string): string;
-    function Table_NAME: string;
+    function TableNAME: string;
   protected
   { Protected declarations }
   end;
@@ -43,7 +43,7 @@ uses
 
 { TMappingEntity }
 
-function TMappingEntity.Column_ID: string;
+function TMappingEntity.ColumnID: string;
 var
   LPK_Mapping: TPrimaryKeyMapping;
   i: Integer;
@@ -62,7 +62,7 @@ begin
   end;
 end;
 
-function TMappingEntity.Column_NAME: string;
+function TMappingEntity.ColumnNAME: string;
 var
   LColumnList: TColumnMappingList;
   i: Integer;
@@ -135,7 +135,7 @@ begin
   Result := Self.Create(AClass);
 end;
 
-function TMappingEntity.Table_NAME: string;
+function TMappingEntity.TableNAME: string;
 var
   LTableMapping: TTableMapping;
 begin

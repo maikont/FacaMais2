@@ -17,7 +17,7 @@ uses
 
 type
   [Entity]
-  [Table('CIDADE', '')]
+  [Table('TAB_CIDADE', '')]
   [PrimaryKey('ID_CIDADE',NotInc, NoSort, False, 'Chave primária')]
   [OrderBy('ID_CIDADE')]
   TCIDADE = class

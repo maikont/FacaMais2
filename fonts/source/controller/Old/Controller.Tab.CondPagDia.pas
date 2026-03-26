@@ -1,4 +1,4 @@
-unit Controller.Tab.EstadoIcms;
+unit Controller.Tab.CondPagDia;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadEstadoIcms= class(TInterfacedObject, iControllerCad)
+  TControllerCadCondPagtoDia = class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -28,20 +28,20 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser.Classes,
   System.SysUtils,
-  Unitool.Base;
+  Unitool.Base,
+  Unitool.Search.Types;
 
-{ TControllerCadCidade }
+{ TControllerCadCondPagtoDia }
 
-constructor TControllerCadEstadoIcms.Create(ADataSet: TDataSet);
+constructor TControllerCadCondPagtoDia.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadEstadoIcms.LoadValues(AView: TForm);
+procedure TControllerCadCondPagtoDia.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
@@ -56,19 +56,18 @@ begin
   end;
 end;
 
-class function TControllerCadEstadoIcms.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadCondPagtoDia.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadEstadoIcms.USBrowser: TUSBrowser;
+function TControllerCadCondPagtoDia.USBrowser: TUSBrowser;
 begin
-  //    Esta tabela não precisa ser implementada neste ponto pois não há
-  //  previsão de que seja utiliza em consultas através do formulário Browser;
-  Result := nil;
+//todo: Implementar classe TUSBrowser CondPagtoDia;
+//  Result := Manager.NewBrowserTable.CondPagDia;
 end;
 
-procedure TControllerCadEstadoIcms.SetDefaultValues;
+procedure TControllerCadCondPagtoDia.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -78,11 +77,11 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,'SetDefaultValues',Self.UnitName);
   end;
 end;
 
-procedure TControllerCadEstadoIcms.SetFieldEvents;
+procedure TControllerCadCondPagtoDia.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -92,7 +91,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,Self.UnitName,'SetFieldEvents');
+    on e:Exception do Manager.NewMessage.Exception(e,'SetFieldEvents',Self.UnitName);
   end;
 end;
 

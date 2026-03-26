@@ -1,7 +1,3 @@
-//    CLASSE HELPER
-//      Implementa funções de TUSearchGetValue
-//      localizada na unit Unitool.Search.Browser
-
 unit Helper.GetValue;
 
 interface
@@ -12,6 +8,7 @@ uses
   Unitool.Search.Types;
 
 type
+    // Esta classe implementa funções de TUSearchGetValue - da unit  Unitool.Search.Browser
   iHGetValue = interface
   ['{B8BFDF76-CE2C-44EA-B8E3-1CA857FF0121}']
     function Cidade: Boolean;

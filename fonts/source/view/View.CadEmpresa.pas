@@ -1,4 +1,4 @@
-unit View.Cad.Empresa;
+unit View.CadEmpresa;
 
 interface
 
@@ -139,9 +139,8 @@ implementation
 
 uses
   Controller.Cad.Comum,
-  Controller.Cad.Empresa,
-  Model.Entidade.Empresa,
-  Helper,
+  Controller.CadEmpresa,
+  Model.Entidade.CadEmpresa,
   System.StrUtils,
   Unitool.Base,
   Unitool.Base.Router,
@@ -237,7 +236,7 @@ end;
 
 procedure TViewCadEmpresa.OnFormCreate;
 begin
-  FModelEntidade := TModelEmpresa.New(FConnection);
+  FModelEntidade := TModelCadEmpresa.New(FConnection);
   FControllerCad := TControllerCadEmpresa.New(FModelEntidade.DataSet);
   inherited;
 end;

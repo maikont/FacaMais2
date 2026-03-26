@@ -10,12 +10,6 @@ inherited ViewCadEmpresaGrupo: TViewCadEmpresaGrupo
       ExplicitWidth = 1342
       inherited panelTbHelp: TPanel
         ExplicitLeft = 1242
-        inherited panelLegenda: TPanel
-          inherited labelAcao: TLabel
-            Width = 66
-            Height = 17
-          end
-        end
       end
     end
   end
@@ -36,10 +30,6 @@ inherited ViewCadEmpresaGrupo: TViewCadEmpresaGrupo
     Top = 151
     ExplicitTop = 151
     ExplicitWidth = 1344
-    inherited labelStbarCadastro: TLabel
-      Width = 1344
-      Height = 19
-    end
   end
   inherited pageCadastro: TPageControl
     Height = 105

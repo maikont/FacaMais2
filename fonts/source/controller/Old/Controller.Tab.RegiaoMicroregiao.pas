@@ -1,4 +1,4 @@
-unit Controller.Tab.CondPagDia;
+unit Controller.Tab.RegiaoMicroregiao;
 
 interface
 
@@ -9,7 +9,7 @@ uses
   Vcl.Forms;
 
 type
-  TControllerCadCondPagtoDia = class(TInterfacedObject, iControllerCad)
+  TControllerCadRegiaoMicroregiao= class(TInterfacedObject, iControllerCad)
   private
   { Private declarations }
     FDataSet: TDataSet;
@@ -28,22 +28,19 @@ type
 implementation
 
 uses
+  App.Manager,
   Controller.Cad.Comum,
-  Helper,
-  Helper.Browser,
-  Helper.Browser.Classes,
   System.SysUtils,
-  Unitool.Base,
-  Unitool.Search.Types;
+  Unitool.Base;
 
-{ TControllerCadCondPagtoDia }
+{ TControllerCadCidade }
 
-constructor TControllerCadCondPagtoDia.Create(ADataSet: TDataSet);
+constructor TControllerCadRegiaoMicroregiao.Create(ADataSet: TDataSet);
 begin
   FDataSet := ADataSet;
 end;
 
-procedure TControllerCadCondPagtoDia.LoadValues(AView: TForm);
+procedure TControllerCadRegiaoMicroregiao.LoadValues(AView: TForm);
 begin
   with FDataSet do
   begin
@@ -58,18 +55,18 @@ begin
   end;
 end;
 
-class function TControllerCadCondPagtoDia.New(ADataSet: TDataSet) : iControllerCad;
+class function TControllerCadRegiaoMicroregiao.New(ADataSet: TDataSet) : iControllerCad;
 begin
   Result := Self.Create(ADataSet);
 end;
 
-function TControllerCadCondPagtoDia.USBrowser: TUSBrowser;
+function TControllerCadRegiaoMicroregiao.USBrowser: TUSBrowser;
 begin
-//todo: Implementar classe TUSBrowser CondPagtoDia;
-//  Result := THUBrowser.New.CondPagtoDia;
+//todo: Implementar classe TUSBrowser RegiaoMicroregiao;
+//  Result := TBrowseClass.New.RegiaoMicroregiao;
 end;
 
-procedure TControllerCadCondPagtoDia.SetDefaultValues;
+procedure TControllerCadRegiaoMicroregiao.SetDefaultValues;
 begin
   try
     if not TControllerCadComum.New.InEditMode(FDataSet) then
@@ -79,11 +76,11 @@ begin
       FieldByName('INATIVO').AsString := 'N';
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetDefaultValues',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 
-procedure TControllerCadCondPagtoDia.SetFieldEvents;
+procedure TControllerCadRegiaoMicroregiao.SetFieldEvents;
 begin
   try
     if not Assigned(FDataSet) then
@@ -93,7 +90,7 @@ begin
 
     end;
   except
-    on e:Exception do HMessage.Exception(e,'SetFieldEvents',Self.UnitName);
+    on e:Exception do Manager.NewMessage.Exception(e,Self.UnitName,'SetFieldEvents');
   end;
 end;
 

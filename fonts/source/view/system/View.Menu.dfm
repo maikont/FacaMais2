@@ -253,7 +253,7 @@ object ViewMenu: TViewMenu
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 190
+              Width = 55
               Height = 15
               CustomHint = BalloonHint
               Align = alTop
@@ -266,7 +266,6 @@ object ViewMenu: TViewMenu
               Font.Style = []
               ParentColor = False
               ParentFont = False
-              ExplicitWidth = 55
             end
             object menuCadastroTabRelat: TCategoryButtons
               Left = 0
@@ -1324,7 +1323,7 @@ object ViewMenu: TViewMenu
       OnExecute = actMenuExecute
     end
     object act01Cadastro: TAction
-      Caption = '    1.Cadastro'
+      Caption = '    1.Arquivo'
       ImageIndex = 5
       OnExecute = actMenuExecute
     end

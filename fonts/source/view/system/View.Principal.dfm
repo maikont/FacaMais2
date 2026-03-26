@@ -18,7 +18,6 @@ inherited ViewMain: TViewMain
     ActiveCard = cardSistema
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitWidth = 734
     object cardSistema: TCard
       Left = 0
       Top = 0
@@ -28,7 +27,6 @@ inherited ViewMain: TViewMain
       Caption = 'Sistema'
       CardIndex = 0
       TabOrder = 0
-      ExplicitWidth = 734
     end
   end
   object panelToolbar: TPanel [1]
@@ -46,7 +44,6 @@ inherited ViewMain: TViewMain
     Padding.Bottom = 3
     ParentBackground = False
     TabOrder = 0
-    ExplicitWidth = 734
     object imageMenu: TImage
       AlignWithMargins = True
       Left = 6
@@ -139,7 +136,7 @@ inherited ViewMain: TViewMain
         AlignWithMargins = True
         Left = 3
         Top = 0
-        Width = 394
+        Width = 181
         Height = 21
         Margins.Top = 0
         Margins.Bottom = 0
@@ -155,7 +152,6 @@ inherited ViewMain: TViewMain
         ParentColor = False
         ParentFont = False
         Layout = tlCenter
-        ExplicitWidth = 181
       end
       object labelVersao: TLabel
         AlignWithMargins = True
@@ -238,7 +234,6 @@ inherited ViewMain: TViewMain
     ParentBackground = False
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 734
     object tabPrincipal: TChromeTabs
       Left = 0
       Top = 0
@@ -574,7 +569,6 @@ inherited ViewMain: TViewMain
       Font.Name = 'Segoe UI Semibold'
       Font.Style = []
       TabOrder = 0
-      ExplicitWidth = 734
     end
   end
   object ApplicationEvents: TApplicationEvents [3]

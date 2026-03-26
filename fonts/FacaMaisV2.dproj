@@ -111,10 +111,6 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="source\controller\Controller.Cad.Functions.pas"/>
-        <DCCReference Include="source\entidade\Entidade.PESSOA.pas"/>
-        <DCCReference Include="source\entidade\Entidade.PessoaContato.pas"/>
-        <DCCReference Include="source\entidade\Entidade.PessoaRep.pas"/>
-        <DCCReference Include="source\entidade\Entidade.PessoaRepComissao.pas"/>
         <DCCReference Include="source\model\Model.Connection.pas">
             <Form>modelConnection</Form>
             <DesignClass>TDataModule</DesignClass>
@@ -146,93 +142,36 @@
         <DCCReference Include="source\view\system\View.Settings.pas">
             <Form>ViewSystemSettings</Form>
         </DCCReference>
-        <DCCReference Include="source\controller\Controller.Search.Pessoa.pas"/>
-        <DCCReference Include="source\controller\Controller.Cad.Pessoa.pas"/>
         <DCCReference Include="source\controller\Controller.Tables.pas"/>
-        <DCCReference Include="source\view\View.Cad.EmpresaGrupo.pas">
+        <DCCReference Include="source\view\View.CadEmpresaGrupo.pas">
             <Form>ViewCadEmpresaGrupo</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\entidade\Entidade.EmpresaGrupo.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.EmpresaGrupo.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
         <DCCReference Include="source\controller\Controller.Entidade.pas"/>
         <DCCReference Include="source\controller\Controller.Interfaces.pas"/>
-        <DCCReference Include="source\controller\Controller.Cad.EmpresaGrupo.pas"/>
         <DCCReference Include="source\controller\Controller.Mapping.Entity.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Empresa.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Empresa.pas"/>
-        <DCCReference Include="source\view\View.Cad.Empresa.pas">
+        <DCCReference Include="source\view\View.CadEmpresa.pas">
             <Form>ViewCadEmpresa</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\controller\Controller.Cad.Empresa.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Comum.pas"/>
         <DCCReference Include="source\view\base\View.Base.Browser.pas">
             <Form>ViewBaseBrowser</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.ComumKeyDown.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Cidade.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Cidade.pas"/>
-        <DCCReference Include="source\view\View.Tab.Cidade.pas">
-            <Form>ViewTabCidade</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\controller\Controller.Tab.Cidade.pas"/>
-        <DCCReference Include="source\view\View.Tab.Regiao.pas">
-            <Form>ViewTabRegiao</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\controller\Controller.Tab.Regiao.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Regiao.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Regiao.pas"/>
-        <DCCReference Include="source\controller\Controller.Tab.Estado.pas"/>
-        <DCCReference Include="source\controller\Controller.Tab.EstadoIcms.pas"/>
-        <DCCReference Include="source\controller\Controller.Tab.Pais.pas"/>
-        <DCCReference Include="source\controller\Controller.Tab.RegiaoMicroregiao.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Estado.pas"/>
-        <DCCReference Include="source\entidade\Entidade.EstadoIcms.pas"/>
-        <DCCReference Include="source\entidade\Entidade.Pais.pas"/>
-        <DCCReference Include="source\entidade\Entidade.RegiaoMicroregiao.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Estado.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.EstadoIcms.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Pais.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.RegiaoMicroregiao.pas"/>
-        <DCCReference Include="source\view\View.Tab.Microrregiao.pas">
-            <Form>ViewTabMicroregiao</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\view\View.Tab.Estado.pas">
-            <Form>ViewTabEstado</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\view\View.Tab.Pais.pas">
-            <Form>ViewTabPais</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\helper\Helper.pas"/>
-        <DCCReference Include="source\helper\Helper.Browser.pas"/>
-        <DCCReference Include="source\helper\Helper.Browser.Classes.pas"/>
-        <DCCReference Include="source\helper\Helper.GetValue.pas"/>
-        <DCCReference Include="source\view\View.Cad.Pessoa.pas">
-            <Form>ViewCadPessoa</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\view\View.Tab.CondPag.pas">
-            <Form>ViewTabCondPag</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="source\controller\Controller.Tab.CondPag.pas"/>
-        <DCCReference Include="source\controller\Controller.Tab.CondPagDia.pas"/>
-        <DCCReference Include="source\entidade\Entidade.CondPag.pas"/>
-        <DCCReference Include="source\entidade\Entidade.CondPagDia.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.CondPagDia.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.CondPag.pas"/>
-        <DCCReference Include="source\view\View.Cad.PessoaCliente.pas">
-            <Form>ViewCadPessoaCliente</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
+        <DCCReference Include="source\application\App.Browser.pas"/>
+        <DCCReference Include="source\application\App.Browser.Tables.pas"/>
+        <DCCReference Include="source\application\App.GetValue.pas"/>
+        <DCCReference Include="source\application\App.Manager.pas"/>
+        <DCCReference Include="source\controller\Controller.CadEmpresa.pas"/>
+        <DCCReference Include="source\entidade\Entidade.CadEmpresa.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.CadEmpresa.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
+        <DCCReference Include="source\entidade\Entidade.CadEmpresaGrupo.pas"/>
+        <DCCReference Include="source\model\Model.Entidade.CadEmpresaGrupo.pas"/>
+        <DCCReference Include="source\controller\Controller.CadEmpresaGrupo.pas"/>
+        <DCCReference Include="source\controller\Controller.Cad.Manager.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
