@@ -1065,15 +1065,152 @@ inherited ViewBaseDBCad: TViewBaseDBCad
       Height = 19
     end
   end
-  object pageCadastro: TPageControl [4]
-    AlignWithMargins = True
-    Left = 3
-    Top = 43
-    Width = 1338
-    Height = 461
+  object panelmenuCadastro: TPanel [4]
+    Left = 0
+    Top = 40
+    Width = 1344
+    Height = 30
+    CustomHint = BalloonHint
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWindow
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindow
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentBackground = False
+    ParentFont = False
+    TabOrder = 4
+    object lineCadastro: TPanel
+      Left = 0
+      Top = 29
+      Width = 1344
+      Height = 1
+      CustomHint = BalloonHint
+      Align = alBottom
+      Color = 12615680
+      ParentBackground = False
+      TabOrder = 1
+      ExplicitTop = 32
+      ExplicitWidth = 746
+    end
+    object menuCadastro: TCategoryButtons
+      AlignWithMargins = True
+      Left = 0
+      Top = 0
+      Width = 1344
+      Height = 29
+      Margins.Left = 0
+      Margins.Top = 0
+      Margins.Right = 0
+      Margins.Bottom = 0
+      CustomHint = BalloonHint
+      Align = alClient
+      BevelOuter = bvNone
+      BorderStyle = bsNone
+      ButtonFlow = cbfHorizontal
+      ButtonHeight = 25
+      ButtonWidth = 100
+      ButtonOptions = [boGradientFill, boShowCaptions]
+      Categories = <
+        item
+          Color = 16053492
+          Collapsed = False
+          Items = <
+            item
+              Action = actCadastro
+            end>
+          VisibleGutter = False
+        end>
+      Color = clWhite
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      HotButtonColor = 16765098
+      RegularButtonColor = clWhite
+      SelectedButtonColor = 16765098
+      TabOrder = 0
+      ExplicitLeft = 1
+      ExplicitWidth = 745
+      ExplicitHeight = 32
+    end
+  end
+  object cardpanelCadastro: TCardPanel [5]
+    Left = 0
+    Top = 70
+    Width = 1344
+    Height = 437
     CustomHint = BalloonHint
     Align = alClient
-    TabOrder = 4
+    ActiveCard = cardCadastro
+    BevelOuter = bvNone
+    TabOrder = 5
+    ExplicitLeft = 40
+    ExplicitTop = 112
+    ExplicitWidth = 300
+    ExplicitHeight = 200
+    object cadrPageControl: TCard
+      Left = 0
+      Top = 0
+      Width = 1344
+      Height = 437
+      CustomHint = BalloonHint
+      Caption = 'cardPageControl'
+      CardIndex = 0
+      TabOrder = 0
+      ExplicitWidth = 185
+      ExplicitHeight = 41
+      object pageCadastro: TPageControl
+        AlignWithMargins = True
+        Left = 3
+        Top = 3
+        Width = 1338
+        Height = 431
+        CustomHint = BalloonHint
+        Align = alClient
+        TabOrder = 0
+        ExplicitLeft = -554
+        ExplicitTop = 8
+        ExplicitWidth = 854
+        ExplicitHeight = 192
+      end
+    end
+    object cardCadastro: TCard
+      Left = 0
+      Top = 0
+      Width = 1344
+      Height = 437
+      CustomHint = BalloonHint
+      Caption = 'cardCadastro'
+      CardIndex = 1
+      TabOrder = 1
+      ExplicitWidth = 185
+      ExplicitHeight = 41
+      object groupCadastro: TGroupBox
+        AlignWithMargins = True
+        Left = 3
+        Top = 3
+        Width = 1338
+        Height = 431
+        CustomHint = BalloonHint
+        Align = alClient
+        Caption = '  Cadastro  '
+        DefaultHeaderFont = False
+        HeaderFont.Charset = DEFAULT_CHARSET
+        HeaderFont.Color = 4143160
+        HeaderFont.Height = -12
+        HeaderFont.Name = 'Segoe UI'
+        HeaderFont.Style = [fsBold]
+        TabOrder = 0
+        ExplicitLeft = 80
+        ExplicitTop = 64
+        ExplicitWidth = 185
+        ExplicitHeight = 105
+      end
+    end
   end
   inherited ImageHint: TImageList
     Left = 125
@@ -1237,5 +1374,9 @@ inherited ViewBaseDBCad: TViewBaseDBCad
   object actionCadastro: TActionList
     Left = 400
     Top = 80
+    object actCadastro: TAction
+      Caption = '1.Cadastro'
+      OnExecute = actMenuExecute
+    end
   end
 end

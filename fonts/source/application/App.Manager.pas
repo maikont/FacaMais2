@@ -18,8 +18,9 @@ type
     function CanCloseForm(ACaption: string; ATag: Integer=0): Boolean;
     function CreateQuery: TDataSet;
     function GetConnectionQuery: TComponent;
-    function MappingName(ACaption: string): string;
+    function MappingName(AName: string): string;
     function Select(ATableName,AFieldName,AFilterText: string): string;
+    procedure CardChange(ACardPanel: TObject;AName: string);
     //interfaces
     function NewBrowser(AComponentCODE,AComponentDESCRIPTION: TComponent; AKey: Word): iAppBrowser;
     function NewBrowserTable: iAppBrowserTables;
@@ -37,8 +38,9 @@ type
     function CanCloseForm(ACaption: string; ATag: Integer=0): Boolean;
     function CreateQuery: TDataSet;
     function GetConnectionQuery: TComponent;
-    function MappingName(ACaption: string): string;
+    function MappingName(AName: string): string;
     function Select(ATableName,AFieldName,AFilterText: string): string;
+    procedure CardChange(ACardPanel: TObject;AName: string);
     //interfaces
     function NewBrowser(AComponentCODE,AComponentDESCRIPTION: TComponent; AKey: Word): iAppBrowser;
     function NewBrowserTable: iAppBrowserTables;
@@ -103,6 +105,11 @@ begin
   end;
 end;
 
+procedure TManager.CardChange(ACardPanel: TObject; AName: string);
+begin
+  UComponent.CardPanel(ACardPanel).CardChange('card' +MappingName(AName));
+end;
+
 function TManager.CreateQuery: TDataSet;
 begin
   Result := UNodusDB.Factory.DataSet.Query(GetConnectionQuery).AsDataSet;
@@ -113,9 +120,9 @@ begin
   Result := modelConnection.FConnQuery;
 end;
 
-function TManager.MappingName(ACaption: string): string;
+function TManager.MappingName(AName: string): string;
 begin
-  Result := ACaption;
+  Result := AName;
   Result := StringReplace(Result,' ','',[rfReplaceAll]);
   Result := StringReplace(Result,'act','',[rfReplaceAll]);
   Result := StringReplace(Result,'catmenu','',[rfReplaceAll]);

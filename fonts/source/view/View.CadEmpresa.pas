@@ -28,57 +28,22 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB.Cad;
+  View.Base.DB.Cad, Vcl.WinXPanels, Vcl.CategoryButtons;
 
 type
   TViewCadEmpresa = class(TViewBaseDBCad)
-    buttonConsultaCNPJ: TBitBtn;
-    buttonLOGOTIPOClear: TBitBtn;
-    buttonLOOGOTIPOSelect: TBitBtn;
     buttonOpenFolder: TBitBtn;
-    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
-    dbdateDATA_FUNDACAO: TJvDBDateEdit;
-    dbeditBAIRRO: TDBEdit;
-    dbeditCEP: TDBEdit;
-    dbeditCNPJ: TDBEdit;
-    dbeditCOMPLEMENTO: TDBEdit;
     dbeditCTO_COM: TDBEdit;
     dbeditCTO_FIN: TDBEdit;
     dbeditCTO_FRETE: TDBEdit;
     dbeditCTO_LUCRO: TDBEdit;
     dbeditCTO_MAR_NEG: TDBEdit;
     dbeditCTO_OPER: TDBEdit;
-    dbeditEMAIL: TDBEdit;
-    dbeditEMAIL_NFE: TDBEdit;
-    dbeditEMAIL_PED: TDBEdit;
-    dbeditFANTASIA: TDBEdit;
-    dbeditID_CIDADE: TDBEdit;
-    dbeditID_EMPRESA_GRUPO: TDBEdit;
-    dbeditIE: TDBEdit;
-    dbeditLOGRADOURO: TDBEdit;
-    dbeditNOME: TDBEdit;
-    dbeditNUMERO: TDBEdit;
     dbeditORCAMENTO_ARQ_PREFIX: TDBEdit;
     dbeditORCAMENTO_PASTA: TDBEdit;
-    dbeditSIGLA: TDBEdit;
-    dbeditTEL1_NUM: TDBEdit;
-    dbeditTEL1_ROT: TDBEdit;
-    dbeditTEL2_NUM: TDBEdit;
-    dbeditTEL2_ROT: TDBEdit;
-    dbeditTEL3_NUM: TDBEdit;
-    dbeditTEL3_ROT: TDBEdit;
-    dbimageLOGOTIPO: TDBImage;
     dbmemoORCAMENTO_OBSER: TDBMemo;
-    editCIDADE: TEdit;
-    editEMPRESA_GRUPO: TEdit;
-    groupDadosPrincipais: TGroupBox;
     groupMargens: TGroupBox;
     groupOpcoesOrcamento: TGroupBox;
-    imageCNPJError: TImage;
-    labelBAIRRO: TLabel;
-    labelCEP: TLabel;
-    labelCNPJ: TLabel;
-    labelCOMPLEMENTO: TLabel;
     labelCTO_COM: TLabel;
     labelCTO_COM_P: TLabel;
     labelCTO_FIN: TLabel;
@@ -91,23 +56,9 @@ type
     labelCTO_MAR_NEG_P: TLabel;
     labelCTO_OPER: TLabel;
     labelCTO_OPER_V: TLabel;
-    labelDATA_FUNDACAO: TLabel;
-    labelEMAIL: TLabel;
-    labelEMAIL_NFE: TLabel;
-    labelEMAIL_PED: TLabel;
-    labelFANTASIA: TLabel;
-    labelID_CIDADE: TLabel;
-    labelID_EMPRESA_GRUPO: TLabel;
-    labelID_ENQUADRAMENTO: TLabel;
-    labelIE: TLabel;
-    labelLOGOTIPO: TLabel;
-    labelLOOGRADOURO: TLabel;
-    labelNOME: TLabel;
-    labelNUMERO: TLabel;
     labelORCAMENTO_FORMATO_NOME: TLabel;
     labelORCAMENTO_OBSER: TLabel;
     labelORCAMENTO_PASTA: TLabel;
-    labelSIGLA: TLabel;
     panelCTO_COM: TPanel;
     panelCTO_FIN: TPanel;
     panelCTO_FRETE: TPanel;
@@ -117,6 +68,55 @@ type
     panelOpcoesA: TPanel;
     tabCadastro: TTabSheet;
     tabOpcoes: TTabSheet;
+    actCustos: TAction;
+    cardCustos: TCard;
+    groupCusto: TGroupBox;
+    labelID_EMPRESA_GRUPO: TLabel;
+    labelNOME: TLabel;
+    labelFANTASIA: TLabel;
+    labelSIGLA: TLabel;
+    labelCNPJ: TLabel;
+    labelIE: TLabel;
+    labelID_ENQUADRAMENTO: TLabel;
+    labelDATA_FUNDACAO: TLabel;
+    labelLOOGRADOURO: TLabel;
+    labelNUMERO: TLabel;
+    labelCOMPLEMENTO: TLabel;
+    labelBAIRRO: TLabel;
+    labelCEP: TLabel;
+    labelID_CIDADE: TLabel;
+    labelEMAIL: TLabel;
+    labelLOGOTIPO: TLabel;
+    labelEMAIL_PED: TLabel;
+    labelEMAIL_NFE: TLabel;
+    imageCNPJError: TImage;
+    buttonConsultaCNPJ: TBitBtn;
+    dbeditNOME: TDBEdit;
+    dbeditID_EMPRESA_GRUPO: TDBEdit;
+    editEMPRESA_GRUPO: TEdit;
+    dbeditCNPJ: TDBEdit;
+    dbeditIE: TDBEdit;
+    dbdateDATA_FUNDACAO: TJvDBDateEdit;
+    dbcomboboxID_ENQUADRAMENTO: TDBComboBox;
+    dbeditFANTASIA: TDBEdit;
+    dbeditSIGLA: TDBEdit;
+    dbeditLOGRADOURO: TDBEdit;
+    dbeditNUMERO: TDBEdit;
+    dbeditCOMPLEMENTO: TDBEdit;
+    dbeditBAIRRO: TDBEdit;
+    dbeditCEP: TDBEdit;
+    dbeditID_CIDADE: TDBEdit;
+    editCIDADE: TEdit;
+    dbeditTEL1_NUM: TDBEdit;
+    dbeditTEL2_NUM: TDBEdit;
+    dbeditTEL3_NUM: TDBEdit;
+    dbeditEMAIL: TDBEdit;
+    dbimageLOGOTIPO: TDBImage;
+    dbeditEMAIL_NFE: TDBEdit;
+    dbeditEMAIL_PED: TDBEdit;
+    buttonLOGOTIPOClear: TBitBtn;
+    buttonLOOGOTIPOSelect: TBitBtn;
+    labelTelefone: TLabel;
     procedure buttonConsultaCNPJClick(Sender: TObject);
     procedure buttonLOGOTIPOClearClick(Sender: TObject);
     procedure buttonLOOGOTIPOSelectClick(Sender: TObject);
@@ -219,11 +219,8 @@ begin
     .Field(dbeditORCAMENTO_PASTA)
     .Field(dbeditSIGLA)
     .Field(dbeditTEL1_NUM)
-    .Field(dbeditTEL1_ROT)
     .Field(dbeditTEL2_NUM)
-    .Field(dbeditTEL2_ROT)
     .Field(dbeditTEL3_NUM)
-    .Field(dbeditTEL3_ROT)
     .Field(dbimageLOGOTIPO)
     .Field(dbmemoORCAMENTO_OBSER);
 end;

@@ -126,11 +126,12 @@ uses
 {$R *.dfm}
 
 procedure TViewMenu.actMenuExecute(Sender: TObject);
-var
-  LCaption: string;
+//var
+//  LCaption: string;
 begin
-  LCaption := Manager.MappingName(TAction(Sender).Name);
-  UComponent.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
+  Manager.CardChange(cardpanelMenu,TAction(Sender).Name);
+//  LCaption := Manager.MappingName(TAction(Sender).Name);
+//  UComponent.CardPanel(cardpanelMenu).CardChange(Concat('card',LCaption));
 end;
 
 procedure TViewMenu.actMappingFormExecute(Sender: TObject);

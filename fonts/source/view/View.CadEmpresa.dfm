@@ -1,9 +1,9 @@
 inherited ViewCadEmpresa: TViewCadEmpresa
   Caption = 'Empresa'
-  ClientHeight = 472
+  ClientHeight = 469
   ClientWidth = 1005
   ExplicitWidth = 1021
-  ExplicitHeight = 511
+  ExplicitHeight = 508
   TextHeight = 15
   inherited panelToolBarFundo: TPanel
     Width = 1005
@@ -17,6 +17,12 @@ inherited ViewCadEmpresa: TViewCadEmpresa
       inherited panelTbHelp: TPanel
         Left = 903
         ExplicitLeft = 903
+        inherited panelLegenda: TPanel
+          inherited labelAcao: TLabel
+            Width = 66
+            Height = 17
+          end
+        end
       end
       inherited buttonGerarId: TBitBtn
         Visible = False
@@ -27,9 +33,9 @@ inherited ViewCadEmpresa: TViewCadEmpresa
     end
   end
   inherited panelControleFundo: TPanel
-    Top = 423
+    Top = 420
     Width = 1005
-    ExplicitTop = 423
+    ExplicitTop = 420
     ExplicitWidth = 1005
     inherited panelCtrl: TPanel
       Width = 1003
@@ -37,50 +43,505 @@ inherited ViewCadEmpresa: TViewCadEmpresa
     end
   end
   inherited panelLine02: TPanel
-    Top = 419
+    Top = 416
     Width = 1005
-    ExplicitTop = 419
+    ExplicitTop = 416
     ExplicitWidth = 1005
   end
   inherited panelbarCadastro: TPanel
-    Top = 397
+    Top = 394
     Width = 1005
-    ExplicitTop = 397
+    ExplicitTop = 394
     ExplicitWidth = 1005
     inherited labelStbarCadastro: TLabel
       Width = 1005
+      Height = 19
     end
   end
-  inherited pageCadastro: TPageControl
-    Width = 999
-    Height = 351
-    ActivePage = tabCadastro
-    ExplicitWidth = 999
-    ExplicitHeight = 351
-    object tabCadastro: TTabSheet
-      CustomHint = BalloonHint
-      Caption = '1.Cadastro'
-      object groupDadosPrincipais: TGroupBox
-        AlignWithMargins = True
-        Left = 3
-        Top = 3
-        Width = 985
-        Height = 315
-        CustomHint = BalloonHint
-        Align = alClient
-        Caption = '  Dados principais  '
-        Color = clBtnFace
-        DefaultHeaderFont = False
-        HeaderFont.Charset = DEFAULT_CHARSET
-        HeaderFont.Color = 4143160
-        HeaderFont.Height = -12
-        HeaderFont.Name = 'Segoe UI'
-        HeaderFont.Style = [fsBold]
-        ParentColor = False
-        TabOrder = 0
+  inherited panelmenuCadastro: TPanel
+    Width = 1005
+    ExplicitWidth = 1005
+    inherited lineCadastro: TPanel
+      Width = 1005
+      ExplicitWidth = 1005
+    end
+    inherited menuCadastro: TCategoryButtons
+      Width = 1005
+      Categories = <
+        item
+          Color = 16053492
+          Collapsed = False
+          Items = <
+            item
+              Action = actCadastro
+            end
+            item
+              Action = actCustos
+            end>
+          VisibleGutter = False
+        end>
+      ExplicitLeft = 0
+      ExplicitWidth = 1005
+      ExplicitHeight = 29
+    end
+  end
+  inherited cardpanelCadastro: TCardPanel
+    Width = 1005
+    Height = 324
+    ExplicitLeft = 0
+    ExplicitTop = 70
+    ExplicitWidth = 1005
+    ExplicitHeight = 324
+    inherited cadrPageControl: TCard
+      Width = 1005
+      Height = 324
+      ExplicitWidth = 1005
+      ExplicitHeight = 324
+      inherited pageCadastro: TPageControl
+        Width = 999
+        Height = 318
+        ActivePage = tabOpcoes
+        ExplicitLeft = 3
+        ExplicitTop = 3
+        ExplicitWidth = 999
+        ExplicitHeight = 318
+        object tabCadastro: TTabSheet
+          CustomHint = BalloonHint
+          Caption = '1.Cadastro'
+        end
+        object tabOpcoes: TTabSheet
+          CustomHint = BalloonHint
+          Caption = '2.Op'#231#245'es'
+          ImageIndex = 1
+          object panelOpcoesA: TPanel
+            Left = 0
+            Top = 0
+            Width = 991
+            Height = 201
+            CustomHint = BalloonHint
+            Align = alTop
+            BevelOuter = bvNone
+            TabOrder = 0
+            object groupOpcoesOrcamento: TGroupBox
+              AlignWithMargins = True
+              Left = 472
+              Top = 3
+              Width = 516
+              Height = 195
+              CustomHint = BalloonHint
+              Align = alRight
+              Caption = '  Op'#231#245'es do Or'#231'amento  '
+              DefaultHeaderFont = False
+              HeaderFont.Charset = DEFAULT_CHARSET
+              HeaderFont.Color = 4143160
+              HeaderFont.Height = -12
+              HeaderFont.Name = 'Segoe UI Semibold'
+              HeaderFont.Style = [fsBold]
+              TabOrder = 0
+              object labelORCAMENTO_PASTA: TLabel
+                Left = 10
+                Top = 20
+                Width = 174
+                Height = 15
+                CustomHint = BalloonHint
+                Caption = 'Pasta de or'#231'amentos (salvar em:)'
+              end
+              object labelORCAMENTO_FORMATO_NOME: TLabel
+                Left = 10
+                Top = 60
+                Width = 122
+                Height = 15
+                CustomHint = BalloonHint
+                Caption = 'Formato nome arquivo'
+              end
+              object labelORCAMENTO_OBSER: TLabel
+                Left = 10
+                Top = 100
+                Width = 145
+                Height = 15
+                CustomHint = BalloonHint
+                Caption = 'Observa'#231#245'es do or'#231'amento'
+              end
+              object dbeditORCAMENTO_PASTA: TDBEdit
+                Left = 10
+                Top = 35
+                Width = 475
+                Height = 23
+                CustomHint = BalloonHint
+                TabOrder = 0
+              end
+              object dbmemoORCAMENTO_OBSER: TDBMemo
+                Left = 10
+                Top = 115
+                Width = 500
+                Height = 65
+                CustomHint = BalloonHint
+                TabOrder = 3
+              end
+              object dbeditORCAMENTO_ARQ_PREFIX: TDBEdit
+                Left = 10
+                Top = 75
+                Width = 145
+                Height = 23
+                CustomHint = BalloonHint
+                TabOrder = 2
+              end
+              object buttonOpenFolder: TBitBtn
+                Left = 485
+                Top = 34
+                Width = 25
+                Height = 25
+                CustomHint = BalloonHint
+                Glyph.Data = {
+                  36030000424D3603000000000000360000002800000010000000100000000100
+                  18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF64CBF36FD7FD
+                  69D7FF62D5FF5CD3FF55D1FF4ECFFF48CCFF41CAFF3BC8FF34C7FF2EC5FF28C4
+                  FF62D1FFFFFFFFFFFFFF41B2DE7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53
+                  D1FF4CCFFF45CDFF3ECBFF37C9FF30C7FF2AC5FFEAF9FFFFFFFF1B9CD084DFFF
+                  7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9
+                  FF30C7FFA0E5FFFFFFFF139DD48FDDFA84DFFF7DDDFF76DBFF6FD9FF68D7FF61
+                  D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9FF54D1FFFFFFFF15A3D998DCF7
+                  8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CD
+                  FF3ECBFF37C9FFD9F5FF17A9E09CDCF699E5FF8BE1FF84DFFF7DDDFF76DBFF6F
+                  D9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF90E1FF17AFE59EDDF7
+                  B8EDFF92E3FF8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1
+                  FF4CCFFF45CDFF52D1FF18B5ECA0E0F9D9F3FFAFEAFFA6E7FFA0E6FF9BE5FF95
+                  E3FF8FE1FF89DFFF83DEFF77D9FF4CCAFC5DD0FD7CDCFFA0E6FF1BBCF283DAFA
+                  DCF3FFD9F1FFD6F1FFD4F0FFD2F0FFCFF0FFCDEFFFCAEEFFC8EDFFACE2FF27B4
+                  FA77D0FBFFFFFFFFFFFF1CC0F710BCF75ACCFB60CDFC5ECCFC5CCAFC59C9FD58
+                  C8FD55C8FD53C6FD50C5FD4CC3FE11B0FC8CD9FEFFFFFFFFFFFF1DC1F710BDF7
+                  0FBCF70EBAF80DB9F80DB8F93DC5FAA3E3FDADE6FDADE6FDADE5FEACE5FEB6E7
+                  FEF8FDFFFFFFFFFFFFFF6AD7F921C2F820C1F81FC0F825C0F97EDAFBF9FDFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+                  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+                TabOrder = 1
+                OnClick = buttonOpenFolderClick
+              end
+            end
+            object groupMargens: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 3
+              Width = 463
+              Height = 195
+              CustomHint = BalloonHint
+              Align = alClient
+              Caption = '  Margens e valores para c'#225'lculo de custo  '
+              DefaultHeaderFont = False
+              HeaderFont.Charset = DEFAULT_CHARSET
+              HeaderFont.Color = 4143160
+              HeaderFont.Height = -12
+              HeaderFont.Name = 'Segoe UI Semibold'
+              HeaderFont.Style = []
+              TabOrder = 1
+              object panelCTO_OPER: TPanel
+                Left = 10
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 0
+                object labelCTO_OPER: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Operacional'
+                  ExplicitWidth = 64
+                end
+                object labelCTO_OPER_V: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 6
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '$'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_OPER: TDBEdit
+                  AlignWithMargins = True
+                  Left = 10
+                  Top = 15
+                  Width = 56
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+              object panelCTO_COM: TPanel
+                Left = 84
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 1
+                object labelCTO_COM: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Comiss'#227'o'
+                  ExplicitWidth = 52
+                end
+                object labelCTO_COM_P: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 10
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '%'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_COM: TDBEdit
+                  AlignWithMargins = True
+                  Left = 14
+                  Top = 15
+                  Width = 52
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+              object panelCTO_FRETE: TPanel
+                Left = 158
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 2
+                object labelCTO_FRETE: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Frete'
+                  ExplicitWidth = 26
+                end
+                object labelCTO_FRETE_P: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 10
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '%'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_FRETE: TDBEdit
+                  AlignWithMargins = True
+                  Left = 14
+                  Top = 15
+                  Width = 52
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+              object panelCTO_FIN: TPanel
+                Left = 232
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 3
+                object labelCTO_FIN: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Financeiro'
+                  ExplicitWidth = 55
+                end
+                object labelCTO_FIN_P: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 10
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '%'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_FIN: TDBEdit
+                  AlignWithMargins = True
+                  Left = 14
+                  Top = 15
+                  Width = 52
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+              object panelCTO_LUCRO: TPanel
+                Left = 306
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 4
+                object labelCTO_LUCRO: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Lucro'
+                  ExplicitWidth = 30
+                end
+                object labelCTO_LUCRO_P: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 10
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '%'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_LUCRO: TDBEdit
+                  AlignWithMargins = True
+                  Left = 14
+                  Top = 15
+                  Width = 52
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+              object panelCTO_MAR_NEG: TPanel
+                Left = 380
+                Top = 18
+                Width = 73
+                Height = 45
+                CustomHint = BalloonHint
+                BevelKind = bkFlat
+                BevelOuter = bvNone
+                TabOrder = 5
+                object labelCTO_MAR_NEG: TLabel
+                  Left = 0
+                  Top = 0
+                  Width = 69
+                  Height = 15
+                  Margins.Bottom = 0
+                  CustomHint = BalloonHint
+                  Align = alTop
+                  Caption = 'Marg. Neg.'
+                  ExplicitWidth = 59
+                end
+                object labelCTO_MAR_NEG_P: TLabel
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 15
+                  Width = 10
+                  Height = 23
+                  Margins.Top = 0
+                  Margins.Right = 0
+                  CustomHint = BalloonHint
+                  Align = alLeft
+                  Caption = '%'
+                  Layout = tlCenter
+                  ExplicitHeight = 15
+                end
+                object dbeditCTO_MAR_NEG: TDBEdit
+                  AlignWithMargins = True
+                  Left = 14
+                  Top = 15
+                  Width = 52
+                  Height = 23
+                  Margins.Left = 1
+                  Margins.Top = 0
+                  CustomHint = BalloonHint
+                  Align = alClient
+                  TabOrder = 0
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+    inherited cardCadastro: TCard
+      Width = 1005
+      Height = 324
+      Caption = 'Cadastro'
+      ExplicitWidth = 1005
+      ExplicitHeight = 324
+      inherited groupCadastro: TGroupBox
+        Width = 999
+        Height = 318
+        ExplicitLeft = 3
+        ExplicitTop = 3
+        ExplicitWidth = 999
+        ExplicitHeight = 318
         object labelID_EMPRESA_GRUPO: TLabel
           Left = 10
-          Top = 20
+          Top = 17
           Width = 97
           Height = 15
           CustomHint = BalloonHint
@@ -94,79 +555,79 @@ inherited ViewCadEmpresa: TViewCadEmpresa
         end
         object labelNOME: TLabel
           Left = 10
-          Top = 60
+          Top = 57
           Width = 65
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Raz'#227'o Social'
         end
         object labelFANTASIA: TLabel
-          Left = 432
-          Top = 60
+          Left = 430
+          Top = 57
           Width = 43
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Fantasia'
         end
         object labelSIGLA: TLabel
-          Left = 738
-          Top = 60
+          Left = 734
+          Top = 57
           Width = 25
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Sigla'
         end
         object labelCNPJ: TLabel
-          Left = 267
-          Top = 20
+          Left = 265
+          Top = 17
           Width = 27
           Height = 15
           CustomHint = BalloonHint
           Caption = 'CNPJ'
         end
         object labelIE: TLabel
-          Left = 432
-          Top = 20
+          Left = 430
+          Top = 17
           Width = 71
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Insc. Estadual'
         end
         object labelID_ENQUADRAMENTO: TLabel
-          Left = 644
-          Top = 20
+          Left = 640
+          Top = 17
           Width = 85
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Enquadramento'
         end
         object labelDATA_FUNDACAO: TLabel
-          Left = 558
-          Top = 20
+          Left = 555
+          Top = 17
           Width = 79
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Data Funda'#231#227'o'
         end
         object labelLOOGRADOURO: TLabel
-          Left = 116
-          Top = 100
+          Left = 115
+          Top = 97
           Width = 49
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Endere'#231'o'
         end
         object labelNUMERO: TLabel
-          Left = 513
-          Top = 100
+          Left = 510
+          Top = 97
           Width = 44
           Height = 15
           CustomHint = BalloonHint
           Caption = 'N'#250'mero'
         end
         object labelCOMPLEMENTO: TLabel
-          Left = 589
-          Top = 100
+          Left = 585
+          Top = 97
           Width = 77
           Height = 15
           CustomHint = BalloonHint
@@ -174,7 +635,7 @@ inherited ViewCadEmpresa: TViewCadEmpresa
         end
         object labelBAIRRO: TLabel
           Left = 10
-          Top = 140
+          Top = 137
           Width = 31
           Height = 15
           CustomHint = BalloonHint
@@ -182,7 +643,7 @@ inherited ViewCadEmpresa: TViewCadEmpresa
         end
         object labelCEP: TLabel
           Left = 10
-          Top = 100
+          Top = 97
           Width = 21
           Height = 15
           CustomHint = BalloonHint
@@ -190,39 +651,39 @@ inherited ViewCadEmpresa: TViewCadEmpresa
         end
         object labelID_CIDADE: TLabel
           Left = 389
-          Top = 140
+          Top = 137
           Width = 37
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Cidade'
         end
         object labelEMAIL: TLabel
-          Left = 180
-          Top = 180
+          Left = 10
+          Top = 217
           Width = 34
           Height = 15
           CustomHint = BalloonHint
           Caption = 'E-mail'
         end
         object labelLOGOTIPO: TLabel
-          Left = 652
-          Top = 180
+          Left = 648
+          Top = 177
           Width = 48
           Height = 15
           CustomHint = BalloonHint
           Caption = 'Logotipo'
         end
         object labelEMAIL_PED: TLabel
-          Left = 180
-          Top = 260
+          Left = 330
+          Top = 217
           Width = 124
           Height = 15
           CustomHint = BalloonHint
           Caption = 'E-mail Pedido (receber)'
         end
         object labelEMAIL_NFE: TLabel
-          Left = 180
-          Top = 220
+          Left = 330
+          Top = 177
           Width = 113
           Height = 15
           CustomHint = BalloonHint
@@ -255,9 +716,17 @@ inherited ViewCadEmpresa: TViewCadEmpresa
             0000000049454E44AE426082}
           Visible = False
         end
+        object labelTelefone: TLabel
+          Left = 10
+          Top = 177
+          Width = 44
+          Height = 15
+          CustomHint = BalloonHint
+          Caption = 'Telefone'
+        end
         object buttonConsultaCNPJ: TBitBtn
-          Left = 397
-          Top = 34
+          Left = 395
+          Top = 31
           Width = 25
           Height = 25
           CustomHint = BalloonHint
@@ -288,12 +757,12 @@ inherited ViewCadEmpresa: TViewCadEmpresa
             FFFFFFFFFFFFFFFFFFF6EDDBEBD6ADEFDEBDFEFDFAFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-          TabOrder = 3
+          TabOrder = 0
           OnClick = buttonConsultaCNPJClick
         end
         object dbeditNOME: TDBEdit
           Left = 10
-          Top = 75
+          Top = 72
           Width = 417
           Height = 23
           CustomHint = BalloonHint
@@ -304,22 +773,22 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           Font.Name = 'Segoe UI Semibold'
           Font.Style = []
           ParentFont = False
-          TabOrder = 7
+          TabOrder = 1
         end
         object dbeditID_EMPRESA_GRUPO: TDBEdit
           Left = 10
-          Top = 35
+          Top = 32
           Width = 50
           Height = 23
           CustomHint = BalloonHint
-          TabOrder = 0
+          TabOrder = 2
           OnEnter = editIdEnter
           OnExit = editIdExit
           OnKeyDown = editIdKeyDown
         end
         object editEMPRESA_GRUPO: TEdit
-          Left = 61
-          Top = 35
+          Left = 60
+          Top = 32
           Width = 200
           Height = 23
           Cursor = crHandPoint
@@ -327,29 +796,29 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           TabStop = False
           CharCase = ecUpperCase
           Color = 16766122
-          TabOrder = 1
+          TabOrder = 3
         end
         object dbeditCNPJ: TDBEdit
-          Left = 267
-          Top = 35
+          Left = 265
+          Top = 32
           Width = 130
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 2
-          OnKeyPress = editOnlyNumberKeyPress
-        end
-        object dbeditIE: TDBEdit
-          Left = 432
-          Top = 35
-          Width = 120
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 4
           OnKeyPress = editOnlyNumberKeyPress
         end
+        object dbeditIE: TDBEdit
+          Left = 430
+          Top = 32
+          Width = 120
+          Height = 23
+          CustomHint = BalloonHint
+          TabOrder = 5
+          OnKeyPress = editOnlyNumberKeyPress
+        end
         object dbdateDATA_FUNDACAO: TJvDBDateEdit
-          Left = 558
-          Top = 35
+          Left = 555
+          Top = 32
           Width = 80
           Height = 23
           CustomHint = BalloonHint
@@ -357,12 +826,12 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           ShowNullDate = False
           StartOfWeek = Sun
           Weekends = [Sun, Sat]
-          TabOrder = 5
+          TabOrder = 6
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbcomboboxID_ENQUADRAMENTO: TDBComboBox
-          Left = 644
-          Top = 35
+          Left = 640
+          Top = 32
           Width = 145
           Height = 23
           CustomHint = BalloonHint
@@ -372,11 +841,11 @@ inherited ViewCadEmpresa: TViewCadEmpresa
             '1.Geral'
             '2.Simples Nacional'
             '3.N'#227'o se aplica')
-          TabOrder = 6
+          TabOrder = 7
         end
         object dbeditFANTASIA: TDBEdit
-          Left = 432
-          Top = 75
+          Left = 430
+          Top = 72
           Width = 300
           Height = 23
           CustomHint = BalloonHint
@@ -384,8 +853,8 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           TabOrder = 8
         end
         object dbeditSIGLA: TDBEdit
-          Left = 738
-          Top = 75
+          Left = 734
+          Top = 72
           Width = 51
           Height = 23
           CustomHint = BalloonHint
@@ -393,53 +862,53 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           TabOrder = 9
         end
         object dbeditLOGRADOURO: TDBEdit
-          Left = 116
-          Top = 115
+          Left = 115
+          Top = 112
           Width = 391
+          Height = 23
+          CustomHint = BalloonHint
+          CharCase = ecUpperCase
+          TabOrder = 10
+        end
+        object dbeditNUMERO: TDBEdit
+          Left = 510
+          Top = 112
+          Width = 70
           Height = 23
           CustomHint = BalloonHint
           CharCase = ecUpperCase
           TabOrder = 11
         end
-        object dbeditNUMERO: TDBEdit
-          Left = 513
-          Top = 115
-          Width = 70
+        object dbeditCOMPLEMENTO: TDBEdit
+          Left = 585
+          Top = 112
+          Width = 200
           Height = 23
           CustomHint = BalloonHint
           CharCase = ecUpperCase
           TabOrder = 12
         end
-        object dbeditCOMPLEMENTO: TDBEdit
-          Left = 589
-          Top = 115
-          Width = 200
+        object dbeditBAIRRO: TDBEdit
+          Left = 10
+          Top = 152
+          Width = 374
           Height = 23
           CustomHint = BalloonHint
           CharCase = ecUpperCase
           TabOrder = 13
         end
-        object dbeditBAIRRO: TDBEdit
-          Left = 10
-          Top = 155
-          Width = 374
-          Height = 23
-          CustomHint = BalloonHint
-          CharCase = ecUpperCase
-          TabOrder = 14
-        end
         object dbeditCEP: TDBEdit
           Left = 10
-          Top = 115
+          Top = 112
           Width = 100
           Height = 23
           CustomHint = BalloonHint
-          TabOrder = 10
+          TabOrder = 14
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditID_CIDADE: TDBEdit
           Left = 389
-          Top = 155
+          Top = 152
           Width = 100
           Height = 23
           CustomHint = BalloonHint
@@ -449,8 +918,8 @@ inherited ViewCadEmpresa: TViewCadEmpresa
           OnKeyDown = editIdKeyDown
         end
         object editCIDADE: TEdit
-          Left = 489
-          Top = 155
+          Left = 485
+          Top = 152
           Width = 300
           Height = 23
           Cursor = crHandPoint
@@ -462,73 +931,73 @@ inherited ViewCadEmpresa: TViewCadEmpresa
         end
         object dbeditTEL1_NUM: TDBEdit
           Left = 10
-          Top = 195
-          Width = 135
+          Top = 192
+          Width = 100
+          Height = 23
+          CustomHint = BalloonHint
+          TabOrder = 17
+          OnChange = editTelefoneChange
+          OnKeyPress = editOnlyNumberKeyPress
+        end
+        object dbeditTEL2_NUM: TDBEdit
+          Left = 110
+          Top = 192
+          Width = 100
           Height = 23
           CustomHint = BalloonHint
           TabOrder = 18
           OnChange = editTelefoneChange
           OnKeyPress = editOnlyNumberKeyPress
         end
-        object dbeditTEL2_NUM: TDBEdit
-          Left = 10
-          Top = 235
-          Width = 135
-          Height = 23
-          CustomHint = BalloonHint
-          TabOrder = 20
-          OnChange = editTelefoneChange
-          OnKeyPress = editOnlyNumberKeyPress
-        end
         object dbeditTEL3_NUM: TDBEdit
-          Left = 10
-          Top = 275
-          Width = 135
+          Left = 210
+          Top = 192
+          Width = 100
           Height = 23
           CustomHint = BalloonHint
-          TabOrder = 22
+          TabOrder = 19
           OnChange = editTelefoneChange
           OnKeyPress = editOnlyNumberKeyPress
         end
         object dbeditEMAIL: TDBEdit
-          Left = 180
-          Top = 195
-          Width = 402
+          Left = 10
+          Top = 232
+          Width = 300
+          Height = 23
+          CustomHint = BalloonHint
+          CharCase = ecLowerCase
+          TabOrder = 20
+        end
+        object dbimageLOGOTIPO: TDBImage
+          Left = 648
+          Top = 192
+          Width = 137
+          Height = 99
+          CustomHint = BalloonHint
+          TabOrder = 21
+          TabStop = False
+        end
+        object dbeditEMAIL_NFE: TDBEdit
+          Left = 330
+          Top = 232
+          Width = 250
+          Height = 23
+          CustomHint = BalloonHint
+          CharCase = ecLowerCase
+          TabOrder = 22
+        end
+        object dbeditEMAIL_PED: TDBEdit
+          Left = 330
+          Top = 192
+          Width = 250
           Height = 23
           CustomHint = BalloonHint
           CharCase = ecLowerCase
           TabOrder = 23
         end
-        object dbimageLOGOTIPO: TDBImage
-          Left = 652
-          Top = 195
-          Width = 137
-          Height = 99
-          CustomHint = BalloonHint
-          TabOrder = 28
-          TabStop = False
-        end
-        object dbeditEMAIL_NFE: TDBEdit
-          Left = 180
-          Top = 275
-          Width = 402
-          Height = 23
-          CustomHint = BalloonHint
-          CharCase = ecLowerCase
-          TabOrder = 25
-        end
-        object dbeditEMAIL_PED: TDBEdit
-          Left = 180
-          Top = 235
-          Width = 402
-          Height = 23
-          CustomHint = BalloonHint
-          CharCase = ecLowerCase
-          TabOrder = 24
-        end
         object buttonLOGOTIPOClear: TBitBtn
-          Left = 627
-          Top = 219
+          Left = 623
+          Top = 216
           Width = 25
           Height = 25
           Hint = 'Limpar logotipo'
@@ -560,12 +1029,12 @@ inherited ViewCadEmpresa: TViewCadEmpresa
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE8D0A0DEBC
             78FBF7EEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-          TabOrder = 27
+          TabOrder = 24
           OnClick = buttonLOGOTIPOClearClick
         end
         object buttonLOOGOTIPOSelect: TBitBtn
-          Left = 627
-          Top = 195
+          Left = 623
+          Top = 192
           Width = 25
           Height = 25
           Hint = 'Selecionar logotipo'
@@ -597,455 +1066,45 @@ inherited ViewCadEmpresa: TViewCadEmpresa
             E4C891D6AC58D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D5AA55D6AC
             58E4C992FEFEFCFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-          TabOrder = 26
+          TabOrder = 25
           OnClick = buttonLOOGOTIPOSelectClick
-        end
-        object dbeditTEL1_ROT: TDBEdit
-          Left = 10
-          Top = 180
-          Width = 121
-          Height = 13
-          Cursor = crArrow
-          CustomHint = BalloonHint
-          TabStop = False
-          AutoSize = False
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BorderStyle = bsNone
-          TabOrder = 17
-        end
-        object dbeditTEL2_ROT: TDBEdit
-          Left = 10
-          Top = 220
-          Width = 121
-          Height = 13
-          Cursor = crArrow
-          CustomHint = BalloonHint
-          TabStop = False
-          AutoSize = False
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BorderStyle = bsNone
-          TabOrder = 19
-        end
-        object dbeditTEL3_ROT: TDBEdit
-          Left = 10
-          Top = 260
-          Width = 121
-          Height = 13
-          Cursor = crArrow
-          CustomHint = BalloonHint
-          TabStop = False
-          AutoSize = False
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BorderStyle = bsNone
-          TabOrder = 21
         end
       end
     end
-    object tabOpcoes: TTabSheet
+    object cardCustos: TCard
+      Left = 0
+      Top = 0
+      Width = 1005
+      Height = 324
       CustomHint = BalloonHint
-      Caption = '2.Op'#231#245'es'
-      ImageIndex = 1
-      object panelOpcoesA: TPanel
-        Left = 0
-        Top = 0
-        Width = 991
-        Height = 201
+      Caption = 'Custos'
+      CardIndex = 2
+      TabOrder = 2
+      object groupCusto: TGroupBox
+        AlignWithMargins = True
+        Left = 3
+        Top = 3
+        Width = 999
+        Height = 318
         CustomHint = BalloonHint
-        Align = alTop
-        BevelOuter = bvNone
+        Align = alClient
+        Caption = '  Custos  '
+        Color = clBtnFace
+        DefaultHeaderFont = False
+        HeaderFont.Charset = DEFAULT_CHARSET
+        HeaderFont.Color = 4143160
+        HeaderFont.Height = -12
+        HeaderFont.Name = 'Segoe UI'
+        HeaderFont.Style = [fsBold]
+        ParentColor = False
         TabOrder = 0
-        object groupOpcoesOrcamento: TGroupBox
-          AlignWithMargins = True
-          Left = 472
-          Top = 3
-          Width = 516
-          Height = 195
-          CustomHint = BalloonHint
-          Align = alRight
-          Caption = '  Op'#231#245'es do Or'#231'amento  '
-          DefaultHeaderFont = False
-          HeaderFont.Charset = DEFAULT_CHARSET
-          HeaderFont.Color = 4143160
-          HeaderFont.Height = -12
-          HeaderFont.Name = 'Segoe UI Semibold'
-          HeaderFont.Style = [fsBold]
-          TabOrder = 0
-          object labelORCAMENTO_PASTA: TLabel
-            Left = 10
-            Top = 20
-            Width = 174
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Pasta de or'#231'amentos (salvar em:)'
-          end
-          object labelORCAMENTO_FORMATO_NOME: TLabel
-            Left = 10
-            Top = 60
-            Width = 122
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Formato nome arquivo'
-          end
-          object labelORCAMENTO_OBSER: TLabel
-            Left = 10
-            Top = 100
-            Width = 145
-            Height = 15
-            CustomHint = BalloonHint
-            Caption = 'Observa'#231#245'es do or'#231'amento'
-          end
-          object dbeditORCAMENTO_PASTA: TDBEdit
-            Left = 10
-            Top = 35
-            Width = 475
-            Height = 23
-            CustomHint = BalloonHint
-            TabOrder = 0
-          end
-          object dbmemoORCAMENTO_OBSER: TDBMemo
-            Left = 10
-            Top = 115
-            Width = 500
-            Height = 65
-            CustomHint = BalloonHint
-            TabOrder = 3
-          end
-          object dbeditORCAMENTO_ARQ_PREFIX: TDBEdit
-            Left = 10
-            Top = 75
-            Width = 145
-            Height = 23
-            CustomHint = BalloonHint
-            TabOrder = 2
-          end
-          object buttonOpenFolder: TBitBtn
-            Left = 485
-            Top = 34
-            Width = 25
-            Height = 25
-            CustomHint = BalloonHint
-            Glyph.Data = {
-              36030000424D3603000000000000360000002800000010000000100000000100
-              18000000000000030000C20E0000C20E00000000000000000000FFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF64CBF36FD7FD
-              69D7FF62D5FF5CD3FF55D1FF4ECFFF48CCFF41CAFF3BC8FF34C7FF2EC5FF28C4
-              FF62D1FFFFFFFFFFFFFF41B2DE7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53
-              D1FF4CCFFF45CDFF3ECBFF37C9FF30C7FF2AC5FFEAF9FFFFFFFF1B9CD084DFFF
-              7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9
-              FF30C7FFA0E5FFFFFFFF139DD48FDDFA84DFFF7DDDFF76DBFF6FD9FF68D7FF61
-              D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF37C9FF54D1FFFFFFFF15A3D998DCF7
-              8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CD
-              FF3ECBFF37C9FFD9F5FF17A9E09CDCF699E5FF8BE1FF84DFFF7DDDFF76DBFF6F
-              D9FF68D7FF61D5FF5AD3FF53D1FF4CCFFF45CDFF3ECBFF90E1FF17AFE59EDDF7
-              B8EDFF92E3FF8BE1FF84DFFF7DDDFF76DBFF6FD9FF68D7FF61D5FF5AD3FF53D1
-              FF4CCFFF45CDFF52D1FF18B5ECA0E0F9D9F3FFAFEAFFA6E7FFA0E6FF9BE5FF95
-              E3FF8FE1FF89DFFF83DEFF77D9FF4CCAFC5DD0FD7CDCFFA0E6FF1BBCF283DAFA
-              DCF3FFD9F1FFD6F1FFD4F0FFD2F0FFCFF0FFCDEFFFCAEEFFC8EDFFACE2FF27B4
-              FA77D0FBFFFFFFFFFFFF1CC0F710BCF75ACCFB60CDFC5ECCFC5CCAFC59C9FD58
-              C8FD55C8FD53C6FD50C5FD4CC3FE11B0FC8CD9FEFFFFFFFFFFFF1DC1F710BDF7
-              0FBCF70EBAF80DB9F80DB8F93DC5FAA3E3FDADE6FDADE6FDADE5FEACE5FEB6E7
-              FEF8FDFFFFFFFFFFFFFF6AD7F921C2F820C1F81FC0F825C0F97EDAFBF9FDFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-            TabOrder = 1
-            OnClick = buttonOpenFolderClick
-          end
-        end
-        object groupMargens: TGroupBox
-          AlignWithMargins = True
-          Left = 3
-          Top = 3
-          Width = 463
-          Height = 195
-          CustomHint = BalloonHint
-          Align = alClient
-          Caption = '  Margens e valores para c'#225'lculo de custo  '
-          DefaultHeaderFont = False
-          HeaderFont.Charset = DEFAULT_CHARSET
-          HeaderFont.Color = 4143160
-          HeaderFont.Height = -12
-          HeaderFont.Name = 'Segoe UI Semibold'
-          HeaderFont.Style = []
-          TabOrder = 1
-          object panelCTO_OPER: TPanel
-            Left = 10
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 0
-            object labelCTO_OPER: TLabel
-              Left = 0
-              Top = 0
-              Width = 64
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Operacional'
-            end
-            object labelCTO_OPER_V: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 6
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '$'
-              Layout = tlCenter
-            end
-            object dbeditCTO_OPER: TDBEdit
-              AlignWithMargins = True
-              Left = 10
-              Top = 15
-              Width = 56
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-          object panelCTO_COM: TPanel
-            Left = 84
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 1
-            object labelCTO_COM: TLabel
-              Left = 0
-              Top = 0
-              Width = 52
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Comiss'#227'o'
-            end
-            object labelCTO_COM_P: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 10
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '%'
-              Layout = tlCenter
-            end
-            object dbeditCTO_COM: TDBEdit
-              AlignWithMargins = True
-              Left = 14
-              Top = 15
-              Width = 52
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-          object panelCTO_FRETE: TPanel
-            Left = 158
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 2
-            object labelCTO_FRETE: TLabel
-              Left = 0
-              Top = 0
-              Width = 26
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Frete'
-            end
-            object labelCTO_FRETE_P: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 10
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '%'
-              Layout = tlCenter
-            end
-            object dbeditCTO_FRETE: TDBEdit
-              AlignWithMargins = True
-              Left = 14
-              Top = 15
-              Width = 52
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-          object panelCTO_FIN: TPanel
-            Left = 232
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 3
-            object labelCTO_FIN: TLabel
-              Left = 0
-              Top = 0
-              Width = 55
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Financeiro'
-            end
-            object labelCTO_FIN_P: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 10
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '%'
-              Layout = tlCenter
-            end
-            object dbeditCTO_FIN: TDBEdit
-              AlignWithMargins = True
-              Left = 14
-              Top = 15
-              Width = 52
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-          object panelCTO_LUCRO: TPanel
-            Left = 306
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 4
-            object labelCTO_LUCRO: TLabel
-              Left = 0
-              Top = 0
-              Width = 30
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Lucro'
-            end
-            object labelCTO_LUCRO_P: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 10
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '%'
-              Layout = tlCenter
-            end
-            object dbeditCTO_LUCRO: TDBEdit
-              AlignWithMargins = True
-              Left = 14
-              Top = 15
-              Width = 52
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-          object panelCTO_MAR_NEG: TPanel
-            Left = 380
-            Top = 18
-            Width = 73
-            Height = 45
-            CustomHint = BalloonHint
-            BevelKind = bkFlat
-            BevelOuter = bvNone
-            TabOrder = 5
-            object labelCTO_MAR_NEG: TLabel
-              Left = 0
-              Top = 0
-              Width = 59
-              Height = 15
-              Margins.Bottom = 0
-              CustomHint = BalloonHint
-              Align = alTop
-              Caption = 'Marg. Neg.'
-            end
-            object labelCTO_MAR_NEG_P: TLabel
-              AlignWithMargins = True
-              Left = 3
-              Top = 15
-              Width = 10
-              Height = 15
-              Margins.Top = 0
-              Margins.Right = 0
-              CustomHint = BalloonHint
-              Align = alLeft
-              Caption = '%'
-              Layout = tlCenter
-            end
-            object dbeditCTO_MAR_NEG: TDBEdit
-              AlignWithMargins = True
-              Left = 14
-              Top = 15
-              Width = 52
-              Height = 23
-              Margins.Left = 1
-              Margins.Top = 0
-              CustomHint = BalloonHint
-              Align = alClient
-              TabOrder = 0
-            end
-          end
-        end
       end
+    end
+  end
+  inherited actionCadastro: TActionList
+    object actCustos: TAction
+      Caption = '2.Custos'
+      OnExecute = actMenuExecute
     end
   end
 end

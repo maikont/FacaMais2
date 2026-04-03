@@ -30,7 +30,7 @@ uses
   Vcl.Mask,
   Vcl.Menus,
   Vcl.StdCtrls,
-  View.Base.DB;
+  View.Base.DB, Vcl.WinXPanels, Vcl.CategoryButtons;
 
 type
   TViewBaseDBCad = class(TViewBaseDB)
@@ -58,7 +58,6 @@ type
     labelCadNome: TLabel;
     menuRecCopiar: TMenuItem;
     menuRecursos: TPopupMenu;
-    pageCadastro: TPageControl;
     panelControleFundo: TPanel;
     panelCtrl: TPanel;
     panelCtrlNavegatorLN: TPanel;
@@ -68,6 +67,16 @@ type
     panelTb: TPanel;
     panelTbHelp: TPanel;
     panelToolBarFundo: TPanel;
+    panelmenuCadastro: TPanel;
+    lineCadastro: TPanel;
+    menuCadastro: TCategoryButtons;
+    cardpanelCadastro: TCardPanel;
+    cadrPageControl: TCard;
+    cardCadastro: TCard;
+    pageCadastro: TPageControl;
+    actCadastro: TAction;
+    groupCadastro: TGroupBox;
+    procedure actMenuExecute(Sender: TObject);
     procedure buttonActionClick(Sender: TObject);
     procedure buttonCrudClick(Sender: TObject);
     procedure buttonRecursosClick(Sender: TObject);
@@ -161,6 +170,11 @@ uses
 {$R *.dfm}
 
 {$REGION 'NoComponents Events Implementation'}
+procedure TViewBaseDBCad.actMenuExecute(Sender: TObject);
+begin
+  Manager.CardChange(cardpanelCadastro,TAction(Sender).Name);
+end;
+
 procedure TViewBaseDBCad.buttonActionClick(Sender: TObject);
 begin
   Screen.Cursor := crHourGlass;
