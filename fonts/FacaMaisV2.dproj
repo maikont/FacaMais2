@@ -1,7 +1,7 @@
 ﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{F16E5454-1E80-4D02-9217-B6F9CB2A8BA0}</ProjectGuid>
-        <ProjectVersion>20.1</ProjectVersion>
+        <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <Base>True</Base>
         <Config Condition="'$(Config)'==''">Debug</Config>
@@ -143,17 +143,9 @@
             <Form>ViewSystemSettings</Form>
         </DCCReference>
         <DCCReference Include="source\controller\Controller.Tables.pas"/>
-        <DCCReference Include="source\view\View.CadEmpresaGrupo.pas">
-            <Form>ViewCadEmpresaGrupo</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
         <DCCReference Include="source\controller\Controller.Entidade.pas"/>
         <DCCReference Include="source\controller\Controller.Interfaces.pas"/>
         <DCCReference Include="source\controller\Controller.Mapping.Entity.pas"/>
-        <DCCReference Include="source\view\View.CadEmpresa.pas">
-            <Form>ViewCadEmpresa</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
         <DCCReference Include="source\controller\Controller.Cad.Comum.pas"/>
         <DCCReference Include="source\view\base\View.Base.Browser.pas">
             <Form>ViewBaseBrowser</Form>
@@ -164,13 +156,7 @@
         <DCCReference Include="source\application\App.Browser.Tables.pas"/>
         <DCCReference Include="source\application\App.GetValue.pas"/>
         <DCCReference Include="source\application\App.Manager.pas"/>
-        <DCCReference Include="source\controller\Controller.CadEmpresa.pas"/>
-        <DCCReference Include="source\entidade\Entidade.CadEmpresa.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.CadEmpresa.pas"/>
         <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
-        <DCCReference Include="source\entidade\Entidade.CadEmpresaGrupo.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.CadEmpresaGrupo.pas"/>
-        <DCCReference Include="source\controller\Controller.CadEmpresaGrupo.pas"/>
         <DCCReference Include="source\controller\Controller.Cad.Manager.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
@@ -197,27 +183,16 @@
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp290.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
             </Delphi.Personality>
-            <Deployment Version="4">
+            <Deployment Version="5">
+                <DeployFile LocalName="..\output\system\FacaMaisV2.exe" Configuration="Debug" Class="ProjectOutput"/>
                 <DeployFile LocalName="..\output\system\FacaMaisV2.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>FacaMaisV2.exe</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="lib\icons\fm_blue_128.png" Configuration="Debug" Class="UWP_DelphiLogo150">
-                    <Platform Name="Win32">
-                        <RemoteDir>Assets\</RemoteDir>
-                        <RemoteName>Logo150x150.png</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile LocalName="lib\icons\fm_blue_64.png" Configuration="Debug" Class="UWP_DelphiLogo44">
-                    <Platform Name="Win32">
-                        <RemoteDir>Assets\</RemoteDir>
-                        <RemoteName>Logo44x44.png</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
+                <DeployFile LocalName="lib\icons\fm_blue_128.png" Configuration="Debug" Class="UWP_DelphiLogo150"/>
+                <DeployFile LocalName="lib\icons\fm_blue_64.png" Configuration="Debug" Class="UWP_DelphiLogo44"/>
                 <DeployClass Name="AdditionalDebugSymbols">
                     <Platform Name="iOSSimulator">
                         <Operation>1</Operation>
@@ -230,16 +205,6 @@
                         <Operation>0</Operation>
                     </Platform>
                 </DeployClass>
-                <DeployClass Name="AndroidClasses">
-                    <Platform Name="Android">
-                        <RemoteDir>classes</RemoteDir>
-                        <Operation>64</Operation>
-                    </Platform>
-                    <Platform Name="Android64">
-                        <RemoteDir>classes</RemoteDir>
-                        <Operation>64</Operation>
-                    </Platform>
-                </DeployClass>
                 <DeployClass Name="AndroidFileProvider">
                     <Platform Name="Android">
                         <RemoteDir>res\xml</RemoteDir>
@@ -247,12 +212,6 @@
                     </Platform>
                     <Platform Name="Android64">
                         <RemoteDir>res\xml</RemoteDir>
-                        <Operation>1</Operation>
-                    </Platform>
-                </DeployClass>
-                <DeployClass Name="AndroidGDBServer">
-                    <Platform Name="Android">
-                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
                         <Operation>1</Operation>
                     </Platform>
                 </DeployClass>
@@ -345,6 +304,16 @@
                     </Platform>
                     <Platform Name="Android64">
                         <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV35">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v35</RemoteDir>
                         <Operation>1</Operation>
                     </Platform>
                 </DeployClass>

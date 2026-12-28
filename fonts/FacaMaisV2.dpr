@@ -17,11 +17,9 @@ uses
   View.Menu in 'source\view\system\View.Menu.pas' {ViewMenu},
   View.Settings in 'source\view\system\View.Settings.pas' {ViewSystemSettings},
   Controller.Tables in 'source\controller\Controller.Tables.pas',
-  View.CadEmpresaGrupo in 'source\view\View.CadEmpresaGrupo.pas' {ViewCadEmpresaGrupo},
   Controller.Entidade in 'source\controller\Controller.Entidade.pas',
   Controller.Interfaces in 'source\controller\Controller.Interfaces.pas',
   Controller.Mapping.Entity in 'source\controller\Controller.Mapping.Entity.pas',
-  View.CadEmpresa in 'source\view\View.CadEmpresa.pas' {ViewCadEmpresa},
   Controller.Cad.Comum in 'source\controller\Controller.Cad.Comum.pas',
   View.Base.Browser in 'source\view\base\View.Base.Browser.pas' {ViewBaseBrowser},
   Controller.Cad.ComumKeyDown in 'source\controller\Controller.Cad.ComumKeyDown.pas',
@@ -29,13 +27,7 @@ uses
   App.Browser.Tables in 'source\application\App.Browser.Tables.pas',
   App.GetValue in 'source\application\App.GetValue.pas',
   App.Manager in 'source\application\App.Manager.pas',
-  Controller.CadEmpresa in 'source\controller\Controller.CadEmpresa.pas',
-  Entidade.CadEmpresa in 'source\entidade\Entidade.CadEmpresa.pas',
-  Model.Entidade.CadEmpresa in 'source\model\Model.Entidade.CadEmpresa.pas',
   Model.Entidade.Interfaces in 'source\model\Model.Entidade.Interfaces.pas',
-  Entidade.CadEmpresaGrupo in 'source\entidade\Entidade.CadEmpresaGrupo.pas',
-  Model.Entidade.CadEmpresaGrupo in 'source\model\Model.Entidade.CadEmpresaGrupo.pas',
-  Controller.CadEmpresaGrupo in 'source\controller\Controller.CadEmpresaGrupo.pas',
   Controller.Cad.Manager in 'source\controller\Controller.Cad.Manager.pas';
 
 {$R *.res}

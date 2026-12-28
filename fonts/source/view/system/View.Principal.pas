@@ -19,8 +19,6 @@ interface
 uses
   Winapi.Messages,
   Winapi.Windows,
-  ChromeTabs,
-  ChromeTabsClasses,
   System.Classes,
   System.ImageList,
   System.SysUtils,
@@ -55,7 +53,6 @@ type
     panelSistema: TPanel;
     panelToolbar: TPanel;
     panelToolBarTab: TPanel;
-    tabPrincipal: TChromeTabs;
     procedure ApplicationEventsModalBegin(Sender: TObject);
     procedure ApplicationEventsModalEnd(Sender: TObject);
     procedure buttonSettingClick(Sender: TObject);
@@ -63,8 +60,8 @@ type
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormShow(Sender: TObject);
     procedure mitemInspecionarSQLClick(Sender: TObject);
-    procedure tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
-    procedure tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
+//    procedure tabPrincipalActiveTabChanged(Sender: TObject; ATab: TChromeTab);
+//    procedure tabPrincipalButtonCloseTabClick(Sender: TObject; ATab: TChromeTab; var Close: Boolean);
   private
     { Private declarations }
     function ExitSistem: Boolean;
@@ -87,9 +84,6 @@ implementation
 uses
   App.Manager,
   Model.Connection,
-  Unitool.Base,
-  Unitool.Base.Router,
-  Unitool.Base.Types,
   View.Fundo,
   View.Menu;
 
