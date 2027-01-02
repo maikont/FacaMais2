@@ -110,54 +110,50 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="source\controller\Controller.Cad.Functions.pas"/>
-        <DCCReference Include="source\model\Model.Connection.pas">
+        <DCCReference Include="source\core\controllers\Controller.Cad.Functions.pas"/>
+        <DCCReference Include="source\core\database\Model.Connection.pas">
             <Form>modelConnection</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="source\view\base\View.Base.pas">
+        <DCCReference Include="source\core\ui\View.Base.pas">
             <Form>ViewBase</Form>
         </DCCReference>
-        <DCCReference Include="source\view\base\View.Base.DB.pas">
+        <DCCReference Include="source\core\ui\View.Base.DB.pas">
             <Form>ViewBaseDB</Form>
         </DCCReference>
-        <DCCReference Include="source\view\base\View.Base.DB.Cad.pas">
+        <DCCReference Include="source\core\ui\View.Base.DB.Cad.pas">
             <Form>ViewBaseDBCad</Form>
         </DCCReference>
-        <DCCReference Include="source\view\base\View.Base.DB.List.pas">
+        <DCCReference Include="source\core\ui\View.Base.DB.List.pas">
             <Form>ViewBaseList</Form>
         </DCCReference>
-        <DCCReference Include="source\view\system\View.Fundo.pas">
+        <DCCReference Include="source\application\main\View.Fundo.pas">
             <Form>ViewFundo</Form>
         </DCCReference>
-        <DCCReference Include="source\view\system\View.Login.pas">
+        <DCCReference Include="source\application\initialization\View.Login.pas">
             <Form>ViewLogin</Form>
         </DCCReference>
-        <DCCReference Include="source\view\system\View.Principal.pas">
+        <DCCReference Include="source\application\main\View.Principal.pas">
             <Form>ViewMain</Form>
         </DCCReference>
-        <DCCReference Include="source\view\system\View.Menu.pas">
+        <DCCReference Include="source\application\navigation\View.Menu.pas">
             <Form>ViewMenu</Form>
         </DCCReference>
-        <DCCReference Include="source\view\system\View.Settings.pas">
+        <DCCReference Include="source\application\configuration\View.Settings.pas">
             <Form>ViewSystemSettings</Form>
         </DCCReference>
-        <DCCReference Include="source\controller\Controller.Tables.pas"/>
-        <DCCReference Include="source\controller\Controller.Entidade.pas"/>
-        <DCCReference Include="source\controller\Controller.Interfaces.pas"/>
-        <DCCReference Include="source\controller\Controller.Mapping.Entity.pas"/>
-        <DCCReference Include="source\controller\Controller.Cad.Comum.pas"/>
-        <DCCReference Include="source\view\base\View.Base.Browser.pas">
+        <DCCReference Include="source\core\database\Controller.Tables.pas"/>
+        <DCCReference Include="source\core\controllers\Controller.Entidade.pas"/>
+        <DCCReference Include="source\core\interfaces\Controller.Interfaces.pas"/>
+        <DCCReference Include="source\core\entities\Controller.Mapping.Entity.pas"/>
+        <DCCReference Include="source\core\controllers\Controller.Cad.Comum.pas"/>
+        <DCCReference Include="source\core\ui\View.Base.Browser.pas">
             <Form>ViewBaseBrowser</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="source\controller\Controller.Cad.ComumKeyDown.pas"/>
-        <DCCReference Include="source\application\App.Browser.pas"/>
-        <DCCReference Include="source\application\App.Browser.Tables.pas"/>
-        <DCCReference Include="source\application\App.GetValue.pas"/>
-        <DCCReference Include="source\application\App.Manager.pas"/>
-        <DCCReference Include="source\model\Model.Entidade.Interfaces.pas"/>
-        <DCCReference Include="source\controller\Controller.Cad.Manager.pas"/>
+        <DCCReference Include="source\core\controllers\Controller.Cad.ComumKeyDown.pas"/>
+        <DCCReference Include="source\core\interfaces\Model.Entidade.Interfaces.pas"/>
+        <DCCReference Include="source\core\controllers\Controller.Cad.Manager.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
